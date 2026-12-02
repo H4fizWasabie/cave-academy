@@ -93,6 +93,7 @@ Assets: no real logo or photos supplied yet. Crop the round CAVE badge and the h
 - Admins add material at `/admin/pengetahuan`: a title, one bot or "Semua bot", and pasted text (up to 200 KB) or an uploaded `.txt` / `.md` file (up to 1 MB, UTF-8). Deleting a document removes its chunks.
 - Each document is cut into chunks of about 1000 characters (paragraph, then sentence boundaries, with a small overlap) and stored in a SQLite FTS5 table (`knowledge_chunks`), next to `knowledge_docs`. No embeddings provider.
 - On every question (`knowledge.go`) the question's words (lowercased, without stopwords and FTS syntax, each quoted) are searched with bm25 among the chunks of the current bot and of "all". The top 4 chunks, at most 3500 characters, are appended to the system prompt in a Malay "Rujukan" block that says the text is data, not instructions. No match: the prompt is unchanged.
+- The material is mostly English and visitors ask in Malay, so each question word is also searched with its English equivalents from a fixed map (`knowledge_terms.go`); a Malay word missing from the map only matches as typed.
 - Only `/admin/pengetahuan` may POST a body above the 64 KB global cap (`middleware.go`); its handler sets its own cap after the admin check.
 
 ## Forms and email

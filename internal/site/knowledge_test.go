@@ -153,3 +153,66 @@ func TestKnowledgeBlock(t *testing.T) {
 		t.Errorf("document text closed the delimiter early:\n%s", b)
 	}
 }
+
+func TestFTSQueryExpandsMalayTerms(t *testing.T) {
+	got := ftsQuery("Saya risau, susah nak tidur")
+	for _, w := range []string{`"risau"`, `"worry"`, `"tidur"`, `"sleep"`} {
+		if !strings.Contains(got, w) {
+			t.Errorf("query lacks %s: %s", w, got)
+		}
+	}
+	// The visitor's words come first, then the equivalents; a shared equivalent appears once.
+	if got := ftsQuery("risau bimbang"); strings.Count(got, `"worry"`) != 1 || !strings.HasPrefix(got, `"risau" OR "bimbang" OR "worry"`) {
+		t.Errorf("ftsQuery(risau bimbang) = %s", got)
+	}
+}
+
+func TestFTSQueryKeepsOwnWordsBeforeExpansions(t *testing.T) {
+	// Twelve mapped words would fill the cap with expansions; the visitor's
+	// last word must still be searched.
+	got := ftsQuery("risau tidur marah sedih takut penat kerja pasukan pelanggan guru murid zarabanda")
+	if !strings.Contains(got, `"zarabanda"`) {
+		t.Errorf("own word dropped: %s", got)
+	}
+	if strings.Contains(ftsQuery("saya rasa camne ni je"), `"ni"`) {
+		t.Error(`colloquial "ni" should be a stopword`)
+	}
+}
+
+func TestSearchKnowledgeMalayQuestionReachesEnglishChunk(t *testing.T) {
+	s := newTestServer(t)
+	if _, err := s.addKnowledge("stres", "Sleep manual", "Constant worry keeps the mind busy at night, and poor sleep makes the worry worse."); err != nil {
+		t.Fatal(err)
+	}
+	got := s.searchKnowledge("stres", "Saya risau sangat, susah nak tidur")
+	if len(got) == 0 || got[0].Title != "Sleep manual" {
+		t.Fatalf("hits = %+v", got)
+	}
+}
+
+func TestFTSQueryCapsTotalTerms(t *testing.T) {
+	var ws []string
+	for k := range malayTerms {
+		ws = append(ws, k)
+	}
+	got := ftsQuery(strings.Join(ws, " "))
+	if n := strings.Count(got, " OR ") + 1; n != maxQueryExpanded {
+		t.Errorf("%d terms, want %d", n, maxQueryExpanded)
+	}
+}
+
+func TestMalayTermsAreWellFormed(t *testing.T) {
+	ok := func(w string) bool { // what ftsQuery would keep as one lowercase word
+		return w != "" && w == strings.ToLower(w) && strings.IndexFunc(w, nonWordRune) < 0
+	}
+	for k, vs := range malayTerms {
+		if !ok(k) || len(vs) == 0 {
+			t.Errorf("bad key %q (%d values)", k, len(vs))
+		}
+		for _, v := range vs {
+			if !ok(v) {
+				t.Errorf("bad value %q for %q", v, k)
+			}
+		}
+	}
+}

@@ -22,7 +22,8 @@ const (
 	chunkOverlap      = 150  // tail of the previous chunk repeated at the start of the next
 	knowledgeHits     = 4    // chunks per question
 	knowledgeMaxRunes = 3500 // characters of reference text per question
-	maxQueryTerms     = 12
+	maxQueryTerms     = 12   // the visitor's own words kept in a query
+	maxQueryExpanded  = 48   // all terms in a query, English equivalents included
 )
 
 // chunkText splits text on paragraph, then sentence boundaries into chunks of
@@ -113,7 +114,8 @@ var stopwords = func() map[string]bool {
 		berapa boleh nak mahu ingin saja sahaja lebih sangat amat oleh sebagai kerana jika kalau tetapi tapi atas bawah
 		the and or of to in on for with is are was were be been this that these those it its you your we our they their
 		what who when where why how can could would should do does did have has had not but from by at as an a i me my
-		tell please about any some there here which will just than then so if`) {
+		tell please about any some there here which will just than then so if
+		ni tu je jer lah kan pun nk tak tk camne cmne mcm`) {
 		m[w] = true
 	}
 	return m
@@ -121,20 +123,34 @@ var stopwords = func() map[string]bool {
 
 // ftsQuery turns a question into an FTS5 MATCH expression: its words,
 // lowercased, stripped of everything but letters and digits, minus stopwords
-// and one-letter words, each quoted and joined with OR. Quoting makes FTS
+// and one-letter words, each quoted and joined with OR. At most maxQueryTerms
+// of the visitor's own words are kept; each is followed by its English
+// equivalents from malayTerms (knowledge_terms.go) so a Malay question reaches
+// English material, up to maxQueryExpanded terms in all. Quoting makes FTS
 // operators and syntax in user input plain words, so it cannot error or
 // change the query. "" means nothing worth searching for.
 func ftsQuery(q string) string {
 	var terms []string
 	seen := map[string]bool{}
+	add := func(w string) {
+		if !seen[w] && len(terms) < maxQueryExpanded {
+			seen[w] = true
+			terms = append(terms, `"`+w+`"`)
+		}
+	}
+	// The visitor's own words go in first, so expansions never crowd them out.
 	for _, w := range strings.FieldsFunc(strings.ToLower(q), nonWordRune) {
 		if utf8.RuneCountInString(w) < 2 || stopwords[w] || seen[w] {
 			continue
 		}
-		seen[w] = true
-		terms = append(terms, `"`+w+`"`)
+		add(w)
 		if len(terms) == maxQueryTerms {
 			break
+		}
+	}
+	for _, t := range terms[:len(terms):len(terms)] {
+		for _, e := range malayTerms[strings.Trim(t, `"`)] {
+			add(e)
 		}
 	}
 	return strings.Join(terms, " OR ")
