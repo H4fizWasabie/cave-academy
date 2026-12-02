@@ -132,7 +132,6 @@ var malayTerms = map[string][]string{
 	"tanya":        {"ask", "asking", "question", "questions"},
 	"soalan":       {"question", "questions", "ask"},
 	"bahasa":       {"language", "words", "wording"},
-	"kata":         {"words", "word", "language"},
 	"konflik":      {"conflict", "conflicts", "dispute"},
 	"gaduh":        {"conflict", "fight", "argument", "quarrel", "arguing"},
 	"bergaduh":     {"conflict", "fight", "argument", "quarrel", "arguing"},

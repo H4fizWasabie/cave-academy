@@ -161,9 +161,21 @@ func TestFTSQueryExpandsMalayTerms(t *testing.T) {
 			t.Errorf("query lacks %s: %s", w, got)
 		}
 	}
-	// The word comes first, then its equivalents; a shared equivalent appears once.
-	if got := ftsQuery("risau bimbang"); strings.Count(got, `"worry"`) != 1 || !strings.HasPrefix(got, `"risau" OR "worry"`) {
+	// The visitor's words come first, then the equivalents; a shared equivalent appears once.
+	if got := ftsQuery("risau bimbang"); strings.Count(got, `"worry"`) != 1 || !strings.HasPrefix(got, `"risau" OR "bimbang" OR "worry"`) {
 		t.Errorf("ftsQuery(risau bimbang) = %s", got)
+	}
+}
+
+func TestFTSQueryKeepsOwnWordsBeforeExpansions(t *testing.T) {
+	// Twelve mapped words would fill the cap with expansions; the visitor's
+	// last word must still be searched.
+	got := ftsQuery("risau tidur marah sedih takut penat kerja pasukan pelanggan guru murid zarabanda")
+	if !strings.Contains(got, `"zarabanda"`) {
+		t.Errorf("own word dropped: %s", got)
+	}
+	if strings.Contains(ftsQuery("saya rasa camne ni je"), `"ni"`) {
+		t.Error(`colloquial "ni" should be a stopword`)
 	}
 }
 

@@ -114,7 +114,8 @@ var stopwords = func() map[string]bool {
 		berapa boleh nak mahu ingin saja sahaja lebih sangat amat oleh sebagai kerana jika kalau tetapi tapi atas bawah
 		the and or of to in on for with is are was were be been this that these those it its you your we our they their
 		what who when where why how can could would should do does did have has had not but from by at as an a i me my
-		tell please about any some there here which will just than then so if`) {
+		tell please about any some there here which will just than then so if
+		ni tu je jer lah kan pun nk tak tk camne cmne mcm`) {
 		m[w] = true
 	}
 	return m
@@ -137,17 +138,19 @@ func ftsQuery(q string) string {
 			terms = append(terms, `"`+w+`"`)
 		}
 	}
-	own := 0
+	// The visitor's own words go in first, so expansions never crowd them out.
 	for _, w := range strings.FieldsFunc(strings.ToLower(q), nonWordRune) {
 		if utf8.RuneCountInString(w) < 2 || stopwords[w] || seen[w] {
 			continue
 		}
 		add(w)
-		for _, e := range malayTerms[w] {
-			add(e)
-		}
-		if own++; own == maxQueryTerms {
+		if len(terms) == maxQueryTerms {
 			break
+		}
+	}
+	for _, t := range terms[:len(terms):len(terms)] {
+		for _, e := range malayTerms[strings.Trim(t, `"`)] {
+			add(e)
 		}
 	}
 	return strings.Join(terms, " OR ")
