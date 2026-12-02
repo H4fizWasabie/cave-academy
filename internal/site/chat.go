@@ -21,7 +21,7 @@ import (
 )
 
 const (
-	freeDaily    = 3 // questions per KL day on the free plan
+	freeDaily    = 5 // questions per KL day on the free plan
 	planPaid     = "paid"
 	maxMsgRunes  = 1000 // longest question
 	historyTurns = 10   // stored turns sent to the model
@@ -74,7 +74,7 @@ var errUpstream = errors.New("openrouter")
 
 // remaining is the free questions the user has left today, -1 when unlimited.
 func (s *Server) remaining(u *User) int {
-	limit := s.dailyLimit(u) // plans.go: free 3, a tier's, or -1 for unlimited
+	limit := s.dailyLimit(u) // plans.go: free freeDaily, a tier's, or -1 for unlimited
 	if limit < 0 {
 		return -1
 	}

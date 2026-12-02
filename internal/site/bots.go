@@ -68,7 +68,7 @@ func findBot(slug string) (Bot, bool) {
 }
 
 func (s *Server) botsLanding(w http.ResponseWriter, r *http.Request) {
-	s.render(w, "bots", Page{Title: "Ask!Jea", Description: "Rakan AI berasaskan NLP untuk guru, pasukan jualan, pengurus HR dan pengurusan stres harian. Daftar percuma dan tanya 3 soalan sehari.", Nav: "bots", Crumb: "Ask!Jea", CSS: []string{"bots"},
+	s.render(w, "bots", Page{Title: "Ask!Jea", Description: "Rakan AI berasaskan NLP untuk guru, pasukan jualan, pengurus HR dan pengurusan stres harian. Daftar percuma dan tanya 5 soalan sehari.", Nav: "bots", Crumb: "Ask!Jea", CSS: []string{"bots"},
 		Data: map[string]any{"Bots": bots, "WA": waLink("Salam, saya ingin tahu tentang pelan Ask!Jea The Cave Academy.")}})
 }
 
