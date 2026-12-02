@@ -204,6 +204,6 @@ func (s *Server) pelan(w http.ResponseWriter, r *http.Request) {
 	if u != nil {
 		v.LoggedIn, v.Email = true, u.Email
 	}
-	s.render(w, "pelan", Page{Title: "Pelan Langganan", Description: "Pelan langganan AI NLP Bots The Cave Academy: lebih banyak soalan sehari untuk guru, pasukan jualan dan pengurus HR.",
+	s.render(w, "pelan", Page{Title: "Pelan Langganan", Description: "Pelan langganan Ask!Jea The Cave Academy: lebih banyak soalan sehari untuk guru, pasukan jualan dan pengurus HR.",
 		Nav: "bots", Crumb: "Pelan Langganan", CSS: []string{"pelan"}, User: u, Data: v})
 }

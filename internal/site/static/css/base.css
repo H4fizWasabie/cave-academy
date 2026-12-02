@@ -206,7 +206,7 @@ body.nav-locked { overflow: hidden; }
   mask-image: linear-gradient(180deg, transparent 0, #000 22%);
 }
 
-/* Checklist chips next to a hero (AI NLP Bots, Produk Digital) */
+/* Checklist chips next to a hero (Ask!Jea, Produk Digital) */
 .chips { display: grid; gap: 10px; justify-items: start; margin-top: 18px; }
 .chips li {
   display: flex; align-items: center; gap: 10px; max-width: 100%; padding: 8px 16px 8px 8px;

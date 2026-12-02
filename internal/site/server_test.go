@@ -57,7 +57,7 @@ func TestHomeHasKeyContent(t *testing.T) {
 	for _, want := range []string{
 		"Pembangunan Kompetensi", "AI, NLP &amp; Pengalaman Praktikal",
 		"Terokai Program Latihan",
-		"Penyelesaian Untuk Anda", "Corporate Training &amp; RFQ", "AI NLP Bots", "Produk Digital",
+		"Penyelesaian Untuk Anda", "Corporate Training &amp; RFQ", "Ask!Jea", "Produk Digital",
 		"Berminat Menjadi Trainer Panel", `href="/trainer-panel"`,
 		`href="/corporate-training"`, `href="/ai-nlp-bots"`, `href="/produk-digital"`,
 		"EMPOWER MINDS. SHAPE LEADERS.", "https://wa.me/60123947200", "012-394 7200", "adam.caveconsult@gmail.com",
@@ -70,7 +70,7 @@ func TestHomeHasKeyContent(t *testing.T) {
 
 func TestActiveNavItemIsMarked(t *testing.T) {
 	s := newTestServer(t)
-	for path, label := range map[string]string{"/": "Utama", "/ai-nlp-bots/hr": "AI NLP Bots", "/produk-digital": "Produk Digital"} {
+	for path, label := range map[string]string{"/": "Utama", "/ai-nlp-bots/hr": "Ask!Jea", "/produk-digital": "Produk Digital"} {
 		_, body := get(t, s, path)
 		re := regexp.MustCompile(`aria-current="page"[^>]*>\s*` + regexp.QuoteMeta(label))
 		if !re.MatchString(body) {

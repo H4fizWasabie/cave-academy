@@ -9,7 +9,7 @@
       <header class="chat__head">
         <span class="chat__avatar"><svg class="icon" aria-hidden="true"><use href="#{{.Bot.Icon}}"/></svg></span>
         <div class="chat__who">
-          <h1 class="chat__title">NLP Bot {{.Bot.Name}}</h1>
+          <h1 class="chat__title">Ask!Jea {{.Bot.Name}}</h1>
           <p class="chat__status">Bot AI. Bukan manusia.</p>
           {{with .PlanNote}}<p class="chat__plan">{{.}}</p>{{end}}
         </div>
@@ -17,7 +17,7 @@
       </header>
 
       <div class="chat__log" role="log" aria-live="polite" aria-label="Perbualan" data-log>
-        <div class="msg msg--assistant"><div class="msg__body">Hai! Saya NLP Bot {{.Bot.Name}}. {{.Bot.Desc}} Tanya saya apa-apa soalan.</div></div>
+        <div class="msg msg--assistant"><div class="msg__body">Hai! Saya Ask!Jea {{.Bot.Name}}. {{.Bot.Desc}} Tanya saya apa-apa soalan.</div></div>
         {{range .Messages}}<div class="msg msg--{{.Role}}"><div class="msg__body">{{.Body}}</div></div>
         {{end}}<div id="terkini"></div>
       </div>
@@ -43,7 +43,7 @@
     <div class="bot__intro">
       <div class="bot-art bot-art--{{.Bot.Slug}}" aria-hidden="true"><svg class="icon"><use href="#{{.Bot.Icon}}"/></svg></div>
       <div class="bot__about">
-        <h1 class="bot__title">NLP Bot {{.Bot.Name}}</h1>
+        <h1 class="bot__title">Ask!Jea {{.Bot.Name}}</h1>
         <p class="bot__desc">{{.Bot.Desc}}</p>
         {{with .Bot.Notice}}<p class="bot-notice" role="note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>{{.}}</span></p>{{end}}
       </div>
@@ -59,7 +59,7 @@
 
     <div class="bot__signup">
       <h2 class="bot__signup-title">Daftar percuma untuk bertanya 3 soalan sehari</h2>
-      <p>Log masuk atau daftar akaun percuma untuk berbual dengan NLP Bot {{.Bot.Name}}.</p>
+      <p>Log masuk atau daftar akaun percuma untuk berbual dengan Ask!Jea {{.Bot.Name}}.</p>
       <div class="bot__signup-actions">
         <a class="btn btn--primary" href="/daftar?next={{.Next}}">Daftar Percuma</a>
         <a class="btn btn--outline" href="/log-masuk?next={{.Next}}">Log Masuk</a>

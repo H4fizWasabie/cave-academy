@@ -13,7 +13,7 @@
       </form>
       {{else}}
       <h1 class="auth__title">{{if eq .Mode "daftar"}}Daftar Akaun{{else}}Log Masuk{{end}}</h1>
-      <p class="auth__lead">{{if eq .Mode "daftar"}}Daftar percuma untuk berbual dengan AI NLP Bots.{{else}}Log masuk untuk berbual dengan AI NLP Bots.{{end}}</p>
+      <p class="auth__lead">{{if eq .Mode "daftar"}}Daftar percuma untuk berbual dengan Ask!Jea.{{else}}Log masuk untuk berbual dengan Ask!Jea.{{end}}</p>
       {{if .Error}}<p class="auth__error" id="auth-error" role="alert">{{.Error}}</p>{{end}}
       <form method="post" action="/{{if eq .Mode "daftar"}}daftar{{else}}log-masuk{{end}}" class="auth__form">
         {{if .Next}}<input type="hidden" name="next" value="{{.Next}}">{{end}}

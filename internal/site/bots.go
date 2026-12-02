@@ -6,7 +6,7 @@ import (
 )
 
 // Bot is one of the NLP chatbots. Slug is the URL segment, Name the
-// short name ("Educators"); the full title is "NLP Bot " + Name. Desc, Icon
+// short name ("Educators"); the full title is "Ask!Jea " + Name. Desc, Icon
 // (symbol id in partials.html) and CTA are for the landing page cards; the
 // media panel art is picked by Slug (.bot-art--<slug> in bots.css).
 // Examples are the three starter questions on the bot's page. Notice, when set,
@@ -68,8 +68,8 @@ func findBot(slug string) (Bot, bool) {
 }
 
 func (s *Server) botsLanding(w http.ResponseWriter, r *http.Request) {
-	s.render(w, "bots", Page{Title: "AI NLP Bots", Description: "Rakan AI berasaskan NLP untuk guru, pasukan jualan, pengurus HR dan pengurusan stres harian. Daftar percuma dan tanya 3 soalan sehari.", Nav: "bots", Crumb: "AI NLP Bots", CSS: []string{"bots"},
-		Data: map[string]any{"Bots": bots, "WA": waLink("Salam, saya ingin tahu tentang pelan AI NLP Bots The Cave Academy.")}})
+	s.render(w, "bots", Page{Title: "Ask!Jea", Description: "Rakan AI berasaskan NLP untuk guru, pasukan jualan, pengurus HR dan pengurusan stres harian. Daftar percuma dan tanya 3 soalan sehari.", Nav: "bots", Crumb: "Ask!Jea", CSS: []string{"bots"},
+		Data: map[string]any{"Bots": bots, "WA": waLink("Salam, saya ingin tahu tentang pelan Ask!Jea The Cave Academy.")}})
 }
 
 // botView is Page.Data for bot.html. Logged-out visitors only get Bot and Next.
@@ -116,5 +116,5 @@ func (s *Server) renderBot(w http.ResponseWriter, r *http.Request, status int, b
 		v.Free, v.Limit, v.PlanNote = e.Limit >= 0, e.Limit, e.note()
 		v.Remaining = s.remaining(u)
 	}
-	s.renderStatus(w, status, "bot", Page{Title: "NLP Bot " + bot.Name, Description: bot.Desc, Nav: "bots", Crumb: bot.Name, CrumbParent: "AI NLP Bots", CrumbParentURL: "/ai-nlp-bots", CSS: []string{"bots", "chat", "pelan"}, User: u, Data: v})
+	s.renderStatus(w, status, "bot", Page{Title: "Ask!Jea " + bot.Name, Description: bot.Desc, Nav: "bots", Crumb: bot.Name, CrumbParent: "Ask!Jea", CrumbParentURL: "/ai-nlp-bots", CSS: []string{"bots", "chat", "pelan"}, User: u, Data: v})
 }

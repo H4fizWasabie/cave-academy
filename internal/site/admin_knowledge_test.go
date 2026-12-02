@@ -71,7 +71,7 @@ func TestKnowledgeAddListDelete(t *testing.T) {
 		t.Fatalf("add = %d -> %q", rec.Code, rec.Header().Get("Location"))
 	}
 	page := request(s, knowledgePath, admin).Body.String()
-	if !strings.Contains(page, "Bengkel &lt;b&gt;Guru&lt;/b&gt;") || !strings.Contains(page, "NLP Bot Educators") {
+	if !strings.Contains(page, "Bengkel &lt;b&gt;Guru&lt;/b&gt;") || !strings.Contains(page, "Ask!Jea Educators") {
 		t.Errorf("list does not show the doc escaped under its bot:\n%s", page)
 	}
 	if !strings.Contains(request(s, "/admin", admin).Body.String(), "Pengetahuan") {

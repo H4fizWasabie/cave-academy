@@ -4,7 +4,7 @@ Client: The Cave Academy (thecaveacademy.com). Target: 10 Dec 2026. All public c
 
 ## Goal
 
-A marketing site for The Cave Academy plus its highlight feature, the **AI NLP Bots**: three niche chatbots that signed-up users can chat with.
+A marketing site for The Cave Academy plus its highlight feature, the **Ask!Jea**: three niche chatbots that signed-up users can chat with.
 
 ## Stack
 
@@ -40,7 +40,7 @@ Contact details on the site: WhatsApp / phone 012-394 7200 (`https://wa.me/60123
 | --- | --- | --- |
 | `/` | Utama (home) | `docs/mockups/home-*.jpg` |
 | `/corporate-training` | Corporate Training & RFQ, with RFQ form | `corporate-*.jpg` |
-| `/ai-nlp-bots` | AI NLP Bots landing | `bots-*.jpg` |
+| `/ai-nlp-bots` | Ask!Jea landing | `bots-*.jpg` |
 | `/ai-nlp-bots/{educators,sales-marketing,hr}` | chat with one bot | none: same visual language |
 | `/produk-digital` | Produk Digital catalogue (static, no checkout in v1) | `produk-*.jpg` |
 | `/tentang-kami` | About | none |
@@ -56,7 +56,7 @@ Contact details on the site: WhatsApp / phone 012-394 7200 (`https://wa.me/60123
 | `/dasar-privasi`, `/terma` | privacy policy, terms | none |
 | `/admin`, `/admin/{rfq,trainer,mesej,pengguna,pelan,pengetahuan,trainer-profil}` | back office for admins (`users.is_admin`), CSV downloads; logged-out visitors are redirected to the login page, other accounts get a 404 | none |
 
-Header nav: Utama / Program (dropdown: Corporate Training & RFQ, Trainer Panel) / AI NLP Bots (dropdown: the bots) / Produk Digital / Tentang Kami, "Hubungi Kami" (a normal nav item) and one green "WhatsApp" button. Mobile: logo, WhatsApp icon, hamburger menu (Hubungi Kami is in the menu).
+Header nav: Utama / Program (dropdown: Corporate Training & RFQ, Trainer Panel) / Ask!Jea (dropdown: the bots) / Produk Digital / Tentang Kami, "Hubungi Kami" (a normal nav item) and one green "WhatsApp" button. Mobile: logo, WhatsApp icon, hamburger menu (Hubungi Kami is in the menu).
 
 ## Design
 
@@ -80,7 +80,7 @@ Assets: no real logo or photos supplied yet. Crop the round CAVE badge and the h
 - BCL calls `POST /bcl/webhook/<BCL_WEBHOOK_KEY>` (Advanced > Webhook Settings, Payment Success). BCL signs nothing, so the key only keeps strangers out and the body is trusted for the order number alone: the app reads the order back from `GET https://bcl.my/api/transactions/<order>` (Bearer `BCL_API_TOKEN`, 10 s timeout) and uses BCL's payer email, amounts and form. Only status 3, paid and live counts; the form is found through `/forms` by slug and matched to the plan whose `bcl_link` ends in that slug (inactive plans included); subtotal less discount must be at least the price.
 - A paid order is granted once (`bcl_order` UNIQUE, repeats are no-ops) to the account with the payer's email, lowercased. Buying a plan the user still has runs on from its end; any other plan starts now. A paid order that cannot be granted (no account, a form that is no plan, too little paid) goes to `unmatched_payments`, shown on `/admin/pelan` where an admin can grant it by hand, and is answered 200. A wrong or unset key is 404; an order BCL does not know, has not settled or cannot be reached about is 500, so BCL retries. The access log shows `/bcl/webhook/…`, never the key.
 
-## AI NLP Bots (chat)
+## Ask!Jea (chat)
 
 - Four bots: **Educators**, **Sales & Marketing**, **HR & People Management**, **Pengurusan Stres** (stress management; carries a Notice that it is not therapy). Every bot first runs a server-side crisis check (crisis.go): a flagged message gets a fixed help-line reply and never reaches the model. Each has a Malay system prompt grounded in NLP (neuro-linguistic programming) coaching for that niche, owned by the server.
 - The visitor picks the bot (no router). Chat requires login; a logged-out visitor sees the bot page with a prompt to sign up / log in.
