@@ -22,7 +22,8 @@ const (
 	chunkOverlap      = 150  // tail of the previous chunk repeated at the start of the next
 	knowledgeHits     = 4    // chunks per question
 	knowledgeMaxRunes = 3500 // characters of reference text per question
-	maxQueryTerms     = 12
+	maxQueryTerms     = 12   // the visitor's own words kept in a query
+	maxQueryExpanded  = 48   // all terms in a query, English equivalents included
 )
 
 // chunkText splits text on paragraph, then sentence boundaries into chunks of
@@ -121,19 +122,31 @@ var stopwords = func() map[string]bool {
 
 // ftsQuery turns a question into an FTS5 MATCH expression: its words,
 // lowercased, stripped of everything but letters and digits, minus stopwords
-// and one-letter words, each quoted and joined with OR. Quoting makes FTS
+// and one-letter words, each quoted and joined with OR. At most maxQueryTerms
+// of the visitor's own words are kept; each is followed by its English
+// equivalents from malayTerms (knowledge_terms.go) so a Malay question reaches
+// English material, up to maxQueryExpanded terms in all. Quoting makes FTS
 // operators and syntax in user input plain words, so it cannot error or
 // change the query. "" means nothing worth searching for.
 func ftsQuery(q string) string {
 	var terms []string
 	seen := map[string]bool{}
+	add := func(w string) {
+		if !seen[w] && len(terms) < maxQueryExpanded {
+			seen[w] = true
+			terms = append(terms, `"`+w+`"`)
+		}
+	}
+	own := 0
 	for _, w := range strings.FieldsFunc(strings.ToLower(q), nonWordRune) {
 		if utf8.RuneCountInString(w) < 2 || stopwords[w] || seen[w] {
 			continue
 		}
-		seen[w] = true
-		terms = append(terms, `"`+w+`"`)
-		if len(terms) == maxQueryTerms {
+		add(w)
+		for _, e := range malayTerms[w] {
+			add(e)
+		}
+		if own++; own == maxQueryTerms {
 			break
 		}
 	}
