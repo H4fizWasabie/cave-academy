@@ -7,7 +7,7 @@
     {{if .LoggedIn}}
     <div class="chat" data-chat>
       <header class="chat__head">
-        <span class="chat__avatar"><svg class="icon" aria-hidden="true"><use href="#{{.Bot.Icon}}"/></svg></span>
+        <img class="chat__mark" src="/static/img/askjea-mark.webp" alt="" width="240" height="113">
         <div class="chat__who">
           <h1 class="chat__title">Ask!Jea {{.Bot.Name}}</h1>
           <p class="chat__status">Bot AI. Bukan manusia.</p>
@@ -43,6 +43,7 @@
     <div class="bot__intro">
       <div class="bot-art bot-art--{{.Bot.Slug}}" aria-hidden="true"><svg class="icon"><use href="#{{.Bot.Icon}}"/></svg></div>
       <div class="bot__about">
+        <img class="bot__logo" src="/static/img/askjea-logo.webp" alt="" width="600" height="368">
         <h1 class="bot__title">Ask!Jea {{.Bot.Name}}</h1>
         <p class="bot__desc">{{.Bot.Desc}}</p>
         {{with .Bot.Notice}}<p class="bot-notice" role="note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>{{.}}</span></p>{{end}}

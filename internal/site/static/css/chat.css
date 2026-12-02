@@ -56,11 +56,8 @@
   display: flex; align-items: center; gap: 10px; flex: none; padding: 10px 14px;
   background: var(--white); border-bottom: 1px solid var(--line);
 }
-.chat__avatar {
-  display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%;
-  background: var(--gold-grad); color: var(--navy); box-shadow: var(--shadow-sm);
-}
-.chat__avatar .icon { width: 22px; height: 22px; }
+.chat__mark { flex: none; width: 88px; height: auto; }
+.bot__logo { display: block; width: 180px; height: auto; margin-bottom: 8px; }
 .chat__who { min-width: 0; flex: 1; }
 .chat__title { font-size: 15px; line-height: 1.25; }
 .chat__status { font-size: 12px; color: var(--navy-soft); }

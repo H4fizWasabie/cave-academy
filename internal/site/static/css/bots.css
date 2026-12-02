@@ -67,3 +67,6 @@
   .bcard .bot-art .icon { width: 84px; height: 84px; }
   .bcard__pre { display: block; font-size: 14px; }
 }
+
+/* Ask!Jea logo as the landing page title (alt text carries the name) */
+.askjea-logo { display: block; width: min(300px, 70vw); height: auto; }
