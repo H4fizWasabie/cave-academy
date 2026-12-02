@@ -21,7 +21,7 @@
       <label class="adm-field"><span>Bot</span>
         <select name="bot">
           <option value="all"{{if eq .Bot "all"}} selected{{end}}>Semua bot</option>
-          {{$bot := .Bot}}{{range .Bots}}<option value="{{.Slug}}"{{if eq $bot .Slug}} selected{{end}}>NLP Bot {{.Name}}</option>{{end}}
+          {{$bot := .Bot}}{{range .Bots}}<option value="{{.Slug}}"{{if eq $bot .Slug}} selected{{end}}>Ask!Jea {{.Name}}</option>{{end}}
         </select>
       </label>
       <label class="adm-field"><span>Teks (maksimum 200 KB)</span>

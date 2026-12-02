@@ -92,7 +92,7 @@ func (s *Server) renderKnowledge(w http.ResponseWriter, u *User, status int, v k
 	}
 	for _, b := range bots {
 		if docs := byBot[b.Slug]; len(docs) > 0 {
-			v.Groups = append(v.Groups, knowledgeGroup{Label: "NLP Bot " + b.Name, Docs: docs})
+			v.Groups = append(v.Groups, knowledgeGroup{Label: "Ask!Jea " + b.Name, Docs: docs})
 		}
 	}
 	s.renderStatus(w, status, "admin_knowledge", Page{Title: "Admin: Pengetahuan", CSS: []string{"admin", "admin_knowledge"}, User: u, Data: v})

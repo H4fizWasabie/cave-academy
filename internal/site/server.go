@@ -97,7 +97,7 @@ func (s *Server) routes() {
 	// Corporate Training & RFQ.
 	s.mux.HandleFunc("/corporate-training", s.corporate)
 
-	// AI NLP Bots: landing and one chat page per bot (slug in bots.go).
+	// Ask!Jea: landing and one chat page per bot (slug in bots.go).
 	s.mux.HandleFunc("/ai-nlp-bots", s.botsLanding)
 	s.mux.HandleFunc("/ai-nlp-bots/{slug}", s.botPage)
 

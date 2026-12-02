@@ -1,6 +1,6 @@
 # The Cave Academy
 
-Website for The Cave Academy (thecaveacademy.com): marketing pages, accounts, and the AI NLP Bots chat. Spec: `docs/spec.md`.
+Website for The Cave Academy (thecaveacademy.com): marketing pages, accounts, and the Ask!Jea chat. Spec: `docs/spec.md`.
 
 ## Run locally
 

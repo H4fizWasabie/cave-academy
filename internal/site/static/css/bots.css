@@ -1,4 +1,4 @@
-/* AI NLP Bots: landing cards and the media panel shared with the bot page
+/* Ask!Jea: landing cards and the media panel shared with the bot page
    (bots.go loads this file on both). Hero, features and cta-banner come from base.css. */
 
 /* ---------- Media panel: navy block with the bot's gold icon, one look per bot ----------
@@ -67,3 +67,6 @@
   .bcard .bot-art .icon { width: 84px; height: 84px; }
   .bcard__pre { display: block; font-size: 14px; }
 }
+
+/* Ask!Jea logo as the landing page title (alt text carries the name) */
+.askjea-logo { display: block; width: min(300px, 70vw); height: auto; }

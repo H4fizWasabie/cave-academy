@@ -14,7 +14,7 @@ func TestHomeRevampContent(t *testing.T) {
 	}
 	for _, want := range []string{
 		"Diiktiraf &amp; berdaftar", "Penyedia Latihan Berdaftar HRD Corp", "Jurulatih Bertauliah JPK",
-		"Produk Digital", "NLP Bot</span> Educators", "NLP Bot</span> Pengurusan Stres",
+		"Produk Digital", "Ask!Jea</span> Educators", "Ask!Jea</span> Pengurusan Stres",
 		`href="/ai-nlp-bots/hr"`, "Coach Adam Daniel", `href="/tentang-kami"`, "Kenali Kami",
 	} {
 		if !strings.Contains(body, want) {

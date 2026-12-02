@@ -2,10 +2,10 @@
 <section class="page-hero">
   <div class="container">
     {{template "breadcrumb" .}}
-    <h1 class="page-hero__title">AI NLP <span class="gold">Bots</span></h1>
+    <h1 class="page-hero__title"><img class="askjea-logo" src="/static/img/askjea-logo.webp" alt="Ask!Jea" width="600" height="368"></h1>
     <p class="page-hero__lead">Rakan AI pintar berteraskan NLP untuk komunikasi, kepimpinan, pengurusan dan pembuatan keputusan.</p>
     <div class="page-hero__actions">
-      <a class="btn btn--primary" href="#senarai-bot"><svg class="icon" aria-hidden="true"><use href="#i-robot"/></svg>Terokai AI NLP Bots {{template "arrow"}}</a>
+      <a class="btn btn--primary" href="#senarai-bot"><svg class="icon" aria-hidden="true"><use href="#i-robot"/></svg>Terokai Ask!Jea {{template "arrow"}}</a>
       <a class="btn btn--outline" href="/ai-nlp-bots/educators">Cuba Bot Percuma</a>
     </div>
   </div>
@@ -13,13 +13,13 @@
 
 <section class="container bots-list section" id="senarai-bot">
   <div class="bots-list__head">
-    <h2 class="section-title">Pilihan AI NLP Bots</h2>
+    <h2 class="section-title">Pilihan Ask!Jea</h2>
     {{if not .User}}<p class="bots-note">Akaun percuma mendapat 3 soalan sehari. <a href="/daftar">Daftar akaun percuma</a>.</p>{{end}}
   </div>
   <div class="bcards">
     {{range .Data.Bots}}<article class="bcard">
       <div class="bot-art bot-art--{{.Slug}}" aria-hidden="true"><svg class="icon"><use href="#{{.Icon}}"/></svg></div>
-      <h3 class="bcard__title"><span class="bcard__pre">NLP Bot</span> {{.Name}}</h3>
+      <h3 class="bcard__title"><span class="bcard__pre">Ask!Jea</span> {{.Name}}</h3>
       <p class="bcard__text">{{.Desc}}</p>
       <a class="bcard__cta" href="/ai-nlp-bots/{{.Slug}}"><span>{{.CTA}}</span> {{template "arrow"}}</a>
     </article>
@@ -49,10 +49,10 @@
 <section class="container section">
   <div class="cta-banner">
     <svg class="icon cta-banner__icon" aria-hidden="true"><use href="#i-ai-screen"/></svg>
-    <h2 class="cta-banner__title">Cuba AI NLP Bots<br>Percuma</h2>
+    <h2 class="cta-banner__title">Cuba Ask!Jea<br>Percuma</h2>
     {{if .User}}<p class="cta-banner__text">Akaun percuma mendapat 3 soalan sehari. Mahu lebih? Tanya kami tentang pelan di WhatsApp.</p>
     <a class="btn btn--navy" href="{{.Data.WA}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Tanya Pelan di WhatsApp</a>
-    {{else}}<p class="cta-banner__text">Daftar akaun percuma dan tanya 3 soalan sehari kepada AI NLP Bots yang praktikal dan mudah digunakan. Perlukan lebih? Tanya kami di WhatsApp.</p>
+    {{else}}<p class="cta-banner__text">Daftar akaun percuma dan tanya 3 soalan sehari kepada Ask!Jea yang praktikal dan mudah digunakan. Perlukan lebih? Tanya kami di WhatsApp.</p>
     <a class="btn btn--navy" href="/daftar?next=/ai-nlp-bots">Daftar Akaun Percuma {{template "arrow"}}</a>{{end}}
   </div>
 </section>
