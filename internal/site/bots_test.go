@@ -19,7 +19,7 @@ func TestBotsLandingHasKeyContent(t *testing.T) {
 		"Pilihan Ask!Jea",
 		"Ask!Jea</span> Educators", "Ask!Jea</span> Sales &amp; Marketing", "Ask!Jea</span> HR &amp; People Management", "Ask!Jea</span> Pengurusan Stres",
 		`href="/ai-nlp-bots/educators"`, `href="/ai-nlp-bots/sales-marketing"`, `href="/ai-nlp-bots/hr"`, `href="/ai-nlp-bots/stres"`, "Terokai Bot Pengurusan Stres",
-		"3 soalan sehari", `href="/daftar"`,
+		"5 soalan sehari", `href="/daftar"`,
 		"Bagaimana Ia Membantu Anda?", "Produktiviti", "Cuba Ask!Jea", "Daftar Akaun Percuma", `href="/daftar?next=/ai-nlp-bots"`,
 	} {
 		if !strings.Contains(body, want) {

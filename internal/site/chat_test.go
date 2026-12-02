@@ -118,7 +118,7 @@ func TestBotPageLoggedOutShowsBotAndSignupCard(t *testing.T) {
 	}
 	for _, want := range []string{
 		"Ask!Jea Educators", "Sokongan AI untuk guru", "bot-art--educators",
-		"Daftar percuma untuk bertanya 3 soalan sehari",
+		"Daftar percuma untuk bertanya 5 soalan sehari",
 		`href="/daftar?next=%2fai-nlp-bots%2feducators"`, `href="/log-masuk?next=%2fai-nlp-bots%2feducators"`,
 	} {
 		if !strings.Contains(strings.ToLower(body), strings.ToLower(want)) {
@@ -156,7 +156,7 @@ func TestChatHistoryIsPerUserAndPerBot(t *testing.T) {
 	if body = request(g.s, "/ai-nlp-bots/educators", siti).Body.String(); !strings.Contains(body, "Soalan rahsia Siti") || !strings.Contains(body, "Jawapan untuk Siti") {
 		t.Error("own history not shown")
 	}
-	if !strings.Contains(request(g.s, "/ai-nlp-bots/educators", siti).Body.String(), "Baki soalan hari ini: 3/3") {
+	if !strings.Contains(request(g.s, "/ai-nlp-bots/educators", siti).Body.String(), "Baki soalan hari ini: 5/5") {
 		t.Error("old messages count against today")
 	}
 	for _, other := range []struct {
@@ -190,7 +190,7 @@ func TestSendStoresAndAnswers(t *testing.T) {
 	}
 	body := request(g.s, "/ai-nlp-bots/educators", c).Body.String()
 	if !strings.Contains(body, "Macam mana nak tenangkan kelas?") || !strings.Contains(body, "Jawapan ujian.") ||
-		!strings.Contains(body, `id="terkini"`) || !strings.Contains(body, "Baki soalan hari ini: 2/3") {
+		!strings.Contains(body, `id="terkini"`) || !strings.Contains(body, fmt.Sprintf("Baki soalan hari ini: %d/%d", freeDaily-1, freeDaily)) {
 		t.Error("page after sending does not show the exchange, the anchor and the new counter")
 	}
 }
@@ -261,26 +261,27 @@ func TestFreeUserLimitedToThreePerKLDay(t *testing.T) {
 	c := signUp(t, g.s, "siti@example.com")
 	g.clock = time.Date(2026, 3, 10, 23, 58, 0, 0, testKL) // two minutes before KL midnight
 
-	for i, slug := range []string{"educators", "hr", "sales-marketing"} { // the limit is across bots
-		code, out := g.sendJSON(slug, "Soalan", c)
-		if code != http.StatusOK || out["remaining"] != float64(2-i) {
+	slugs := []string{"educators", "hr", "sales-marketing"} // the limit is across bots
+	for i := 0; i < freeDaily; i++ {
+		code, out := g.sendJSON(slugs[i%len(slugs)], "Soalan", c)
+		if code != http.StatusOK || out["remaining"] != float64(freeDaily-1-i) {
 			t.Fatalf("question %d: %d %v", i+1, code, out)
 		}
 	}
-	code, out := g.sendJSON("educators", "Soalan keempat", c)
+	code, out := g.sendJSON("educators", "Soalan lebih", c)
 	msg, _ := out["error"].(string)
 	if code != http.StatusTooManyRequests || !strings.Contains(msg, "had soalan") || !strings.Contains(msg, "https://wa.me/60123947200") || out["remaining"] != float64(0) {
-		t.Errorf("4th question: %d %v", code, out)
+		t.Errorf("question over the limit: %d %v", code, out)
 	}
-	if g.or.count() != 3 || g.rows(t, `1=1`) != 6 {
-		t.Errorf("4th question reached OpenRouter or was stored: %d calls, %d rows", g.or.count(), g.rows(t, `1=1`))
+	if g.or.count() != freeDaily || g.rows(t, `1=1`) != 2*freeDaily {
+		t.Errorf("question over the limit reached OpenRouter or was stored: %d calls, %d rows", g.or.count(), g.rows(t, `1=1`))
 	}
 	if body := g.send("hr", "Soalan keempat", c).Body.String(); !strings.Contains(body, "had soalan") || !strings.Contains(body, "Soalan keempat") {
 		t.Error("no-JS refusal does not show the message and keep the draft")
 	}
 
 	g.clock = time.Date(2026, 3, 11, 0, 0, 1, 0, testKL) // next KL day
-	if code, out := g.sendJSON("educators", "Hari baharu", c); code != http.StatusOK || out["remaining"] != float64(2) {
+	if code, out := g.sendJSON("educators", "Hari baharu", c); code != http.StatusOK || out["remaining"] != float64(freeDaily-1) {
 		t.Errorf("after KL midnight: %d %v", code, out)
 	}
 }
@@ -288,7 +289,7 @@ func TestFreeUserLimitedToThreePerKLDay(t *testing.T) {
 func TestOtherUsersDoNotShareTheLimit(t *testing.T) {
 	g := newChatRig(t)
 	siti, ali := signUp(t, g.s, "siti@example.com"), signUp(t, g.s, "ali@example.com")
-	for i := 0; i < 3; i++ {
+	for i := 0; i < freeDaily; i++ {
 		g.sendJSON("hr", "Soalan", siti)
 	}
 	if code, _ := g.sendJSON("hr", "Soalan", ali); code != http.StatusOK {
@@ -317,7 +318,7 @@ func TestOpenRouterFailureDoesNotConsumeAQuestion(t *testing.T) {
 
 	code, out := g.sendJSON("hr", "Soalan penting", c)
 	msg, _ := out["error"].(string)
-	if code != http.StatusBadGateway || !strings.Contains(msg, "Maaf") || out["remaining"] != float64(3) {
+	if code != http.StatusBadGateway || !strings.Contains(msg, "Maaf") || out["remaining"] != float64(freeDaily) {
 		t.Errorf("failure: %d %v", code, out)
 	}
 	if strings.Contains(msg, "boom") || strings.Contains(msg, "sk-test-key") {
@@ -331,7 +332,7 @@ func TestOpenRouterFailureDoesNotConsumeAQuestion(t *testing.T) {
 		t.Errorf("no-JS failure = %d", rec.Code)
 	}
 	g.or.status = http.StatusOK
-	for i := 0; i < 3; i++ { // all three questions are still available
+	for i := 0; i < freeDaily; i++ { // every question is still available
 		if code, _ := g.sendJSON("hr", "Soalan", c); code != http.StatusOK {
 			t.Fatalf("question %d after failures refused: %d", i+1, code)
 		}
@@ -353,7 +354,7 @@ func TestMissingKeyAnswersNotConfigured(t *testing.T) {
 	c := signUp(t, g.s, "siti@example.com")
 	code, out := g.sendJSON("hr", "Soalan", c)
 	msg, _ := out["error"].(string)
-	if code != http.StatusServiceUnavailable || !strings.Contains(msg, "belum dikonfigurasi") || out["remaining"] != float64(3) {
+	if code != http.StatusServiceUnavailable || !strings.Contains(msg, "belum dikonfigurasi") || out["remaining"] != float64(freeDaily) {
 		t.Errorf("no key: %d %v", code, out)
 	}
 	if g.or.count() != 0 || g.rows(t, `1=1`) != 0 {
@@ -389,7 +390,7 @@ func TestMessageIsValidated(t *testing.T) {
 	g := newChatRig(t)
 	c := signUp(t, g.s, "siti@example.com")
 	for name, msg := range map[string]string{"empty": "", "blank": " \n\t ", "too long": strings.Repeat("a", 1001)} {
-		if code, out := g.sendJSON("hr", msg, c); code != http.StatusBadRequest || out["error"] == nil || out["remaining"] != float64(3) {
+		if code, out := g.sendJSON("hr", msg, c); code != http.StatusBadRequest || out["error"] == nil || out["remaining"] != float64(freeDaily) {
 			t.Errorf("%s: %d %v", name, code, out)
 		}
 	}
@@ -448,7 +449,7 @@ func TestChatPageWiring(t *testing.T) {
 	c := signUp(t, g.s, "siti@example.com")
 	body := request(g.s, "/ai-nlp-bots/sales-marketing", c).Body.String()
 	for _, want := range []string{
-		`<form`, `method="post"`, `<textarea`, `name="message"`, `maxlength="1000"`, "Baki soalan hari ini: 3/3",
+		`<form`, `method="post"`, `<textarea`, `name="message"`, `maxlength="1000"`, "Baki soalan hari ini: 5/5",
 		"/static/css/chat.css", "/static/js/chat.js",
 	} {
 		if !strings.Contains(body, want) {

@@ -43,7 +43,7 @@ func TestCrisisMessageGetsHelpLinesAndSkipsModel(t *testing.T) {
 	c := signUp(t, g.s, "siti@example.com")
 	code, out := g.sendJSON("stres", "Saya nak mati", c)
 	reply, _ := out["reply"].(string)
-	if code != http.StatusOK || out["remaining"] != float64(2) {
+	if code != http.StatusOK || out["remaining"] != float64(freeDaily-1) {
 		t.Fatalf("crisis send: %d %v", code, out)
 	}
 	assertHelpLines(t, reply)
@@ -58,7 +58,7 @@ func TestCrisisMessageGetsHelpLinesAndSkipsModel(t *testing.T) {
 func TestCrisisReplyIgnoresLimitCapAndMissingKey(t *testing.T) {
 	g := newChatRig(t)
 	c := signUp(t, g.s, "siti@example.com")
-	for i := 0; i < 3; i++ {
+	for i := 0; i < freeDaily; i++ {
 		g.sendJSON("hr", "Soalan", c)
 	}
 	calls := g.or.count()

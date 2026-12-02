@@ -14,7 +14,7 @@
 <section class="container bots-list section" id="senarai-bot">
   <div class="bots-list__head">
     <h2 class="section-title">Pilihan Ask!Jea</h2>
-    {{if not .User}}<p class="bots-note">Akaun percuma mendapat 3 soalan sehari. <a href="/daftar">Daftar akaun percuma</a>.</p>{{end}}
+    {{if not .User}}<p class="bots-note">Akaun percuma mendapat 5 soalan sehari. <a href="/daftar">Daftar akaun percuma</a>.</p>{{end}}
   </div>
   <div class="bcards">
     {{range .Data.Bots}}<article class="bcard">
@@ -50,9 +50,9 @@
   <div class="cta-banner">
     <svg class="icon cta-banner__icon" aria-hidden="true"><use href="#i-ai-screen"/></svg>
     <h2 class="cta-banner__title">Cuba Ask!Jea<br>Percuma</h2>
-    {{if .User}}<p class="cta-banner__text">Akaun percuma mendapat 3 soalan sehari. Mahu lebih? Tanya kami tentang pelan di WhatsApp.</p>
+    {{if .User}}<p class="cta-banner__text">Akaun percuma mendapat 5 soalan sehari. Mahu lebih? Tanya kami tentang pelan di WhatsApp.</p>
     <a class="btn btn--navy" href="{{.Data.WA}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Tanya Pelan di WhatsApp</a>
-    {{else}}<p class="cta-banner__text">Daftar akaun percuma dan tanya 3 soalan sehari kepada Ask!Jea yang praktikal dan mudah digunakan. Perlukan lebih? Tanya kami di WhatsApp.</p>
+    {{else}}<p class="cta-banner__text">Daftar akaun percuma dan tanya 5 soalan sehari kepada Ask!Jea yang praktikal dan mudah digunakan. Perlukan lebih? Tanya kami di WhatsApp.</p>
     <a class="btn btn--navy" href="/daftar?next=/ai-nlp-bots">Daftar Akaun Percuma {{template "arrow"}}</a>{{end}}
   </div>
 </section>
