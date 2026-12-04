@@ -15,6 +15,7 @@ type Config struct {
 	DBPath          string
 	OpenRouterKey   string
 	OpenRouterModel string
+	OpenRouterHosts []string // OpenRouter providers to use, in order, no fallback; empty = any host
 	BrevoKey        string
 	MailFrom        string
 	AdminEmail      string
@@ -43,7 +44,8 @@ func ConfigFromEnv() Config {
 		Addr:            env("ADDR", ":8080"),
 		DBPath:          env("DB_PATH", "cave-academy.db"),
 		OpenRouterKey:   os.Getenv("OPENROUTER_API_KEY"),
-		OpenRouterModel: env("OPENROUTER_MODEL", "openai/gpt-6-luna"),
+		OpenRouterModel: env("OPENROUTER_MODEL", "deepseek/deepseek-v4.1-flash-1017"),
+		OpenRouterHosts: splitList(os.Getenv("OPENROUTER_PROVIDERS")),
 		BrevoKey:        os.Getenv("BREVO_API_KEY"),
 		MailFrom:        env("MAIL_FROM", "The Cave Academy <noreply@thecaveacademy.com>"),
 		AdminEmail:      env("ADMIN_EMAIL", "adam.caveconsult@gmail.com"),
@@ -93,4 +95,15 @@ func (c Config) Validate() error {
 		return fmt.Errorf("BCL_WEBHOOK_KEY must be at least %d characters", minBCLKey)
 	}
 	return nil
+}
+
+// splitList splits a comma-separated env value, dropping blanks.
+func splitList(v string) []string {
+	var out []string
+	for _, f := range strings.Split(v, ",") {
+		if f = strings.TrimSpace(f); f != "" {
+			out = append(out, f)
+		}
+	}
+	return out
 }
