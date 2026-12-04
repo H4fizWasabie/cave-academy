@@ -219,6 +219,12 @@ func TestRequestSentToOpenRouter(t *testing.T) {
 	if req["model"] != "test/model" || req["max_tokens"] != float64(800) || req["stream"] == true {
 		t.Errorf("model/max_tokens/stream = %v %v %v", req["model"], req["max_tokens"], req["stream"])
 	}
+	if r, _ := req["reasoning"].(map[string]any); r["enabled"] != false {
+		t.Errorf("reasoning = %v, want enabled false", req["reasoning"])
+	}
+	if _, ok := req["provider"]; ok {
+		t.Errorf("provider sent with no hosts configured: %v", req["provider"])
+	}
 	msgs := req["messages"].([]any)
 	if len(msgs) != 12 { // system + 10 history + new
 		t.Fatalf("%d messages sent, want 12", len(msgs))
@@ -496,5 +502,18 @@ func TestFormatBodyItalics(t *testing.T) {
 		if got := string(formatBody(in)); got != want {
 			t.Errorf("formatBody(%q) = %q, want %q", in, got, want)
 		}
+	}
+}
+
+func TestRequestPinsHosts(t *testing.T) {
+	g := newChatRig(t)
+	g.s.config.OpenRouterHosts = []string{"sail-research/fp4", "deepinfra/fp8"}
+	c := signUp(t, g.s, "siti@example.com")
+	if rec := g.send("educators", "Soalan", c); rec.Code != http.StatusSeeOther {
+		t.Fatalf("send = %d", rec.Code)
+	}
+	p, _ := g.or.last()["provider"].(map[string]any)
+	if fmt.Sprint(p["order"]) != "[sail-research/fp4 deepinfra/fp8]" || p["allow_fallbacks"] != false {
+		t.Errorf("provider = %v", p)
 	}
 }

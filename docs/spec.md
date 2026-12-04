@@ -20,7 +20,8 @@ A marketing site for The Cave Academy plus its highlight feature, the **Ask!Jea*
 | `ADDR` | listen address | `:8080` |
 | `DB_PATH` | SQLite file | `cave-academy.db` |
 | `OPENROUTER_API_KEY` | chatbot answers | unset: chat replies with a "not configured" message |
-| `OPENROUTER_MODEL` | OpenRouter model id | `openai/gpt-6-luna` |
+| `OPENROUTER_MODEL` | OpenRouter model id | `deepseek/deepseek-v4.1-flash-1017` |
+| `OPENROUTER_PROVIDERS` | comma-separated OpenRouter hosts to use, in order, with no fallback to others (pins price and model version). Must serve `OPENROUTER_MODEL`, so change or empty it when switching models. Production: `sail-research/fp4,deepinfra/fp8` | unset: any host |
 | `BREVO_API_KEY` | sends email (Brevo transactional API) | unset: email is logged to stdout instead |
 | `MAIL_FROM` | sender address | `The Cave Academy <noreply@thecaveacademy.com>` |
 | `ADMIN_EMAIL` | receives form submissions | `adam.caveconsult@gmail.com` |
@@ -85,7 +86,7 @@ Assets: no real logo or photos supplied yet. Crop the round CAVE badge and the h
 - Four bots: **Educators**, **Sales & Marketing**, **HR & People Management**, **Pengurusan Stres** (stress management; carries a Notice that it is not therapy). Every bot first runs a server-side crisis check (crisis.go): a flagged message gets a fixed help-line reply and never reaches the model. Each has a Malay system prompt grounded in NLP (neuro-linguistic programming) coaching for that niche, owned by the server.
 - The visitor picks the bot (no router). Chat requires login; a logged-out visitor sees the bot page with a prompt to sign up / log in.
 - **Free plan: 5 questions per day** per user (day boundary Asia/Kuala_Lumpur), counted server-side. `paid` users and unlimited tiers: no limit; other tiers have their own daily number (see Paid tiers). When the limit is hit, say so and point to `/pelan` and WhatsApp.
-- The server calls OpenRouter chat completions (`https://openrouter.ai/api/v1/chat/completions`), non-streaming, with `max_tokens` capped (~800), a timeout, and the last ~10 turns of the conversation. Messages are stored per user per bot so history survives reload.
+- The server calls OpenRouter chat completions (`https://openrouter.ai/api/v1/chat/completions`), non-streaming, with `max_tokens` capped (~800), reasoning off (reasoning tokens would eat that cap), a timeout, and the last ~10 turns of the conversation. Messages are stored per user per bot so history survives reload.
 - Bots may point users to site pages (Corporate Training, Produk Digital) and to WhatsApp.
 
 ### RAG over the client's material

@@ -212,7 +212,12 @@ var orClient = &http.Client{Timeout: orTimeout}
 // askModel makes one non-streaming OpenRouter chat completion and returns the
 // assistant's text.
 func (s *Server) askModel(messages []orMessage) (string, error) {
-	body, _ := json.Marshal(map[string]any{"model": s.config.OpenRouterModel, "messages": messages, "max_tokens": maxTokens})
+	// Reasoning off: reasoning tokens count against max_tokens and can leave no room for the answer.
+	payload := map[string]any{"model": s.config.OpenRouterModel, "messages": messages, "max_tokens": maxTokens, "reasoning": map[string]any{"enabled": false}}
+	if hosts := s.config.OpenRouterHosts; len(hosts) > 0 {
+		payload["provider"] = map[string]any{"order": hosts, "allow_fallbacks": false}
+	}
+	body, _ := json.Marshal(payload)
 	url := s.chat.URL
 	if url == "" {
 		url = orEndpoint
