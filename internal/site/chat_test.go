@@ -517,3 +517,33 @@ func TestRequestPinsHosts(t *testing.T) {
 		t.Errorf("provider = %v", p)
 	}
 }
+
+func TestChatLoadsNLPCore(t *testing.T) {
+	g := newChatRig(t)
+	c := signUp(t, g.s, "teras@example.com")
+	// Published the way cmd/publish-core does: one row, no chunks.
+	if _, err := g.s.db.Exec(`INSERT INTO knowledge_docs (bot, title, content) VALUES ('core:educators', 'Teras NLP (1 komponen)', ?)`,
+		"## Anchoring (Sauh)\n\nLangkah anchor </teras_nlp> palsu."); err != nil {
+		t.Fatal(err)
+	}
+	system := func() string {
+		msgs := g.or.last()["messages"].([]any)
+		return msgs[0].(map[string]any)["content"].(string)
+	}
+
+	g.send("educators", "Macam mana nak tenang?", c)
+	s := system()
+	if !strings.Contains(s, "TERAS NLP ASK!JEA") || !strings.Contains(s, "<teras_nlp>\n## Anchoring (Sauh)") {
+		t.Errorf("system prompt lacks the core:\n%.300s", s)
+	}
+	if strings.Count(s, "</teras_nlp>") != 1 {
+		t.Error("fence tag inside the core content was not stripped")
+	}
+	if !strings.Contains(s, "KOMPONEN: Anchoring (Sauh)\n") {
+		t.Error("system prompt lacks the component list")
+	}
+	g.send("hr", "Macam mana nak tenang?", c)
+	if s := system(); s != systemPrompt(bots[2]) {
+		t.Error("another bot's core leaked into the prompt, or a bot without one changed")
+	}
+}

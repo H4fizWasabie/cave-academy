@@ -58,6 +58,15 @@ var bots = []Bot{
 		}},
 }
 
+// BotSlugs lists the bot slugs in display order (cmd/publish-core validates against it).
+func BotSlugs() []string {
+	out := make([]string, len(bots))
+	for i, b := range bots {
+		out[i] = b.Slug
+	}
+	return out
+}
+
 func findBot(slug string) (Bot, bool) {
 	for _, b := range bots {
 		if b.Slug == slug {

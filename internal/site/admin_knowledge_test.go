@@ -178,3 +178,19 @@ func TestBodyCapStillAppliesElsewhere(t *testing.T) {
 		t.Error("a 70 KB body got through the global cap")
 	}
 }
+
+func TestKnowledgeListsPublishedCore(t *testing.T) {
+	s := newTestServer(t)
+	admin := adminCookie(t, s, "admin@example.com")
+	s.db.Exec(`INSERT INTO knowledge_docs (bot, title, content) VALUES ('core:stres', 'Teras NLP (3 komponen)', 'isi'), ('core:bukan-bot', 'Hilang', 'isi')`)
+	page := request(s, knowledgePath, admin).Body.String()
+	if !strings.Contains(page, "Teras NLP: Pengurusan Stres") || !strings.Contains(page, "Teras NLP (3 komponen)") {
+		t.Errorf("core row not listed:\n%s", page)
+	}
+	if strings.Contains(page, "Hilang") {
+		t.Error("row of an unknown bot is listed")
+	}
+	if rec := knowledgePost(s, admin, map[string]string{"title": "T", "bot": "core:stres", "content": "x"}, nil); rec.Code != http.StatusBadRequest {
+		t.Errorf("upload to core:stres = %d, want 400", rec.Code)
+	}
+}
