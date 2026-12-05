@@ -95,6 +95,12 @@ func (s *Server) renderKnowledge(w http.ResponseWriter, u *User, status int, v k
 			v.Groups = append(v.Groups, knowledgeGroup{Label: "Ask!Jea " + b.Name, Docs: docs})
 		}
 	}
+	// Rows published by cmd/publish-core, shown so the client sees what is live.
+	for _, b := range bots {
+		if docs := byBot["core:"+b.Slug]; len(docs) > 0 {
+			v.Groups = append(v.Groups, knowledgeGroup{Label: "Teras NLP: " + b.Name, Docs: docs})
+		}
+	}
 	s.renderStatus(w, status, "admin_knowledge", Page{Title: "Admin: Pengetahuan", CSS: []string{"admin", "admin_knowledge"}, User: u, Data: v})
 }
 

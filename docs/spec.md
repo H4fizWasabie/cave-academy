@@ -97,6 +97,14 @@ Assets: no real logo or photos supplied yet. Crop the round CAVE badge and the h
 - The material is mostly English and visitors ask in Malay, so each question word is also searched with its English equivalents from a fixed map (`knowledge_terms.go`); a Malay word missing from the map only matches as typed.
 - Only `/admin/pengetahuan` may POST a body above the 64 KB global cap (`middleware.go`); its handler sets its own cap after the admin check.
 
+### NLP core
+
+- Ask!Jea answers from a curated NLP core, not from general knowledge: one page per NLP component (what it is, when to use it per bot, steps, related components, a Malay example script). The pages live in a private Obsidian vault outside this repo; their content is never committed.
+- `go run ./cmd/publish-core <vault-dir> > core.sql` reads `<vault>/core/*.md` (skipping `semakan: perlu sumber`, dropping the `**Sumber:**` citations and wikilink brackets) and writes SQL that replaces one `knowledge_docs` row per bot with `bot = 'core:<slug>'`. A summary goes to stderr.
+- Publish to the VPS (run sqlite as the service user so the WAL files keep the right owner): `go run ./cmd/publish-core ~/Documents/askjea-nlp-vault | ssh vps 'sudo -u cave_academy sqlite3 /var/lib/cave-academy/cave-academy.db'`
+- Every chat request puts the bot's core in full into the system message (`coreContext`, knowledge.go), after the system prompt and before the per-question `<rujukan>` text, with a rule to build each answer from one or two named components and to say so when none fits. The safety rules in the system prompt still come first. No core row for a bot: behaviour as before.
+- `/admin/pengetahuan` lists the published core rows under "Teras NLP: <bot>" (read-only in practice: edit the vault and republish, or the next publish overwrites the change).
+
 ## Forms and email
 
 - RFQ (on `/corporate-training`): organisation, contact name, email, phone, training area (select), participants, preferred date, notes.
