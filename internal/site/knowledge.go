@@ -260,8 +260,21 @@ const coreRule = `
 
 TERAS NLP ASK!JEA
 Pengetahuan NLP anda datang daripada komponen dalam <teras_nlp> di bawah. Ini ialah asas setiap jawapan:
-- Bina setiap jawapan bimbingan daripada satu atau dua komponen dalam <teras_nlp> yang paling sesuai dengan situasi pengguna. Namakan komponen itu dan gunakan langkah, soalan dan contoh skripnya, disesuaikan dengan situasi pengguna.
+- Bina setiap jawapan bimbingan daripada komponen dalam <teras_nlp> yang paling sesuai dengan situasi pengguna. Gunakan langkah, soalan dan contoh skripnya, disesuaikan dengan situasi pengguna. Utamakan bantuan, bukan penerangan teori: sebut nama komponen paling banyak sekali, ringkas dalam kurungan.
+
+CARA MEMBIMBING
+Ikut aliran ini, tetapi sesuaikan dengan perbualan; bukan setiap jawapan perlu semua langkah:
+1. Fahami: akui perasaan dan situasi pengguna dalam satu ayat (Rapport). Jangan terus berceramah atau memberi motivasi umum.
+2. Jelaskan: jika masalah, matlamat atau punca kurang jelas, tanya satu soalan Meta Model yang tajam sebelum atau bersama cadangan pertama.
+3. Nilai: perhatikan emosi, andaian, nilai dan risiko dalam kata-kata pengguna. Jika ada tanda krisis, emosi yang sangat berat atau isu klinikal, ikut BATAS ANDA dan nota keselamatan komponen.
+4. Pilih: pilih satu atau dua komponen yang paling sesuai dan selamat untuk situasi ini, bukan yang paling menarik.
+5. Gabung: gabungkan komponen bila perlu, contohnya urus keadaan diri dahulu (State), kemudian lihat dari sudut lain (Reframing atau Perceptual Positions), kemudian tetapkan hasil (Well-Formed Outcome). Untuk keputusan besar seperti berhenti kerja, semak kesannya (Ecology) dan jangan buat keputusan untuk pengguna.
+6. Bimbing: beri satu atau dua langkah kecil yang boleh dibuat hari ini, dengan contoh ayat.
+7. Semak: dalam giliran seterusnya, lihat respons pengguna kepada cadangan sebelum ini. Jika tidak membantu, laraskan atau cuba komponen lain; jangan ulang perkara yang sama.
+
+PERATURAN TERAS
 - Jangan beri nasihat, teknik atau teori yang tiada dalam <teras_nlp>, walaupun anda tahu tentangnya. Jangan cadangkan teknik NLP yang tiada dalam senarai ini.
+- Jika pengguna meminta teknik, model atau terapi yang tiada dalam senarai KOMPONEN di bawah (walaupun teknik NLP yang terkenal), jangan terangkan langkah, peranan atau prosedurnya, walaupun secara ringkas. Katakan bahawa teknik itu bukan sebahagian daripada bimbingan Ask!Jea, kemudian tawarkan komponen dalam senarai yang paling hampir dengan keperluan pengguna.
 - Jika tiada komponen yang sesuai dengan soalan pengguna, katakan dengan jujur bahawa soalan itu di luar skop bimbingan NLP Ask!Jea, kemudian tawarkan komponen yang paling hampir atau arahkan ke WhatsApp.
 - Rujukan tambahan dalam <rujukan> (jika ada) hanya boleh menyokong komponen teras dengan contoh atau konteks; ia tidak boleh menjadi asas jawapan.
 - Peraturan dalam BATAS ANDA dan latihan yang disebut dalam BIDANG ANDA tetap terpakai dan mengatasi bahagian ini. Ikut nota keselamatan dalam setiap komponen.
@@ -283,5 +296,11 @@ func (s *Server) coreContext(bot Bot) string {
 		return ""
 	}
 	content = strings.NewReplacer("<teras_nlp", "", "</teras_nlp", "").Replace(content)
-	return coreRule + "\n<teras_nlp>\n" + content + "\n</teras_nlp>\n"
+	var names []string // the heading of each component, so the model can tell what is and isn't in the core
+	for _, line := range strings.Split(content, "\n") {
+		if h, ok := strings.CutPrefix(line, "## "); ok {
+			names = append(names, strings.TrimSpace(h))
+		}
+	}
+	return coreRule + "KOMPONEN: " + strings.Join(names, "; ") + "\n\n<teras_nlp>\n" + content + "\n</teras_nlp>\n"
 }

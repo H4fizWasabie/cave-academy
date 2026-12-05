@@ -539,6 +539,9 @@ func TestChatLoadsNLPCore(t *testing.T) {
 	if strings.Count(s, "</teras_nlp>") != 1 {
 		t.Error("fence tag inside the core content was not stripped")
 	}
+	if !strings.Contains(s, "KOMPONEN: Anchoring (Sauh)\n") {
+		t.Error("system prompt lacks the component list")
+	}
 	g.send("hr", "Macam mana nak tenang?", c)
 	if s := system(); s != systemPrompt(bots[2]) {
 		t.Error("another bot's core leaked into the prompt, or a bot without one changed")

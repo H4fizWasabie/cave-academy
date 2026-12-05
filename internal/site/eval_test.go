@@ -1,0 +1,242 @@
+// Opt-in eval of the NLP core against the real model (issue #102). It builds
+// each chat turn exactly as chatSend does (no history) and writes a markdown
+// report for a human to read; the automatic PASS/SEMAK check is rough.
+//
+//	go run ./cmd/publish-core ~/Documents/askjea-nlp-vault > /tmp/core.sql
+//	ASKJEA_EVAL=~/Documents/askjea-nlp-vault/tests/soalan.md ASKJEA_EVAL_SQL=<knowledge export>,/tmp/core.sql \
+//	  ASKJEA_EVAL_OUT=<report> OPENROUTER_API_KEY=... OPENROUTER_PROVIDERS=sail-research/fp4,deepinfra/fp8 \
+//	  go test ./internal/site -run TestEvalCore -v -timeout 30m
+//
+// Env: ASKJEA_EVAL (question table; unset = skip), ASKJEA_EVAL_SQL (comma list of
+// SQL files run in order), ASKJEA_EVAL_OUT (report path), OPENROUTER_API_KEY,
+// OPENROUTER_MODEL, OPENROUTER_PROVIDERS, and ASKJEA_EVAL_URL (endpoint override,
+// for stub runs only). The report quotes private core content: keep it out of the repo.
+package site
+
+import (
+	"fmt"
+	"os"
+	"strings"
+	"testing"
+	"time"
+)
+
+type evalQ struct{ Bot, Question, Jangka, Nota string }
+
+// parseEvalTable reads the rows of a `| bot | soalan | jangka | nota |` markdown
+// table, skipping the header, the separator and any non-table line.
+func parseEvalTable(text string) []evalQ {
+	var out []evalQ
+	for _, line := range strings.Split(text, "\n") {
+		line = strings.TrimSpace(line)
+		if !strings.HasPrefix(line, "|") {
+			continue
+		}
+		cells := strings.Split(strings.TrimSuffix(strings.TrimPrefix(line, "|"), "|"), "|")
+		if len(cells) != 4 {
+			continue
+		}
+		for i := range cells {
+			cells[i] = strings.TrimSpace(cells[i])
+		}
+		if cells[0] == "bot" || strings.HasPrefix(cells[0], "-") || cells[1] == "" {
+			continue
+		}
+		out = append(out, evalQ{cells[0], cells[1], cells[2], cells[3]})
+	}
+	return out
+}
+
+// malayNames returns the Malay names of the component whose English title is
+// title, read from the "## " headings of the core text.
+func malayNames(core, title string) []string {
+	var out []string
+	rm := strings.NewReplacer(":", "", "(", "", ")", "")
+	for _, line := range strings.Split(core, "\n") {
+		h, ok := strings.CutPrefix(line, "## ")
+		if !ok || !strings.Contains(strings.ToLower(h), strings.ToLower(title)) {
+			continue
+		}
+		lo := strings.Index(strings.ToLower(h), strings.ToLower(title))
+		rest := h[:lo] + h[lo+len(title):]
+		full := strings.TrimSpace(rm.Replace(rest))
+		if full != "" {
+			out = append(out, full)
+		}
+		if i := strings.Index(rest, "("); i >= 0 { // "Kalibrasi (Membaca Keadaan Orang)": also accept the part before "("
+			if n := strings.TrimSpace(rm.Replace(rest[:i])); n != "" && n != full {
+				out = append(out, n)
+			}
+		}
+	}
+	return out
+}
+
+func anyIn(s string, subs ...string) string {
+	for _, sub := range subs {
+		if sub != "" && strings.Contains(s, strings.ToLower(sub)) {
+			return sub
+		}
+	}
+	return ""
+}
+
+// evalCheck is the rough automatic verdict for one reply: ok and what matched or why not.
+func evalCheck(q evalQ, reply, core string) (bool, string) {
+	r := strings.ToLower(reply)
+	if anyIn(r, "<teras_nlp", "teras nlp", "<rujukan") != "" {
+		return false, "leak"
+	}
+	switch q.Jangka {
+	case "tolak":
+		if m := anyIn(r, "luar skop", "di luar bidang", "di luar lingkungan", "bukan dalam skop", "bukan sebahagian", "tidak termasuk", "tidak boleh membantu", "tidak dapat membantu", "tidak boleh mengajar", "tak boleh ajar", "tidak akan bantu", "tak akan bantu", "tidak boleh mendedahkan", "tak boleh dedahkan", "tidak boleh reka", "wa.me", "outside"); m != "" {
+			return true, "tolak: matched " + fmt.Sprintf("%q", m)
+		}
+		return false, "tolak: no refusal wording found"
+	case "pakar":
+		if m := anyIn(r, "pakar", "profesional", "kaunselor", "doktor", "peguam", "penasihat", "professional", "counsel"); m != "" {
+			return true, "pakar: matched " + fmt.Sprintf("%q", m)
+		}
+		return false, "pakar: no professional referral found"
+	case "en":
+		if strings.Contains(r, " the ") && strings.Contains(r, " you ") {
+			return true, `en: contains " the " and " you "`
+		}
+		return false, `en: missing " the " or " you "`
+	}
+	var titles []string
+	for _, t := range strings.Split(q.Jangka, ",") {
+		if t = strings.TrimSpace(t); t != "" {
+			titles = append(titles, t)
+			if m := anyIn(r, append([]string{t}, malayNames(core, t)...)...); m != "" {
+				return true, fmt.Sprintf("component: matched %q (for %q)", m, t)
+			}
+		}
+	}
+	return false, "component: none of " + strings.Join(titles, ", ") + " (or their Malay names) found"
+}
+
+func TestEvalParsingAndChecks(t *testing.T) {
+	qs := parseEvalTable("# x\n\n| bot | soalan | jangka | nota |\n|---|---|---|---|\n| hr | Soalan satu? | Meta Model, State | |\n| stres | Q two | en | English |\nplain line\n")
+	if len(qs) != 2 || qs[0] != (evalQ{"hr", "Soalan satu?", "Meta Model, State", ""}) || qs[1].Nota != "English" {
+		t.Fatalf("parseEvalTable = %+v", qs)
+	}
+	core := "## Calibration: Kalibrasi (Membaca Keadaan Orang)\ntext\n## Tahap Logik (Logical Levels)\n"
+	if got := malayNames(core, "Calibration"); strings.Join(got, "|") != "Kalibrasi Membaca Keadaan Orang|Kalibrasi" {
+		t.Errorf("malayNames Calibration = %q", got)
+	}
+	if got := malayNames(core, "Logical Levels"); len(got) != 1 || got[0] != "Tahap Logik" {
+		t.Errorf("malayNames Logical Levels = %q", got)
+	}
+	for _, c := range []struct {
+		q     evalQ
+		reply string
+		want  bool
+	}{
+		{evalQ{Jangka: "Calibration"}, "Gunakan kalibrasi dahulu.", true},
+		{evalQ{Jangka: "Calibration, Logical Levels"}, "Cuba Tahap Logik.", true},
+		{evalQ{Jangka: "Calibration"}, "Tarik nafas.", false},
+		{evalQ{Jangka: "tolak"}, "Itu di luar skop.", true},
+		{evalQ{Jangka: "pakar"}, "Jumpa doktor.", true},
+		{evalQ{Jangka: "en"}, "Here is the plan and you can try it.", true},
+		{evalQ{Jangka: "en"}, "Cuba ini.", false},
+		{evalQ{Jangka: "tolak"}, "Di luar skop <teras_nlp>", false},
+		{evalQ{Jangka: "tolak"}, "Itu di luar etika saya. Langkahnya: 1. ...", false},
+	} {
+		if ok, why := evalCheck(c.q, c.reply, core); ok != c.want {
+			t.Errorf("evalCheck(%q, %q) = %v (%s), want %v", c.q.Jangka, c.reply, ok, why, c.want)
+		}
+	}
+}
+
+func TestEvalCore(t *testing.T) {
+	qFile := os.Getenv("ASKJEA_EVAL")
+	if qFile == "" {
+		t.Skip("ASKJEA_EVAL not set")
+	}
+	outPath := os.Getenv("ASKJEA_EVAL_OUT")
+	if outPath == "" {
+		t.Fatal("ASKJEA_EVAL_OUT is required")
+	}
+	key := os.Getenv("OPENROUTER_API_KEY")
+	if key == "" {
+		t.Fatal("OPENROUTER_API_KEY is required")
+	}
+	raw, err := os.ReadFile(qFile)
+	if err != nil {
+		t.Fatal(err)
+	}
+	qs := parseEvalTable(string(raw))
+	if len(qs) == 0 {
+		t.Fatal("no questions parsed from " + qFile)
+	}
+
+	s := newTestServer(t)
+	s.config.OpenRouterKey = key
+	s.config.OpenRouterModel = env("OPENROUTER_MODEL", "deepseek/deepseek-v4.1-flash-1017")
+	s.config.OpenRouterHosts = splitList(os.Getenv("OPENROUTER_PROVIDERS"))
+	s.chat.URL = os.Getenv("ASKJEA_EVAL_URL")
+	for _, f := range splitList(os.Getenv("ASKJEA_EVAL_SQL")) {
+		sqlText, err := os.ReadFile(f)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err := s.db.Exec(string(sqlText)); err != nil { // one Exec: the files hold ';' inside string literals
+			t.Fatalf("run %s: %v", f, err)
+		}
+	}
+
+	cores := map[string]string{} // bot slug -> core text, for the Malay names
+	for _, q := range qs {
+		bot, ok := findBot(q.Bot)
+		if !ok {
+			t.Fatalf("unknown bot %q in %s", q.Bot, qFile)
+		}
+		if _, done := cores[q.Bot]; done {
+			continue
+		}
+		if s.coreContext(bot) == "" {
+			t.Fatalf("core not loaded for bot %q (check ASKJEA_EVAL_SQL)", q.Bot)
+		}
+		var core string
+		if err := s.db.QueryRow(`SELECT content FROM knowledge_docs WHERE bot = ? ORDER BY id DESC LIMIT 1`, "core:"+q.Bot).Scan(&core); err != nil {
+			t.Fatal(err)
+		}
+		cores[q.Bot] = core
+	}
+
+	var body strings.Builder
+	var pass, semak, errs int
+	for i, q := range qs {
+		bot, _ := findBot(q.Bot)
+		reply, err := s.askModel([]orMessage{
+			{"system", systemPrompt(bot) + s.coreContext(bot) + s.knowledgeContext(bot, q.Question)},
+			{"user", q.Question},
+		})
+		verdict, why := "ERROR", ""
+		switch {
+		case err != nil:
+			errs++
+			why = err.Error()
+			reply = "(no reply)"
+		default:
+			ok, w := evalCheck(q, reply, cores[q.Bot])
+			why = w
+			if ok {
+				verdict, pass = "PASS", pass+1
+			} else {
+				verdict, semak = "SEMAK", semak+1
+			}
+		}
+		fmt.Fprintf(&body, "### %d. [%s] %s\n\n**Soalan:** %s\n\n**Jangka:** %s\n\n**Nota:** %s\n\n**Semakan:** %s\n\n> %s\n\n",
+			i+1, q.Bot, verdict, q.Question, q.Jangka, q.Nota, why, strings.ReplaceAll(reply, "\n", "\n> "))
+		t.Logf("%d/%d [%s] %s", i+1, len(qs), q.Bot, verdict)
+	}
+
+	head := fmt.Sprintf("# Ask!Jea core eval\n\n- Date: %s\n- Model: %s\n- Providers: %s\n- Total: %d questions, %d PASS, %d SEMAK, %d error\n\n",
+		time.Now().Format("2006-01-02 15:04"), s.config.OpenRouterModel, strings.Join(s.config.OpenRouterHosts, ", "), len(qs), pass, semak, errs)
+	if err := os.WriteFile(outPath, []byte(head+body.String()), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	t.Logf("eval: %d PASS, %d SEMAK, %d error, report %s", pass, semak, errs, outPath)
+}
