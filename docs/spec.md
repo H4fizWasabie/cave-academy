@@ -21,7 +21,7 @@ A marketing site for The Cave Academy plus its highlight feature, the **Ask!Jea*
 | `DB_PATH` | SQLite file | `cave-academy.db` |
 | `OPENROUTER_API_KEY` | chatbot answers | unset: chat replies with a "not configured" message |
 | `OPENROUTER_MODEL` | OpenRouter model id | `deepseek/deepseek-v4.1-flash-1017` |
-| `OPENROUTER_PROVIDERS` | comma-separated OpenRouter hosts to use, in order, with no fallback to others (pins price and model version). Must serve `OPENROUTER_MODEL`, so change or empty it when switching models. Production: `sail-research/fp4,deepinfra/fp8` | unset: any host |
+| `OPENROUTER_PROVIDERS` | comma-separated OpenRouter hosts to use, in order, with no fallback to others (pins price and model version). Must serve `OPENROUTER_MODEL`, so change or empty it when switching models. Production: `deepinfra/fp8,sail-research/fp4` (sail-research is cheaper but was rate-limited upstream, which pushed replies past the 30 s timeout) | unset: any host |
 | `BREVO_API_KEY` | sends email (Brevo transactional API) | unset: email is logged to stdout instead |
 | `MAIL_FROM` | sender address | `The Cave Academy <noreply@thecaveacademy.com>` |
 | `ADMIN_EMAIL` | receives form submissions | `adam.caveconsult@gmail.com` |

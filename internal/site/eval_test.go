@@ -4,7 +4,7 @@
 //
 //	go run ./cmd/publish-core ~/Documents/askjea-nlp-vault > /tmp/core.sql
 //	ASKJEA_EVAL=~/Documents/askjea-nlp-vault/tests/soalan.md ASKJEA_EVAL_SQL=<knowledge export>,/tmp/core.sql \
-//	  ASKJEA_EVAL_OUT=<report> OPENROUTER_API_KEY=... OPENROUTER_PROVIDERS=sail-research/fp4,deepinfra/fp8 \
+//	  ASKJEA_EVAL_OUT=<report> OPENROUTER_API_KEY=... OPENROUTER_PROVIDERS=deepinfra/fp8,sail-research/fp4 \
 //	  go test ./internal/site -run TestEvalCore -v -timeout 30m
 //
 // Env: ASKJEA_EVAL (question table; unset = skip), ASKJEA_EVAL_SQL (comma list of
