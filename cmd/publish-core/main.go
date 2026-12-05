@@ -8,6 +8,7 @@
 package main
 
 import (
+	"cmp"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -67,7 +68,13 @@ func parsePage(name, src string) (page, error) {
 		}
 		return g[1]
 	})
-	body = titleRe.ReplaceAllStringFunc(body, func(m string) string { return "## " + strings.TrimPrefix(m, "# ") + " (" + p.nama + ")" })
+	body = titleRe.ReplaceAllStringFunc(body, func(m string) string {
+		title := strings.TrimPrefix(m, "# ")
+		if p.nama == "" || strings.Contains(p.nama, title) { // nama often already holds the English name
+			return "## " + cmp.Or(p.nama, title)
+		}
+		return "## " + title + ": " + p.nama
+	})
 	p.text = strings.TrimSpace(body)
 	if strings.ContainsRune(p.text, 0) {
 		return page{}, fmt.Errorf("%s: contains NUL", name)

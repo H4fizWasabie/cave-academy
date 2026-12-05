@@ -22,7 +22,7 @@ func vault(t *testing.T, pages map[string]string) string {
 func TestBuild(t *testing.T) {
 	dir := vault(t, map[string]string{
 		"A.md": "---\nnama: Satu\nbot: [educators, hr]\nsemakan: belum\n---\n# One\n\nIni 'ujian' dengan [[B]] dan [[C|see]].\n\n**Sumber:** [[Buku]], Bab 1\n",
-		"B.md": "---\nnama: Dua\nbot: [hr]\nsemakan: Coach Adam 2026-12-01\n---\n# Two\n\nIsi dua.\n",
+		"B.md": "---\nnama: Dua (Two)\nbot: [hr]\nsemakan: Coach Adam 2026-12-01\n---\n# Two\n\nIsi dua.\n",
 		"C.md": "---\nnama: Tiga\nbot: [educators]\nsemakan: perlu sumber\n---\n# Three\n\nJangan terbit.\n",
 	})
 	sql, summary, err := build(dir)
@@ -32,13 +32,13 @@ func TestBuild(t *testing.T) {
 	for _, want := range []string{
 		"BEGIN;", "COMMIT;", "DELETE FROM knowledge_docs WHERE bot LIKE 'core:%'",
 		"'core:educators', 'Teras NLP (1 komponen)'", "'core:hr', 'Teras NLP (2 komponen)'",
-		"## One (Satu)", "Ini ''ujian'' dengan B dan see.",
+		"## One: Satu", "## Dua (Two)\n", "Ini ''ujian'' dengan B dan see.",
 	} {
 		if !strings.Contains(sql, want) {
 			t.Errorf("sql lacks %q:\n%s", want, sql)
 		}
 	}
-	for _, bad := range []string{"Buku", "[[", "Jangan terbit", "core:stres"} {
+	for _, bad := range []string{"(Dua (Two))", "Buku", "[[", "Jangan terbit", "core:stres"} {
 		if strings.Contains(sql, bad) {
 			t.Errorf("sql has %q:\n%s", bad, sql)
 		}
