@@ -22,7 +22,7 @@ Production is https://thecaveacademy.com/, on the same VPS as cave LMS (ssh host
    | --- | --- |
    | `OPENROUTER_API_KEY` | from openrouter.ai, required |
    | `OPENROUTER_MODEL` | model id, e.g. `deepseek/deepseek-v4.1-flash-1017` |
-   | `OPENROUTER_PROVIDERS` | `sail-research/fp4,deepinfra/fp8`; hosts must serve the model, so change or empty it with the model |
+   | `OPENROUTER_PROVIDERS` | `deepinfra/fp8,sail-research/fp4`; hosts must serve the model, so change or empty it with the model |
    | `BREVO_API_KEY` | the Brevo key from step 2, required (empty means email only goes to the log) |
    | `MAIL_FROM` | `The Cave Academy <noreply@thecaveacademy.com>` |
    | `ADMIN_EMAIL` | receives form submissions |

@@ -44,7 +44,7 @@ if [ ! -f /etc/cave-academy/env ]; then
 	cat > /etc/cave-academy/env <<'ENV'
 OPENROUTER_API_KEY=
 OPENROUTER_MODEL=deepseek/deepseek-v4.1-flash-1017
-OPENROUTER_PROVIDERS=sail-research/fp4,deepinfra/fp8
+OPENROUTER_PROVIDERS=deepinfra/fp8,sail-research/fp4
 BREVO_API_KEY=
 MAIL_FROM=The Cave Academy <noreply@thecaveacademy.com>
 ADMIN_EMAIL=adam.caveconsult@gmail.com
