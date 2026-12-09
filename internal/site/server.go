@@ -8,8 +8,10 @@ package site
 
 import (
 	"bytes"
+	"crypto/sha256"
 	"database/sql"
 	"embed"
+	"encoding/hex"
 	"fmt"
 	"html/template"
 	"io/fs"
@@ -80,7 +82,20 @@ func (s *Server) Close() error { return s.db.Close() }
 // POST so a page's owner can handle its form in the same handler.
 func (s *Server) routes() {
 	staticFS, _ := fs.Sub(assets, "static")
-	static := http.StripPrefix("/static/", http.FileServerFS(staticFS))
+	files := http.StripPrefix("/static/", http.FileServerFS(staticFS))
+	etags := staticETags(staticFS)
+	// Each file gets a content-hash ETag and a short cache: pages reuse it for
+	// ten minutes, then revalidate cheaply (304). A deploy shows within ten minutes.
+	// ponytail: hashed URLs with a long max-age if repeat-visit traffic grows.
+	static := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if tag, ok := etags[strings.TrimPrefix(r.URL.Path, "/static/")]; ok {
+			w.Header().Set("ETag", tag)
+			if w.Header().Get("Cache-Control") == "" {
+				w.Header().Set("Cache-Control", "public, max-age=600")
+			}
+		}
+		files.ServeHTTP(w, r)
+	})
 	s.mux.Handle("GET /static/", static)
 	// Fonts: the stdlib has no woff2 type on every OS, and they change about never.
 	s.mux.HandleFunc("GET /static/fonts/", func(w http.ResponseWriter, r *http.Request) {
@@ -208,4 +223,23 @@ func (s *Server) renderStatus(w http.ResponseWriter, status int, name string, p 
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	w.WriteHeader(status)
 	buf.WriteTo(w)
+}
+
+// staticETags maps each embedded static file (path relative to static/) to a
+// quoted ETag made from its content.
+func staticETags(fsys fs.FS) map[string]string {
+	tags := map[string]string{}
+	fs.WalkDir(fsys, ".", func(p string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() {
+			return err
+		}
+		b, err := fs.ReadFile(fsys, p)
+		if err != nil {
+			return err
+		}
+		sum := sha256.Sum256(b)
+		tags[p] = `"` + hex.EncodeToString(sum[:8]) + `"`
+		return nil
+	})
+	return tags
 }
