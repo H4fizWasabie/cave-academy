@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B. Sijil - The Cave Academy (pratonton)</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<style>
+:root{
+  --tint:#e8efee; --tint-2:#dbe5e4; --sheet:#fbfcfa;
+  --navy:#0d1a45; --navy-2:#24325f; --ink-2:#47526f;
+  --gold:#e8a50f; --gold-ink:#8d6205; --foil:#c99418;
+  --line:#0d1a4529;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 1.0625rem/1.6 "Noto Sans",system-ui,sans-serif;color:var(--navy);background:url(../assets/lattice.svg) 0 0/60px 60px,var(--tint);-webkit-font-smoothing:antialiased}
+::selection{background:var(--navy);color:#fff}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:3px}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Poppins,sans-serif;margin:0;line-height:1.12;letter-spacing:-.015em;text-wrap:balance}
+.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:9;background:var(--navy);color:#fff;padding:.5rem 1rem}
+.band{height:40px;background:url(../assets/band.svg) 0 0/240px 40px repeat-x}
+
+/* header */
+.top .wrap{display:flex;align-items:center;gap:2rem;min-height:76px}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font:700 1rem/1.05 Poppins,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.brand img{width:40px}
+.nav{display:flex;gap:1.75rem;margin-left:auto;font-size:.95rem}
+.nav a{text-decoration:none;color:var(--ink-2);padding:.5rem 0}
+.nav a:hover{color:var(--navy);text-decoration:underline}
+.wa{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:0 1rem;border:1px solid var(--navy);border-radius:3px;text-decoration:none;font-weight:600;font-size:.9rem}
+.wa:hover{background:var(--navy);color:#fff}
+.wa svg{width:18px;height:18px}
+
+/* the certificate */
+.cert-wrap{padding:1.5rem 0 5rem}
+.cert{position:relative;background:var(--sheet);box-shadow:0 30px 60px -30px #0d1a4566,0 2px 6px #0d1a4512;padding:14px;isolation:isolate}
+.cert__frame{position:relative;border:2px solid var(--navy);outline:1px solid var(--navy);outline-offset:-8px;padding:0 clamp(1.25rem,5vw,4.5rem) 3rem;overflow:hidden}
+.cert__frame::before{content:"";position:absolute;inset:auto;left:50%;top:50%;width:min(860px,140%);aspect-ratio:1;translate:-50% -46%;background:url(../assets/rosette.svg) center/contain no-repeat;opacity:.22;z-index:-1}
+.cert .band{margin:0 calc(-1 * clamp(1.25rem,5vw,4.5rem));}
+.cert__crest{width:132px;margin:2.25rem auto 1.25rem}
+.cert h1{text-align:center;font-size:clamp(2rem,4.4vw,3.6rem);font-weight:800;max-width:19ch;margin-inline:auto}
+.cert__sub{text-align:center;color:var(--ink-2);max-width:56ch;margin:1rem auto 2.5rem;font-size:1.08rem}
+.fill{max-width:760px;margin:0 auto;text-align:center;font:600 clamp(1.1rem,2vw,1.4rem)/2.3 Poppins,sans-serif;color:var(--navy-2)}
+.fill label{display:block}
+.fill .blank{display:inline-block;vertical-align:baseline;font:700 clamp(1.2rem,2.3vw,1.6rem)/1.4 Poppins,sans-serif;color:var(--navy);background:transparent;border:0;border-bottom:2px dotted var(--navy);padding:.15rem .4rem;text-align:center;width:min(100%,24ch);border-radius:0}
+.fill .blank::placeholder{color:#5d6683;font-weight:600}
+.fill .blank:focus{outline:none;border-bottom:2px solid var(--gold);background:#e8a50f14}
+.fill select.blank{width:auto;max-width:100%;appearance:none;cursor:pointer;padding-right:1.6rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%230d1a45' stroke-width='2'/%3E%3C/svg%3E") right .2rem center/18px no-repeat}
+.cert__act{display:flex;flex-direction:column;align-items:center;gap:.75rem;margin-top:2.25rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:54px;padding:0 1.6rem;border:0;border-radius:3px;background:var(--navy);color:#fff;font:700 1rem/1 Poppins,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 10px 18px -10px #0d1a45aa;transition:background .15s}
+.btn:hover{background:var(--navy-2)}
+.btn svg{width:18px;height:18px}
+.cert__note{font-size:.85rem;color:var(--ink-2);margin:0}
+.sign{display:grid;grid-template-columns:1fr auto 1fr;gap:2rem;align-items:end;margin-top:3rem}
+.sign__line{border-top:1px solid var(--navy);padding-top:.6rem;font-size:.85rem;color:var(--ink-2)}
+.sign__line b{display:block;font:700 1rem/1.3 Poppins,sans-serif;color:var(--navy);letter-spacing:.04em;text-transform:uppercase}
+.sign__line:last-child{text-align:right}
+.seal{width:132px;height:132px;position:relative;display:grid;place-items:center}
+.seal svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 3px 2px #6a4a0055)}
+.seal span{position:relative;font:800 .72rem/1.15 Poppins,sans-serif;color:#4d3500;text-align:center;letter-spacing:.06em;max-width:9ch}
+
+/* credentials, banknote portrait */
+section{padding-block:5.5rem}
+.h2{font-size:clamp(1.8rem,3.4vw,2.7rem);font-weight:800;max-width:22ch}
+.intro{color:var(--ink-2);max-width:60ch;margin:1rem 0 0}
+.tauliah{background:var(--sheet);border-block:1px solid var(--line)}
+.tauliah__grid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:4.5rem;align-items:center}
+.portrait{position:relative;aspect-ratio:1;display:grid;place-items:center}
+.portrait::before{content:"";position:absolute;inset:0;background:url(../assets/rosette.svg) center/contain no-repeat;opacity:.9}
+.portrait img{position:relative;width:58%;aspect-ratio:5/6;object-fit:cover;border-radius:50%;border:3px solid var(--sheet);outline:1px solid var(--navy);outline-offset:4px;filter:grayscale(1) contrast(1.15) brightness(1.02)}
+.portrait figcaption{position:absolute;bottom:2%;left:50%;translate:-50% 0;background:var(--navy);color:#fff;font:700 .8rem/1 Poppins,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:.55rem .9rem;white-space:nowrap}
+.creds{list-style:none;padding:0;margin:2rem 0 0;border-top:1px solid var(--line)}
+.creds li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line);align-items:baseline}
+.creds span{color:var(--ink-2);font-size:.9rem;text-align:right}
+.stamps{display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:2.25rem}
+.stamp{display:flex;align-items:center;gap:.9rem;padding:.7rem 1.1rem .7rem .7rem;border:1px solid var(--navy);border-radius:3px;font-size:.85rem;line-height:1.3;max-width:17rem;background:#fff}
+.stamp img{height:42px;width:auto}
+
+/* process */
+.steps{list-style:none;padding:0;margin:3rem 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--navy);counter-reset:s}
+.steps li{padding:1.5rem 1.5rem 0 0;counter-increment:s}
+.steps li::before{content:"Perkara " counter(s);display:block;font:700 .85rem/1 Poppins,sans-serif;color:var(--gold-ink);margin-bottom:.9rem}
+.steps h3{font-size:1.15rem}
+.steps p{margin:.5rem 0 0;color:var(--ink-2);font-size:.95rem}
+
+/* bots as stubs */
+.stubs{list-style:none;padding:0;margin:3rem 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+.stub{position:relative;display:grid;grid-template-columns:7.5rem minmax(0,1fr);background:#fff;border:1px solid var(--line);border-radius:3px;text-decoration:none;min-height:100%;transition:box-shadow .2s,translate .2s}
+.stub:hover{box-shadow:0 16px 28px -18px #0d1a4599;translate:0 -2px}
+.stub__side{background:url(../assets/lattice.svg) 0 0/30px 30px,var(--tint-2);border-right:2px dashed #0d1a4555;display:grid;place-items:center;text-align:center;padding:1rem .5rem;font:800 1.6rem/1 Poppins,sans-serif;color:var(--navy)}
+.stub__side small{display:block;font:600 .72rem/1.2 "Noto Sans",sans-serif;letter-spacing:.12em;color:var(--ink-2);margin-bottom:.4rem}
+.stub__body{padding:1.25rem 1.4rem}
+.stub h3{font-size:1.15rem}
+.stub q{display:block;margin:.6rem 0 .9rem;color:var(--ink-2);font-size:.95rem}
+.stub__go{font-weight:600;display:inline-flex;align-items:center;gap:.4rem}
+.stub__go svg{width:18px;height:18px}
+.stub__notice{margin:.9rem 0 0;font-size:.85rem;color:#7a2a12;border-top:1px solid #7a2a1230;padding-top:.7rem}
+
+/* products register */
+.register{width:100%;border-collapse:collapse;margin-top:2.5rem;background:#fff;border:1px solid var(--line)}
+.register th{font:700 .8rem/1 Poppins,sans-serif;letter-spacing:.1em;text-transform:uppercase;text-align:left;color:var(--ink-2);padding:1rem 1.2rem;border-bottom:2px solid var(--navy);background:var(--sheet)}
+.register td{padding:.9rem 1.2rem;border-bottom:1px solid var(--line);vertical-align:middle}
+.register tr:hover td{background:#e8a50f0f}
+.register .t{display:flex;align-items:center;gap:1rem;font:700 1rem/1.25 Poppins,sans-serif}
+.register img{width:44px;height:58px;object-fit:cover;border:1px solid var(--line)}
+.register .c{color:var(--ink-2);font-size:.9rem;white-space:nowrap}
+
+/* close */
+.close{background:var(--navy);color:#fff;padding:0}
+.close .band{background-image:url(../assets/band-gold.svg);opacity:.55}
+.close__in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:3rem;align-items:center;padding-block:4.5rem}
+.close img{width:120px}
+.close h2{font-size:clamp(1.7rem,3vw,2.5rem);font-weight:800}
+.close p{color:#c3c9dc;margin:.75rem 0 0;max-width:50ch}
+.close__acts{display:grid;gap:.75rem}
+.btn--gold{background:var(--gold);color:var(--navy)}
+.btn--gold:hover{background:#f6c445}
+.btn--line{background:transparent;border:1px solid #ffffff55;box-shadow:none}
+.btn--line:hover{background:#ffffff12}
+.foot{background:#08112f;color:#aab3cf;font-size:.85rem}
+.foot .wrap{display:flex;gap:2rem;flex-wrap:wrap;justify-content:space-between;padding-block:1.5rem}
+
+/* signature moment: the seal presses on once the blanks are filled */
+@media (prefers-reduced-motion:no-preference){
+  .seal{transition:transform .5s cubic-bezier(.2,.9,.25,1.3),opacity .3s}
+  .seal.is-idle{transform:scale(1.25) rotate(-14deg);opacity:.35}
+}
+.seal.is-idle{opacity:.35}
+
+@media (max-width:900px){
+  .nav{display:none}
+  .sign{grid-template-columns:1fr 1fr;row-gap:1.5rem}
+  .seal{grid-column:1 / -1;grid-row:1;justify-self:center;width:112px;height:112px}
+  .tauliah__grid{grid-template-columns:1fr;gap:2.5rem}
+  .portrait{max-width:360px;margin-inline:auto;width:100%}
+  .steps{grid-template-columns:1fr 1fr;row-gap:1.5rem}
+  .stubs{grid-template-columns:1fr}
+  .register .hide-s{display:none}
+  .close__in{grid-template-columns:1fr;text-align:left;gap:1.5rem}
+  section{padding-block:4rem}
+}
+@media (max-width:520px){
+  .cert-wrap{padding-top:.5rem}
+  .cert{padding:8px}
+  .cert__crest{width:96px}
+  .stub{grid-template-columns:5rem 1fr}
+  .steps{grid-template-columns:1fr}
+  .wa span{display:none}.wa{width:44px;padding:0;justify-content:center}
+  .sign__line:last-child{text-align:left}
+  .sign{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Langkau ke kandungan</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M4.5 19.5l1.1-3.6A8 8 0 1 1 8.6 19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.6c.2-.5.6-.6.9-.6l.6.1.9 2-.6.9c.5 1 1.3 1.8 2.3 2.3l.9-.6 2 .9c0 .6-.3 1.4-1.2 1.6-2.3.5-6.2-3.3-5.8-6.6z" fill="currentColor"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="../assets/crest.png" alt="" width="40" height="48">The Cave<br>Academy</a>
+    <nav class="nav" aria-label="Utama"><a href="#tauliah">Tentang</a><a href="#prosedur">Latihan Korporat</a><a href="#askjea">Ask!Jea</a><a href="#daftar">Produk Digital</a></nav>
+    <a class="wa" href="https://wa.me/60123947200"><svg aria-hidden="true"><use href="#wa"/></svg><span>012-394 7200</span></a>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap cert-wrap">
+  <article class="cert" aria-labelledby="t">
+    <div class="cert__frame">
+      <div class="band" aria-hidden="true"></div>
+      <img class="cert__crest" src="../assets/crest.png" alt="Lencana The Cave Academy" width="132" height="158">
+      <h1 id="t">Sijil ini menunggu pasukan anda.</h1>
+      <p class="cert__sub">Program kepimpinan, pengurusan dan komunikasi untuk organisasi, jabatan dan agensi. Isi dua ruang kosong dan kami sediakan cadangan program dan sebut harga.</p>
+
+      <form class="fill" action="/corporate-training#rfq" method="get" id="rfq">
+        <label for="org">Dengan ini disahkan bahawa pasukan</label>
+        <input class="blank" id="org" name="organisasi" autocomplete="organization" placeholder="nama organisasi anda" maxlength="80">
+        <label for="area">telah menamatkan program</label>
+        <select class="blank" id="area" name="bidang">
+          <option value="">pilih bidang latihan</option>
+          <option>Kepimpinan &amp; Pengurusan</option>
+          <option>Keberkesanan Organisasi</option>
+          <option>Pembangunan Pasukan</option>
+          <option>AI, NLP &amp; Komunikasi Berimpak</option>
+        </select>
+        <span style="display:block">bersama The Cave Academy.</span>
+        <div class="cert__act">
+          <button class="btn" type="submit">Mohon Sebut Harga Program Ini <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <p class="cert__note">Langkah seterusnya: nama dan nombor telefon untuk dihubungi.</p>
+        </div>
+      </form>
+
+      <div class="sign">
+        <p class="sign__line"><b>Coach Adam Daniel</b>Jurulatih Utama</p>
+        <div class="seal is-idle" id="seal" aria-hidden="true">
+          <svg viewBox="0 0 100 100"><defs><radialGradient id="f" cx="40%" cy="35%"><stop offset="0" stop-color="#ffe08a"/><stop offset=".55" stop-color="#e2ab2a"/><stop offset="1" stop-color="#a87610"/></radialGradient></defs>
+            <path fill="url(#f)" d="M50 2l5.6 7.4 8.9-2.9 2.3 9 9.2 1.2-1 9.3 8.1 4.6-4.3 8.3 5.6 7.4-7.4 5.6 2.4 9-9 2.6-.7 9.3-9.3-.3-4.1 8.4L50 92l-6.1 6.9-4.1-8.4-9.3.3-.7-9.3-9-2.6 2.4-9-7.4-5.6 5.6-7.4-4.3-8.3 8.1-4.6-1-9.3 9.2-1.2 2.3-9 8.9 2.9z"/>
+            <circle cx="50" cy="50" r="33" fill="none" stroke="#7a5408" stroke-width=".8"/><circle cx="50" cy="50" r="30" fill="none" stroke="#7a5408" stroke-width=".4"/></svg>
+          <span>HRD CORP BERDAFTAR</span>
+        </div>
+        <p class="sign__line"><b>The Cave Academy</b>Penyedia Latihan Berdaftar HRD Corp</p>
+      </div>
+    </div>
+  </article>
+</div>
+
+<section class="tauliah" id="tauliah" aria-labelledby="ta-t">
+  <div class="wrap tauliah__grid">
+    <figure class="portrait" style="margin:0">
+      <img src="/internal/site/static/img/coach-adam.jpg" alt="Coach Adam Daniel berucap di podium" width="480" height="600" loading="lazy">
+      <figcaption>Coach Adam Daniel</figcaption>
+    </figure>
+    <div>
+      <h2 class="h2" id="ta-t">Tauliah yang boleh anda semak sebelum menghantar RFQ.</h2>
+      <p class="intro">Setiap program dikendalikan oleh Coach Adam Daniel, pengasas dan ketua perunding The Cave Consult. Kepimpinan sebenar, katanya, ialah memperkasa orang lain untuk memimpin perubahan.</p>
+      <ul class="creds">
+        <li>Executive Master in Business Management (Kepujian)<span>UMPSA</span></li>
+        <li>Jurulatih Bertauliah<span>HRD Corp</span></li>
+        <li>Certified Generative AI, Associates With Distinction<span>ICTC</span></li>
+      </ul>
+      <div class="stamps">
+        <div class="stamp"><img src="/internal/site/static/img/hrd-corp-logo.png" alt="HRD Corp" width="146" height="42">Penyedia Latihan Berdaftar</div>
+        <div class="stamp"><img src="/internal/site/static/img/eperolehan-logo.png" alt="ePerolehan" width="62" height="42">Berdaftar dengan Kementerian Kewangan</div>
+        <div class="stamp"><img src="/internal/site/static/img/jpk-logo.png" alt="JPK" width="24" height="42">Jurulatih Bertauliah JPK</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="prosedur" aria-labelledby="pr-t">
+  <div class="wrap">
+    <h2 class="h2" id="pr-t">Dari permohonan hingga sijil diserahkan</h2>
+    <p class="intro">Setiap program disesuaikan dengan organisasi anda, dan sesuai untuk tuntutan HRD Corp.</p>
+    <ol class="steps">
+      <li><h3>Perbincangan keperluan</h3><p>Kami fahamkan isu, sasaran dan peserta anda.</p></li>
+      <li><h3>Cadangan program</h3><p>Modul, tempoh dan sebut harga bertulis.</p></li>
+      <li><h3>Pelaksanaan latihan</h3><p>Sesi bersemuka, praktikal dan berasaskan kes sebenar.</p></li>
+      <li><h3>Penilaian &amp; impak</h3><p>Penilaian program dan cadangan susulan.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="askjea" aria-labelledby="aj-t" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="h2" id="aj-t">Ask!Jea: empat rakan AI untuk soalan harian</h2>
+    <p class="intro">Berasaskan NLP dan pendekatan Coach Adam. Akaun percuma mendapat 5 soalan sehari.</p>
+    <ul class="stubs">
+      <li><a class="stub" href="#"><span class="stub__side"><span><small>ASK!JEA</small>EDU</span></span><span class="stub__body"><h3>Educators</h3><q>Macam mana nak pastikan murid fokus dalam kelas?</q><span class="stub__go">Tanya sekarang <svg aria-hidden="true"><use href="#arrow"/></svg></span></span></a></li>
+      <li><a class="stub" href="#"><span class="stub__side"><span><small>ASK!JEA</small>S&amp;M</span></span><span class="stub__body"><h3>Sales &amp; Marketing</h3><q>Pelanggan kata harga mahal. Bagaimana nak jawab?</q><span class="stub__go">Tanya sekarang <svg aria-hidden="true"><use href="#arrow"/></svg></span></span></a></li>
+      <li><a class="stub" href="#"><span class="stub__side"><span><small>ASK!JEA</small>HR</span></span><span class="stub__body"><h3>HR &amp; People Management</h3><q>Macam mana nak beri maklum balas prestasi yang sukar?</q><span class="stub__go">Tanya sekarang <svg aria-hidden="true"><use href="#arrow"/></svg></span></span></a></li>
+      <li><a class="stub" href="#"><span class="stub__side"><span><small>ASK!JEA</small>STRES</span></span><span class="stub__body"><h3>Pengurusan Stres</h3><q>Saya rasa tertekan dengan beban kerja. Apa saya boleh buat?</q><span class="stub__go">Tanya sekarang <svg aria-hidden="true"><use href="#arrow"/></svg></span><p class="stub__notice">Bukan ahli terapi atau perkhidmatan perubatan. Dalam krisis, hubungi 999 atau Befrienders KL 03-7627 2929 (24 jam).</p></span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="daftar" aria-labelledby="pd-t" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="h2" id="pd-t">Daftar produk digital</h2>
+    <p class="intro">Bahan untuk pembelajaran berterusan selepas program.</p>
+    <table class="register">
+      <thead><tr><th scope="col">Judul</th><th scope="col" class="hide-s">Kandungan</th><th scope="col">Jenis</th></tr></thead>
+      <tbody>
+        <tr><td><span class="t"><img src="/internal/site/static/img/product-leadership-360.jpg" alt="" loading="lazy">Leadership 360°</span></td><td class="hide-s">Memimpin manusia, memacu prestasi, mencipta impak</td><td class="c">eBook</td></tr>
+        <tr><td><span class="t"><img src="/internal/site/static/img/product-strategic-game.jpg" alt="" loading="lazy">Strategic Management Game</span></td><td class="hide-s">Simulasi pengurusan strategik dan operasi organisasi</td><td class="c">Management game</td></tr>
+        <tr><td><span class="t"><img src="/internal/site/static/img/product-disc.jpg" alt="" loading="lazy">DISC at Work</span></td><td class="hide-s">Memahami personaliti, meningkatkan kerjasama pasukan</td><td class="c">Workbook</td></tr>
+        <tr><td><span class="t"><img src="/internal/site/static/img/product-nlp-educators.jpg" alt="" loading="lazy">NLP for Educators</span></td><td class="hide-s">Komunikasi, motivasi dan pembangunan diri warga pendidik</td><td class="c">eBook</td></tr>
+        <tr><td><span class="t"><img src="/internal/site/static/img/product-ai-educators.jpg" alt="" loading="lazy">AI for Educators</span></td><td class="hide-s">Penggunaan AI secara praktikal, selamat dan berkesan</td><td class="c">eBook</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="close" aria-labelledby="cl-t">
+  <div class="band" aria-hidden="true"></div>
+  <div class="wrap close__in">
+    <img src="../assets/crest-reversed.png" alt="" width="120" height="144" loading="lazy">
+    <div><h2 id="cl-t">Empower minds. Shape leaders.</h2><p>Hantar permohonan sebut harga, atau bincang dahulu dengan kami di WhatsApp.</p></div>
+    <div class="close__acts">
+      <a class="btn btn--gold" href="#rfq">Mohon Sebut Harga <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="btn btn--line" href="https://wa.me/60123947200"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><span>&copy; 2026 The Cave Academy</span><span>Trainer Panel &middot; Dasar Privasi &middot; Terma</span></div></footer>
+<script>
+const org=document.getElementById('org'),area=document.getElementById('area'),seal=document.getElementById('seal');
+const check=()=>seal.classList.toggle('is-idle',!(org.value.trim()&&area.value));
+org.addEventListener('input',check);area.addEventListener('change',check);
+</script>
+</body>
+</html>

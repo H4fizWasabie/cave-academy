@@ -1,108 +1,135 @@
+{{define "head"}}<script src="/static/js/home.js" defer></script>{{end}}
 {{define "content"}}
 <div class="home">
-<section class="hero">
-  <div class="container hero__inner">
-    <div class="hero__text">
-      <h1 class="hero__title">Pembangunan Kompetensi Berasaskan <span class="gold">AI, NLP &amp; Pengalaman Praktikal</span></h1>
-      <p class="hero__sub">Platform latihan, jaringan trainer dan produk digital untuk meningkatkan keupayaan individu, pasukan dan organisasi.</p>
-      <div class="hero__actions">
-        <a class="btn btn--primary" href="/corporate-training"><svg class="icon" aria-hidden="true"><use href="#i-calendar-check"/></svg>Terokai Program Latihan {{template "arrow"}}</a>
-        {{if .IntroVideo}}<a class="btn btn--outline" href="{{.IntroVideo}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Lihat Pengenalan (2 Minit)</a>{{end}}
+<section class="stage on-stage" aria-labelledby="home-title">
+  <div class="wrap stage__grid">
+    <div>
+      <img class="stage__crest" src="/static/img/crest-reversed.png" alt="Lencana The Cave Academy" width="118" height="142">
+      <h1 id="home-title">Latihan yang pasukan anda <em>guna pada hari Isnin.</em></h1>
+      <p class="stage__lead">Program kepimpinan, pengurusan dan komunikasi untuk organisasi, jabatan dan agensi, dikendalikan oleh <strong>Coach Adam Daniel</strong>, jurulatih bertauliah HRD Corp.</p>
+      <a class="btn btn--primary stage__cta" href="#lencana">Mohon Sebut Harga {{template "arrow"}}</a>
+      <div class="stage__alt">
+        <a href="#atur-cara">Bagaimana program berjalan</a>
+        <a href="#bilik">Cuba Ask!Jea percuma</a>
+        {{if .IntroVideo}}<a href="{{.IntroVideo}}" target="_blank" rel="noopener">Lihat Pengenalan (2 Minit)</a>{{end}}
+      </div>
+    </div>
+
+    <div class="lanyard" id="lencana">
+      <span class="strap" aria-hidden="true"></span>
+      <div class="badge">
+        <div class="badge__head" aria-live="polite">
+          <p>PESERTA PROGRAM</p>
+          <div class="badge__count"><b id="count-out">25</b><small id="area-out">{{(index .Data.Areas 0).Name}}</small></div>
+        </div>
+        <form action="/corporate-training#rfq" method="get">
+          <fieldset>
+            <legend>Bidang latihan</legend>
+            <div class="pick">
+              {{range $i, $a := .Data.Areas}}<input type="radio" name="training_area" id="area-{{$i}}" value="{{$a.Name}}"{{if eq $i 0}} checked{{end}}><label for="area-{{$i}}">{{$a.Name}}</label>
+              {{end}}
+            </div>
+          </fieldset>
+          <div>
+            <label class="lbl" for="participants">Bilangan peserta</label>
+            <div class="stepper">
+              <button type="button" data-step="-5" aria-label="Kurangkan 5 peserta" hidden><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+              <input id="participants" name="participants" type="number" inputmode="numeric" min="5" max="500" value="25">
+              <button type="button" data-step="5" aria-label="Tambah 5 peserta" hidden><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+            </div>
+          </div>
+          <button class="btn btn--primary" type="submit">Mohon Sebut Harga {{template "arrow"}}</button>
+          <p class="badge__note">Langkah seterusnya: butiran organisasi. Kami balas dengan cadangan program.</p>
+        </form>
       </div>
     </div>
   </div>
-  <picture>
-    <source media="(min-width: 1100px)" srcset="/static/img/hero.jpg" width="710" height="248">
-    <img class="hero__img" src="/static/img/home-hero-phone.jpg" alt="Jurulatih The Cave Academy di lobi pejabat" width="409" height="420">
-  </picture>
+  <div class="floor" aria-hidden="true"></div>
 </section>
 
-<section class="container home-proof" aria-labelledby="proof-title">
-  <h2 class="home-proof__label" id="proof-title">Diiktiraf &amp; berdaftar</h2>
-  <ul class="home-proof__list">
-    <li class="home-proof__item"><img src="/static/img/hrd-corp-logo.png" alt="Logo HRD Corp" width="334" height="96" loading="lazy"><span>Penyedia Latihan Berdaftar HRD Corp</span></li>
-    <li class="home-proof__item"><img src="/static/img/eperolehan-logo.png" alt="Logo ePerolehan Kementerian Kewangan" width="235" height="160" loading="lazy"><span>Berdaftar dengan Kementerian Kewangan (MOF)</span></li>
-    <li class="home-proof__item"><img src="/static/img/jpk-logo.png" alt="Logo JPK" width="54" height="96" loading="lazy"><span>Jurulatih Bertauliah JPK</span></li>
-  </ul>
-</section>
-
-<section class="home-features">
-  <div class="container">
-  <ul class="features">
-    <li class="feature"><svg class="icon" aria-hidden="true"><use href="#i-mortarboard"/></svg><span>Latihan Praktikal <br>&amp; Berimpak</span></li>
-    <li class="feature"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><span>Rangkaian <br>Trainer Profesional</span></li>
-    <li class="feature"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><span>Penyelesaian <br>End-to-End</span></li>
-    <li class="feature"><svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg><span>Akses Digital <br>24/7</span></li>
-    <li class="feature"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg><span>Sesuai untuk Individu, <br>Pasukan &amp; Organisasi</span></li>
-  </ul>
+<section class="strip" aria-labelledby="strip-title">
+  <div class="wrap">
+    <p id="strip-title">Berdaftar &amp; diiktiraf</p>
+    <ul>
+      <li><img src="/static/img/hrd-corp-logo.png" alt="Logo HRD Corp" width="153" height="44"><span>Penyedia Latihan Berdaftar HRD Corp</span></li>
+      <li><img src="/static/img/eperolehan-logo.png" alt="Logo ePerolehan Kementerian Kewangan" width="65" height="44"><span>Berdaftar dengan Kementerian Kewangan</span></li>
+      <li><img src="/static/img/jpk-logo.png" alt="Logo JPK" width="25" height="44"><span>Jurulatih Bertauliah JPK</span></li>
+    </ul>
   </div>
 </section>
 
-<section class="container section home-solutions">
-  <h2 class="section-title">Penyelesaian Untuk Anda</h2>
-  <div class="cards">
-    <article class="card home-solution">
-      <div class="home-solution__media"><div class="home-solution__panel"><svg class="icon" aria-hidden="true"><use href="#i-calendar-check"/></svg></div></div>
-      <div class="card__head"><svg class="icon" aria-hidden="true"><use href="#i-calendar-check"/></svg><h3>Corporate Training &amp; RFQ</h3></div>
-      <p class="card__text">Program latihan berimpak tinggi untuk organisasi, jabatan dan agensi.</p>
-      <a class="card__cta" href="/corporate-training"><span>Mohon Program / RFQ</span> {{template "arrow"}}</a>
-    </article>
-    <article class="card home-solution">
-      <div class="home-solution__media"><div class="home-solution__panel"><svg class="icon" aria-hidden="true"><use href="#i-robot"/></svg></div></div>
-      <div class="card__head"><svg class="icon" aria-hidden="true"><use href="#i-robot"/></svg><h3>Ask!Jea</h3></div>
-      <p class="card__text">Rakan AI berasaskan NLP untuk komunikasi, kepimpinan, pengurusan dan pembuatan keputusan.</p>
-      <a class="card__cta" href="/ai-nlp-bots"><span>Terokai Ask!Jea</span> {{template "arrow"}}</a>
-    </article>
-    <article class="card home-solution">
-      <div class="home-solution__media"><div class="home-solution__panel"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></div></div>
-      <div class="card__head"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><h3>Produk Digital</h3></div>
-      <p class="card__text">Management game, workbook, eBook dan bahan latihan digital untuk pembelajaran berterusan.</p>
-      <a class="card__cta" href="/produk-digital"><span>Lihat Produk Digital</span> {{template "arrow"}}</a>
-    </article>
-  </div>
-</section>
-
-<section class="container section home-bots" aria-labelledby="home-bots-title">
-  <h2 class="section-title" id="home-bots-title">Ask!Jea</h2>
-  <p class="home-bots__lead">Rakan AI berasaskan NLP untuk komunikasi, kepimpinan, pengurusan dan pembuatan keputusan.{{if not .User}} Akaun percuma mendapat 5 soalan sehari.{{end}}</p>
-  <ul class="home-bots__list">
-    {{range .Data.Bots}}<li><a class="home-bot" href="/ai-nlp-bots/{{.Slug}}">
-      <span class="home-bot__icon"><svg class="icon" aria-hidden="true"><use href="#{{.Icon}}"/></svg></span>
-      <h3 class="home-bot__name"><span class="home-bot__pre">Ask!Jea</span> {{.Name}}</h3>
-      <p class="home-bot__desc">{{.Desc}}</p>
-    </a></li>
-    {{end}}
-  </ul>
-  <a class="home-bots__all" href="/ai-nlp-bots"><span>Terokai Ask!Jea</span> {{template "arrow"}}</a>
-</section>
-
-<section class="container section home-coach" aria-labelledby="home-coach-title">
-  <h2 class="section-title" id="home-coach-title">Pengasas &amp; Jurulatih Utama</h2>
-  <div class="home-coach__grid">
-    <img class="home-coach__photo" src="/static/img/coach-adam.jpg" alt="Coach Adam Daniel berucap di podium" width="480" height="600" loading="lazy">
-    <div class="home-coach__text">
-      <h3>Coach Adam Daniel</h3>
-      <p class="home-coach__role">Strategic Intelligence Architect, Pengasas &amp; Ketua Perunding The Cave Consult</p>
-      <ul class="home-coach__creds">
+<section class="speaker-sec" id="ucapan" aria-labelledby="speaker-title">
+  <div class="wrap speaker">
+    <div class="speaker__photo">
+      <img src="/static/img/coach-adam.jpg" alt="Coach Adam Daniel berucap di podium" width="480" height="600" loading="lazy">
+      <div class="plate"><b>Coach Adam Daniel</b><span>Pengasas &amp; Ketua Perunding, The Cave Consult</span></div>
+    </div>
+    <div>
+      <h2 class="h2" id="speaker-title">Satu jurulatih di pentas, dari sesi pertama hingga laporan impak.</h2>
+      <p class="intro">Anda berurusan terus dengan orang yang mengajar. NLP, kepimpinan dan AI praktikal, disampaikan dalam bahasa yang pasukan anda faham.</p>
+      <ul class="creds">
         <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Executive Master in Business Management (Kepujian), UMPSA</li>
         <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Jurulatih Bertauliah HRD Corp</li>
         <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Certified Generative AI (Associates With Distinction), ICTC</li>
       </ul>
-      <blockquote class="home-coach__quote">
-        <p>Kepimpinan sebenar bukan tentang memegang kuasa, tetapi memperkasa orang lain untuk memimpin perubahan melalui ilmu, empati dan teknologi.</p>
-        <cite>Coach Adam Daniel</cite>
-      </blockquote>
-      <a class="home-coach__more" href="/tentang-kami"><span>Kenali Kami</span> {{template "arrow"}}</a>
+      <blockquote class="quote">Kepimpinan sebenar bukan tentang memegang kuasa, tetapi memperkasa orang lain untuk memimpin perubahan.</blockquote>
+      <a class="more" href="/tentang-kami">Kenali Coach Adam {{template "arrow"}}</a>
     </div>
   </div>
 </section>
 
-<section class="container section home-cta">
-  <div class="cta-banner">
-    <svg class="icon cta-banner__icon" aria-hidden="true"><use href="#i-trainer"/></svg>
-    <h2 class="cta-banner__title">Berminat Menjadi Trainer Panel The Cave Academy?</h2>
-    <p class="cta-banner__text">Kongsikan kepakaran dan pengalaman latihan anda. Sertai rangkaian trainer profesional kami.</p>
-    <a class="btn btn--navy" href="/trainer-panel">Daftar Sekarang {{template "arrow"}}</a>
+<section class="agenda on-stage" id="atur-cara" aria-labelledby="agenda-title">
+  <div class="wrap">
+    <h2 class="h2" id="agenda-title">Atur cara program latihan korporat</h2>
+    <p class="intro">Setiap program disesuaikan dengan organisasi anda. Begini ia berjalan, dari panggilan pertama hingga penilaian.</p>
+    <ol class="steps">
+      <li><span class="steps__no">Langkah 1</span><h3>Perbincangan keperluan</h3><p>Kami fahamkan isu pasukan, sasaran dan peserta sebelum mencadangkan apa-apa.</p></li>
+      <li><span class="steps__no">Langkah 2</span><h3>Cadangan program</h3><p>Modul, tempoh dan sebut harga yang jelas, sesuai untuk tuntutan HRD Corp.</p></li>
+      <li><span class="steps__no">Langkah 3</span><h3>Pelaksanaan latihan</h3><p>Sesi bersemuka yang praktikal: latihan amali, perbincangan kes dan alat yang boleh terus diguna.</p></li>
+      <li><span class="steps__no">Langkah 4</span><h3>Penilaian &amp; impak</h3><p>Penilaian selepas program dan cadangan susulan untuk organisasi.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="rooms-sec" id="bilik" aria-labelledby="rooms-title">
+  <div class="wrap">
+    <h2 class="h2" id="rooms-title">Empat bilik sesi Ask!Jea, buka 24 jam</h2>
+    <p class="intro">Rakan AI berasaskan NLP, dilatih dengan pendekatan Coach Adam. Masuk mana-mana bilik dan tanya soalan sebenar anda.</p>
+    <ul class="rooms">
+      {{range .Data.Rooms}}<li class="room">
+        <span class="room__no" aria-hidden="true"><span><small>BILIK</small><br>{{.No}}</span></span>
+        <h3><a href="/ai-nlp-bots/{{.Slug}}">{{.Name}}</a><span>{{.Audience}}</span></h3>
+        <q>{{.Question}}</q>
+        <span class="room__go" aria-hidden="true">Masuk {{template "arrow"}}</span>
+        {{with .Notice}}<p class="room__notice">{{.}}</p>{{end}}
+      </li>
+      {{end}}
+    </ul>
+    {{if not .User}}<p class="rooms__free">Akaun percuma: 5 soalan sehari. <a href="/pelan">Lihat pelan langganan</a></p>{{end}}
+  </div>
+</section>
+
+<section class="shelf" id="bahan" aria-labelledby="shelf-title">
+  <div class="wrap">
+    <h2 class="h2" id="shelf-title">Bahan seminar yang boleh dibawa pulang</h2>
+    <p class="intro">Management game, workbook dan eBook untuk pembelajaran selepas program tamat.</p>
+    <ul class="covers">
+      {{range .Data.Products}}<li><img src="/static/img/{{.Image}}" alt="" width="122" height="146" loading="lazy"><h3>{{.Name}}</h3><p>{{.Description}}</p></li>
+      {{end}}
+    </ul>
+    <a class="more" href="/produk-digital">Lihat semua produk digital {{template "arrow"}}</a>
+  </div>
+</section>
+
+<section class="finale on-stage" aria-labelledby="finale-title">
+  <div class="wrap">
+    <img src="/static/img/crest-reversed.png" alt="" width="150" height="180" loading="lazy">
+    <h2 id="finale-title">Bawa program ini ke organisasi anda.</h2>
+    <p>Hantar permohonan sebut harga, atau bincang dahulu dengan kami di WhatsApp.</p>
+    <div class="finale__acts">
+      <a class="btn btn--primary" href="/corporate-training#rfq">Mohon Sebut Harga {{template "arrow"}}</a>
+      <a class="btn btn--line" href="https://wa.me/60123947200" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp 012-394 7200</a>
+    </div>
   </div>
 </section>
 </div>

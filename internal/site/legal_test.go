@@ -97,7 +97,7 @@ func TestPageMetaTags(t *testing.T) {
 		`<meta property="og:image" content="https://thecaveacademy.com/static/img/og-image.jpg">`,
 		`<meta property="og:title" content="Tentang Kami | The Cave Academy">`,
 		`<meta name="twitter:card" content="summary_large_image">`,
-		`<meta name="theme-color" content="#0f1a3c">`,
+		`<meta name="theme-color" content="#0b1431">`,
 		`<link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">`,
 		`<html lang="ms">`,
 	} {

@@ -228,3 +228,26 @@ func TestCorporateRejectsOtherMethods(t *testing.T) {
 		t.Errorf("DELETE = %d, want 405", rec.Code)
 	}
 }
+
+func TestCorporatePrefillFromQuery(t *testing.T) {
+	s := newTestServer(t)
+	cases := []struct {
+		name, query         string
+		wantArea, wantCount bool
+	}{
+		{"valid area and count", "training_area=Pembangunan+Pasukan&participants=40", true, true},
+		{"unknown area ignored", "training_area=Bidang+Rekaan&participants=40", false, true},
+		{"bad count ignored", "training_area=Pembangunan+Pasukan&participants=abc", true, false},
+		{"zero count ignored", "participants=0", false, false},
+		{"huge count ignored", "participants=100001", false, false},
+	}
+	for _, c := range cases {
+		_, body := get(t, s, "/corporate-training?"+c.query)
+		if got := strings.Contains(body, `<option value="Pembangunan Pasukan" selected>`); got != c.wantArea {
+			t.Errorf("%s: area selected = %v, want %v", c.name, got, c.wantArea)
+		}
+		if got := strings.Contains(body, `name="participants" type="number" inputmode="numeric" min="1" max="100000" value="40"`); got != c.wantCount {
+			t.Errorf("%s: participants prefilled = %v, want %v", c.name, got, c.wantCount)
+		}
+	}
+}

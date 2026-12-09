@@ -1,0 +1,572 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T03:04:33+00:00",
+  "title": "Design System: The Cave Academy",
+  "extensions": {
+    "colorMeta": {
+      "stage-navy": {
+        "role": "primary",
+        "displayName": "Stage Navy",
+        "canonical": "#0b1431",
+        "tonalRamp": [
+          "oklch(15% 0.009 268)",
+          "oklch(26% 0.019 268)",
+          "oklch(38% 0.033 268)",
+          "oklch(49% 0.046 268)",
+          "oklch(61% 0.058 268)",
+          "oklch(72% 0.045 268)",
+          "oklch(84% 0.031 268)",
+          "oklch(95% 0.018 268)"
+        ]
+      },
+      "stage-raised": {
+        "role": "primary",
+        "displayName": "Stage Raised",
+        "canonical": "#111c40",
+        "tonalRamp": [
+          "oklch(15% 0.011 268)",
+          "oklch(26% 0.023 268)",
+          "oklch(38% 0.039 268)",
+          "oklch(49% 0.055 268)",
+          "oklch(61% 0.069 268)",
+          "oklch(72% 0.053 268)",
+          "oklch(84% 0.037 268)",
+          "oklch(95% 0.021 268)"
+        ]
+      },
+      "stage-hover": {
+        "role": "primary",
+        "displayName": "Stage Hover",
+        "canonical": "#1a2754",
+        "tonalRamp": [
+          "oklch(15% 0.013 269)",
+          "oklch(26% 0.027 269)",
+          "oklch(38% 0.046 269)",
+          "oklch(49% 0.066 269)",
+          "oklch(61% 0.082 269)",
+          "oklch(72% 0.063 269)",
+          "oklch(84% 0.044 269)",
+          "oklch(95% 0.025 269)"
+        ]
+      },
+      "stage-deep": {
+        "role": "primary",
+        "displayName": "Stage Deep",
+        "canonical": "#070d22",
+        "tonalRamp": [
+          "oklch(15% 0.007 269)",
+          "oklch(26% 0.015 269)",
+          "oklch(38% 0.025 269)",
+          "oklch(49% 0.035 269)",
+          "oklch(61% 0.044 269)",
+          "oklch(72% 0.034 269)",
+          "oklch(84% 0.024 269)",
+          "oklch(95% 0.013 269)"
+        ]
+      },
+      "spotlight": {
+        "role": "primary",
+        "displayName": "Spotlight",
+        "canonical": "#2a3a78",
+        "tonalRamp": [
+          "oklch(15% 0.016 270)",
+          "oklch(26% 0.035 270)",
+          "oklch(38% 0.060 270)",
+          "oklch(49% 0.084 270)",
+          "oklch(61% 0.106 270)",
+          "oklch(72% 0.081 270)",
+          "oklch(84% 0.057 270)",
+          "oklch(95% 0.032 270)"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Ink Soft",
+        "canonical": "#3c4566",
+        "tonalRamp": [
+          "oklch(15% 0.009 272)",
+          "oklch(26% 0.019 272)",
+          "oklch(38% 0.032 272)",
+          "oklch(49% 0.045 272)",
+          "oklch(61% 0.056 272)",
+          "oklch(72% 0.043 272)",
+          "oklch(84% 0.030 272)",
+          "oklch(95% 0.017 272)"
+        ]
+      },
+      "on-stage": {
+        "role": "neutral",
+        "displayName": "On Stage",
+        "canonical": "#e9ecf5",
+        "tonalRamp": [
+          "oklch(15% 0.013 271)",
+          "oklch(26% 0.013 271)",
+          "oklch(38% 0.013 271)",
+          "oklch(49% 0.013 271)",
+          "oklch(61% 0.013 271)",
+          "oklch(72% 0.013 271)",
+          "oklch(84% 0.013 271)",
+          "oklch(95% 0.013 271)"
+        ]
+      },
+      "on-stage-muted": {
+        "role": "neutral",
+        "displayName": "On Stage Muted",
+        "canonical": "#aab3cf",
+        "tonalRamp": [
+          "oklch(15% 0.006 271)",
+          "oklch(26% 0.014 271)",
+          "oklch(38% 0.023 271)",
+          "oklch(49% 0.032 271)",
+          "oklch(61% 0.041 271)",
+          "oklch(72% 0.031 271)",
+          "oklch(84% 0.022 271)",
+          "oklch(95% 0.012 271)"
+        ]
+      },
+      "stage-gold": {
+        "role": "secondary",
+        "displayName": "Stage Gold",
+        "canonical": "#e9a60f",
+        "tonalRamp": [
+          "oklch(15% 0.024 79)",
+          "oklch(26% 0.052 79)",
+          "oklch(38% 0.088 79)",
+          "oklch(49% 0.124 79)",
+          "oklch(61% 0.155 79)",
+          "oklch(72% 0.119 79)",
+          "oklch(84% 0.083 79)",
+          "oklch(95% 0.047 79)"
+        ]
+      },
+      "gold-hi": {
+        "role": "secondary",
+        "displayName": "Gold Highlight",
+        "canonical": "#f6c445",
+        "tonalRamp": [
+          "oklch(15% 0.022 87)",
+          "oklch(26% 0.049 87)",
+          "oklch(38% 0.083 87)",
+          "oklch(49% 0.117 87)",
+          "oklch(61% 0.147 87)",
+          "oklch(72% 0.113 87)",
+          "oklch(84% 0.079 87)",
+          "oklch(95% 0.045 87)"
+        ]
+      },
+      "gold-deep": {
+        "role": "secondary",
+        "displayName": "Gold Deep",
+        "canonical": "#b87d00",
+        "tonalRamp": [
+          "oklch(15% 0.020 76)",
+          "oklch(26% 0.044 76)",
+          "oklch(38% 0.074 76)",
+          "oklch(49% 0.105 76)",
+          "oklch(61% 0.131 76)",
+          "oklch(72% 0.101 76)",
+          "oklch(84% 0.070 76)",
+          "oklch(95% 0.040 76)"
+        ]
+      },
+      "gold-text": {
+        "role": "secondary",
+        "displayName": "Gold Text",
+        "canonical": "#8a5c00",
+        "tonalRamp": [
+          "oklch(15% 0.016 75)",
+          "oklch(26% 0.035 75)",
+          "oklch(38% 0.060 75)",
+          "oklch(49% 0.085 75)",
+          "oklch(61% 0.106 75)",
+          "oklch(72% 0.082 75)",
+          "oklch(84% 0.057 75)",
+          "oklch(95% 0.032 75)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#f7f5ef",
+        "tonalRamp": [
+          "oklch(15% 0.008 91)",
+          "oklch(26% 0.008 91)",
+          "oklch(38% 0.008 91)",
+          "oklch(49% 0.008 91)",
+          "oklch(61% 0.008 91)",
+          "oklch(72% 0.008 91)",
+          "oklch(84% 0.008 91)",
+          "oklch(95% 0.008 91)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(26% 0.000 90)",
+          "oklch(38% 0.000 90)",
+          "oklch(49% 0.000 90)",
+          "oklch(61% 0.000 90)",
+          "oklch(72% 0.000 90)",
+          "oklch(84% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "table-linen": {
+        "role": "neutral",
+        "displayName": "Table Linen",
+        "canonical": "#ece8dc",
+        "tonalRamp": [
+          "oklch(15% 0.017 92)",
+          "oklch(26% 0.017 92)",
+          "oklch(38% 0.017 92)",
+          "oklch(49% 0.017 92)",
+          "oklch(61% 0.017 92)",
+          "oklch(72% 0.017 92)",
+          "oklch(84% 0.017 92)",
+          "oklch(95% 0.017 92)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#e1ddd0",
+        "tonalRamp": [
+          "oklch(15% 0.018 93)",
+          "oklch(26% 0.018 93)",
+          "oklch(38% 0.018 93)",
+          "oklch(49% 0.018 93)",
+          "oklch(61% 0.018 93)",
+          "oklch(72% 0.018 93)",
+          "oklch(84% 0.018 93)",
+          "oklch(95% 0.018 93)"
+        ]
+      },
+      "line-soft": {
+        "role": "neutral",
+        "displayName": "Line Soft",
+        "canonical": "#ebe8de",
+        "tonalRamp": [
+          "oklch(15% 0.014 93)",
+          "oklch(26% 0.014 93)",
+          "oklch(38% 0.014 93)",
+          "oklch(49% 0.014 93)",
+          "oklch(61% 0.014 93)",
+          "oklch(72% 0.014 93)",
+          "oklch(84% 0.014 93)",
+          "oklch(95% 0.014 93)"
+        ]
+      },
+      "whatsapp-green": {
+        "role": "tertiary",
+        "displayName": "WhatsApp Green",
+        "canonical": "#15803d",
+        "tonalRamp": [
+          "oklch(15% 0.021 150)",
+          "oklch(26% 0.045 150)",
+          "oklch(38% 0.076 150)",
+          "oklch(49% 0.108 150)",
+          "oklch(61% 0.135 150)",
+          "oklch(72% 0.104 150)",
+          "oklch(84% 0.072 150)",
+          "oklch(95% 0.041 150)"
+        ]
+      },
+      "whatsapp-deep": {
+        "role": "tertiary",
+        "displayName": "WhatsApp Deep",
+        "canonical": "#166534",
+        "tonalRamp": [
+          "oklch(15% 0.016 151)",
+          "oklch(26% 0.036 151)",
+          "oklch(38% 0.060 151)",
+          "oklch(49% 0.085 151)",
+          "oklch(61% 0.107 151)",
+          "oklch(72% 0.082 151)",
+          "oklch(84% 0.057 151)",
+          "oklch(95% 0.032 151)"
+        ]
+      },
+      "crisis-rust": {
+        "role": "tertiary",
+        "displayName": "Crisis Rust",
+        "canonical": "#7a2a12",
+        "tonalRamp": [
+          "oklch(15% 0.018 37)",
+          "oklch(26% 0.038 37)",
+          "oklch(38% 0.065 37)",
+          "oklch(49% 0.092 37)",
+          "oklch(61% 0.115 37)",
+          "oklch(72% 0.089 37)",
+          "oklch(84% 0.062 37)",
+          "oklch(95% 0.035 37)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home H1 only, white on the stage; closing clause in Gold Highlight."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles on home; finale uses clamp(2rem, 4vw, 3.2rem)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Room, agenda step and kit names (1rem to 1.3rem)."
+      },
+      "quote": {
+        "displayName": "Quote",
+        "purpose": "Speaker pull quote under an 800 gold quote mark."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Live participant count on the badge; room numbers at 1.6rem."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "All buttons; 1rem on home."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Stage lead under the H1, max 46ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Home body; base pages use 16px rising to 17px at 1100px, line height 1.5."
+      }
+    },
+    "shadows": [
+      {
+        "name": "badge",
+        "value": "0 24px 50px -12px rgba(0,0,0,.65), 0 2px 0 #fff inset",
+        "purpose": "The hanging participant badge."
+      },
+      {
+        "name": "plate",
+        "value": "0 18px 30px -16px rgba(0,0,0,.65)",
+        "purpose": "Speaker name plate over the photo."
+      },
+      {
+        "name": "kit-cover",
+        "value": "0 16px 22px -14px rgba(11,20,49,.67), 0 1px 0 #fff inset",
+        "purpose": "Seminar-kit covers on the linen table."
+      },
+      {
+        "name": "room-hover",
+        "value": "0 14px 28px -18px rgba(11,20,49,.5)",
+        "purpose": "Room row lift on hover."
+      },
+      {
+        "name": "shadow-gold",
+        "value": "0 6px 14px -6px rgba(11,20,49,.4)",
+        "purpose": "Under primary and WhatsApp buttons (--shadow-gold)."
+      },
+      {
+        "name": "menu-panel",
+        "value": "0 18px 30px -12px rgba(0,0,0,.5)",
+        "purpose": "Mobile menu panel; desktop submenus use .6 alpha."
+      },
+      {
+        "name": "crest",
+        "value": "drop-shadow(0 8px 10px rgba(0,0,0,.45))",
+        "purpose": "Crest on the stage (filter)."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 3px solid; outline-offset: 2px",
+        "purpose": "Navy on light grounds, Gold Highlight in header, footer and .on-stage sections, navy inside the badge."
+      }
+    ],
+    "motion": [
+      {
+        "name": "swing",
+        "value": "2.4s cubic-bezier(.2,.7,.2,1) .15s both; rotate 9deg, -5deg, 2.6deg, -1deg, 0",
+        "purpose": "Lanyard badge swings once on load, pivot 50% -40px. Off under reduced motion."
+      },
+      {
+        "name": "bump",
+        "value": ".35s cubic-bezier(.2,.8,.2,1); translateY(-4px) at 40%",
+        "purpose": "Participant count bumps on change. Off under reduced motion."
+      },
+      {
+        "name": "state",
+        "value": ".15s ease",
+        "purpose": "Button lift (-1px), fills and borders."
+      },
+      {
+        "name": "row-hover",
+        "value": ".2s",
+        "purpose": "Room row border and shadow; link arrow slides 4px."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow-phone",
+        "value": "374px (max)"
+      },
+      {
+        "name": "pill-collapse",
+        "value": "519px (max)"
+      },
+      {
+        "name": "tablet",
+        "value": "640px"
+      },
+      {
+        "name": "home-stack",
+        "value": "960px (max, home-only)"
+      },
+      {
+        "name": "desktop",
+        "value": "1100px"
+      },
+      {
+        "name": "desktop-nav",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Gold quote-request action; the one primary action per view.",
+      "html": "<button class=\"ds-btn-primary\">Mohon Sebut Harga <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:10px 24px;border:2px solid transparent;border-radius:10px;font:700 15px/1.2 var(--font-head);cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease;background:var(--gold);color:var(--navy);box-shadow:var(--shadow-gold);} .ds-btn-primary:hover{background:var(--gold-hi);transform:translateY(-1px);} .ds-btn-primary:focus-visible{outline:3px solid var(--navy);outline-offset:2px;}"
+    },
+    {
+      "name": "WhatsApp Button",
+      "kind": "button",
+      "refersTo": "button-whatsapp",
+      "description": "Green WhatsApp action on light grounds.",
+      "html": "<a class=\"ds-btn-wa\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z\"/></svg>WhatsApp 012-394 7200</a>",
+      "css": ".ds-btn-wa{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:10px 24px;border:2px solid transparent;border-radius:10px;font:700 15px/1.2 var(--font-head);cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease;background:var(--wa);color:var(--white);text-decoration:none;box-shadow:var(--shadow-gold);} .ds-btn-wa:hover{background:var(--wa-deep);transform:translateY(-1px);} .ds-btn-wa:focus-visible{outline:3px solid var(--navy);outline-offset:2px;}"
+    },
+    {
+      "name": "Line Button on Stage",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Secondary action on navy grounds (home-only today).",
+      "html": "<div class=\"ds-stage\"><a class=\"ds-btn-line\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z\"/></svg>WhatsApp 012-394 7200</a></div>",
+      "css": ".ds-stage{background:var(--navy);padding:24px;} .ds-btn-line{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:10px 24px;border:2px solid transparent;border-radius:10px;font:700 15px/1.2 var(--font-head);cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease;min-height:52px;padding:0 1.4rem;font-size:1rem;background:transparent;color:var(--white);text-decoration:none;border:1px solid rgba(255,255,255,.25);} .ds-btn-line:hover{background:rgba(255,255,255,.08);transform:translateY(-1px);} .ds-btn-line:focus-visible{outline:3px solid var(--gold-hi);outline-offset:2px;}"
+    },
+    {
+      "name": "Training Area Chips",
+      "kind": "chip",
+      "refersTo": "chip-area",
+      "description": "Radio pills for picking a training area on the badge.",
+      "html": "<div class=\"ds-pick\"><input type=\"radio\" name=\"ds-a\" id=\"ds-a0\" checked><label for=\"ds-a0\">Kepimpinan &amp; Pengurusan</label><input type=\"radio\" name=\"ds-a\" id=\"ds-a1\"><label for=\"ds-a1\">Pembangunan Pasukan</label></div>",
+      "css": ".ds-pick{display:flex;flex-wrap:wrap;gap:.4rem;font-family:var(--font-body);} .ds-pick input{position:absolute;opacity:0;pointer-events:none;} .ds-pick label{display:inline-flex;align-items:center;min-height:44px;padding:.35rem .8rem;border:1px solid #7c859f;border-radius:999px;font-size:.86rem;color:var(--navy);background:var(--white);cursor:pointer;transition:background-color .15s,border-color .15s;} .ds-pick label:hover{border-color:var(--navy);} .ds-pick input:checked+label{background:var(--navy);border-color:var(--navy);color:var(--white);} .ds-pick input:focus-visible+label{outline:3px solid var(--navy);outline-offset:2px;}"
+    },
+    {
+      "name": "Participants Stepper",
+      "kind": "input",
+      "refersTo": null,
+      "description": "Minus, tabular number field, plus; clamps 5 to 500.",
+      "html": "<div class=\"ds-stepper\"><button type=\"button\" aria-label=\"Kurangkan 5 peserta\">&minus;</button><input type=\"number\" value=\"25\" min=\"5\" max=\"500\" aria-label=\"Bilangan peserta\"><button type=\"button\" aria-label=\"Tambah 5 peserta\">+</button></div>",
+      "css": ".ds-stepper{display:flex;align-items:center;border:1px solid #7c859f;border-radius:10px;overflow:hidden;width:max-content;} .ds-stepper button{display:grid;place-items:center;width:48px;height:48px;border:0;background:#f1f2f6;font:600 1.3rem/1 var(--font-head);color:var(--navy);cursor:pointer;} .ds-stepper button:hover{background:#e3e6ef;} .ds-stepper button:focus-visible,.ds-stepper input:focus-visible{outline:3px solid var(--navy);outline-offset:-3px;} .ds-stepper input{width:72px;height:48px;border:0;text-align:center;font:700 1.1rem var(--font-head);font-variant-numeric:tabular-nums;color:var(--navy);background:var(--white);appearance:textfield;-moz-appearance:textfield;}"
+    },
+    {
+      "name": "Header Bar",
+      "kind": "nav",
+      "refersTo": "header-bar",
+      "description": "Sticky navy stage bar: crest, name, nav, WhatsApp pill.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-brand\" href=\"#\"><span class=\"ds-crest\" aria-hidden=\"true\"></span>The Cave Academy</a><nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Utama</a><a href=\"#\">Program</a><a href=\"#\">Ask!Jea</a><a href=\"#\">Produk Digital</a></nav><a class=\"ds-wa-pill\" href=\"#\">012-394 7200</a></header>",
+      "css": ".ds-header{display:flex;align-items:center;gap:14px;min-height:72px;padding:0 24px;background:var(--navy);color:var(--on-stage);border-bottom:1px solid rgba(255,255,255,.08);} .ds-brand{display:flex;align-items:center;gap:10px;font:700 16px/1.1 var(--font-head);color:var(--white);text-decoration:none;letter-spacing:.02em;} .ds-crest{width:30px;height:36px;border:2px solid var(--gold);border-radius:4px 4px 14px 14px;} .ds-nav{display:flex;gap:14px;margin-left:auto;} .ds-nav a{position:relative;padding:10px 0;font:600 14px var(--font-head);color:var(--on-stage-2);text-decoration:none;} .ds-nav a:hover,.ds-nav a[aria-current=page]{color:var(--white);} .ds-nav a[aria-current=page]::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:2px;background:var(--gold);} .ds-nav a:focus-visible,.ds-wa-pill:focus-visible{outline:3px solid var(--gold-hi);outline-offset:2px;} .ds-wa-pill{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.3);border-radius:999px;font:600 14px/1 var(--font-body);color:var(--white);text-decoration:none;} .ds-wa-pill:hover{border-color:var(--gold);color:var(--gold-hi);}"
+    },
+    {
+      "name": "Participant Badge",
+      "kind": "custom",
+      "refersTo": "badge",
+      "description": "Signature: lanyard badge holding the live RFQ start (home-only).",
+      "html": "<div class=\"ds-lanyard\"><span class=\"ds-strap\" aria-hidden=\"true\"></span><div class=\"ds-badge\"><div class=\"ds-badge-head\"><p>PESERTA PROGRAM</p><div class=\"ds-count\">25<small>Kepimpinan &amp; Pengurusan</small></div></div><div class=\"ds-badge-body\"><button class=\"ds-badge-btn\">Mohon Sebut Harga</button></div></div></div>",
+      "css": ".ds-lanyard{width:300px;padding:0 0 24px;background:var(--navy);} .ds-strap{display:block;margin-inline:auto;width:34px;height:60px;background:repeating-linear-gradient(180deg,var(--gold) 0 30px,var(--gold-hi) 30px 31px),var(--gold);} .ds-badge{position:relative;margin:14px 16px 0;background:var(--white);color:var(--navy);border-radius:14px;box-shadow:0 24px 50px -12px rgba(0,0,0,.65),0 2px 0 var(--white) inset;overflow:hidden;} .ds-badge::before{content:'';position:absolute;top:12px;left:50%;width:56px;height:9px;translate:-50% 0;border-radius:6px;background:var(--navy);} .ds-badge-head{background:var(--stage-2);color:var(--white);padding:2.1rem 1.5rem 1.1rem;text-align:center;} .ds-badge-head p{margin:0;font:700 .78rem/1 var(--font-head);letter-spacing:.18em;color:var(--gold-hi);} .ds-count{font:800 3.4rem/1 var(--font-head);margin-top:.5rem;font-variant-numeric:tabular-nums;letter-spacing:-.03em;} .ds-count small{display:block;font:600 .8rem/1.2 var(--font-body);color:var(--on-stage-2);margin-top:.35rem;letter-spacing:.02em;} .ds-badge-body{padding:1.25rem 1.4rem 1.5rem;} .ds-badge-btn{width:100%;min-height:52px;border:0;border-radius:10px;background:var(--gold);color:var(--navy);font:700 1rem var(--font-head);cursor:pointer;} .ds-badge-btn:hover{background:var(--gold-hi);} .ds-badge-btn:focus-visible{outline:3px solid var(--navy);outline-offset:2px;}"
+    },
+    {
+      "name": "Breakout Room",
+      "kind": "card",
+      "refersTo": "room",
+      "description": "One Ask!Jea bot as a numbered room; the whole row is the link (home-only).",
+      "html": "<div class=\"ds-room\"><span class=\"ds-room-no\"><span><small>BILIK</small><br>4</span></span><h3><a href=\"#\">Pengurusan Stres</a><span>Untuk sesiapa</span></h3><p class=\"ds-room-notice\">Bot ini bukan ahli terapi. Jika anda dalam krisis, hubungi 999 atau Befrienders KL 03-7627 2929 (24 jam).</p></div>",
+      "css": ".ds-room{position:relative;display:grid;grid-template-columns:4.5rem 1fr;gap:.4rem 1.5rem;align-items:center;padding:1.4rem 1.6rem;background:var(--white);border:1px solid #e3e1d8;border-radius:6px;font-family:var(--font-body);transition:border-color .2s,box-shadow .2s;} .ds-room:hover{border-color:var(--navy);box-shadow:0 14px 28px -18px rgba(11,20,49,.5);} .ds-room:has(a:focus-visible){outline:3px solid var(--navy);outline-offset:3px;} .ds-room h3{margin:0;font:700 1.15rem/1.1 var(--font-head);color:var(--navy);} .ds-room h3 a{color:inherit;text-decoration:none;} .ds-room h3 a:focus-visible{outline:none;} .ds-room h3 a::after{content:'';position:absolute;inset:0;} .ds-room h3 span{display:block;font:600 .8rem/1.4 var(--font-body);color:var(--navy-soft);} .ds-room-no{display:grid;place-items:center;width:4.5rem;height:4.5rem;border-radius:4px;background:var(--navy);color:var(--gold-hi);font:800 1.6rem/1 var(--font-head);text-align:center;} .ds-room-no small{font:600 .7rem/1 var(--font-body);letter-spacing:.14em;color:var(--on-stage-2);} .ds-room-notice{position:relative;z-index:1;grid-column:2/-1;margin:0;font-size:.88rem;color:#7a2a12;}"
+    },
+    {
+      "name": "Speaker Name Plate",
+      "kind": "custom",
+      "refersTo": "speaker-plate",
+      "description": "Navy plate with a gold top edge overlapping the speaker photo (home-only).",
+      "html": "<div class=\"ds-plate\"><b>Coach Adam Daniel</b><span>Pengasas &amp; Ketua Perunding, The Cave Consult</span></div>",
+      "css": ".ds-plate{max-width:340px;background:var(--navy);color:var(--white);border-top:3px solid var(--gold);padding:.9rem 1.1rem;box-shadow:0 18px 30px -16px rgba(0,0,0,.65);font-family:var(--font-body);} .ds-plate b{display:block;font:700 1.15rem/1.2 var(--font-head);} .ds-plate span{font-size:.85rem;color:var(--on-stage-2);}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Seminar Stage",
+    "overview": "**Creative North Star: \"The Seminar Stage\"**\n\nThe site is a Malaysian seminar hall, not a landing-page template. A navy stage with a fine fabric weave and one spotlight from the top-left carries the speaker's headline. A gold stage edge marks where the stage ends. A white participant badge hangs from the header on a gold lanyard and holds the working quote request. Below the stage come the things you find in a real hall: a white sponsor strip of registration logos, the speaker with a name plate, the printed programme agenda, numbered breakout rooms for the four Ask!Jea bots, and a table of seminar kits. The system is built from these objects, not from generic cards and icon rows.\n\nDensity is calm and generous. Sections alternate between navy stage grounds and quiet paper or linen grounds. Gold is rare and functional: the stage edge, the lanyard, primary buttons, emphasis words and step numbers. Proof comes from real things: the crest, Coach Adam's real photo, registration logos and the working bots. Never invented testimonials or stock imagery.\n\nThe world explicitly rejects the 2026-11 look, which the client found generic and AI-made: AI stock photos; the hero, icon strip, equal card grid and yellow banner sequence; a navy panel with a big gold icon in it.\n\nScope today: only the home page, the header and the footer are built in this world. Corporate, Ask!Jea, products, about, contact, trainer, plans, auth and admin pages still use the older base.css layouts, now drawing on the new tokens. Later phases move them onto the components below. Shared parts live in `static/css/base.css`. Home-only parts live in `static/css/home.css` and should be promoted into base.css when a second page needs them, not copied.",
+    "keyCharacteristics": [
+      "Navy stage grounds with a weave and a top-left spotlight; paper and linen for quiet sections.",
+      "Gold as an edge and an accent, never as a large fill area.",
+      "Real objects as components: lanyard badge, name plate, agenda, room placards, kit covers.",
+      "Poppins 800 display with tight tracking over Noto Sans body.",
+      "Deep shadows only under objects that stand on or hang over the stage; everything else stays flat.",
+      "Malay public copy, server-rendered, works without JavaScript."
+    ],
+    "rules": [
+      {
+        "name": "The Two Golds Rule",
+        "body": "Stage Gold and Gold Highlight are for fills and for text on navy only. Gold text on white or paper always uses Gold Text. Gold Deep is only for icons and large type.",
+        "section": "colors"
+      },
+      {
+        "name": "The Edge, Not Field Rule",
+        "body": "Gold marks edges and small accents: a 2-3px border, a strap, a button, a word. It never fills a section or a panel.",
+        "section": "colors"
+      },
+      {
+        "name": "The Crisis Notice Rule",
+        "body": "Wherever the stress bot (Pengurusan Stres) is listed, its not-a-therapist notice and crisis numbers render in full, in Crisis Rust, and are never collapsed, truncated or hidden behind an interaction.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tight Display Rule",
+        "body": "Poppins headings on home run at 1.1 line height and -0.02em tracking with `text-wrap: balance`. Body text uses `text-wrap: pretty`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Printed Label Rule",
+        "body": "Small tracked uppercase text exists only as text printed on an object: the badge head label (700, .78rem, .18em tracking) and the \"BILIK\" line on room placards (600, .7rem, .14em). It is never a section label above a heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Stage Lighting Rule",
+        "body": "Shadows are cast by objects, never by sections. A white surface on paper stays flat unless it is an object (badge, plate, cover) or is being hovered.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use Stage Navy grounds for the stage, agenda and finale, and paper or linen for quiet sections; alternate them.",
+      "Do keep gold to edges and accents: the 2px stage edge, the lanyard, primary buttons, emphasis words, step and room numbers.",
+      "Do use Gold Text for any gold text on white or paper; Stage Gold and Gold Highlight only on navy or as fills.",
+      "Do use the reversed crest (`crest-reversed.png`) on navy grounds. `crest.png` (dark ink, transparent) exists for light grounds.",
+      "Do build sections from real seminar objects (badge, plate, agenda, placards, kit covers) and real proof (Coach Adam's photo, registration logos, working bots).",
+      "Do keep every tap target at least 44px, and give every control a visible 3px focus ring that contrasts with its ground.",
+      "Do honour `prefers-reduced-motion`: no swing, no bump, no hover lift, no smooth scroll.",
+      "Do keep everything working without JavaScript and within the strict CSP: no inline script or style, fonts self-hosted, no third-party scripts or font CDNs.",
+      "Do write public copy in Malay; product and bot names may stay English.",
+      "Do keep the stress bot's crisis notice visible in full wherever the bot appears."
+    ],
+    "donts": [
+      "Don't use AI stock photos or invented testimonials, client names or numbers.",
+      "Don't compose pages as hero, icon strip, equal card grid, then yellow banner.",
+      "Don't put a big gold icon on a navy panel.",
+      "Don't set small tracked uppercase labels above section headings; tracked caps exist only as printed text on the badge and placards.",
+      "Don't fill sections or panels with gold.",
+      "Don't add shadows to flat sections; only objects and hover states cast them.",
+      "Don't load fonts or scripts from a third-party host."
+    ]
+  }
+}

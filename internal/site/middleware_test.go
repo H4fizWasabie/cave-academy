@@ -87,7 +87,7 @@ func TestNotFoundPageIsStyledMalay(t *testing.T) {
 		if rec.Code != http.StatusNotFound || !strings.HasPrefix(rec.Header().Get("Content-Type"), "text/html") {
 			t.Errorf("GET %s = %d %s", path, rec.Code, rec.Header().Get("Content-Type"))
 		}
-		for _, want := range []string{"Halaman tidak dijumpai", `href="/"`, "https://wa.me/60123947200", "THE CAVE ACADEMY", `name="robots" content="noindex"`} {
+		for _, want := range []string{"Halaman tidak dijumpai", `href="/"`, "https://wa.me/60123947200", "The Cave Academy", `name="robots" content="noindex"`} {
 			if !strings.Contains(body, want) {
 				t.Errorf("GET %s: 404 page lacks %q", path, want)
 			}

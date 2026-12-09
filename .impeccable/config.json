@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/previews/home-directions/a-pentas/index.html"
+        ],
+        "createdAt": "2026-12-09T02:41:36.896Z",
+        "reason": "agent decided: full-bleed section backgrounds whose content sits in a padded .wrap container; static reference previews, not shipped"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/previews/home-directions/b-sijil/index.html"
+        ],
+        "createdAt": "2026-12-09T02:41:36.913Z",
+        "reason": "agent decided: full-bleed section backgrounds whose content sits in a padded .wrap container; static reference previews, not shipped"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/previews/home-directions/c-sesi/index.html"
+        ],
+        "createdAt": "2026-12-09T02:41:36.928Z",
+        "reason": "agent decided: full-bleed section backgrounds whose content sits in a padded .wrap container; static reference previews, not shipped"
+      }
+    ]
+  }
+}

@@ -55,12 +55,10 @@ func TestHomeHasKeyContent(t *testing.T) {
 	s := newTestServer(t)
 	_, body := get(t, s, "/")
 	for _, want := range []string{
-		"Pembangunan Kompetensi", "AI, NLP &amp; Pengalaman Praktikal",
-		"Terokai Program Latihan",
-		"Penyelesaian Untuk Anda", "Corporate Training &amp; RFQ", "Ask!Jea", "Produk Digital",
-		"Berminat Menjadi Trainer Panel", `href="/trainer-panel"`,
+		"Latihan yang pasukan anda", "guna pada hari Isnin.", "Mohon Sebut Harga",
+		"Corporate Training &amp; RFQ", "Ask!Jea", "Produk Digital", `href="/trainer-panel"`,
 		`href="/corporate-training"`, `href="/ai-nlp-bots"`, `href="/produk-digital"`,
-		"EMPOWER MINDS. SHAPE LEADERS.", "https://wa.me/60123947200", "012-394 7200", "adam.caveconsult@gmail.com",
+		"https://wa.me/60123947200", "012-394 7200", "adam.caveconsult@gmail.com",
 	} {
 		if !strings.Contains(body, want) {
 			t.Errorf("home page missing %q", want)
