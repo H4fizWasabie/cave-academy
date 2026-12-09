@@ -349,6 +349,8 @@ main:has(.pentas) + .site-footer { margin-top: 0; }
 .breadcrumb a { display: inline-flex; align-items: center; gap: 6px; }
 .breadcrumb .icon { width: 16px; height: 16px; }
 .breadcrumb strong { font-weight: 700; }
+.page-stage .breadcrumb { color: var(--on-stage-2); }
+.page-stage .breadcrumb strong, .page-stage .breadcrumb a:hover { color: var(--white); }
 
 /* ---------- Footer ---------- */
 .site-footer { margin-top: var(--space-section); background: var(--stage-deep); color: var(--on-stage); }
