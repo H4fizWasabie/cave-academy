@@ -22,11 +22,10 @@
 .desk__card { margin-top: 2.5rem; background: var(--white); color: var(--navy); border-radius: 14px; overflow: hidden; box-shadow: 0 24px 50px -12px rgba(0, 0, 0, .65), 0 2px 0 var(--white) inset; }
 .desk__card :focus-visible { outline-color: var(--navy); }
 .desk__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35rem 1.5rem; padding: 1.1rem 2rem; background: var(--stage-2); color: var(--white); }
-.desk__head p { font: 700 .78rem/1.2 var(--font-head); letter-spacing: .18em; color: var(--gold-hi); }
 .desk__head small { font: 600 .85rem/1.2 var(--font-body); color: var(--on-stage-2); }
 .desk__body { padding: 1.75rem 2rem 2.25rem; }
 
-.rfq__summary { margin: 0 0 1.25rem; padding: .7rem 1rem; border-left: 4px solid #c0392b; border-radius: 6px; background: #fdecea; color: #8a1f14; font-size: .95rem; font-weight: 600; }
+.rfq__summary { margin: 0 0 1.25rem; padding: .7rem 1rem; border: 1px solid rgba(192, 57, 43, .35); border-radius: 6px; background: #fdecea; color: #8a1f14; font-size: .95rem; font-weight: 600; }
 .rfq__form { display: grid; gap: 1.1rem 1.5rem; }
 .rfq__field { display: flex; flex-direction: column; min-width: 0; }
 .rfq__field label { margin-bottom: .4rem; font: 600 .95rem/1.3 var(--font-head); color: var(--navy); }
