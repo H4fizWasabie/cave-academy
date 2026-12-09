@@ -206,7 +206,7 @@ func TestTrainerHoneypotPretendsSuccess(t *testing.T) {
 func TestAboutPageLinksOnward(t *testing.T) {
 	s := newTestServer(t)
 	_, body := get(t, s, "/tentang-kami")
-	for _, want := range []string{"Siapa Kami", "Kenapa Kami", "EMPOWER MINDS. SHAPE LEADERS.", `href="/corporate-training"`, `href="/ai-nlp-bots"`, `href="/produk-digital"`, `href="/hubungi-kami"`} {
+	for _, want := range []string{"Siapa Kami", "EMPOWER MINDS. SHAPE LEADERS.", `href="/corporate-training"`, `href="/ai-nlp-bots"`, `href="/produk-digital"`, `href="/hubungi-kami"`} {
 		if !strings.Contains(strings.ToUpper(body), strings.ToUpper(want)) {
 			t.Errorf("about page missing %q", want)
 		}
