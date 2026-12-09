@@ -551,7 +551,7 @@
       "Do use Stage Navy grounds for the stage, agenda and finale, and paper or linen for quiet sections; alternate them.",
       "Do keep gold to edges and accents: the 2px stage edge, the lanyard, primary buttons, emphasis words, step and room numbers.",
       "Do use Gold Text for any gold text on white or paper; Stage Gold and Gold Highlight only on navy or as fills.",
-      "Do use the reversed crest (`crest-reversed.png`) on navy grounds. `crest.png` (dark ink, transparent) exists for light grounds.",
+      "Do show the crest in its own colours (`crest.png`). On navy grounds it sits on a white plate (`.crest-plate`); never recolour it.",
       "Do build sections from real seminar objects (badge, plate, agenda, placards, kit covers) and real proof (Coach Adam's photo, registration logos, working bots).",
       "Do keep every tap target at least 44px, and give every control a visible 3px focus ring that contrasts with its ground.",
       "Do honour `prefers-reduced-motion`: no swing, no bump, no hover lift, no smooth scroll.",

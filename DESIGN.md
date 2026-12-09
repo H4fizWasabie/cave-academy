@@ -303,7 +303,7 @@ Solid, compact, confident.
 - **Header:** sticky Stage Navy bar. Reversed crest (38px) plus "The Cave Academy" in Poppins 700. On the right, an outlined WhatsApp pill (Gold Highlight on hover).
 - **Mobile and up to 1279px:** a burger opens a Stage Raised panel listing every link with submenus expanded, separated by white hairlines; the current page is Gold Highlight.
 - **1280px and up:** inline links in Poppins 600 14px, muted, white on hover. The current page gets a 3px Stage Gold underline. Submenus drop as Stage Raised panels (10px radius) on hover or focus-within.
-- **Footer:** Stage Deep ground, larger reversed crest (64px), Gold Highlight headings, links turn Gold Highlight on hover and are 44px tall on phones. A hairline separates the copyright row.
+- **Footer:** Stage Deep ground, larger crest on a white plate (64px), Gold Highlight headings, links turn Gold Highlight on hover and are 44px tall on phones. A hairline separates the copyright row.
 
 ### Participant Badge (signature: `.lanyard`, `.strap`, `.badge`)
 The working quote-request start, hung on a lanyard. Width is `min(var(--lanyard-w, 360px), 100%)`: set `--lanyard-w` in page CSS or size the container; page CSS also places it (home pulls it up under the header and shortens the strap to 40px at 960px and below). A 34px gold strap with fine Gold Highlight stitch lines ends in a grey clip. The white badge (max 360px, 14px radius, badge shadow) has a Stage Raised head showing the printed label "PESERTA PROGRAM" in Gold Highlight, the live participant count in the numeral style and the chosen training area beneath. Below are the area chips, the stepper, a full-width primary button and a small centred note on the next step. The form is a plain GET to `/corporate-training#rfq`. The head is `aria-live="polite"`.
@@ -326,7 +326,7 @@ One row per Ask!Jea bot: a navy square placard with the printed "BILIK" line and
 Product covers on a Table Linen ground, five across at slight alternating tilts with the kit cover shadow, each with a name and a one-line description. Below 960px the covers become a horizontal scroll-snap row.
 
 ### Finale (`.finale`)
-Closing navy section: reversed crest, headline, a line of text and a row of actions (primary plus `.btn--line`). The footer follows it with no gap.
+Closing navy section: the crest on a white plate, headline, a line of text and a row of actions (primary plus `.btn--line`). The footer follows it with no gap.
 
 ### Page Stage (`.page-stage`)
 The short inner-page hero on the navy ground (weave and spotlight): H1 in the page-title style with an optional gold `em` clause, a lead in On Stage Muted (max 56ch), an optional `.page-stage__actions` row, closed by the gold stage edge, which the component draws itself. No crest, because the header has it. About 260 to 340px tall on desktop (16rem minimum from 640px) and shorter on phones. An optional breadcrumb inside it is drawn in On Stage Muted. Markup: `<section class="page-stage on-stage"><div class="wrap"><h1>Title <em>clause.</em></h1><p class="page-stage__lead">Lead</p></div></section>`.
@@ -353,7 +353,7 @@ The `.more` arrow text link is shared (`base.css`).
 - **Do** use Stage Navy grounds for the stage, agenda and finale, and paper or linen for quiet sections; alternate them.
 - **Do** keep gold to edges and accents: the 2px stage edge, the lanyard, primary buttons, emphasis words, step and room numbers.
 - **Do** use Gold Text for any gold text on white or paper; Stage Gold and Gold Highlight only on navy or as fills.
-- **Do** use the reversed crest (`crest-reversed.png`) on navy grounds. `crest.png` (dark ink, transparent) exists for light grounds.
+- **Do** show the crest in its own colours (`crest.png`). On navy grounds it sits on a white plate (`.crest-plate`); never recolour it.
 - **Do** build sections from real seminar objects (badge, plate, agenda, placards, kit covers) and real proof (Coach Adam's photo, registration logos, working bots).
 - **Do** keep every tap target at least 44px, and give every control a visible 3px focus ring that contrasts with its ground.
 - **Do** honour `prefers-reduced-motion`: no swing, no bump, no hover lift, no smooth scroll.
