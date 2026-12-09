@@ -179,7 +179,7 @@ Density is calm and generous. Sections alternate between navy stage grounds and 
 
 The world explicitly rejects the 2026-11 look, which the client found generic and AI-made: AI stock photos; the hero, icon strip, equal card grid and yellow banner sequence; a navy panel with a big gold icon in it.
 
-Scope today: the home page, the header and the footer are built in this world. Corporate, Ask!Jea, products, about, contact, trainer, plans, auth and admin pages still use the older layouts (`.page-hero`, `.features`, `.cards`, `.cta-banner`, `.section-title`), which base.css now draws in the Pentas look so nothing reads as half-old; each page drops them when it is rebuilt. Every Pentas building block lives in `static/css/base.css` under generic names; a page's own CSS file holds only layout that belongs to that page. Rebuilt pages never edit base.css: if a block is missing, it is added to base.css in its own change first. Home-only parts (hero grid, speaker section) stay in `static/css/home.css`.
+Scope: every public page is built in this world (#110-#114); the 2026-11 components (`.page-hero`, `.hero`, `.features`, `.cards`, `.cta-banner`, `.section-title`) are deleted. Admin pages use the tokens only. Every Pentas building block lives in `static/css/base.css` under generic names; a page's own CSS file holds only layout that belongs to that page. Rebuilt pages never edit base.css: if a block is missing, it is added to base.css in its own change first. Home-only parts (hero grid, speaker section) stay in `static/css/home.css`.
 
 **Key Characteristics:**
 - Navy stage grounds with a weave and a top-left spotlight; paper and linen for quiet sections.
@@ -342,9 +342,6 @@ The short inner-page hero on the navy ground (weave and spotlight): H1 in the pa
 - `.lanyard`, `.lanyard--swing`, `.strap`, `.badge`, `.badge__head`, `.badge__count`, `.badge__note`: the participant badge.
 - `.chip-pick`, `.stepper`: chips and stepper.
 - `.reg-strip`, `.agenda-rows`, `.rooms`/`.room`, `.shelf`/`.covers`, `.finale`: the seminar objects.
-
-### Old components, restyled until their pages are rebuilt
-`.page-hero` (navy stage look, white title, gold edge; its `.gold` span turns Gold Highlight), `.features` (paper panel, hairline, 6px radius), `.cards` (flat white, hairline, 6px radius, square photo edges), `.cta-banner` (paper panel with a hairline) and `.section-title` (plain Poppins 800, no dash). Do not use them in new work; use `.page-stage`, `.h2` and the blocks above.
 
 ### Home-only (`home.css`)
 The stage grid (`.stage__grid`, crest, lead, alternative links, the `.stage__cta` jump button), the home H1 size, the badge placement, the speaker photo and name plate, credentials list, pull quote and the free-account note under the rooms.
