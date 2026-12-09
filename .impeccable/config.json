@@ -29,6 +29,60 @@
         ],
         "createdAt": "2026-12-09T02:41:36.928Z",
         "reason": "agent decided: full-bleed section backgrounds whose content sits in a padded .wrap container; static reference previews, not shipped"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "sans\",system-ui,sans-serif",
+        "files": [
+          "docs/previews/home-directions/a-pentas/index.html"
+        ],
+        "createdAt": "2026-12-09T03:06:52.514Z",
+        "reason": "agent decided: the font is Noto Sans, which DESIGN.md documents; the detector splits the quoted family name; static reference previews"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "sans\",sans-serif",
+        "files": [
+          "docs/previews/home-directions/a-pentas/index.html"
+        ],
+        "createdAt": "2026-12-09T03:06:52.526Z",
+        "reason": "agent decided: the font is Noto Sans, which DESIGN.md documents; the detector splits the quoted family name; static reference previews"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "sans\",system-ui,sans-serif",
+        "files": [
+          "docs/previews/home-directions/b-sijil/index.html"
+        ],
+        "createdAt": "2026-12-09T03:06:52.536Z",
+        "reason": "agent decided: the font is Noto Sans, which DESIGN.md documents; the detector splits the quoted family name; static reference previews"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "sans\",sans-serif",
+        "files": [
+          "docs/previews/home-directions/b-sijil/index.html"
+        ],
+        "createdAt": "2026-12-09T03:06:52.548Z",
+        "reason": "agent decided: the font is Noto Sans, which DESIGN.md documents; the detector splits the quoted family name; static reference previews"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "sans\",system-ui,sans-serif",
+        "files": [
+          "docs/previews/home-directions/c-sesi/index.html"
+        ],
+        "createdAt": "2026-12-09T03:06:52.560Z",
+        "reason": "agent decided: the font is Noto Sans, which DESIGN.md documents; the detector splits the quoted family name; static reference previews"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "sans\",sans-serif",
+        "files": [
+          "docs/previews/home-directions/c-sesi/index.html"
+        ],
+        "createdAt": "2026-12-09T03:06:52.571Z",
+        "reason": "agent decided: the font is Noto Sans, which DESIGN.md documents; the detector splits the quoted family name; static reference previews"
       }
     ]
   }
