@@ -175,7 +175,7 @@ func TestBotsLandingPlansLineAndStageAction(t *testing.T) {
 	s := newTestServer(t)
 	_, body := get(t, s, "/ai-nlp-bots")
 	// Plans are not on sale yet (/pelan says "akan datang"), so the landing must not send visitors there.
-	if strings.Contains(body, `href="/pelan"`) || !strings.Contains(body, "Daftar percuma") || strings.Contains(body, "Baki soalan hari ini") {
+	if strings.Contains(body, `href="/pelan"`) || !strings.Contains(body, "Daftar Percuma") || strings.Contains(body, "Baki soalan hari ini") {
 		t.Error("logged-out landing: want the sign-up action, no /pelan link, no quota")
 	}
 	c := signUp(t, s, "siti@example.com")

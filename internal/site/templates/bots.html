@@ -8,8 +8,8 @@
       <p class="page-stage__lead">Rakan AI pintar berteraskan NLP untuk komunikasi, kepimpinan, pengurusan dan pembuatan keputusan.</p>
       <div class="page-stage__actions">
         {{if .User}}<a class="btn btn--primary" href="/ai-nlp-bots/{{(index .Data.Rooms 0).Slug}}">Masuk Bilik 1 {{template "arrow"}}</a>
-        {{else}}<a class="btn btn--primary" href="/daftar?next=/ai-nlp-bots">Daftar percuma</a>
-        <a class="btn btn--line" href="/log-masuk?next=/ai-nlp-bots">Log masuk</a>{{end}}
+        {{else}}<a class="btn btn--primary" href="/daftar?next=/ai-nlp-bots">Daftar Percuma {{template "arrow"}}</a>
+        <a class="btn btn--line" href="/log-masuk?next=/ai-nlp-bots">Log Masuk</a>{{end}}
       </div>
       {{if .User}}<p class="bots-stage__note" role="status">{{if .Data.Free}}Baki soalan hari ini: {{.Data.Remaining}}/{{.Data.Limit}}.{{end}}{{with .Data.PlanNote}} {{.}}.{{end}}</p>
       {{else}}<p class="bots-stage__note">Akaun percuma mendapat 5 soalan sehari.</p>{{end}}
@@ -50,7 +50,7 @@
     <h2 id="pelan-title">Mahu bertanya lebih banyak sehari?</h2>
     <p>Akaun percuma mendapat 5 soalan sehari. Pelan langganan akan datang; buat masa ini, tanya kami di WhatsApp.</p>
     <div class="finale__acts">
-      {{if not .User}}<a class="btn btn--primary" href="/daftar?next=/ai-nlp-bots">Daftar percuma {{template "arrow"}}</a>{{end}}
+      {{if not .User}}<a class="btn btn--primary" href="/daftar?next=/ai-nlp-bots">Daftar Percuma {{template "arrow"}}</a>{{end}}
       <a class="btn {{if .User}}btn--primary{{else}}btn--line{{end}}" href="{{.Data.WA}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Tanya di WhatsApp</a>
     </div>
   </div>

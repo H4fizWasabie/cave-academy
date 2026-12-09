@@ -8,7 +8,6 @@
 .bots-stage__mark { order: -1; justify-self: start; }
 .bots-stage__mark { width: 128px; height: auto; }
 .bots-stage__note { margin-top: 1rem; font-size: .9375rem; color: var(--on-stage-2); }
-.bots-stage .page-stage__actions .btn { flex: 1 1 auto; }
 
 /* Rooms: the first one starts right under the stage edge */
 .bots-rooms { padding-block: 2.5rem 4.5rem; }
