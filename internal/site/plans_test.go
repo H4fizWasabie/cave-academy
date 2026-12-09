@@ -258,3 +258,11 @@ func TestEntitlementShowsTheFurthestStackedEnd(t *testing.T) {
 		t.Errorf("ends = %s, want %s", got, want)
 	}
 }
+
+func TestHomeDoesNotLinkPelanYet(t *testing.T) {
+	// Plans are not on sale yet (/pelan says "akan datang"); home points to free sign-up instead.
+	_, body := get(t, newTestServer(t), "/")
+	if strings.Contains(body, `href="/pelan"`) || !strings.Contains(body, `href="/daftar?next=/ai-nlp-bots"`) {
+		t.Error("home should offer free sign-up, not /pelan")
+	}
+}

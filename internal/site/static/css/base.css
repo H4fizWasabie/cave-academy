@@ -210,7 +210,8 @@ body.nav-locked { overflow: hidden; }
      </div>
    </section>
    The gold edge draws itself. */
-.page-stage { padding-top: 1.75rem; }
+.page-stage { display: flex; flex-direction: column; padding-top: 1.75rem; }
+.page-stage::after { margin-top: auto; }
 .page-stage .wrap { padding-bottom: 1.75rem; }
 .page-stage h1 { margin: 0; max-width: 22ch; font: 800 clamp(2rem, 4.6vw, 3.2rem)/1.1 var(--font-head); letter-spacing: -.02em; text-wrap: balance; color: var(--white); }
 .page-stage h1 em, .page-hero .gold { font-style: normal; color: var(--gold-hi); }
@@ -319,7 +320,8 @@ body.nav-locked { overflow: hidden; }
 .finale h2 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; max-width: 18ch; margin-inline: auto; color: var(--white); }
 .finale p { color: var(--on-stage-2); max-width: 48ch; margin: 1.25rem auto 2rem; }
 .finale__acts { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-main:has(.finale) + .site-footer { margin-top: 0; }
+/* Rebuilt pages end on their own ground: no white band above the footer. */
+main:has(.pentas) + .site-footer { margin-top: 0; }
 
 /* Motion: .lanyard--swing swings once on load and settles; .bump nudges a changed number. Both off under reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
