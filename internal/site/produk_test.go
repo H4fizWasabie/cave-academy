@@ -26,7 +26,7 @@ func TestProdukPageListsProductsWithWhatsAppLinks(t *testing.T) {
 	}
 	for _, want := range []string{
 		"Leadership 360°", "NLP for Educators", "AI for Educators", "DISC at Work", "Strategic Management Game",
-		"Kategori Produk Digital", "Produk Pilihan", "Kenapa Pilih Produk Digital TCA?", "Terokai Koleksi Produk Digital",
+		"Kategori Produk Digital", "Management Game / Simulasi Pengurusan", "Workbook &amp; Modul", "Terokai Koleksi Produk Digital",
 		// A product button: Malay message naming the product, encoded.
 		"https://wa.me/60123947200?text=Salam%2C%20saya%20berminat%20dengan%20produk%20digital%20DISC%20at%20Work.",
 	} {

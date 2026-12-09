@@ -12,19 +12,18 @@ import (
 	"unicode/utf8"
 )
 
-// trainingArea is one "Bidang Latihan Popular" tile; its Name is also a
+// trainingArea is one "Bidang Latihan Popular" session row; its Name is also a
 // training-area option in the RFQ form and is stored as is in rfq_requests.
 type trainingArea struct {
-	Name  string
-	Image string
-	Icon  string
+	Name        string
+	Description string
 }
 
 var trainingAreas = []trainingArea{
-	{"Kepimpinan & Pengurusan", "corp-area-leadership.jpg", "i-users"},
-	{"Keberkesanan Organisasi", "corp-area-organisation.jpg", "c-gear"},
-	{"Pembangunan Pasukan", "corp-area-team.jpg", "i-users"},
-	{"AI, NLP & Komunikasi Berimpak", "corp-area-ai-nlp.jpg", "c-chip"},
+	{"Kepimpinan & Pengurusan", "Memimpin pasukan, membuat keputusan dan mengurus prestasi."},
+	{"Keberkesanan Organisasi", "Memperbaiki cara kerja dan kerjasama antara jabatan."},
+	{"Pembangunan Pasukan", "Membina kepercayaan, komunikasi dan kerjasama dalam pasukan."},
+	{"AI, NLP & Komunikasi Berimpak", "AI praktikal, NLP dan komunikasi yang meyakinkan untuk kerja harian."},
 }
 
 const areaOther = "Lain-lain"

@@ -25,18 +25,18 @@ type Product struct {
 	Description string
 }
 
-// Category is one of the three product groups.
+// Category is one of the three product groups; Type is the short label on each cover.
 type Category struct {
-	Name, Slug, Image, Icon, Description, Button string
+	Name, Slug, Type, Description string
 }
 
 var produkCategories = []Category{
-	{"Management Game / Simulasi Pengurusan", "management-game", "category-management-game.jpg", "i-gamepad",
-		"Program simulasi interaktif untuk membangunkan kemahiran pengurusan, kepimpinan, penyelesaian masalah dan membuat keputusan.", "Tanya tentang Management Game"},
-	{"Workbook & Modul", "workbook", "category-workbook.jpg", "i-book",
-		"Bahan latihan lengkap, terstruktur dan mudah digunakan untuk program latihan, bengkel dan pembangunan pasukan.", "Tanya tentang Workbook & Modul"},
-	{"eBook", "ebook", "category-ebook.jpg", "i-ebook",
-		"Bahan rujukan digital yang padat, praktikal dan relevan dengan keperluan kepimpinan, NLP, AI dan pengurusan organisasi.", "Tanya tentang eBook"},
+	{"Management Game / Simulasi Pengurusan", "management-game", "Management game",
+		"Program simulasi interaktif untuk membangunkan kemahiran pengurusan, kepimpinan, penyelesaian masalah dan membuat keputusan."},
+	{"Workbook & Modul", "workbook", "Workbook",
+		"Bahan latihan lengkap, terstruktur dan mudah digunakan untuk program latihan, bengkel dan pembangunan pasukan."},
+	{"eBook", "ebook", "eBook",
+		"Bahan rujukan digital yang padat, praktikal dan relevan dengan keperluan kepimpinan, NLP, AI dan pengurusan organisasi."},
 }
 
 var produkList = []Product{
@@ -47,28 +47,31 @@ var produkList = []Product{
 	{"Strategic Management Game", "strategic-management-game", "management-game", "product-strategic-game.jpg", "Simulasi Pengurusan Strategik dan Operasi Organisasi"},
 }
 
-// produkItem and produkCat are the template views: the data plus its WhatsApp link.
+// produkItem is the template view of a product: the data plus its WhatsApp link.
 type produkItem struct {
 	Product
 	WA string
 }
 
-type produkCat struct {
+// produkGroup is one category with the products on its shelf.
+type produkGroup struct {
 	Category
-	WA string
+	Items []produkItem
 }
 
 func (s *Server) produk(w http.ResponseWriter, r *http.Request) {
-	var items []produkItem
-	for _, p := range produkList {
-		items = append(items, produkItem{p, waLink("Salam, saya berminat dengan produk digital " + p.Name + ". Boleh saya dapatkan maklumat lanjut?")})
-	}
-	var cats []produkCat
+	var groups []produkGroup
 	for _, c := range produkCategories {
-		cats = append(cats, produkCat{c, waLink("Salam, saya berminat dengan kategori " + c.Name + ". Boleh saya dapatkan maklumat lanjut?")})
+		g := produkGroup{Category: c}
+		for _, p := range produkList {
+			if p.Category == c.Slug {
+				g.Items = append(g.Items, produkItem{p, waLink("Salam, saya berminat dengan produk digital " + p.Name + ". Boleh saya dapatkan maklumat lanjut?")})
+			}
+		}
+		groups = append(groups, g)
 	}
 	s.render(w, "produk", Page{
 		Title: "Produk Digital", Description: "Management game, workbook, eBook dan bahan latihan digital daripada The Cave Academy untuk pembelajaran berterusan.", Nav: "produk", Crumb: "Produk Digital", CSS: []string{"produk"},
-		Data: map[string]any{"Products": items, "Categories": cats, "WA": waLink("Salam, saya ingin tahu tentang produk digital The Cave Academy.")},
+		Data: map[string]any{"Groups": groups, "WA": waLink("Salam, saya ingin tahu tentang produk digital The Cave Academy.")},
 	})
 }
