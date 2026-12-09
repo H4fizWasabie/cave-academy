@@ -12,7 +12,7 @@
 /* Rooms: the first one starts right under the stage edge */
 .bots-rooms { padding-block: 2.5rem 4.5rem; }
 .bots .rooms { margin-top: 0; gap: 1.5rem; }
-.bots .room { grid-template-columns: 1fr; gap: 1.1rem; align-items: start; padding: 1.25rem; }
+.bots .room { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; align-items: start; padding: 1.25rem; }
 .bots .room__no { width: auto; height: 3rem; justify-self: start; padding-inline: 1rem; font-size: 1.3rem; }
 .bots .room__no br { display: none; }
 .bots .room__no small { margin-right: .5rem; }

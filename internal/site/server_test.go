@@ -133,3 +133,25 @@ func TestFaviconAndAdminSlashRedirect(t *testing.T) {
 		}
 	}
 }
+
+func TestStaticFilesHaveETagAndShortCache(t *testing.T) {
+	s := newTestServer(t)
+	rec := httptest.NewRecorder()
+	s.ServeHTTP(rec, httptest.NewRequest("GET", "/static/css/base.css", nil))
+	tag := rec.Header().Get("ETag")
+	if rec.Code != 200 || tag == "" || rec.Header().Get("Cache-Control") != "public, max-age=600" {
+		t.Fatalf("base.css: code %d, ETag %q, Cache-Control %q", rec.Code, tag, rec.Header().Get("Cache-Control"))
+	}
+	req := httptest.NewRequest("GET", "/static/css/base.css", nil)
+	req.Header.Set("If-None-Match", tag)
+	rec = httptest.NewRecorder()
+	s.ServeHTTP(rec, req)
+	if rec.Code != http.StatusNotModified {
+		t.Errorf("revalidation: code %d, want 304", rec.Code)
+	}
+	rec = httptest.NewRecorder()
+	s.ServeHTTP(rec, httptest.NewRequest("GET", "/static/fonts/poppins-latin-800-normal.woff2", nil))
+	if rec.Header().Get("Cache-Control") != "public, max-age=2592000" {
+		t.Errorf("fonts keep their long cache, got %q", rec.Header().Get("Cache-Control"))
+	}
+}
