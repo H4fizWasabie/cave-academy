@@ -31,8 +31,7 @@
 .auth { --lanyard-w: 25rem; display: flex; flex-direction: column; min-height: min(calc(100svh - var(--header-h)), 60rem); }
 .auth__wrap { flex: 1; display: grid; justify-items: center; align-content: start; gap: 1.25rem; padding-bottom: 3.5rem; }
 .auth .badge__head { padding-bottom: 1.4rem; }
-.auth .badge__head h1 { font: 700 .85rem/1 var(--font-head); letter-spacing: .18em; text-transform: uppercase; color: var(--gold-hi); }
-.auth .badge__head .auth__said { margin: .8rem auto 0; max-width: 17em; font: 700 1.3rem/1.25 var(--font-head); letter-spacing: -.01em; text-transform: none; color: var(--white); }
+.auth .badge__head .auth__said { margin: 0 auto; max-width: 17em; font: 700 1.3rem/1.25 var(--font-head); letter-spacing: -.01em; text-transform: none; color: var(--white); }
 .auth__body { display: grid; gap: 1rem; padding: 1.4rem 1.4rem 1.6rem; }
 .auth__body .badge__note, .auth__body form { margin: 0; padding: 0; }
 .auth__lead { color: var(--navy-soft); }

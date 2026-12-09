@@ -43,10 +43,10 @@ main:has(.pelan) + .site-footer { margin-top: 0; }
 /* Admin: /admin/pelan */
 .pl-h { margin: 28px 0 12px; font: 700 18px/1.2 var(--font-head); color: var(--navy); }
 .pl-card {
-  display: grid; gap: 12px; margin-bottom: 14px; padding: 16px; background: var(--white);
-  border: 1px solid var(--line-soft); border-left: 4px solid var(--gold); border-radius: var(--r-md); box-shadow: var(--shadow-sm);
+  display: grid; gap: 12px; margin-bottom: 14px; padding: 16px; background: var(--pale-yellow);
+  border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow-sm);
 }
-.pl-card--off { border-left-color: var(--line); opacity: .85; }
+.pl-card--off { background: var(--white); opacity: .85; }
 .pl-sum { overflow-wrap: anywhere; }
 .pl-error { margin: 0 0 16px; padding: 12px 14px; border-radius: var(--r-sm); background: #fdecea; border: 1.5px solid #b42318; color: #7a1a12; font-weight: 600; }
 .pl-form { display: grid; gap: 12px; }

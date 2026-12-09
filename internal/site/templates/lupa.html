@@ -8,7 +8,7 @@
       <span class="strap" aria-hidden="true"></span>
       <div class="badge">
         <div class="badge__head">
-          <h1 id="auth-title">{{if eq .Mode "dihantar"}}Semak E-mel Anda{{else if eq .Mode "tidak-sah"}}Pautan Tidak Sah{{else if eq .Mode "baru"}}Kata Laluan Baharu{{else}}Lupa Kata Laluan{{end}}</h1>
+          <h1 id="auth-title" class="auth__said">{{if eq .Mode "dihantar"}}Semak e-mel anda{{else if eq .Mode "tidak-sah"}}Pautan ini tidak sah{{else if eq .Mode "baru"}}Pilih kata laluan baharu{{else}}Lupa kata laluan anda?{{end}}</h1>
         </div>
         <div class="auth__body">
           {{if eq .Mode "dihantar"}}

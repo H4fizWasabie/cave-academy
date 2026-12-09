@@ -9,8 +9,7 @@
       <div class="badge">
         {{if eq .Mode "keluar"}}
         <div class="badge__head">
-          <h1 id="auth-title">Log Keluar</h1>
-          <p class="auth__said">Anda pasti mahu log keluar?</p>
+          <h1 id="auth-title" class="auth__said">Anda pasti mahu log keluar?</h1>
         </div>
         <div class="auth__body">
           <form method="post" action="/log-keluar">
@@ -19,8 +18,7 @@
         </div>
         {{else}}
         <div class="badge__head">
-          <h1 id="auth-title">{{if eq .Mode "daftar"}}Daftar Akaun{{else}}Log Masuk{{end}}</h1>
-          <p class="auth__said">{{if eq .Mode "daftar"}}Daftar percuma untuk berbual dengan Ask!Jea.{{else}}Log masuk untuk berbual dengan Ask!Jea.{{end}}</p>
+          <h1 id="auth-title" class="auth__said">{{if eq .Mode "daftar"}}Daftar percuma untuk berbual dengan Ask!Jea.{{else}}Log masuk untuk berbual dengan Ask!Jea.{{end}}</h1>
         </div>
         <div class="auth__body">
           {{if .Error}}<p class="auth__error" id="auth-error" role="alert">{{.Error}}</p>{{end}}
