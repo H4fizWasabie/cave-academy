@@ -116,14 +116,14 @@ func TestStressBotPageAndPrompt(t *testing.T) {
 	if body := request(g.s, "/ai-nlp-bots/stres", c).Body.String(); !strings.Contains(body, "bukan ahli terapi") {
 		t.Error("logged-in stres page lacks the notice")
 	}
-	sys := systemPrompt(b)
+	sys := systemPrompt(b, "")
 	for _, want := range []string{"bukan ahli terapi", "999", "03-7627 2929", "15555", "15999"} {
 		if !strings.Contains(sys, want) {
 			t.Errorf("stres prompt lacks %q", want)
 		}
 	}
 	edu, _ := findBot("educators")
-	if _, body := get(t, s, "/ai-nlp-bots/educators"); strings.Contains(body, "bukan ahli terapi") || !strings.Contains(systemPrompt(edu), "15555") {
+	if _, body := get(t, s, "/ai-nlp-bots/educators"); strings.Contains(body, "bukan ahli terapi") || !strings.Contains(systemPrompt(edu, ""), "15555") {
 		t.Error("notice shown on another bot, or help lines missing from its prompt")
 	}
 }

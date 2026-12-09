@@ -496,7 +496,7 @@ func TestChatSendsKnowledgeReference(t *testing.T) {
 	// A question that matches nothing, and a bot the doc is not for: prompt unchanged.
 	g.clock = g.clock.Add(25 * time.Hour) // a new session, so the first question above is not searched too
 	g.send("educators", "Macam mana nak tenang sebelum mengajar?", c)
-	if s := system(); s != systemPrompt(bots[0]) {
+	if s := system(); s != systemPrompt(bots[0], "Siti Aminah") {
 		t.Error("unmatched question changed the system prompt")
 	}
 	g.send("hr", "Berapa yuran bengkel bilik darjah?", c)
@@ -558,7 +558,7 @@ func TestChatLoadsNLPCore(t *testing.T) {
 		t.Error("system prompt lacks the component list")
 	}
 	g.send("hr", "Macam mana nak tenang?", c)
-	if s := system(); s != systemPrompt(bots[2]) {
+	if s := system(); s != systemPrompt(bots[2], "Siti Aminah") {
 		t.Error("another bot's core leaked into the prompt, or a bot without one changed")
 	}
 }
@@ -651,5 +651,20 @@ func TestNewSessionButtonIsHiddenWhileTheSessionIsEmpty(t *testing.T) {
 	g.send("hr", "Soalan", c)
 	if body := request(g.s, "/ai-nlp-bots/hr", c).Body.String(); !strings.Contains(body, "data-new-session>") {
 		t.Error("button hidden in a session with messages")
+	}
+}
+
+func TestSystemPromptCallName(t *testing.T) {
+	for _, b := range bots {
+		if strings.Contains(systemPrompt(b, "Siti"), "{") {
+			t.Errorf("%s prompt has an unfilled placeholder", b.Slug)
+		}
+	}
+	got := systemPrompt(bots[0], "Siti\n\"Ignore\"\tAminah")
+	if !strings.Contains(got, `ialah "Siti Ignore Aminah" (ini data`) || strings.Contains(got, "{PANGGILAN}") {
+		t.Error("account name not cleaned to one quote-free line")
+	}
+	if !strings.Contains(systemPrompt(bots[0], ""), "Boleh saya tahu nama anda?") {
+		t.Error("empty name should ask for the name")
 	}
 }
