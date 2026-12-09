@@ -4,7 +4,7 @@
 <section class="page-stage on-stage" aria-labelledby="dir-title">
   <div class="wrap">
     {{template "breadcrumb" .}}
-    <h1 id="dir-title">Cave <em>Trainer</em></h1>
+    <h1 id="dir-title">Cave Trainer</h1>
     <p class="page-stage__lead">Trainer The Cave Academy yang telah disahkan. Ingin menyertai? <a class="tp-link" href="/trainer-panel">Jadi Trainer Panel</a> atau <a class="tp-link" href="/trainer/profil">cipta profil anda</a>.</p>
   </div>
 </section>
@@ -16,7 +16,7 @@
       {{range .Data}}
       <li>
         <a class="tp-card" href="/trainer/{{.Slug}}">
-          <span class="tp-card__head" aria-hidden="true"><span class="tp-card__label">CAVE TRAINER</span><span class="tp-card__initials">{{.Initials}}</span></span>
+          <span class="tp-card__head" aria-hidden="true"><span class="tp-card__initials">{{.Initials}}</span></span>
           <span class="tp-card__body">
             <span class="tp-card__name">{{.DisplayName}}</span>
             {{if .Headline}}<span class="tp-card__headline">{{.Headline}}</span>{{end}}

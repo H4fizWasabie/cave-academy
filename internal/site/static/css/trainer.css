@@ -5,7 +5,7 @@
 main:has(.pentas) + .site-footer { margin-top: 0; }
 
 .tp-link { display: inline-block; padding-block: 12px; margin-block: -12px; color: var(--white); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
-.tp-notice { margin: 1rem 0; padding: .9rem 1.1rem; background: var(--white); border: 1px solid #e3e1d8; border-left: 4px solid var(--gold); border-radius: 6px; color: var(--navy); font-weight: 600; }
+.tp-notice { margin: 1rem 0; padding: .9rem 1.1rem; background: #fdf6e3; border: 1px solid rgba(233, 166, 15, .55); border-radius: 6px; color: var(--navy); font-weight: 600; }
 
 /* ---------- The speaker badge ---------- */
 .tp { position: relative; overflow: hidden; background: var(--white); color: var(--navy); border-radius: 14px; box-shadow: 0 24px 50px -12px rgba(0, 0, 0, .65), 0 2px 0 var(--white) inset; }
@@ -62,7 +62,6 @@ main:has(.pentas) + .site-footer { margin-top: 0; }
 .tp-card:hover { border-color: var(--navy); box-shadow: 0 14px 28px -18px rgba(11, 20, 49, .5); }
 .tp-card:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
 .tp-card__head { display: grid; justify-items: center; gap: .4rem; padding: 2.1rem 1.25rem 1.1rem; background: var(--stage-2); color: var(--white); text-align: center; }
-.tp-card__label { font: 700 .78rem/1 var(--font-head); letter-spacing: .18em; color: var(--gold-hi); }
 .tp-card__initials { font: 800 2.6rem/1 var(--font-head); letter-spacing: -.03em; }
 .tp-card__body { display: grid; align-content: start; gap: .35rem; padding: 1.25rem 1.4rem 1.5rem; }
 .tp-card__name { font: 700 1.35rem/1.15 var(--font-head); letter-spacing: -.02em; overflow-wrap: anywhere; }
@@ -112,7 +111,7 @@ main:has(.pentas) + .site-footer { margin-top: 0; }
 
 /* ---------- Admin rows ---------- */
 .atp-list { display: grid; gap: 14px; }
-.atp { padding: 16px; background: var(--white); border: 1px solid var(--line-soft); border-left: 4px solid var(--gold); border-radius: var(--r-md); box-shadow: var(--shadow-sm); }
+.atp { padding: 16px; background: #fffbf0; border: 1px solid rgba(233, 166, 15, .5); border-radius: var(--r-md); box-shadow: var(--shadow-sm); }
 .atp__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
 .atp__name { font: 700 18px/1.2 var(--font-head); overflow-wrap: anywhere; }
 .atp__meta { margin-top: 4px; font-size: 14px; color: var(--navy-soft); overflow-wrap: anywhere; }

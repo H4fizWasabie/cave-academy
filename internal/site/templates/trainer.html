@@ -3,8 +3,8 @@
 <section class="page-stage on-stage" aria-labelledby="panel-title">
   <div class="wrap">
     {{template "breadcrumb" .}}
-    <h1 id="panel-title">Berminat Menjadi <em>Trainer Panel</em> The Cave Academy?</h1>
-    <p class="page-stage__lead">Kongsikan kepakaran dan pengalaman latihan anda. Sertai rangkaian trainer profesional kami.</p>
+    <h1 id="panel-title">Berminat Menjadi Trainer Panel The Cave Academy?</h1>
+    <p class="page-stage__lead">Kongsikan kepakaran anda dalam kepimpinan, komunikasi, pengurusan atau AI, dan sampaikan latihan kepada individu, pasukan dan organisasi melalui rangkaian trainer profesional kami.</p>
     <div class="page-stage__actions">
       <a class="btn btn--primary" href="#daftar">Daftar Sekarang {{template "arrow"}}</a>
       <a class="btn btn--line" href="/trainer/profil">{{if .User}}Urus Profil Trainer Saya{{else}}Log Masuk &amp; Cipta Profil{{end}}</a>
@@ -12,23 +12,13 @@
   </div>
 </section>
 
-<section class="sec" aria-labelledby="kenapa-title">
+<section class="stage on-stage apply" id="daftar" aria-labelledby="daftar-title">
   <div class="wrap">
-    <h2 class="h2" id="kenapa-title">Kenapa Sertai Kami</h2>
-    <ul class="perks">
-      <li><h3>Rangkaian Profesional</h3><p>Bergabung dengan komuniti trainer yang berkongsi minat membangunkan orang lain.</p></li>
-      <li><h3>Peluang Menyampaikan Latihan</h3><p>Sampaikan program kepada individu, pasukan dan organisasi melalui platform kami.</p></li>
-      <li><h3>Pelbagai Bidang</h3><p>Kepimpinan, komunikasi, pengurusan, AI dan banyak lagi, ikut kepakaran anda.</p></li>
-      <li><h3>Sokongan Digital</h3><p>Manfaatkan bahan dan alat digital The Cave Academy untuk memperkaya sesi anda.</p></li>
-    </ul>
-  </div>
-</section>
-
-<section class="sec on-stage apply" id="daftar" aria-labelledby="daftar-title">
-  <div class="wrap">
-    <div class="badge apply__badge">
+    <div class="lanyard apply__lanyard">
+      <span class="strap" aria-hidden="true"></span>
+      <div class="badge">
       <div class="badge__head">
-        <h2 id="daftar-title">Daftar Trainer Panel</h2>
+        <h2 id="daftar-title">Daftar sebagai Trainer Panel</h2>
       </div>
       {{if .Data.Thanks}}
       <p class="form-thanks" role="status"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Terima kasih! Permohonan anda telah diterima. Pasukan kami akan menghubungi anda selepas menyemak maklumat anda.</p>
@@ -72,8 +62,10 @@
         <button class="btn btn--primary" type="submit">Hantar Permohonan {{template "arrow"}}</button>
       </form>
       {{end}}
+      </div>
     </div>
   </div>
+  <div class="floor" aria-hidden="true"></div>
 </section>
 </div>
 {{end}}

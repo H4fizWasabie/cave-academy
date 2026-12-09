@@ -19,7 +19,7 @@ main:has(.pentas) + .site-footer { margin-top: 0; }
 .field--error input, .field--error textarea { border: 2px solid #b42318; }
 .field__error { font-size: .9rem; font-weight: 600; color: #b42318; }
 .pentas .form .btn { justify-self: start; }
-.form-thanks { display: flex; gap: .75rem; align-items: flex-start; margin-top: 2rem; padding: 1.1rem 1.25rem; background: var(--white); border: 1px solid #e3e1d8; border-left: 6px solid var(--wa); border-radius: 6px; color: var(--navy); font-weight: 600; }
+.form-thanks { display: flex; gap: .75rem; align-items: flex-start; margin-top: 2rem; padding: 1.1rem 1.25rem; background: #f0f9f3; border: 1px solid rgba(21, 128, 61, .45); border-radius: 6px; color: var(--navy); font-weight: 600; }
 .form-thanks .icon { width: 24px; height: 24px; margin-top: .1rem; color: var(--wa); stroke-width: 2.4; }
 @media (min-width: 640px) { .form__grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 519px) { .pentas .form .btn { justify-self: stretch; } }
@@ -29,7 +29,6 @@ main:has(.pentas) + .site-footer { margin-top: 0; }
 .about-stage .breadcrumb { padding-top: 0; color: var(--on-stage-2); }
 .about-stage .breadcrumb strong, .about-stage .breadcrumb a:hover { color: var(--white); }
 .about-stage h1 { margin: .75rem 0 0; max-width: 14ch; font: 800 clamp(2.4rem, 5.2vw, 4.4rem)/1.1 var(--font-head); letter-spacing: -.02em; color: var(--white); }
-.about-stage h1 em { font-style: normal; color: var(--gold-hi); }
 .about-stage__lead { margin-top: 1.5rem; max-width: 46ch; font-size: 1.15rem; color: var(--on-stage-2); }
 .about-stage__photo { position: relative; width: min(100%, 26rem); justify-self: center; }
 .about-stage__photo img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; filter: saturate(.9) contrast(1.05); }
@@ -75,19 +74,16 @@ main:has(.pentas) + .site-footer { margin-top: 0; }
 .board__foot .btn { width: 100%; }
 .desk__form .form, .desk__form .form-thanks { margin-top: 2rem; }
 
-/* ---------- Trainer Panel: the application badge ---------- */
-.perks { margin: 3rem 0 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem; border-top: 1px solid var(--line); }
-.perks li { padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
-.perks h3 { font-size: 1.2rem; }
-.perks p { margin-top: .35rem; color: var(--navy-soft); }
-.perks--plain li { padding: 1.1rem 0; }
-.perks--plain h3 { font-size: 1.1rem; }
-.sec.apply { padding-block: 4.5rem 6rem; }
-.apply__badge { max-width: 46rem; margin-inline: auto; }
-.pentas .apply .badge__head h2 { margin: 0; font: 700 .95rem/1 var(--font-head); letter-spacing: .18em; text-transform: uppercase; color: var(--gold-hi); }
-.apply__badge .form { padding: 1.5rem 1.4rem 1.75rem; }
-.apply__badge .form-thanks { margin: 1.5rem 1.4rem 1.75rem; }
-@media (min-width: 640px) { .apply__badge .form { padding: 2rem 2.25rem 2.25rem; } .apply__badge .form-thanks { margin: 2rem 2.25rem 2.25rem; } }
+/* ---------- Trainer Panel: the application badge on its own stage ---------- */
+.sec.apply, .stage.apply { padding-block: 0; }
+.apply .wrap { display: grid; justify-items: center; }
+.apply__lanyard { --lanyard-w: 40rem; }
+.apply__lanyard .strap { height: 40px; }
+.pentas .apply .badge__head h2 { margin: 0; font: 800 clamp(1.4rem, 3vw, 1.8rem)/1.1 var(--font-head); letter-spacing: -.02em; color: var(--white); }
+.apply .form { padding: 1.5rem 1.4rem 1.75rem; }
+.apply .form-thanks { margin: 1.5rem 1.4rem 1.75rem; padding: 0; background: none; border: 0; border-radius: 0; }
+.stage.apply .floor { margin-top: 3.5rem; }
+@media (min-width: 640px) { .apply .form { padding: 2rem 2.25rem 2.25rem; } .apply .form-thanks { margin: 2rem 2.25rem 2.25rem; } .apply__lanyard .strap { height: 5.5rem; } }
 
 @media (min-width: 960px) {
   .desk__grid { grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); gap: 4rem; align-items: start; }
@@ -99,6 +95,4 @@ main:has(.pentas) + .site-footer { margin-top: 0; }
   .about-who { gap: 1.5rem; }
   .offers li { grid-template-columns: 1fr; gap: .5rem; padding: 1.25rem 0; }
   .sec.desk { padding-block: 2.5rem 4.5rem; }
-  .perks { grid-template-columns: 1fr; }
-  .sec.apply { padding-block: 3rem 4.5rem; }
 }
