@@ -1,6 +1,7 @@
 package site
 
 import (
+	"html"
 	"net/http"
 	"regexp"
 	"strings"
@@ -14,16 +15,30 @@ func TestBotsLandingHasKeyContent(t *testing.T) {
 		t.Fatalf("GET /ai-nlp-bots = %d, want 200", code)
 	}
 	for _, want := range []string{
-		`class="page-hero"`, "Berpandukan",
-		"Terokai Ask!Jea", "Cuba Bot Percuma", `href="#senarai-bot"`,
-		"Pilihan Ask!Jea",
-		"Ask!Jea</span> Educators", "Ask!Jea</span> Sales &amp; Marketing", "Ask!Jea</span> HR &amp; People Management", "Ask!Jea</span> Pengurusan Stres",
-		`href="/ai-nlp-bots/educators"`, `href="/ai-nlp-bots/sales-marketing"`, `href="/ai-nlp-bots/hr"`, `href="/ai-nlp-bots/stres"`, "Terokai Bot Pengurusan Stres",
-		"5 soalan sehari", `href="/daftar"`,
-		"Bagaimana Ia Membantu Anda?", "Produktiviti", "Cuba Ask!Jea", "Daftar Akaun Percuma", `href="/daftar?next=/ai-nlp-bots"`,
+		`class="page-stage on-stage"`, "berteraskan NLP", "buka 24 jam",
+		"Daftar Percuma", "Log Masuk", `href="/daftar?next=/ai-nlp-bots"`, `href="/log-masuk?next=/ai-nlp-bots"`,
+		"BILIK", "Ask!Jea Educators", "Ask!Jea Sales &amp; Marketing", "Ask!Jea HR &amp; People Management", "Ask!Jea Pengurusan Stres",
+		`href="/ai-nlp-bots/educators"`, `href="/ai-nlp-bots/sales-marketing"`, `href="/ai-nlp-bots/hr"`, `href="/ai-nlp-bots/stres"`,
+		"5 soalan sehari",
 	} {
 		if !strings.Contains(body, want) {
 			t.Errorf("bots landing missing %q", want)
+		}
+	}
+}
+
+// Every example question and the stress room's notice are on the landing page.
+func TestBotsLandingShowsAllQuestionsAndNotice(t *testing.T) {
+	s := newTestServer(t)
+	_, body := get(t, s, "/ai-nlp-bots")
+	for _, b := range bots {
+		for _, q := range b.Examples {
+			if !strings.Contains(body, html.EscapeString(q)) {
+				t.Errorf("%s: example %q missing", b.Slug, q)
+			}
+		}
+		if b.Notice != "" && !strings.Contains(body, html.EscapeString(b.Notice)) {
+			t.Errorf("%s: notice missing", b.Slug)
 		}
 	}
 }

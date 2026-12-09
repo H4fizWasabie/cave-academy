@@ -110,8 +110,8 @@ func TestIntroVideoButtonsFollowConfig(t *testing.T) {
 			t.Errorf("GET %s shows a video button with no INTRO_VIDEO_URL", path)
 		}
 	}
-	if _, body := get(t, s, "/ai-nlp-bots"); strings.Contains(body, "(2 Minit)") || !strings.Contains(body, "Cuba Bot Percuma") {
-		t.Error("/ai-nlp-bots: want the Cuba Bot Percuma button and no (2 Minit)")
+	if _, body := get(t, s, "/ai-nlp-bots"); strings.Contains(body, "(2 Minit)") || !strings.Contains(body, "Daftar Percuma") {
+		t.Error("/ai-nlp-bots: want the Daftar percuma button and no (2 Minit)")
 	}
 
 	s.config.IntroVideoURL = "https://video.example/intro"

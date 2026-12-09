@@ -1,48 +1,55 @@
 {{define "content"}}
-{{if .Data.Thanks}}<div class="container"><p class="form-thanks" role="status">Terima kasih! Mesej anda telah dihantar. Kami akan menghubungi anda secepat mungkin.</p></div>{{end}}
-<section class="page-hero">
-  <div class="container">
+<div class="pentas">
+<section class="page-stage on-stage" aria-labelledby="desk-title">
+  <div class="wrap">
     {{template "breadcrumb" .}}
-    <h1 class="page-hero__title">Hubungi <span class="gold">Kami</span></h1>
-    <p class="page-hero__lead">Ada soalan tentang program, produk atau kerjasama? Hantar mesej atau hubungi kami terus.</p>
+    <h1 id="desk-title">Hubungi Kami</h1>
+    <p class="page-stage__lead">Ada soalan tentang program, produk atau kerjasama? Hantar mesej atau hubungi kami terus.</p>
   </div>
 </section>
 
-<section class="container section contact">
-  <div class="panel contact__details">
-    <h2 class="section-title">Maklumat Hubungan</h2>
-    <ul class="contact__list">
-      <li><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg><div><strong>WhatsApp / Telefon</strong><br><a href="https://wa.me/60123947200" target="_blank" rel="noopener">012-394 7200</a> <span class="contact__sep">&middot;</span> <a href="tel:+60123947200">Telefon</a></div></li>
-      <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><div><strong>E-mel</strong><br><a href="mailto:adam.caveconsult@gmail.com">adam.caveconsult@<wbr>gmail.com</a></div></li>
-    </ul>
-    <a class="btn btn--wa" href="https://wa.me/60123947200" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp Chat</a>
-  </div>
+<section class="sec desk">
+  <div class="wrap desk__grid">
+    <div class="board" aria-labelledby="board-title">
+      <div class="board__head"><h2 id="board-title">Maklumat Hubungan</h2></div>
+      <dl class="board__rows">
+        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/60123947200" target="_blank" rel="noopener">012-394 7200</a></dd></div>
+        <div><dt>Telefon</dt><dd><a href="tel:+60123947200">012-394 7200</a></dd></div>
+        <div><dt>E-mel</dt><dd><a href="mailto:adam.caveconsult@gmail.com">adam.caveconsult@<wbr>gmail.com</a></dd></div>
+        <div><dt>Alamat</dt><dd><address>Lot 11B Bazar Enggang Keramat, Lorong Enggang 4, Taman Keramat, 54200 Kuala Lumpur</address></dd></div>
+      </dl>
+      <div class="board__foot"><a class="btn btn--wa" href="https://wa.me/60123947200" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp Chat</a></div>
+    </div>
 
-  <div class="panel" id="borang">
-    <h2 class="section-title">Hantar Mesej</h2>
-    {{if not .Data.Thanks}}
-    <form class="form" method="post" action="/hubungi-kami" novalidate>
-      <p class="form__note"><span class="req" aria-hidden="true">*</span> Wajib diisi</p>
-      <div class="form__trap" aria-hidden="true"><label>Laman web <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-      <input type="hidden" name="ts" value="{{.TS}}">
-      <div class="field{{if .Data.Err.name}} field--error{{end}}">
-        <label for="name">Nama <span class="req" aria-hidden="true">*</span></label>
-        <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required value="{{.Data.V.name}}"{{if .Data.Err.name}} aria-invalid="true" aria-describedby="name-err"{{end}}>
-        {{with .Data.Err.name}}<p class="field__error" role="alert" id="name-err">{{.}}</p>{{end}}
-      </div>
-      <div class="field{{if .Data.Err.email}} field--error{{end}}">
-        <label for="email">E-mel <span class="req" aria-hidden="true">*</span></label>
-        <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required value="{{.Data.V.email}}"{{if .Data.Err.email}} aria-invalid="true" aria-describedby="email-err"{{end}}>
-        {{with .Data.Err.email}}<p class="field__error" role="alert" id="email-err">{{.}}</p>{{end}}
-      </div>
-      <div class="field{{if .Data.Err.message}} field--error{{end}}">
-        <label for="message">Mesej <span class="req" aria-hidden="true">*</span></label>
-        <textarea id="message" name="message" rows="5" maxlength="2000" required{{if .Data.Err.message}} aria-invalid="true" aria-describedby="message-err"{{end}}>{{.Data.V.message}}</textarea>
-        {{with .Data.Err.message}}<p class="field__error" role="alert" id="message-err">{{.}}</p>{{end}}
-      </div>
-      <button class="btn btn--primary" type="submit">Hantar Mesej {{template "arrow"}}</button>
-    </form>
-    {{end}}
+    <div class="desk__form" id="borang">
+      <h2 class="h2">Hantar Mesej</h2>
+      {{if .Data.Thanks}}
+      <p class="form-thanks" role="status"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Terima kasih! Mesej anda telah dihantar. Kami akan menghubungi anda secepat mungkin.</p>
+      {{else}}
+      <form class="form" method="post" action="/hubungi-kami" novalidate>
+        <p class="form__note"><span class="req" aria-hidden="true">*</span> Wajib diisi</p>
+        <div class="form__trap" aria-hidden="true"><label>Laman web <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <input type="hidden" name="ts" value="{{.TS}}">
+        <div class="field{{if .Data.Err.name}} field--error{{end}}">
+          <label for="name">Nama <span class="req" aria-hidden="true">*</span></label>
+          <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required value="{{.Data.V.name}}"{{if .Data.Err.name}} aria-invalid="true" aria-describedby="name-err"{{end}}>
+          {{with .Data.Err.name}}<p class="field__error" role="alert" id="name-err">{{.}}</p>{{end}}
+        </div>
+        <div class="field{{if .Data.Err.email}} field--error{{end}}">
+          <label for="email">E-mel <span class="req" aria-hidden="true">*</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required value="{{.Data.V.email}}"{{if .Data.Err.email}} aria-invalid="true" aria-describedby="email-err"{{end}}>
+          {{with .Data.Err.email}}<p class="field__error" role="alert" id="email-err">{{.}}</p>{{end}}
+        </div>
+        <div class="field{{if .Data.Err.message}} field--error{{end}}">
+          <label for="message">Mesej <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="message" name="message" rows="5" maxlength="2000" required{{if .Data.Err.message}} aria-invalid="true" aria-describedby="message-err"{{end}}>{{.Data.V.message}}</textarea>
+          {{with .Data.Err.message}}<p class="field__error" role="alert" id="message-err">{{.}}</p>{{end}}
+        </div>
+        <button class="btn btn--primary" type="submit">Hantar Mesej {{template "arrow"}}</button>
+      </form>
+      {{end}}
+    </div>
   </div>
 </section>
+</div>
 {{end}}

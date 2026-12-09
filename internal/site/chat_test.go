@@ -117,7 +117,7 @@ func TestBotPageLoggedOutShowsBotAndSignupCard(t *testing.T) {
 		t.Fatalf("GET = %d", code)
 	}
 	for _, want := range []string{
-		"Ask!Jea Educators", "Sokongan AI untuk guru", "bot-art--educators",
+		"Ask!Jea Educators", "Sokongan AI untuk guru", "Bilik",
 		"Daftar percuma untuk bertanya 5 soalan sehari",
 		`href="/daftar?next=%2fai-nlp-bots%2feducators"`, `href="/log-masuk?next=%2fai-nlp-bots%2feducators"`,
 	} {
