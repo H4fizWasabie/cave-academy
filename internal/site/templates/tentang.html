@@ -1,103 +1,107 @@
 {{define "content"}}
-<section class="page-hero">
-  <div class="container">
-    {{template "breadcrumb" .}}
-    <h1 class="page-hero__title">Tentang <span class="gold">The Cave Academy</span></h1>
-    <p class="page-hero__lead">Empower Minds. Shape Leaders. Kami membantu individu, pasukan dan organisasi membina kompetensi melalui AI, NLP dan pengalaman praktikal.</p>
+<div class="pentas">
+<section class="stage on-stage" aria-labelledby="about-title">
+  <div class="wrap about-stage">
+    <div class="about-stage__text">
+      {{template "breadcrumb" .}}
+      <h1 id="about-title">Tentang <em>The Cave Academy</em></h1>
+      <p class="about-stage__lead">Empower Minds. Shape Leaders. Kami membantu individu, pasukan dan organisasi membina kompetensi melalui AI, NLP dan pengalaman praktikal.</p>
+    </div>
+    <div class="about-stage__photo">
+      <img src="/static/img/coach-adam.jpg" alt="Coach Adam Daniel berucap di podium" width="480" height="600">
+      <div class="plate"><b>Coach Adam Daniel</b><span>Pengasas &amp; Ketua Perunding, The Cave Consult</span></div>
+    </div>
+  </div>
+  <div class="floor" aria-hidden="true"></div>
+</section>
+
+<section class="reg-strip" aria-labelledby="strip-title">
+  <div class="wrap">
+    <p id="strip-title">Pengiktirafan</p>
+    <ul>
+      <li><img src="/static/img/hrd-corp-logo.png" alt="Logo HRD Corp" width="153" height="44"><span>Penyedia Latihan Berdaftar HRD Corp</span></li>
+      <li><img src="/static/img/eperolehan-logo.png" alt="Logo ePerolehan Kementerian Kewangan" width="65" height="44"><span>Berdaftar dengan Kementerian Kewangan (MOF)</span></li>
+      <li><img src="/static/img/jpk-logo.png" alt="Logo JPK" width="25" height="44"><span>Jurulatih Bertauliah JPK</span></li>
+    </ul>
   </div>
 </section>
 
-<section class="container section">
-  <h2 class="section-title">Siapa Kami</h2>
-  <div class="about">
-    <img class="about__logo" src="/static/img/crest.png" alt="Logo The Cave Academy" width="100" height="120">
-    <div class="about__text">
+<section class="sec" aria-labelledby="siapa-title">
+  <div class="wrap about-who">
+    <h2 class="h2" id="siapa-title">Siapa Kami</h2>
+    <div class="about-who__text">
       <p>The Cave Academy ialah platform pembangunan kompetensi yang menggabungkan teknologi AI, pendekatan NLP dan pengalaman latihan yang praktikal.</p>
       <p>The Cave Academy dikuasakan oleh The Cave Consult (TCC), syarikat latihan dan perundingan yang berdaftar sebagai Penyedia Latihan HRD Corp dan dengan Kementerian Kewangan Malaysia.</p>
       <p>Kami menyediakan platform latihan, rangkaian trainer profesional dan produk digital untuk individu, pasukan dan organisasi yang mahu berkembang dengan lebih yakin dan berkesan.</p>
     </div>
   </div>
+  <div class="wrap">
+    <h2 class="h2" id="kenapa-title">Kenapa Kami</h2>
+    <ul class="perks perks--plain">
+      <li><h3>Latihan Praktikal &amp; Berimpak</h3></li>
+      <li><h3>Rangkaian Trainer Profesional</h3></li>
+      <li><h3>Penyelesaian End-to-End</h3></li>
+      <li><h3>Akses Digital 24/7</h3></li>
+      <li><h3>Sesuai untuk Individu, Pasukan &amp; Organisasi</h3></li>
+    </ul>
+  </div>
 </section>
 
-<section class="container section" aria-labelledby="pengasas-title">
-  <h2 class="section-title" id="pengasas-title">Pengasas &amp; Jurulatih Utama</h2>
-  <div class="founder">
-    <div class="founder__id">
-      <img class="founder__photo" src="/static/img/coach-adam.jpg" alt="Coach Adam Daniel berucap di podium" width="480" height="600" loading="lazy">
-      <div>
-        <h3>Coach Adam Daniel</h3>
-        <p class="founder__role">Strategic Intelligence Architect, Pengasas &amp; Ketua Perunding The Cave Consult</p>
-      </div>
-    </div>
-    <div class="founder__text">
-      <p>Jurulatih NLP Bertauliah dan Jurulatih Hipnoterapi Bertauliah dengan lebih 25 tahun pengalaman dalam keusahawanan, pengurusan perniagaan dan kepimpinan.</p>
-      <ul class="founder__creds">
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Executive Master in Business Management (Kepujian), UMPSA</li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Ijazah Sarjana Muda Pentadbiran Perniagaan (Kepujian), UKM</li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Jurulatih Bertauliah HRD Corp</li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Jurulatih Bertauliah JPK, Jabatan Pembangunan Kemahiran</li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Certified Generative AI (Associates With Distinction), ICTC</li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Sustainability &amp; ESG Reporting Professional (SERP)</li>
-      </ul>
-      <blockquote class="founder__quote">
+<section class="sec on-stage" aria-labelledby="pengasas-title">
+  <div class="wrap about-founder">
+    <div>
+      <h2 class="h2" id="pengasas-title">Pengasas &amp; Jurulatih Utama</h2>
+      <p class="about-founder__role">Strategic Intelligence Architect, Pengasas &amp; Ketua Perunding The Cave Consult</p>
+      <p class="about-founder__bio">Jurulatih NLP Bertauliah dan Jurulatih Hipnoterapi Bertauliah dengan lebih 25 tahun pengalaman dalam keusahawanan, pengurusan perniagaan dan kepimpinan.</p>
+      <blockquote class="quote">
         <p>Kepimpinan sebenar bukan tentang memegang kuasa, tetapi memperkasa orang lain untuk memimpin perubahan melalui ilmu, empati dan teknologi.</p>
         <cite>Coach Adam Daniel</cite>
       </blockquote>
     </div>
+    <ul class="creds">
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Executive Master in Business Management (Kepujian), UMPSA</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Ijazah Sarjana Muda Pentadbiran Perniagaan (Kepujian), UKM</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Jurulatih Bertauliah HRD Corp</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Jurulatih Bertauliah JPK, Jabatan Pembangunan Kemahiran</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Certified Generative AI (Associates With Distinction), ICTC</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Sustainability &amp; ESG Reporting Professional (SERP)</li>
+    </ul>
   </div>
 </section>
 
-<section class="container section">
-  <h2 class="section-title">Apa Yang Kami Tawarkan</h2>
-  <div class="cards">
-    <article class="card">
-      <div class="card__media"><img src="/static/img/solution-corporate.jpg" alt="" loading="lazy"></div>
-      <div class="card__head"><svg class="icon" aria-hidden="true"><use href="#i-calendar-check"/></svg><h3>Corporate Training</h3></div>
-      <p class="card__text">Program latihan untuk organisasi, jabatan dan agensi, dirangka mengikut keperluan anda.</p>
-      <a class="card__cta" href="/corporate-training"><span>Mohon Program / RFQ</span> {{template "arrow"}}</a>
-    </article>
-    <article class="card">
-      <div class="card__media"><img src="/static/img/solution-bots.jpg" alt="" loading="lazy"></div>
-      <div class="card__head"><svg class="icon" aria-hidden="true"><use href="#i-robot"/></svg><h3>Ask!Jea</h3></div>
-      <p class="card__text">Rakan AI berasaskan NLP untuk komunikasi, kepimpinan, pengurusan dan pembuatan keputusan.</p>
-      <a class="card__cta" href="/ai-nlp-bots"><span>Terokai Ask!Jea</span> {{template "arrow"}}</a>
-    </article>
-    <article class="card">
-      <div class="card__media"><img src="/static/img/solution-products.jpg" alt="" loading="lazy"></div>
-      <div class="card__head"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><h3>Produk Digital</h3></div>
-      <p class="card__text">Management game, workbook, eBook dan bahan latihan digital untuk pembelajaran berterusan.</p>
-      <a class="card__cta" href="/produk-digital"><span>Lihat Produk Digital</span> {{template "arrow"}}</a>
-    </article>
+<section class="sec" aria-labelledby="tawar-title">
+  <div class="wrap">
+    <h2 class="h2" id="tawar-title">Apa Yang Kami Tawarkan</h2>
+    <ul class="offers">
+      <li>
+        <h3>Corporate Training</h3>
+        <p>Program latihan untuk organisasi, jabatan dan agensi, dirangka mengikut keperluan anda.</p>
+        <a class="more" href="/corporate-training">Mohon Program / RFQ {{template "arrow"}}</a>
+      </li>
+      <li>
+        <h3>Ask!Jea</h3>
+        <p>Rakan AI berasaskan NLP untuk komunikasi, kepimpinan, pengurusan dan pembuatan keputusan.</p>
+        <a class="more" href="/ai-nlp-bots">Terokai Ask!Jea {{template "arrow"}}</a>
+      </li>
+      <li>
+        <h3>Produk Digital</h3>
+        <p>Management game, workbook, eBook dan bahan latihan digital untuk pembelajaran berterusan.</p>
+        <a class="more" href="/produk-digital">Lihat Produk Digital {{template "arrow"}}</a>
+      </li>
+    </ul>
   </div>
 </section>
 
-<section class="container section">
-  <h2 class="section-title">Kenapa Kami</h2>
-  <ul class="features">
-    <li class="feature"><svg class="icon" aria-hidden="true"><use href="#i-mortarboard"/></svg><span>Latihan Praktikal <br>&amp; Berimpak</span></li>
-    <li class="feature"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><span>Rangkaian <br>Trainer Profesional</span></li>
-    <li class="feature"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><span>Penyelesaian <br>End-to-End</span></li>
-    <li class="feature"><svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg><span>Akses Digital <br>24/7</span></li>
-    <li class="feature"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg><span>Sesuai untuk Individu, <br>Pasukan &amp; Organisasi</span></li>
-  </ul>
-</section>
-
-<section class="container section" aria-labelledby="iktiraf-title">
-  <h2 class="section-title" id="iktiraf-title">Pengiktirafan</h2>
-  <ul class="accred">
-    <li class="accred__item"><img src="/static/img/hrd-corp-logo.png" alt="Logo HRD Corp" width="334" height="96" loading="lazy"><span>Penyedia Latihan Berdaftar HRD Corp</span></li>
-    <li class="accred__item"><img src="/static/img/eperolehan-logo.png" alt="Logo ePerolehan Kementerian Kewangan" width="235" height="160" loading="lazy"><span>Berdaftar dengan Kementerian Kewangan (MOF)</span></li>
-    <li class="accred__item"><img src="/static/img/jpk-logo.png" alt="Logo JPK" width="54" height="96" loading="lazy"><span>Jurulatih Bertauliah JPK</span></li>
-  </ul>
-</section>
-
-
-<section class="container section">
-  <div class="cta-banner">
-    <svg class="icon cta-banner__icon" aria-hidden="true"><use href="#i-mail"/></svg>
-    <h2 class="cta-banner__title">Ada soalan atau mahu berbincang?</h2>
-    <p class="cta-banner__text">Hubungi kami dan kami akan bantu mencari penyelesaian yang sesuai untuk anda.</p>
-    <a class="btn btn--navy" href="/hubungi-kami">Hubungi Kami {{template "arrow"}}</a>
+<section class="finale on-stage" aria-labelledby="finale-title">
+  <div class="wrap">
+    <img src="/static/img/crest-reversed.png" alt="" width="150" height="180" loading="lazy">
+    <h2 id="finale-title">Ada soalan atau mahu berbincang?</h2>
+    <p>Hantar permohonan sebut harga, atau hubungi kami dan kami akan bantu mencari penyelesaian yang sesuai.</p>
+    <div class="finale__acts">
+      <a class="btn btn--primary" href="/corporate-training#rfq">Mohon Sebut Harga {{template "arrow"}}</a>
+      <a class="btn btn--line" href="/hubungi-kami">Hubungi Kami</a>
+    </div>
   </div>
 </section>
+</div>
 {{end}}

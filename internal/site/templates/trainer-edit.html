@@ -2,17 +2,25 @@
 {{define "head"}}<meta name="robots" content="noindex"><script src="/static/js/trainer-edit.js" defer></script>{{end}}
 {{define "content"}}
 {{with .Data}}
-<section class="container page-section">
-  {{template "breadcrumb" $}}
-  <h1 class="section-title">Profil Trainer Saya</h1>
-  {{if .Saved}}<p class="form-thanks" role="status">Profil disimpan.{{if not .P.Live}} Ia akan kelihatan kepada umum selepas admin menaik taraf anda kepada Cave Trainer dan menerbitkannya.{{end}}</p>{{end}}
+<div class="pentas">
+<section class="page-stage page-stage--tight on-stage" aria-labelledby="edit-title">
+  <div class="wrap">
+    {{template "breadcrumb" $}}
+    <h1 id="edit-title">Profil Trainer Saya</h1>
+  </div>
+</section>
+<section class="sec tpe">
+  <div class="wrap">
+  {{if .Saved}}<p class="form-thanks" role="status"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Profil disimpan.{{if not .P.Live}} Ia akan kelihatan kepada umum selepas admin menaik taraf anda kepada Cave Trainer dan menerbitkannya.{{end}}</span></p>{{end}}
   {{if .Exists}}
-  <p class="tp-status">Status: <strong class="tp-pill{{if .P.IsCave}} tp-pill--cave{{end}}">{{if .P.IsCave}}Cave Trainer{{else}}Ahli (percuma){{end}}</strong>
+  <div class="tp-status">
+    <p>Status: <strong class="tp-pill{{if .P.IsCave}} tp-pill--cave{{end}}">{{if .P.IsCave}}Cave Trainer{{else}}Ahli (percuma){{end}}</strong>
     <strong class="tp-pill">{{if .P.Published}}Diterbitkan{{else}}Belum diterbitkan{{end}}</strong></p>
-  <p class="tp-links"><a href="/trainer/{{.P.Slug}}">Lihat profil</a> <a href="/trainer/{{.P.Slug}}/pdf" download>Muat turun PDF</a></p>
+    <p class="tp-links"><a href="/trainer/{{.P.Slug}}">Lihat profil</a> <a href="/trainer/{{.P.Slug}}/pdf" download>Muat turun PDF</a></p>
+  </div>
   {{end}}
   <div class="tp-edit">
-    <form class="form panel" method="post" action="/trainer/profil" data-tp-form novalidate>
+    <form class="form tp-form" method="post" action="/trainer/profil" data-tp-form novalidate>
       <p class="form__note"><span class="req" aria-hidden="true">*</span> Wajib diisi</p>
       <fieldset class="tp-templates">
         <legend>Templat profil</legend>
@@ -70,11 +78,11 @@
       <h2 class="tp-preview__title">Pratonton</h2>
       <article class="tp tp--{{.P.Template}}" id="tp-preview">
         <header class="tp__head">
+          {{if .P.IsCave}}<p class="tp__badge">Cave Trainer</p>{{end}}
           <span class="tp__avatar" aria-hidden="true" data-f="initials">{{.P.Initials}}</span>
           <div class="tp__id">
             <p class="tp__name" data-f="name">{{.P.DisplayName}}</p>
             <p class="tp__headline" data-f="headline"{{if not .P.Headline}} hidden{{end}}>{{.P.Headline}}</p>
-            {{if .P.IsCave}}<p class="tp__badge">Cave Trainer</p>{{end}}
           </div>
         </header>
         <div class="tp__body">
@@ -90,6 +98,8 @@
       </article>
     </aside>
   </div>
+  </div>
 </section>
+</div>
 {{end}}
 {{end}}

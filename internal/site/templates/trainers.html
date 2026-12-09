@@ -1,27 +1,38 @@
 {{/* Directory of live Cave Trainers. Page.Data is []trainerProfile (trainers.go). */}}
 {{define "content"}}
-<section class="page-hero">
-  <div class="container">
+<div class="pentas">
+<section class="page-stage on-stage" aria-labelledby="dir-title">
+  <div class="wrap">
     {{template "breadcrumb" .}}
-    <h1 class="page-hero__title">Cave <span class="gold">Trainer</span></h1>
-    <p class="page-hero__lead">Trainer The Cave Academy yang telah disahkan. Ingin menyertai? <a class="tp-link" href="/trainer-panel">Jadi Trainer Panel</a> atau <a class="tp-link" href="/trainer/profil">cipta profil anda</a>.</p>
+    <h1 id="dir-title">Cave <em>Trainer</em></h1>
+    <p class="page-stage__lead">Trainer The Cave Academy yang telah disahkan. Ingin menyertai? <a class="tp-link" href="/trainer-panel">Jadi Trainer Panel</a> atau <a class="tp-link" href="/trainer/profil">cipta profil anda</a>.</p>
   </div>
 </section>
 
-<section class="container section">
-  {{if .Data}}
-  <ul class="tp-grid">
-    {{range .Data}}
-    <li class="tp-item tp--{{.Template}}">
-      <a href="/trainer/{{.Slug}}">
-        <span class="tp__avatar" aria-hidden="true">{{.Initials}}</span>
-        <span class="tp-item__name">{{.DisplayName}}</span>
-        {{if .Headline}}<span class="tp-item__headline">{{.Headline}}</span>{{end}}
-        <span class="tp-item__tags">{{range .Tags}}<span>{{.}}</span>{{end}}</span>
-      </a>
-    </li>
+<section class="sec tp-dir">
+  <div class="wrap">
+    {{if .Data}}
+    <ul class="tp-grid">
+      {{range .Data}}
+      <li>
+        <a class="tp-card" href="/trainer/{{.Slug}}">
+          <span class="tp-card__head" aria-hidden="true"><span class="tp-card__label">CAVE TRAINER</span><span class="tp-card__initials">{{.Initials}}</span></span>
+          <span class="tp-card__body">
+            <span class="tp-card__name">{{.DisplayName}}</span>
+            {{if .Headline}}<span class="tp-card__headline">{{.Headline}}</span>{{end}}
+            <span class="tp-card__tags">{{range $i, $t := .Tags}}{{if lt $i 4}}<span>{{$t}}</span>{{end}}{{end}}</span>
+          </span>
+        </a>
+      </li>
+      {{end}}
+    </ul>
+    {{else}}
+    <div class="tp-empty">
+      <p>Belum ada Cave Trainer diterbitkan. Sila semak semula tidak lama lagi.</p>
+      <a class="more" href="/trainer-panel">Jadi Trainer Panel {{template "arrow"}}</a>
+    </div>
     {{end}}
-  </ul>
-  {{else}}<p class="adm-empty tp-empty">Belum ada Cave Trainer diterbitkan. Sila semak semula tidak lama lagi.</p>{{end}}
+  </div>
 </section>
+</div>
 {{end}}

@@ -1,101 +1,104 @@
-/* Tentang Kami, Hubungi Kami and Trainer Panel. Builds on base.css components. */
+/* Tentang Kami, Hubungi Kami and Trainer Panel in the Pentas world, plus the form fields shared with the
+   trainer editor (trainer.css). The blocks (stage, badge, strip, finale) come from base.css; this file only lays them out. */
 
-/* Thank-you notice (shown after a form is submitted) */
-.form-thanks {
-  margin-top: 16px; padding: 14px 16px; border-radius: var(--r-md);
-  background: #e9f9ef; border: 1px solid var(--wa); color: #14532d; font-weight: 600;
-}
+/* These pages end on paper or on the stage, so the footer sits flush. */
+main:has(.pentas) + .site-footer { margin-top: 0; }
 
-/* Tentang: who we are */
-.about { display: grid; gap: 16px; align-items: center; }
-.about__logo { width: 80px; height: auto; }
-.about__text { display: grid; gap: 12px; max-width: 60em; color: var(--navy-soft); }
-
-/* Tentang: founder */
-.founder { display: grid; gap: 16px; }
-.founder__id { display: flex; align-items: center; gap: 16px; }
-.founder__id h3 { margin-bottom: 4px; font-size: 20px; }
-.founder__photo { flex: none; width: 104px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: var(--r-md); box-shadow: var(--shadow-md); }
-.founder__text { display: grid; gap: 12px; align-content: start; max-width: 60em; color: var(--navy-soft); }
-.founder__role { font-size: 15px; font-weight: 600; color: var(--navy); }
-.founder__creds { display: grid; gap: 8px; }
-.founder__creds li { display: flex; gap: 10px; align-items: flex-start; }
-.founder__creds .icon { width: 20px; height: 20px; margin-top: 2px; color: var(--navy); flex: none; stroke-width: 2.4; }
-.founder__quote { margin: 4px 0 0; padding: 4px 0 4px 16px; border-left: 4px solid var(--gold); font-size: 17px; color: var(--navy); }
-.founder__quote cite { display: block; margin-top: 8px; font: 600 14px var(--font-head); font-style: normal; color: var(--navy-soft); }
-
-/* Tentang: accreditation strip */
-.accred {
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 32px; padding: 20px;
-  background: var(--paper); border-radius: var(--r-md); box-shadow: var(--shadow-sm);
-}
-.accred__item { display: grid; justify-items: center; align-content: start; gap: 10px; flex: 1 1 200px; max-width: 280px; text-align: center; }
-.accred__item img { height: 64px; width: auto; max-width: 150px; object-fit: contain; }
-.accred__item span { font: 600 14px/1.3 var(--font-head); color: var(--navy); text-wrap: balance; }
-
-/* Trainer: benefit points */
-.benefits { display: grid; gap: 16px; }
-.benefit {
-  display: flex; gap: 14px; align-items: flex-start; padding: 16px;
-  background: var(--white); border: 1px solid var(--line-soft); border-radius: var(--r-md); box-shadow: var(--shadow-md);
-}
-.benefit .icon { width: 34px; height: 34px; color: var(--navy); margin-top: 2px; }
-.benefit h3 { font-size: 16px; margin-bottom: 4px; }
-.benefit p { font-size: 15px; color: var(--navy-soft); }
-
-/* Panels and forms */
-.panel {
-  padding: 20px; background: var(--white); border: 1px solid var(--line-soft);
-  border-radius: var(--r-lg); box-shadow: var(--shadow-md);
-}
-.panel > .btn { margin-top: 16px; }
-.form { display: grid; gap: 16px; }
-.form__grid { display: grid; gap: 14px; }
+/* ---------- Shared: forms ---------- */
+.pentas .form { display: grid; gap: 1.25rem; }
+.form__grid { display: grid; gap: 1.25rem; align-items: end; }
 .form__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.field { display: grid; gap: 6px; min-width: 0; }
-.field label { font: 600 15px var(--font-head); color: var(--navy); }
+.form__note { font-size: .9rem; color: var(--navy-soft); }
+.field { display: grid; gap: .4rem; min-width: 0; }
+.field label { font: 600 .95rem/1.3 var(--font-body); color: var(--navy); }
 .field__opt { font-weight: 400; color: var(--navy-soft); }
-.field input, .field textarea {
-  width: 100%; min-height: var(--tap); padding: 12px 14px; font: inherit; color: var(--text);
-  background: var(--white); border: 1.5px solid var(--line); border-radius: var(--r-sm);
+.field input, .field textarea { width: 100%; min-height: 48px; padding: .7rem .9rem; font: inherit; color: var(--navy); background: var(--white); border: 1px solid #7c859f; border-radius: 10px; }
+.field textarea { min-height: 9rem; resize: vertical; }
+.field input:hover, .field textarea:hover { border-color: var(--navy); }
+.field input:focus-visible, .field textarea:focus-visible { border-color: var(--navy); }
+.field--error input, .field--error textarea { border: 2px solid #b42318; }
+.field__error { font-size: .9rem; font-weight: 600; color: #b42318; }
+.pentas .form .btn { justify-self: start; }
+.form-thanks { display: flex; gap: .75rem; align-items: flex-start; margin-top: 2rem; padding: 1.1rem 1.25rem; background: var(--white); border: 1px solid #e3e1d8; border-left: 6px solid var(--wa); border-radius: 6px; color: var(--navy); font-weight: 600; }
+.form-thanks .icon { width: 24px; height: 24px; margin-top: .1rem; color: var(--wa); stroke-width: 2.4; }
+@media (min-width: 640px) { .form__grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 519px) { .pentas .form .btn { justify-self: stretch; } }
+
+/* ---------- Tentang: the speaker on the stage ---------- */
+.about-stage { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 3rem; align-items: center; padding-block: 2.5rem 3.5rem; }
+.about-stage .breadcrumb { padding-top: 0; color: var(--on-stage-2); }
+.about-stage .breadcrumb strong, .about-stage .breadcrumb a:hover { color: var(--white); }
+.about-stage h1 { margin: .75rem 0 0; max-width: 14ch; font: 800 clamp(2.4rem, 5.2vw, 4.4rem)/1.1 var(--font-head); letter-spacing: -.02em; color: var(--white); }
+.about-stage h1 em { font-style: normal; color: var(--gold-hi); }
+.about-stage__lead { margin-top: 1.5rem; max-width: 46ch; font-size: 1.15rem; color: var(--on-stage-2); }
+.about-stage__photo { position: relative; width: min(100%, 26rem); justify-self: center; }
+.about-stage__photo img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; filter: saturate(.9) contrast(1.05); }
+.plate { position: absolute; left: 1.25rem; right: 1.25rem; bottom: -1.6rem; background: var(--navy); color: var(--white); border-top: 3px solid var(--gold); padding: .9rem 1.1rem; box-shadow: 0 18px 30px -16px rgba(0, 0, 0, .65); }
+.plate b { display: block; font: 700 1.15rem/1.2 var(--font-head); }
+.plate span { font-size: .85rem; color: var(--on-stage-2); }
+
+.about-who { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 4rem; align-items: start; }
+.about-who__text { display: grid; gap: 1rem; max-width: 60ch; }
+
+.about-founder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; align-items: start; }
+.about-founder__role { margin-top: 1.5rem; font-weight: 600; color: var(--white); }
+.about-founder__bio { margin-top: .75rem; max-width: 52ch; color: var(--on-stage-2); }
+.creds { display: grid; border-top: 1px solid rgba(255, 255, 255, .15); }
+.creds li { display: grid; grid-template-columns: 22px 1fr; gap: .75rem; align-items: start; padding: 1.1rem 0; border-bottom: 1px solid rgba(255, 255, 255, .15); }
+.creds .icon { width: 22px; height: 22px; margin-top: .15rem; color: var(--gold-hi); stroke-width: 2.4; }
+.quote { margin: 2.5rem 0 0; padding: 0; }
+.quote::before { content: "\201C"; display: block; font: 800 3.5rem/.6 var(--font-head); color: var(--gold); margin-bottom: .5rem; }
+.quote p { font: 600 1.3rem/1.45 var(--font-head); letter-spacing: -.01em; color: var(--white); max-width: 34ch; }
+.quote cite { display: block; margin-top: 1rem; font-style: normal; font-size: .9rem; color: var(--on-stage-2); }
+
+.offers { margin: 3rem 0 0; border-top: 1px solid var(--line); }
+.offers li { display: grid; grid-template-columns: minmax(0, 16rem) minmax(0, 1fr) auto; gap: 2rem; align-items: center; padding: 1.4rem 0; border-bottom: 1px solid var(--line); }
+.offers h3 { font-size: 1.3rem; }
+.offers p { color: var(--navy-soft); }
+.offers .more { margin-top: 0; }
+
+/* ---------- Hubungi: the information desk ---------- */
+.sec.desk { padding-block: 3.5rem 6rem; }
+.desk__grid { display: grid; gap: 3rem; }
+.board { background: var(--white); border: 1px solid #e3e1d8; border-radius: 6px; overflow: hidden; }
+.board__head { padding: 1rem 1.4rem; background: var(--stage-2); border-bottom: 3px solid var(--gold); }
+.pentas .board__head h2 { margin: 0; font: 700 .78rem/1 var(--font-head); letter-spacing: .18em; text-transform: uppercase; color: var(--gold-hi); }
+.board__rows { margin: 0; }
+.board__rows > div { padding: 1.15rem 1.4rem; border-top: 1px solid var(--line-soft); }
+.board__rows > div:first-child { border-top: 0; }
+.board dt { font: 700 .72rem/1.2 var(--font-head); letter-spacing: .16em; text-transform: uppercase; color: var(--navy-soft); }
+.board dd { margin: .35rem 0 0; font: 700 clamp(1.25rem, 2.4vw, 1.5rem)/1.25 var(--font-head); letter-spacing: -.01em; overflow-wrap: anywhere; }
+.board dd a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.board dd a:hover { text-decoration-color: var(--navy); }
+.board address { font: 600 1.05rem/1.5 var(--font-body); letter-spacing: 0; font-style: normal; }
+.board__foot { padding: 1.2rem 1.4rem 1.4rem; border-top: 1px solid var(--line-soft); }
+.board__foot .btn { width: 100%; }
+.desk__form .form, .desk__form .form-thanks { margin-top: 2rem; }
+
+/* ---------- Trainer Panel: the application badge ---------- */
+.perks { margin: 3rem 0 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem; border-top: 1px solid var(--line); }
+.perks li { padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
+.perks h3 { font-size: 1.2rem; }
+.perks p { margin-top: .35rem; color: var(--navy-soft); }
+.perks--plain li { padding: 1.1rem 0; }
+.perks--plain h3 { font-size: 1.1rem; }
+.sec.apply { padding-block: 4.5rem 6rem; }
+.apply__badge { max-width: 46rem; margin-inline: auto; }
+.pentas .apply .badge__head h2 { margin: 0; font: 700 .95rem/1 var(--font-head); letter-spacing: .18em; text-transform: uppercase; color: var(--gold-hi); }
+.apply__badge .form { padding: 1.5rem 1.4rem 1.75rem; }
+.apply__badge .form-thanks { margin: 1.5rem 1.4rem 1.75rem; }
+@media (min-width: 640px) { .apply__badge .form { padding: 2rem 2.25rem 2.25rem; } .apply__badge .form-thanks { margin: 2rem 2.25rem 2.25rem; } }
+
+@media (min-width: 960px) {
+  .desk__grid { grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); gap: 4rem; align-items: start; }
 }
-.field textarea { resize: vertical; min-height: 120px; }
-.field input:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--navy); outline-offset: 0; border-color: var(--navy); box-shadow: 0 0 0 5px rgba(245, 197, 24, .45); }
-.field--error input, .field--error textarea { border-color: #b42318; border-width: 2px; }
-.field__error { font-size: 14px; font-weight: 600; color: #b42318; }
-.form__note { font-size: 14px; color: var(--navy-soft); }
-.form .btn { justify-self: start; }
-
-/* Hubungi: contact details */
-.contact { display: grid; gap: 16px; }
-.contact__list { display: grid; gap: 16px; margin-bottom: 20px; }
-.contact__list li { display: flex; gap: 12px; align-items: flex-start; }
-.contact__list .icon { width: 28px; height: 28px; color: var(--navy); margin-top: 2px; }
-.contact__list a { color: var(--navy); font-weight: 600; text-decoration: underline; text-decoration-color: var(--gold); overflow-wrap: anywhere; }
-.contact__sep { color: var(--navy-soft); }
-
-@media (min-width: 640px) {
-  .about { grid-template-columns: auto 1fr; gap: 24px; }
-  .about__logo { width: 100px; }
-  .benefits, .form__grid { grid-template-columns: 1fr 1fr; }
-  .panel { padding: 28px; }
-}
-
-@media (min-width: 768px) {
-  .founder { grid-template-columns: 260px minmax(0, 1fr); gap: 16px 32px; grid-template-rows: auto 1fr; align-items: start; }
-  .founder__id { display: contents; }
-  .founder__photo { grid-row: 1 / span 2; width: 100%; }
-  .founder__id > div { grid-column: 2; grid-row: 1; }
-  .founder__text { grid-column: 2; grid-row: 2; }
-}
-
-@media (min-width: 1100px) {
-  .benefits { grid-template-columns: repeat(4, 1fr); }
-  .benefit { flex-direction: column; }
-  .contact { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: start; gap: 24px; }
-  .panel--form { max-width: 860px; margin-inline: auto; }
-}
-
-@media (max-width: 639px) {
-  .contact__list a { display: inline-flex; align-items: center; min-height: 40px; }
+@media (max-width: 960px) {
+  .about-stage { grid-template-columns: 1fr; gap: 2.5rem; padding-top: .5rem; }
+  .about-stage__photo { width: min(100%, 22rem); }
+  .about-who, .about-founder { grid-template-columns: 1fr; gap: 2.5rem; }
+  .about-who { gap: 1.5rem; }
+  .offers li { grid-template-columns: 1fr; gap: .5rem; padding: 1.25rem 0; }
+  .sec.desk { padding-block: 2.5rem 4.5rem; }
+  .perks { grid-template-columns: 1fr; }
+  .sec.apply { padding-block: 3rem 4.5rem; }
 }
