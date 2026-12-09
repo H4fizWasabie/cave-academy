@@ -1,6 +1,7 @@
 package site
 
 import (
+	"sort"
 	"strings"
 	"testing"
 	"unicode/utf8"
@@ -191,10 +192,18 @@ func TestSearchKnowledgeMalayQuestionReachesEnglishChunk(t *testing.T) {
 }
 
 func TestFTSQueryCapsTotalTerms(t *testing.T) {
+	// Feed the words with the most expansions first, in a fixed order, so the
+	// query always has more candidates than the cap. Map order made this flaky.
 	var ws []string
 	for k := range malayTerms {
 		ws = append(ws, k)
 	}
+	sort.Slice(ws, func(i, j int) bool {
+		if a, b := len(malayTerms[ws[i]]), len(malayTerms[ws[j]]); a != b {
+			return a > b
+		}
+		return ws[i] < ws[j]
+	})
 	got := ftsQuery(strings.Join(ws, " "))
 	if n := strings.Count(got, " OR ") + 1; n != maxQueryExpanded {
 		t.Errorf("%d terms, want %d", n, maxQueryExpanded)

@@ -1,19 +1,13 @@
-# Placeholder images
+# Images
 
-No client assets exist yet. Every image here is cropped from the mockups in
-`docs/mockups/` and is low resolution. Replace each with the client's file
-(keep the filename or update the template that uses it).
-
-| File | Source mockup | Use |
+| File | Source | Use |
 | --- | --- | --- |
-| `logo.png`, `favicon.png`, `apple-touch-icon.png`, `og-image.jpg` | client logo file (no longer a placeholder), white badge, transparent corners | header, footer, favicons, social preview |
-| `hero.jpg` | home-desktop hero, right side | home hero (man + wall badge) |
-| `solution-bots.jpg`, `solution-products.jpg` | home-desktop solution cards | home cards |
-| `coach-adam.jpg` | client's CAVELMS static assets | Tentang founder section |
-| `hrd-corp-logo.png`, `eperolehan-logo.png`, `jpk-logo.png` | client's CAVELMS static assets | Tentang "Pengiktirafan" strip |
-| `area-leadership.jpg`, `area-organisation.jpg`, `area-team.jpg`, `area-ai-nlp.jpg` | corporate-desktop "Bidang Latihan Popular" tiles | Corporate Training areas |
-| `category-management-game.jpg`, `category-workbook.jpg`, `category-ebook.jpg` | produk-tablet category cards | Produk Digital categories |
-| `product-leadership-360.jpg`, `product-nlp-educators.jpg`, `product-ai-educators.jpg`, `product-disc.jpg`, `product-strategic-game.jpg` | produk-tablet "Produk Pilihan" covers | Produk Digital featured products |
+| `crest.png`, `crest-reversed.png` | client's crest logo (2026-12), background removed; reversed = navy ink turned off-white for navy grounds | header, footer, home, finales |
+| `favicon.png`, `apple-touch-icon.png` | the crest on white | browser and home-screen icons |
+| `og-image.jpg` | the reversed crest on stage navy, 1200x630 | social preview (`og:image`) |
+| `coach-adam.jpg` | client's CAVELMS static assets | home speaker, Tentang Kami |
+| `hrd-corp-logo.png`, `eperolehan-logo.png`, `jpk-logo.png` | client's CAVELMS static assets | registration strip |
+| `askjea-mark.webp` | client's Ask!Jea mark | Ask!Jea landing |
+| `product-*.jpg` | cropped from the v1 mockups, low resolution | Produk Digital covers, home shelf; replace with the client's real covers |
 
-Card images are cropped to the left of the yellow diagonal stripe, so they are
-narrow (about 100 to 160 px wide); the CSS draws the stripe itself.
+The crest-derived files carry their provenance in their metadata (`impeccable embed-prompt --read <file>`).

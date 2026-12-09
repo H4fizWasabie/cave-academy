@@ -18,7 +18,7 @@ The Cave Academy sells corporate training (leadership and management, organisati
 
 ## Positioning
 
-One accredited trainer, Coach Adam Daniel, combining NLP, hypnotherapy and applied AI with long practical business experience, and backing his training with AI NLP bots that already work and that clients can try before they buy. (Assumed from the default answers; the exact years of experience are not confirmed and must not be stated until Coach Adam confirms them.)
+One accredited trainer, Coach Adam Daniel, combining NLP, hypnotherapy and applied AI with more than 25 years of practical business experience (confirmed by Abah, 2026-12-09), and backing his training with AI NLP bots that already work and that clients can try before they buy.
 
 ## Operating Context
 
@@ -33,14 +33,14 @@ Visitors arrive mostly on phones, often from WhatsApp links. Buying runs through
 
 ## Brand Commitments
 
-- New logo (binding, client-approved 2026-12): a navy and gold crest. A shield with an open book (navy panel) and mortarboard (gold panel), the "CAVE" wordmark with a gold chevron A, an AI-chip brain, laurel wreath, a gold star, "THE CAVE ACADEMY" above and the tagline "EMPOWER MINDS. SHAPE LEADERS." below. Navy about #0d1730, gold about #e8a50f.
+- New logo (binding, client-approved 2026-12): a navy and gold crest. The image Abah supplied (1145x1373 JPEG on white) is the master file; `crest.png` and `crest-reversed.png` are cut from it. A shield with an open book (navy panel) and mortarboard (gold panel), the "CAVE" wordmark with a gold chevron A, an AI-chip brain, laurel wreath, a gold star, "THE CAVE ACADEMY" above and the tagline "EMPOWER MINDS. SHAPE LEADERS." below. Navy about #0d1730, gold about #e8a50f.
 - Names: The Cave Academy (TCA), Ask!Jea, Coach Adam Daniel, The Cave Consult.
 - Anti-reference (client feedback, 2026-11): the 2026-11 revamp read as generic and AI-made. Do not use AI stock photos, the hero / icon strip / card grid / yellow banner template, or a navy panel with a big gold icon.
 
 ## Evidence on Hand
 
 - `internal/site/static/img/coach-adam.jpg`: the only real photo (Coach Adam at a podium).
-- Credentials: Executive Master in Business Management (Hons), UMPSA; HRD Corp accredited trainer; Certified Generative AI (Associates With Distinction), ICTC; JPK accredited trainer.
+- Credentials: Executive Master in Business Management (Hons), UMPSA; HRD Corp accredited trainer; Certified Generative AI (Associates With Distinction), ICTC; JPK accredited trainer. The Tentang Kami copy (25+ years of experience, the UKM degree, the SERP credential, the founder quote) predates the redesign and stays (Abah, 2026-12-09).
 - Registration logos: `hrd-corp-logo.png`, `eperolehan-logo.png` (MOF), `jpk-logo.png`.
 - The four working bots and their example questions (`internal/site/bots.go`).
 - Product covers (`product-*.jpg`, low resolution).
