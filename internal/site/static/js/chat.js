@@ -9,6 +9,8 @@
   var send = form.querySelector('.chat__send');
   var chips = document.querySelector('[data-chips]');
   var count = document.querySelector('[data-count]');
+  var newSession = document.querySelector('[data-new-session]');
+  var trim = document.querySelector('[data-trim]');
   var busy = false;
 
   // Same rules as formatBody in chat.go: **bold** (which may hold *italic*),
@@ -77,6 +79,13 @@
   function setCount(n) {
     if (!count || typeof n !== 'number' || n < 0) return;
     count.textContent = 'Baki soalan hari ini: ' + n + '/' + count.getAttribute('data-limit');
+  }
+
+  // The first reply makes the session non-empty, so "Sesi baharu" is worth showing;
+  // the bot remembers 6 questions (historyTurns in chat.go), so warn past that.
+  function sessionChanged() {
+    if (newSession) newSession.hidden = false;
+    if (trim) trim.hidden = log.querySelectorAll('.msg--user:not(.msg--failed)').length <= 6;
   }
 
   function grow() {
@@ -153,6 +162,7 @@
       if (r.ok && r.data.reply) {
         typing.remove();
         bubble('assistant', r.data.reply);
+        sessionChanged();
       } else {
         fail(r.data.error || 'Maaf, berlaku ralat. Sila cuba lagi.');
       }

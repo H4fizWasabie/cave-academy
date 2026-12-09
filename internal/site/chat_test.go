@@ -110,6 +110,24 @@ func (g *chatRig) userID(t *testing.T, email string) int64 {
 	return id
 }
 
+// seed stores a session of uid with bot holding the texts as alternating user
+// and assistant turns, all stamped at (UTC, dbTime), and returns its id.
+func (g *chatRig) seed(t *testing.T, uid int64, bot, at string, texts ...string) int64 {
+	t.Helper()
+	r, err := g.s.db.Exec(`INSERT INTO chat_sessions (user_id, bot, created_at) VALUES (?, ?, ?)`, uid, bot, at)
+	if err != nil {
+		t.Fatal(err)
+	}
+	sid, _ := r.LastInsertId()
+	for i, text := range texts {
+		role := [2]string{"user", "assistant"}[i%2]
+		if _, err := g.s.db.Exec(`INSERT INTO chat_messages (user_id, bot, session_id, role, content, created_at) VALUES (?, ?, ?, ?, ?, ?)`, uid, bot, sid, role, text, at); err != nil {
+			t.Fatal(err)
+		}
+	}
+	return sid
+}
+
 func TestBotPageLoggedOutShowsBotAndSignupCard(t *testing.T) {
 	s := newTestServer(t)
 	code, body := get(t, s, "/ai-nlp-bots/educators")
@@ -144,10 +162,7 @@ func TestChatHistoryIsPerUserAndPerBot(t *testing.T) {
 	siti := signUp(t, g.s, "siti@example.com")
 	ali := signUp(t, g.s, "ali@example.com")
 	sid := g.userID(t, "siti@example.com")
-	for i, m := range [][2]string{{"user", "Soalan rahsia Siti"}, {"assistant", "Jawapan untuk Siti"}} {
-		g.s.db.Exec(`INSERT INTO chat_messages (user_id, bot, role, content, created_at) VALUES (?, 'educators', ?, ?, ?)`,
-			sid, m[0], m[1], fmt.Sprintf("2026-03-0%d 01:00:00", i+1))
-	}
+	g.seed(t, sid, "educators", "2026-03-09 15:00:00", "Soalan rahsia Siti", "Jawapan untuk Siti") // yesterday in KL, under 24 hours ago
 
 	_, body := get(t, g.s, "/ai-nlp-bots/educators") // logged out
 	if strings.Contains(body, "Soalan rahsia Siti") {
@@ -199,14 +214,13 @@ func TestRequestSentToOpenRouter(t *testing.T) {
 	g := newChatRig(t)
 	c := signUp(t, g.s, "siti@example.com")
 	uid := g.userID(t, "siti@example.com")
-	// 7 old exchanges = 14 stored turns; only the last 10 may be sent.
+	// 7 exchanges = 14 stored turns of the current session; only the last 12 may be sent.
+	var texts []string
 	for i := 1; i <= 7; i++ {
-		for _, role := range []string{"user", "assistant"} {
-			g.s.db.Exec(`INSERT INTO chat_messages (user_id, bot, role, content, created_at) VALUES (?, 'educators', ?, ?, '2026-03-01 00:00:00')`,
-				uid, role, fmt.Sprintf("%s %d", role, i))
-		}
+		texts = append(texts, fmt.Sprintf("user %d", i), fmt.Sprintf("assistant %d", i))
 	}
-	g.s.db.Exec(`INSERT INTO chat_messages (user_id, bot, role, content) VALUES (?, 'hr', 'user', 'dari bot lain')`, uid)
+	g.seed(t, uid, "educators", "2026-03-09 15:00:00", texts...)
+	g.seed(t, uid, "hr", "2026-03-09 15:00:00", "dari bot lain")
 
 	if rec := g.send("educators", "Soalan baharu", c); rec.Code != http.StatusSeeOther {
 		t.Fatalf("send = %d", rec.Code)
@@ -226,8 +240,8 @@ func TestRequestSentToOpenRouter(t *testing.T) {
 		t.Errorf("provider sent with no hosts configured: %v", req["provider"])
 	}
 	msgs := req["messages"].([]any)
-	if len(msgs) != 12 { // system + 10 history + new
-		t.Fatalf("%d messages sent, want 12", len(msgs))
+	if len(msgs) != 14 { // system + 12 history + new
+		t.Fatalf("%d messages sent, want 14", len(msgs))
 	}
 	first := msgs[0].(map[string]any)
 	sys, _ := first["content"].(string)
@@ -239,8 +253,8 @@ func TestRequestSentToOpenRouter(t *testing.T) {
 		m := msgs[i].(map[string]any)
 		return m["role"].(string) + ": " + m["content"].(string)
 	}
-	if text(1) != "user: user 3" || text(10) != "assistant: assistant 7" || text(11) != "user: Soalan baharu" {
-		t.Errorf("history window wrong: %q ... %q ... %q", text(1), text(10), text(11))
+	if text(1) != "user: user 2" || text(12) != "assistant: assistant 7" || text(13) != "user: Soalan baharu" {
+		t.Errorf("history window wrong: %q ... %q ... %q", text(1), text(12), text(13))
 	}
 }
 
@@ -480,6 +494,7 @@ func TestChatSendsKnowledgeReference(t *testing.T) {
 		t.Errorf("system prompt lacks the reference block:\n%.300s", s)
 	}
 	// A question that matches nothing, and a bot the doc is not for: prompt unchanged.
+	g.clock = g.clock.Add(25 * time.Hour) // a new session, so the first question above is not searched too
 	g.send("educators", "Macam mana nak tenang sebelum mengajar?", c)
 	if s := system(); s != systemPrompt(bots[0]) {
 		t.Error("unmatched question changed the system prompt")
@@ -545,5 +560,96 @@ func TestChatLoadsNLPCore(t *testing.T) {
 	g.send("hr", "Macam mana nak tenang?", c)
 	if s := system(); s != systemPrompt(bots[2]) {
 		t.Error("another bot's core leaked into the prompt, or a bot without one changed")
+	}
+}
+
+func TestHistoryIsTheCurrentSessionOnly(t *testing.T) {
+	g := newChatRig(t)
+	c := signUp(t, g.s, "siti@example.com")
+	uid := g.userID(t, "siti@example.com")
+	g.seed(t, uid, "educators", "2026-03-01 01:00:00", "soalan lama", "jawapan lama")
+	g.seed(t, uid, "educators", "2026-03-09 15:00:00", "soalan semalam", "jawapan semalam")
+	g.send("educators", "Soalan baharu", c)
+	msgs := g.or.last()["messages"].([]any)
+	if len(msgs) != 4 { // system + the current session's 2 + new
+		t.Fatalf("%d messages sent, want 4", len(msgs))
+	}
+	if m := msgs[1].(map[string]any); m["content"] != "soalan semalam" {
+		t.Errorf("history starts with %v", m["content"])
+	}
+	if body := chatLog(request(g.s, "/ai-nlp-bots/educators", c).Body.String()); strings.Contains(body, "soalan lama") || !strings.Contains(body, "soalan semalam") {
+		t.Error("page does not show exactly the current session")
+	}
+}
+
+func TestQuestionAfterADayOfSilenceOpensANewSession(t *testing.T) {
+	g := newChatRig(t)
+	c := signUp(t, g.s, "siti@example.com")
+	g.send("educators", "Soalan pertama", c)
+	g.clock = g.clock.Add(23 * time.Hour)
+	g.send("educators", "Soalan kedua", c)
+	if n := len(g.or.last()["messages"].([]any)); n != 4 {
+		t.Errorf("23 hours later: %d messages sent, want 4 (same session)", n)
+	}
+	g.clock = g.clock.Add(24 * time.Hour) // 24 hours after the last message
+	g.send("educators", "Soalan ketiga", c)
+	if n := len(g.or.last()["messages"].([]any)); n != 2 {
+		t.Errorf("a day later: %d messages sent, want 2 (new session, no history)", n)
+	}
+	body := chatLog(request(g.s, "/ai-nlp-bots/educators", c).Body.String())
+	if strings.Contains(body, "Soalan pertama") || strings.Contains(body, "Soalan kedua") || !strings.Contains(body, "Soalan ketiga") {
+		t.Error("the page shows the earlier session")
+	}
+	var n int
+	g.s.db.QueryRow(`SELECT COUNT(*) FROM chat_sessions`).Scan(&n)
+	if n != 2 {
+		t.Errorf("%d sessions, want 2", n)
+	}
+}
+
+func TestKnowledgeSearchUsesThePreviousQuestion(t *testing.T) {
+	g := newChatRig(t)
+	c := signUp(t, g.s, "siti@example.com")
+	g.setPlan(t, "siti@example.com", "paid")
+	if _, err := g.s.addKnowledge("educators", "Bengkel Guru", "Bengkel Pengurusan Bilik Darjah berharga RM450 seorang."); err != nil {
+		t.Fatal(err)
+	}
+	system := func() string { return g.or.last()["messages"].([]any)[0].(map[string]any)["content"].(string) }
+	g.send("educators", "Berapa yuran bengkel bilik darjah?", c)
+	g.send("educators", "Macam mana pula kalau dia marah?", c) // matches nothing on its own
+	if !strings.Contains(system(), "RM450") {
+		t.Error("follow-up did not find the chunk through the previous question")
+	}
+	g.clock = g.clock.Add(25 * time.Hour)
+	g.send("educators", "Macam mana pula kalau dia marah?", c)
+	if strings.Contains(system(), "RM450") {
+		t.Error("a new session searched the previous session's question")
+	}
+}
+
+func TestMemoryLineShowsAfterTheSeventhQuestion(t *testing.T) {
+	g := newChatRig(t)
+	c := signUp(t, g.s, "siti@example.com")
+	g.setPlan(t, "siti@example.com", "paid")
+	shown := func() bool {
+		return !strings.Contains(request(g.s, "/ai-nlp-bots/hr", c).Body.String(), "data-trim hidden")
+	}
+	for i := 1; i <= 7; i++ {
+		g.send("hr", fmt.Sprintf("Soalan %d", i), c)
+		if got := shown(); got != (i == 7) {
+			t.Fatalf("after question %d the memory line shown = %v", i, got)
+		}
+	}
+}
+
+func TestNewSessionButtonIsHiddenWhileTheSessionIsEmpty(t *testing.T) {
+	g := newChatRig(t)
+	c := signUp(t, g.s, "siti@example.com")
+	if body := request(g.s, "/ai-nlp-bots/hr", c).Body.String(); !strings.Contains(body, "data-new-session hidden") || !strings.Contains(body, "Sesi baharu") {
+		t.Error("button missing or visible in an empty session")
+	}
+	g.send("hr", "Soalan", c)
+	if body := request(g.s, "/ai-nlp-bots/hr", c).Body.String(); !strings.Contains(body, "data-new-session>") {
+		t.Error("button hidden in a session with messages")
 	}
 }
