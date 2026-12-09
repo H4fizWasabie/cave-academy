@@ -4,23 +4,23 @@
 /* Header: account item in the nav list */
 .nav__user {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 12px 4px; border-bottom: 1px solid var(--line);
-  font: 600 16px var(--font-head); color: var(--navy);
+  padding: 12px 4px; border-bottom: 1px solid rgba(255, 255, 255, .12);
+  font: 600 16px var(--font-head); color: var(--on-stage);
 }
 .nav__user form { margin: 0; }
 .nav__logout {
-  padding: 6px 14px; background: var(--white); border: 2px solid var(--navy); border-radius: var(--r-pill); min-height: 44px;
-  font: 600 15px/1.2 var(--font-head); color: var(--navy); cursor: pointer;
+  padding: 6px 14px; background: none; border: 2px solid rgba(255, 255, 255, .4); border-radius: var(--r-pill); min-height: 44px;
+  font: 600 15px/1.2 var(--font-head); color: var(--white); cursor: pointer;
 }
-.nav__logout:hover { background: var(--pale-yellow); }
+.nav__logout:hover { background: var(--stage-3); }
 
 @media (min-width: 1280px) {
   /* compact: "Name  Log Keluar" as small text. A long first name must not push the WhatsApp button off screen. */
   .nav__user { padding: 0; border: 0; font-size: 13px; gap: 6px; white-space: nowrap; }
-  .nav__user span { max-width: 5.5em; overflow: hidden; text-overflow: ellipsis; color: var(--navy-soft); }
+  .nav__user span { max-width: 5.5em; overflow: hidden; text-overflow: ellipsis; color: var(--on-stage-2); }
   .nav__logout {
     min-height: 32px; padding: 0 2px; background: none; border: 0; border-radius: 0;
-    font-size: 13px; text-decoration: underline; text-decoration-color: var(--gold-deep); text-underline-offset: 3px;
+    font-size: 13px; color: var(--on-stage); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px;
   }
   .nav__logout:hover { background: none; text-decoration-thickness: 2px; }
   .nav__list > li > a { white-space: nowrap; }

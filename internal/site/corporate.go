@@ -5,6 +5,7 @@ import (
 	"log"
 	"net/http"
 	"net/mail"
+	"net/url"
 	"strconv"
 	"strings"
 	"time"
@@ -47,13 +48,28 @@ type corporateData struct {
 func (s *Server) corporate(w http.ResponseWriter, r *http.Request) {
 	switch r.Method {
 	case http.MethodGet, http.MethodHead:
-		s.renderCorporate(w, http.StatusOK, corporateData{Sent: r.URL.Query().Get("terima-kasih") == "1"})
+		s.renderCorporate(w, http.StatusOK, corporateData{Sent: r.URL.Query().Get("terima-kasih") == "1", Form: prefillRFQ(r.URL.Query())})
 	case http.MethodPost:
 		s.submitRFQ(w, r)
 	default:
 		w.Header().Set("Allow", "GET, HEAD, POST")
 		http.Error(w, "Kaedah tidak dibenarkan", http.StatusMethodNotAllowed)
 	}
+}
+
+// prefillRFQ reads the training area and participant count that the home page
+// badge sends (?training_area=&participants=). Unknown or invalid values are ignored.
+func prefillRFQ(q url.Values) (f rfqForm) {
+	area := q.Get("training_area")
+	for _, a := range trainingAreas {
+		if a.Name == area {
+			f.TrainingArea = area
+		}
+	}
+	if n, err := strconv.Atoi(q.Get("participants")); err == nil && n >= 1 && n <= 100000 {
+		f.Participants = strconv.Itoa(n)
+	}
+	return f
 }
 
 func (s *Server) renderCorporate(w http.ResponseWriter, status int, d corporateData) {

@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A. Pentas - The Cave Academy (pratonton)</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<style>
+:root{
+  --stage:#0b1431; --stage-2:#111c40; --stage-3:#1a2754;
+  --gold:#e9a60f; --gold-hi:#f6c445; --gold-ink:#8a5c00;
+  --paper:#f7f5ef; --ink:#0b1431; --ink-2:#3c4566;
+  --on-stage:#e9ecf5; --on-stage-2:#aab3cf;
+  --r:6px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 1.0625rem/1.6 "Noto Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+::selection{background:var(--gold);color:var(--stage)}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--gold-hi);outline-offset:3px;border-radius:4px}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Poppins,sans-serif;line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.02em}
+.wrap{width:min(1200px,100% - 2.5rem);margin-inline:auto}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:9;background:var(--gold);color:var(--stage);padding:.5rem 1rem}
+
+/* header */
+.top{background:var(--stage);color:var(--on-stage);border-bottom:1px solid #ffffff14}
+.top .wrap{display:flex;align-items:center;gap:1.5rem;min-height:68px}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font:700 1rem/1 Poppins,sans-serif;letter-spacing:.02em}
+.brand img{width:38px;height:auto}
+.nav{display:flex;gap:1.75rem;margin-left:auto;font-size:.95rem}
+.nav a{text-decoration:none;color:var(--on-stage-2);padding:.5rem 0}
+.nav a:hover{color:#fff}
+.wa{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:0 1rem;border:1px solid #ffffff30;border-radius:999px;text-decoration:none;font-weight:600;font-size:.9rem}
+.wa:hover{border-color:var(--gold);color:var(--gold-hi)}
+.wa svg{width:18px;height:18px}
+
+/* the stage */
+.stage{position:relative;overflow:hidden;color:var(--on-stage);
+  background:
+    radial-gradient(60% 70% at 30% 0%, #2a3a78 0%, transparent 70%),
+    repeating-linear-gradient(90deg,#ffffff05 0 1px,transparent 1px 7px),
+    repeating-linear-gradient(0deg,#00000014 0 1px,transparent 1px 5px),
+    var(--stage);}
+.stage__grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:3rem;align-items:start;padding-block:4.5rem 0}
+.stage__crest{width:118px;margin-bottom:2rem;filter:drop-shadow(0 8px 10px #0007)}
+.stage h1{font-size:clamp(2.4rem,5.2vw,4.4rem);font-weight:800;color:#fff;max-width:13ch}
+.stage h1 em{font-style:normal;color:var(--gold-hi)}
+.stage__lead{font-size:1.15rem;color:var(--on-stage-2);max-width:46ch;margin:1.5rem 0 2rem}
+.stage__lead strong{color:var(--on-stage);font-weight:600}
+.stage__alt{display:flex;flex-wrap:wrap;gap:1.25rem;align-items:center;font-size:.95rem}
+.stage__alt a{color:var(--on-stage);font-weight:600}
+/* stage edge: the platform floor */
+.floor{position:relative;margin-top:4rem;height:22px;background:linear-gradient(#1d2a5a,#0a1128);border-top:2px solid var(--gold)}
+
+/* lanyard + badge (working RFQ start) */
+.lanyard{position:relative;justify-self:center;width:min(360px,100%);margin-top:-4.5rem;transform-origin:50% -40px}
+.strap{display:block;margin-inline:auto;width:34px;height:112px;background:
+  repeating-linear-gradient(180deg,var(--gold) 0 30px,var(--gold-hi) 30px 31px),var(--gold);
+  box-shadow:inset 0 0 0 1px #0002;position:relative}
+.strap::after{content:"";position:absolute;left:50%;bottom:-18px;width:20px;height:24px;translate:-50% 0;border:3px solid #c9ced9;border-radius:10px 10px 4px 4px;background:transparent}
+.badge{position:relative;margin-top:14px;background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 24px 50px -12px #000a,0 2px 0 #fff inset;overflow:hidden}
+.badge::before{content:"";position:absolute;top:12px;left:50%;width:56px;height:9px;translate:-50% 0;border-radius:6px;background:var(--stage);box-shadow:inset 0 2px 3px #000a}
+.badge__head{background:var(--stage-2);color:#fff;padding:2.1rem 1.5rem 1.1rem;text-align:center}
+.badge__head p{margin:0;font:700 .78rem/1 Poppins,sans-serif;letter-spacing:.18em;color:var(--gold-hi)}
+.badge__count{font:800 3.4rem/1 Poppins,sans-serif;margin-top:.5rem;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.badge__count small{display:block;font:600 .8rem/1.2 "Noto Sans",sans-serif;letter-spacing:.02em;color:var(--on-stage-2);margin-top:.35rem}
+.badge form{padding:1.25rem 1.4rem 1.5rem;display:grid;gap:1.1rem}
+.badge legend,.badge label.lbl{font:600 .9rem/1.3 "Noto Sans",sans-serif;margin-bottom:.5rem;padding:0;display:block}
+.badge fieldset{border:0;margin:0;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{display:inline-flex;align-items:center;min-height:40px;padding:.35rem .8rem;border:1px solid #cfd3df;border-radius:999px;font-size:.86rem;cursor:pointer;transition:background .15s,border-color .15s}
+.chips label:hover{border-color:var(--stage)}
+.chips input:checked+label{background:var(--stage);border-color:var(--stage);color:#fff}
+.chips input:focus-visible+label{outline:3px solid var(--gold);outline-offset:2px}
+.stepper{display:flex;align-items:center;border:1px solid #cfd3df;border-radius:10px;overflow:hidden;width:max-content}
+.stepper button{width:48px;height:48px;border:0;background:#f1f2f6;font:600 1.3rem/1 Poppins,sans-serif;color:var(--ink);cursor:pointer}
+.stepper button:hover{background:#e3e6ef}
+.stepper input{width:72px;height:48px;border:0;text-align:center;font:700 1.1rem Poppins,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink)}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:.6rem;min-height:52px;padding:0 1.4rem;border:0;border-radius:10px;background:var(--gold);color:var(--stage);font:700 1rem/1 Poppins,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 6px 14px -6px #0006;transition:background .15s,transform .15s}
+.btn:hover{background:var(--gold-hi)}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:18px;height:18px}
+.badge__note{margin:-.3rem 0 0;font-size:.8rem;color:var(--ink-2);text-align:center}
+
+/* sponsor strip at the foot of the backdrop */
+.strip{background:#fff;color:var(--ink)}
+.strip .wrap{display:flex;align-items:center;gap:2.5rem;flex-wrap:wrap;padding-block:1.4rem}
+.strip p{margin:0;font:600 .9rem/1.3 "Noto Sans",sans-serif;color:var(--ink-2);max-width:16ch}
+.strip ul{display:flex;gap:2.5rem;align-items:center;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.strip li{display:flex;align-items:center;gap:.75rem;font-size:.85rem;color:var(--ink-2);line-height:1.35}
+.strip li span{max-width:18ch}
+.strip img{height:44px;width:auto;flex:none}
+
+/* sections */
+section{padding-block:6rem}
+.h2{font-size:clamp(1.9rem,3.6vw,2.9rem);font-weight:800;max-width:20ch}
+.intro{color:var(--ink-2);max-width:58ch;margin:1rem 0 0}
+
+/* speaker */
+.speaker{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:4rem;align-items:center}
+.speaker__photo{position:relative}
+.speaker__photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r);filter:saturate(.9) contrast(1.05)}
+.plate{position:absolute;left:1.25rem;right:1.25rem;bottom:-1.6rem;background:var(--stage);color:#fff;border-top:3px solid var(--gold);padding:.9rem 1.1rem;box-shadow:0 18px 30px -16px #000a}
+.plate b{display:block;font:700 1.15rem/1.2 Poppins,sans-serif}
+.plate span{font-size:.85rem;color:var(--on-stage-2)}
+.creds{list-style:none;padding:0;margin:2rem 0;display:grid;gap:.8rem}
+.creds li{display:grid;grid-template-columns:22px 1fr;gap:.75rem;align-items:start}
+.creds svg{width:22px;height:22px;color:var(--gold-ink);margin-top:.15rem}
+.quote{margin:2rem 0 0;padding:0;font:600 1.3rem/1.45 Poppins,sans-serif;letter-spacing:-.01em;color:var(--ink);max-width:34ch}
+.quote::before{content:"\201C";display:block;font:800 3.5rem/.6 Poppins,sans-serif;color:var(--gold);margin-bottom:.5rem}
+.link{display:inline-flex;align-items:center;gap:.45rem;font-weight:600;margin-top:1.5rem}
+.link svg{width:18px;height:18px;transition:translate .2s}
+.link:hover svg{translate:4px 0}
+
+/* agenda */
+.agenda{background:var(--stage);color:var(--on-stage)}
+.agenda .intro{color:var(--on-stage-2)}
+.agenda .h2{color:#fff}
+.rows{list-style:none;padding:0;margin:3rem 0 0;border-top:1px solid #ffffff26}
+.rows li{display:grid;grid-template-columns:9rem minmax(0,18rem) minmax(0,1fr);gap:2rem;padding:1.6rem 0;border-bottom:1px solid #ffffff26;align-items:baseline}
+.rows .t{font:700 .95rem/1 Poppins,sans-serif;color:var(--gold-hi);font-variant-numeric:tabular-nums}
+.rows h3{font-size:1.3rem;color:#fff}
+.rows p{margin:0;color:var(--on-stage-2)}
+
+/* breakout rooms */
+.rooms{list-style:none;padding:0;margin:3rem 0 0;display:grid;gap:1rem}
+.room{display:grid;grid-template-columns:4.5rem minmax(0,15rem) minmax(0,1fr) auto;gap:1.75rem;align-items:center;padding:1.4rem 1.6rem;background:#fff;border:1px solid #e3e1d8;border-radius:var(--r);text-decoration:none;transition:border-color .2s,box-shadow .2s}
+.room:hover{border-color:var(--stage);box-shadow:0 14px 28px -18px #0b143180}
+.room__no{display:grid;place-items:center;width:4.5rem;height:4.5rem;border-radius:4px;background:var(--stage);color:var(--gold-hi);font:800 1.6rem/1 Poppins,sans-serif}
+.room__no small{display:block;font:600 .7rem/1 "Noto Sans",sans-serif;letter-spacing:.14em;color:var(--on-stage-2);margin-bottom:-.6rem}
+.room h3{font-size:1.15rem}
+.room h3 span{display:block;font:600 .8rem/1.4 "Noto Sans",sans-serif;color:var(--ink-2);letter-spacing:0}
+.room q{font-style:normal;color:var(--ink-2);quotes:"\201C" "\201D"}
+.room__go{font-weight:600;white-space:nowrap;display:inline-flex;gap:.4rem;align-items:center}
+.room__go svg{width:18px;height:18px}
+.room__notice{grid-column:2 / -1;margin:-.4rem 0 0;font-size:.88rem;color:#7a2a12;background:#fbeee6;border-radius:4px;padding:.6rem .8rem}
+.rooms__free{margin-top:1.25rem;color:var(--ink-2);font-size:.95rem}
+
+/* table of seminar materials */
+.table{background:#ece8dc}
+.items{list-style:none;padding:0;margin:3rem 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.5rem;align-items:end}
+.items img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:3px;box-shadow:0 16px 22px -14px #0b1431aa,0 1px 0 #fff inset}
+.items li:nth-child(odd) img{rotate:-1.5deg}
+.items li:nth-child(even) img{rotate:1.2deg}
+.items h3{font-size:1rem;margin-top:1rem}
+.items p{margin:.25rem 0 0;font-size:.85rem;color:var(--ink-2);line-height:1.4}
+
+/* close */
+.close{background:var(--stage);color:#fff;text-align:center;padding-block:6rem 4rem}
+.close img{width:150px;margin:0 auto 2rem}
+.close h2{font-size:clamp(2rem,4vw,3.2rem);font-weight:800;max-width:18ch;margin-inline:auto}
+.close p{color:var(--on-stage-2);max-width:48ch;margin:1.25rem auto 2rem}
+.close__acts{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn--line{background:transparent;color:#fff;box-shadow:none;border:1px solid #ffffff40}
+.btn--line:hover{background:#ffffff10}
+.foot{background:#070d22;color:var(--on-stage-2);font-size:.85rem}
+.foot .wrap{display:flex;gap:2rem;flex-wrap:wrap;justify-content:space-between;padding-block:1.75rem}
+.foot a{color:var(--on-stage)}
+
+/* signature: the badge settles on load */
+@media (prefers-reduced-motion:no-preference){
+  .lanyard{animation:swing 2.4s cubic-bezier(.2,.7,.2,1) .15s both}
+  @keyframes swing{0%{rotate:9deg}25%{rotate:-5deg}48%{rotate:2.6deg}70%{rotate:-1deg}100%{rotate:0deg}}
+  .badge__count b{display:inline-block}
+  .bump{animation:bump .35s cubic-bezier(.2,.8,.2,1)}
+  @keyframes bump{40%{transform:translateY(-4px)}}
+}
+
+@media (max-width:960px){
+  .nav{display:none}
+  .stage__grid{grid-template-columns:1fr;padding-top:3rem;gap:0}
+  .stage__crest{width:84px;margin-bottom:1.5rem}
+  .lanyard{margin-top:2rem}
+  .strap{height:40px}
+  .speaker{grid-template-columns:1fr;gap:3.5rem}
+  .rows li{grid-template-columns:1fr;gap:.4rem}
+  .room{grid-template-columns:3.5rem 1fr;gap:.4rem 1rem;padding:1.1rem}
+  .room__no{width:3.5rem;height:3.5rem;font-size:1.3rem;grid-row:span 2}
+  .room q{grid-column:1 / -1;margin-top:.5rem}
+  .room__go{grid-column:1 / -1}
+  .room__notice{grid-column:1 / -1;margin:0}
+  .items{grid-template-columns:repeat(2,minmax(0,1fr))}
+  section{padding-block:4.5rem}
+}
+@media (max-width:520px){.wa span{display:none}.wa{padding:0;width:44px;justify-content:center}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Langkau ke kandungan</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M12 2.8l2.3 1.7 2.8-.2.9 2.7 2.3 1.6-.9 2.7.9 2.7-2.3 1.6-.9 2.7-2.8-.2L12 19.6l-2.3-1.7-2.8.2-.9-2.7-2.3-1.6.9-2.7-.9-2.7 2.3-1.6.9-2.7 2.8.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.6 11.4l2.3 2.3 4.5-4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M4.5 19.5l1.1-3.6A8 8 0 1 1 8.6 19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.6c.2-.5.6-.6.9-.6l.6.1.9 2-.6.9c.5 1 1.3 1.8 2.3 2.3l.9-.6 2 .9c0 .6-.3 1.4-1.2 1.6-2.3.5-6.2-3.3-5.8-6.6z" fill="currentColor"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="../assets/crest-reversed.png" alt="" width="38" height="46">The Cave Academy</a>
+    <nav class="nav" aria-label="Utama">
+      <a href="#ucapan">Tentang</a><a href="#atur-cara">Latihan Korporat</a><a href="#bilik">Ask!Jea</a><a href="#bahan">Produk Digital</a>
+    </nav>
+    <a class="wa" href="https://wa.me/60123947200"><svg aria-hidden="true"><use href="#wa"/></svg><span>012-394 7200</span></a>
+  </div>
+</header>
+
+<main id="main">
+<section class="stage" aria-labelledby="t" style="padding:0">
+  <div class="wrap stage__grid">
+    <div>
+      <img class="stage__crest" src="../assets/crest-reversed.png" alt="Lencana The Cave Academy" width="118" height="141">
+      <h1 id="t">Latihan yang pasukan anda <em>guna pada hari Isnin.</em></h1>
+      <p class="stage__lead">Program kepimpinan, pengurusan dan komunikasi untuk organisasi, jabatan dan agensi, dikendalikan oleh <strong>Coach Adam Daniel</strong>, jurulatih bertauliah HRD Corp.</p>
+      <div class="stage__alt">
+        <a href="#atur-cara">Bagaimana program berjalan</a>
+        <a href="#bilik">Cuba Ask!Jea percuma</a>
+      </div>
+    </div>
+
+    <div class="lanyard">
+      <span class="strap" aria-hidden="true"></span>
+      <div class="badge">
+        <div class="badge__head" aria-live="polite">
+          <p>PESERTA PROGRAM</p>
+          <div class="badge__count"><b id="count-out">25</b><small id="area-out">Kepimpinan &amp; Pengurusan</small></div>
+        </div>
+        <form action="/corporate-training#rfq" method="get">
+          <fieldset>
+            <legend>Bidang latihan</legend>
+            <div class="chips">
+              <input type="radio" name="bidang" id="b1" value="Kepimpinan & Pengurusan" checked><label for="b1">Kepimpinan &amp; Pengurusan</label>
+              <input type="radio" name="bidang" id="b2" value="Keberkesanan Organisasi"><label for="b2">Keberkesanan Organisasi</label>
+              <input type="radio" name="bidang" id="b3" value="Pembangunan Pasukan"><label for="b3">Pembangunan Pasukan</label>
+              <input type="radio" name="bidang" id="b4" value="AI, NLP & Komunikasi"><label for="b4">AI, NLP &amp; Komunikasi</label>
+            </div>
+          </fieldset>
+          <div>
+            <label class="lbl" for="peserta">Bilangan peserta</label>
+            <div class="stepper">
+              <button type="button" data-step="-5" aria-label="Kurangkan 5 peserta">&minus;</button>
+              <input id="peserta" name="peserta" type="number" inputmode="numeric" min="5" max="500" step="5" value="25">
+              <button type="button" data-step="5" aria-label="Tambah 5 peserta">+</button>
+            </div>
+          </div>
+          <button class="btn" type="submit">Mohon Sebut Harga <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <p class="badge__note">Langkah seterusnya: butiran organisasi. Kami balas dengan cadangan program.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="floor" aria-hidden="true"></div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <p>Berdaftar &amp; diiktiraf</p>
+    <ul>
+      <li><img src="/internal/site/static/img/hrd-corp-logo.png" alt="HRD Corp" width="153" height="44"><span>Penyedia Latihan Berdaftar HRD Corp</span></li>
+      <li><img src="/internal/site/static/img/eperolehan-logo.png" alt="ePerolehan" width="65" height="44"><span>Berdaftar dengan Kementerian Kewangan</span></li>
+      <li><img src="/internal/site/static/img/jpk-logo.png" alt="JPK" width="25" height="44"><span>Jurulatih Bertauliah JPK</span></li>
+    </ul>
+  </div>
+</div>
+
+<section id="ucapan" aria-labelledby="sp-t">
+  <div class="wrap speaker">
+    <div class="speaker__photo">
+      <img src="/internal/site/static/img/coach-adam.jpg" alt="Coach Adam Daniel berucap di podium" width="480" height="600" loading="lazy">
+      <div class="plate"><b>Coach Adam Daniel</b><span>Pengasas &amp; Ketua Perunding, The Cave Consult</span></div>
+    </div>
+    <div>
+      <h2 class="h2" id="sp-t">Satu jurulatih di pentas, dari sesi pertama hingga laporan impak.</h2>
+      <p class="intro">Anda berurusan terus dengan orang yang mengajar. NLP, kepimpinan dan AI praktikal, disampaikan dalam bahasa yang pasukan anda faham.</p>
+      <ul class="creds">
+        <li><svg aria-hidden="true"><use href="#check"/></svg>Executive Master in Business Management (Kepujian), UMPSA</li>
+        <li><svg aria-hidden="true"><use href="#check"/></svg>Jurulatih Bertauliah HRD Corp</li>
+        <li><svg aria-hidden="true"><use href="#check"/></svg>Certified Generative AI (Associates With Distinction), ICTC</li>
+      </ul>
+      <blockquote class="quote">Kepimpinan sebenar bukan tentang memegang kuasa, tetapi memperkasa orang lain untuk memimpin perubahan.</blockquote>
+      <a class="link" href="#">Kenali Coach Adam <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="agenda" id="atur-cara" aria-labelledby="ag-t">
+  <div class="wrap">
+    <h2 class="h2" id="ag-t">Atur cara program latihan korporat</h2>
+    <p class="intro">Setiap program disesuaikan dengan organisasi anda. Begini ia berjalan, dari panggilan pertama hingga penilaian.</p>
+    <ol class="rows">
+      <li><span class="t">Langkah 1</span><h3>Perbincangan keperluan</h3><p>Kami fahamkan isu pasukan, sasaran dan peserta sebelum mencadangkan apa-apa.</p></li>
+      <li><span class="t">Langkah 2</span><h3>Cadangan program</h3><p>Modul, tempoh dan sebut harga yang jelas, sesuai untuk tuntutan HRD Corp.</p></li>
+      <li><span class="t">Langkah 3</span><h3>Pelaksanaan latihan</h3><p>Sesi bersemuka yang praktikal: latihan amali, perbincangan kes dan alat yang boleh terus diguna.</p></li>
+      <li><span class="t">Langkah 4</span><h3>Penilaian &amp; impak</h3><p>Penilaian selepas program dan cadangan susulan untuk organisasi.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="bilik" aria-labelledby="rm-t">
+  <div class="wrap">
+    <h2 class="h2" id="rm-t">Empat bilik sesi Ask!Jea, buka 24 jam</h2>
+    <p class="intro">Rakan AI berasaskan NLP, dilatih dengan pendekatan Coach Adam. Masuk mana-mana bilik dan tanya soalan sebenar anda.</p>
+    <ul class="rooms">
+      <li><a class="room" href="#"><span class="room__no"><span><small>BILIK</small><br>1</span></span><h3>Educators<span>Untuk guru</span></h3><q>Macam mana nak pastikan murid fokus dalam kelas?</q><span class="room__go">Masuk <svg aria-hidden="true"><use href="#arrow"/></svg></span></a></li>
+      <li><a class="room" href="#"><span class="room__no"><span><small>BILIK</small><br>2</span></span><h3>Sales &amp; Marketing<span>Untuk pasukan jualan</span></h3><q>Pelanggan kata harga mahal. Bagaimana nak jawab?</q><span class="room__go">Masuk <svg aria-hidden="true"><use href="#arrow"/></svg></span></a></li>
+      <li><a class="room" href="#"><span class="room__no"><span><small>BILIK</small><br>3</span></span><h3>HR &amp; People Management<span>Untuk pengurus</span></h3><q>Dua orang pekerja saya selalu berkonflik. Bagaimana nak tangani?</q><span class="room__go">Masuk <svg aria-hidden="true"><use href="#arrow"/></svg></span></a></li>
+      <li><a class="room" href="#"><span class="room__no"><span><small>BILIK</small><br>4</span></span><h3>Pengurusan Stres<span>Untuk sesiapa</span></h3><q>Bila rasa terlalu banyak benda nak buat, macam mana nak mula?</q><span class="room__go">Masuk <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+        <p class="room__notice">Bot ini bukan ahli terapi atau perkhidmatan perubatan. Dalam krisis, hubungi 999 atau Befrienders KL 03-7627 2929 (24 jam).</p></a></li>
+    </ul>
+    <p class="rooms__free">Akaun percuma: 5 soalan sehari. <a href="#">Lihat pelan langganan</a></p>
+  </div>
+</section>
+
+<section class="table" id="bahan" aria-labelledby="pd-t">
+  <div class="wrap">
+    <h2 class="h2" id="pd-t">Bahan seminar yang boleh dibawa pulang</h2>
+    <p class="intro">Management game, workbook dan eBook untuk pembelajaran selepas program tamat.</p>
+    <ul class="items">
+      <li><img src="/internal/site/static/img/product-leadership-360.jpg" alt="" loading="lazy"><h3>Leadership 360°</h3><p>eBook &middot; Memimpin manusia, memacu prestasi</p></li>
+      <li><img src="/internal/site/static/img/product-strategic-game.jpg" alt="" loading="lazy"><h3>Strategic Management Game</h3><p>Simulasi pengurusan strategik</p></li>
+      <li><img src="/internal/site/static/img/product-disc.jpg" alt="" loading="lazy"><h3>DISC at Work</h3><p>Workbook &middot; Personaliti &amp; kerjasama pasukan</p></li>
+      <li><img src="/internal/site/static/img/product-nlp-educators.jpg" alt="" loading="lazy"><h3>NLP for Educators</h3><p>eBook &middot; Komunikasi warga pendidik</p></li>
+      <li><img src="/internal/site/static/img/product-ai-educators.jpg" alt="" loading="lazy"><h3>AI for Educators</h3><p>eBook &middot; AI praktikal &amp; selamat</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="close" aria-labelledby="cl-t">
+  <div class="wrap">
+    <img src="../assets/crest-reversed.png" alt="" width="150" height="180" loading="lazy">
+    <h2 id="cl-t">Bawa program ini ke organisasi anda.</h2>
+    <p>Hantar permohonan sebut harga, atau bincang dahulu dengan kami di WhatsApp.</p>
+    <div class="close__acts">
+      <a class="btn" href="#t">Mohon Sebut Harga <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="btn btn--line" href="https://wa.me/60123947200"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp 012-394 7200</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><span>&copy; 2026 The Cave Academy</span><span><a href="#">Trainer Panel</a> &middot; <a href="#">Dasar Privasi</a> &middot; <a href="#">Terma</a></span></div></footer>
+
+<script>
+const inp=document.getElementById('peserta'),out=document.getElementById('count-out'),area=document.getElementById('area-out');
+const sync=()=>{let v=Math.max(5,Math.min(500,parseInt(inp.value)||5));out.textContent=v;out.classList.remove('bump');void out.offsetWidth;out.classList.add('bump')};
+document.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>{inp.value=Math.max(5,Math.min(500,(parseInt(inp.value)||0)+ +b.dataset.step));sync()}));
+inp.addEventListener('input',sync);
+document.querySelectorAll('input[name=bidang]').forEach(r=>r.addEventListener('change',()=>area.textContent=r.value));
+</script>
+</body>
+</html>
