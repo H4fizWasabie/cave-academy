@@ -41,6 +41,12 @@ typography:
     fontWeight: 700
     lineHeight: 1.1
     letterSpacing: "-0.02em"
+  page-title:
+    fontFamily: "Poppins, Montserrat, system-ui, sans-serif"
+    fontSize: "clamp(2rem, 4.6vw, 3.2rem)"
+    fontWeight: 800
+    lineHeight: 1.1
+    letterSpacing: "-0.02em"
   quote:
     fontFamily: "Poppins, Montserrat, system-ui, sans-serif"
     fontSize: "1.3rem"
@@ -81,10 +87,10 @@ spacing:
   tap-home: "52px"
   gutter-mobile: "16px"
   gutter-tablet: "24px"
-  section-home: "6rem"
-  section-home-compact: "4.5rem"
+  section: "6rem"
+  section-compact: "4.5rem"
   container: "1280px"
-  wrap-home: "1200px"
+  wrap: "1200px"
   header: "68px"
   header-wide: "72px"
 components:
@@ -111,6 +117,10 @@ components:
     rounded: "{rounded.control}"
     padding: "0 1.4rem"
     height: "{spacing.tap-home}"
+  page-stage:
+    backgroundColor: "{colors.stage-navy}"
+    textColor: "{colors.on-stage-muted}"
+    typography: "{typography.page-title}"
   header-bar:
     backgroundColor: "{colors.stage-navy}"
     textColor: "{colors.on-stage}"
@@ -169,7 +179,7 @@ Density is calm and generous. Sections alternate between navy stage grounds and 
 
 The world explicitly rejects the 2026-11 look, which the client found generic and AI-made: AI stock photos; the hero, icon strip, equal card grid and yellow banner sequence; a navy panel with a big gold icon in it.
 
-Scope today: only the home page, the header and the footer are built in this world. Corporate, Ask!Jea, products, about, contact, trainer, plans, auth and admin pages still use the older base.css layouts, now drawing on the new tokens. Later phases move them onto the components below. Shared parts live in `static/css/base.css`. Home-only parts live in `static/css/home.css` and should be promoted into base.css when a second page needs them, not copied.
+Scope today: the home page, the header and the footer are built in this world. Corporate, Ask!Jea, products, about, contact, trainer, plans, auth and admin pages still use the older layouts (`.page-hero`, `.features`, `.cards`, `.cta-banner`, `.section-title`), which base.css now draws in the Pentas look so nothing reads as half-old; each page drops them when it is rebuilt. Every Pentas building block lives in `static/css/base.css` under generic names; a page's own CSS file holds only layout that belongs to that page. Rebuilt pages never edit base.css: if a block is missing, it is added to base.css in its own change first. Home-only parts (hero grid, speaker section) stay in `static/css/home.css`.
 
 **Key Characteristics:**
 - Navy stage grounds with a weave and a top-left spotlight; paper and linen for quiet sections.
@@ -188,7 +198,7 @@ A two-pole palette: deep stage navy and warm stage gold, set on warm paper neutr
 - **Stage Raised** (stage-raised): one step up from the stage. Used for the badge head and the mobile menu panel.
 - **Stage Hover** (stage-hover): desktop submenu item hover.
 - **Stage Deep** (stage-deep): the footer, below the stage.
-- **Spotlight** (spotlight): the centre of the top-left radial spotlight on the home stage. A literal in home.css, not a custom property.
+- **Spotlight** (spotlight): the centre of the top-left radial spotlight on every stage ground. A literal in base.css, not a custom property.
 
 ### Secondary
 - **Stage Gold** (stage-gold): the stage edge (2px top border on the floor), the lanyard strap, primary button fills, the speaker plate's top edge, the quote mark, the active nav underline, text selection.
@@ -198,12 +208,12 @@ A two-pole palette: deep stage navy and warm stage gold, set on warm paper neutr
 
 ### Tertiary
 - **WhatsApp Green** (whatsapp-green) and **WhatsApp Deep** (whatsapp-deep): only for the WhatsApp button fill and its hover. White text passes AA.
-- **Crisis Rust** (crisis-rust): the stress-bot crisis notice text on the room row. A literal in home.css.
+- **Crisis Rust** (crisis-rust): the stress-bot crisis notice text on the room row. A literal in base.css.
 
 ### Neutral
-- **Paper** (paper): the home page's default ground and the quiet sections.
+- **Paper** (paper): the ground of `.pentas` pages and the quiet sections.
 - **White** (white): the badge, the registration strip, room rows, buttons on light grounds, and the body ground of older pages.
-- **Table Linen** (table-linen): the ground of the seminar-kits section, one shade darker than paper. A literal in home.css.
+- **Table Linen** (table-linen): the ground of the seminar-kits section, one shade darker than paper. A literal in base.css.
 - **Ink Soft** (ink-soft): secondary text on light grounds (intros, room audiences, captions, strip labels).
 - **On Stage** (on-stage) and **On Stage Muted** (on-stage-muted): primary and secondary text on navy grounds.
 - **Line** (line) and **Line Soft** (line-soft): hairlines and dividers on light grounds. On navy grounds, dividers are `rgba(255,255,255,.15)`.
@@ -224,7 +234,8 @@ A two-pole palette: deep stage navy and warm stage gold, set on warm paper neutr
 
 ### Hierarchy
 - **Display** (800, clamp 2.4rem to 4.4rem, 1.1): the home H1 only, max 13ch, white on the stage. The closing clause is wrapped in `em` and turns Gold Highlight, not italic.
-- **Headline** (800, clamp 1.9rem to 2.9rem, 1.1): section titles on home, max 20ch, balanced. The finale headline uses clamp 2rem to 3.2rem, max 18ch.
+- **Page title** (800, clamp 2rem to 3.2rem, 1.1): the H1 of `.page-stage` (and of the old `.page-hero`), white, max 22ch, balanced; an optional `em` clause turns Gold Highlight.
+- **Headline** (800, clamp 1.9rem to 2.9rem, 1.1): section titles (`.h2`), max 20ch, balanced. The finale headline uses clamp 2rem to 3.2rem, max 18ch.
 - **Title** (700, 1.15rem to 1.3rem, 1.1): room names, agenda step names, kit names (1rem).
 - **Quote** (600 Poppins, 1.3rem, 1.45): the speaker's pull quote, max 34ch, under an 800 gold opening quote mark.
 - **Numeral** (800, 3.4rem, 1, tabular): the live participant count on the badge. Room numbers use the same face at 1.6rem.
@@ -233,7 +244,7 @@ A two-pole palette: deep stage navy and warm stage gold, set on warm paper neutr
 - **Button** (700 Poppins, 15px; 1rem on home): all buttons.
 
 ### Named Rules
-**The Tight Display Rule.** Poppins headings on home run at 1.1 line height and -0.02em tracking with `text-wrap: balance`. Body text uses `text-wrap: pretty`.
+**The Tight Display Rule.** Poppins headings in `.pentas` pages run at 1.1 line height and -0.02em tracking with `text-wrap: balance`. Body text uses `text-wrap: pretty`.
 
 **The Printed Label Rule.** Small tracked uppercase text exists only as text printed on an object: the badge head label (700, .78rem, .18em tracking) and the "BILIK" line on room placards (600, .7rem, .14em). It is never a section label above a heading.
 
@@ -241,11 +252,11 @@ A two-pole palette: deep stage navy and warm stage gold, set on warm paper neutr
 
 Mobile first. Shared shell: a sticky 68px header (72px from 1280px) and a container of 1280px max with 16px gutters (24px from 640px). The home page uses its own wrap of `min(1200px, 100% - 2.5rem)`. This differs from the shell container and is not yet reconciled.
 
-Home sections pad 6rem vertically, 4.5rem at 960px and below. The stage and registration strip have no section padding; the stage's grid pads 4.5rem at the top and ends on the gold floor. Older pages use a 40px section gap (56px from 640px).
+`.pentas` pages use the shared `.wrap` (`min(1200px, 100% - 2.5rem)`) and `.sec` sections that pad 6rem vertically, 4.5rem at 960px and below; a heading that is not first in its block gets 4.5rem above it, an intro sits 1rem below its heading and the list after it 3rem below. The stage and registration strip have no section padding; the home stage's grid pads 4.5rem at the top and ends on the gold floor. Older pages use a 40px section gap (56px from 640px).
 
-Shared breakpoints: 375px (narrow-phone header tightening), 520px (WhatsApp pill collapses to its icon), 640px (tablet), 1100px (desktop body size and footer columns), 1280px (full desktop nav replaces the burger). Home adds 960px, where the stage, speaker and agenda collapse to one column, room rows restack, and the kit covers become a horizontal scroll-snap row (62% per cover).
+Shared breakpoints: 375px (narrow-phone header tightening), 520px (WhatsApp pill collapses to its icon), 640px (tablet), 960px (Pentas blocks: sections tighten, agenda and room rows restack, the kit covers become a horizontal scroll-snap row at 62% per cover), 1100px (desktop body size and footer columns), 1280px (full desktop nav replaces the burger). Home also uses 960px to collapse its stage and speaker grids to one column.
 
-Home desktop compositions: the stage is a 1.25fr / 0.9fr grid with the badge in the right column, pulled up 4.5rem so its strap hangs from under the header. The speaker section is 0.85fr photo / 1fr text. Agenda rows are a 9rem / 18rem / 1fr grid. Room rows are a 4.5rem / 15rem / 1fr / auto grid. Kits are five equal columns.
+Desktop compositions: the home stage is a 1.25fr / 0.9fr grid with the badge in the right column, pulled up 4.5rem so its strap hangs from under the header. The home speaker section is 0.85fr photo / 1fr text. Agenda rows are a 9rem / 18rem / 1fr grid. Room rows are a 4.5rem / 15rem / 1fr / auto grid. Kits are five equal columns.
 
 On mobile the stage reads crest, H1, lead, a primary button that jumps to the badge, then the badge itself on a short 40px strap.
 
@@ -273,20 +284,20 @@ Mostly square-edged objects with small radii, like printed and cut materials. Ki
 
 ### Buttons
 Solid, compact, confident.
-- **Shape:** gently rounded (10px), 2px transparent border, 44px minimum height (52px on home).
+- **Shape:** gently rounded (10px), 2px transparent border, 44px minimum height (52px inside `.pentas`).
 - **Primary:** Stage Gold fill, Stage Navy text, gold-button shadow. Label "Mohon Sebut Harga" with a trailing arrow icon. Hover goes to Gold Highlight and lifts 1px.
 - **WhatsApp:** WhatsApp Green fill with white text, darker on hover. Only for WhatsApp.
-- **Line (home-only):** transparent, white text, 1px `rgba(255,255,255,.25)` border, faint white wash on hover. The secondary action on navy grounds, for example "WhatsApp 012-394 7200" in the finale.
+- **Line (`.btn--line`):** transparent, white text, 1px `rgba(255,255,255,.25)` border, faint white wash on hover. The secondary action on any navy ground, for example "WhatsApp 012-394 7200" in the finale.
 - **Focus:** 3px solid outline, 2px offset. Navy on light grounds; Gold Highlight in the header, footer and any `.on-stage` section; navy again inside the white badge.
 - **Text links as actions:** underlined, 600 weight, 44px tall, with an arrow that slides 4px on hover ("Kenali Coach Adam").
 
-### Chips (training-area picker, home-only)
+### Chips (`.chip-pick`)
 - **Style:** white pill, 1px grey border, .86rem text, 44px tall, built from visually hidden radio inputs and their labels.
 - **State:** hover borders navy; checked fills Stage Navy with white text; keyboard focus draws the navy focus ring on the label.
 
-### Inputs / Fields (participants stepper, home-only)
+### Inputs / Fields (`.stepper`)
 - **Style:** a 10px-rounded group with a 1px grey border: a 48px minus button, a 72px tabular number input, a 48px plus button. The buttons have a pale grey fill that darkens on hover.
-- **Behaviour:** the minus and plus buttons are hidden until home.js runs; without JavaScript the number input works alone. Values clamp between 5 and 500.
+- **Behaviour:** the minus and plus buttons start `hidden` and a page script reveals them (home.js on home); without JavaScript the number input works alone. Values clamp between 5 and 500.
 
 ### Navigation
 - **Header:** sticky Stage Navy bar. Reversed crest (38px) plus "The Cave Academy" in Poppins 700. On the right, an outlined WhatsApp pill (Gold Highlight on hover).
@@ -294,25 +305,50 @@ Solid, compact, confident.
 - **1280px and up:** inline links in Poppins 600 14px, muted, white on hover. The current page gets a 3px Stage Gold underline. Submenus drop as Stage Raised panels (10px radius) on hover or focus-within.
 - **Footer:** Stage Deep ground, larger reversed crest (64px), Gold Highlight headings, links turn Gold Highlight on hover and are 44px tall on phones. A hairline separates the copyright row.
 
-### Participant Badge (signature, home-only)
-The working quote-request start, hung on a lanyard. A 34px gold strap with fine Gold Highlight stitch lines ends in a grey clip. The white badge (max 360px, 14px radius, badge shadow) has a Stage Raised head showing the printed label "PESERTA PROGRAM" in Gold Highlight, the live participant count in the numeral style and the chosen training area beneath. Below are the area chips, the stepper, a full-width primary button and a small centred note on the next step. The form is a plain GET to `/corporate-training#rfq`. The head is `aria-live="polite"`.
+### Participant Badge (signature: `.lanyard`, `.strap`, `.badge`)
+The working quote-request start, hung on a lanyard. Width is `min(var(--lanyard-w, 360px), 100%)`: set `--lanyard-w` in page CSS or size the container; page CSS also places it (home pulls it up under the header and shortens the strap to 40px at 960px and below). A 34px gold strap with fine Gold Highlight stitch lines ends in a grey clip. The white badge (max 360px, 14px radius, badge shadow) has a Stage Raised head showing the printed label "PESERTA PROGRAM" in Gold Highlight, the live participant count in the numeral style and the chosen training area beneath. Below are the area chips, the stepper, a full-width primary button and a small centred note on the next step. The form is a plain GET to `/corporate-training#rfq`. The head is `aria-live="polite"`.
 
-**Motion:** on load the lanyard swings from its top (9deg, -5deg, 2.6deg, -1deg, settle) over 2.4s with a slow ease-out, once. The count bumps up 4px over .35s when it changes. Both are disabled under reduced motion.
+**Motion:** the swing is opt-in with `.lanyard--swing`; on load the lanyard swings from its top (9deg, -5deg, 2.6deg, -1deg, settle) over 2.4s with a slow ease-out, once. The count (`.bump`) nudges up 4px over .35s when it changes. Both are disabled under reduced motion.
 
-### Registration Strip (home-only)
+### Registration Strip (`.reg-strip`)
 White band directly under the stage's gold edge, like a sponsor backdrop: a short label, then the HRD Corp, MOF (ePerolehan) and JPK logos at 44px tall, each with a one-line caption in Ink Soft. On mobile the captions stack under the logos.
 
-### Speaker and Name Plate (home-only)
+### Speaker and Name Plate (home-only, `home.css`)
 Coach Adam's real photo (4:5, 6px radius, slightly desaturated), with a Stage Navy name plate overlapping its bottom edge by 1.6rem, a 3px Stage Gold top edge and the plate shadow. Credentials are a check list with Gold Text check icons.
 
-### Agenda (home-only)
-A printed running order on a navy section: hairline-ruled rows with "Langkah N" in Gold Highlight, a white step title and muted description.
+### Agenda (`.agenda-rows` in an `.on-stage` `.sec`)
+A printed running order on a navy section: hairline-ruled rows (`.agenda-rows__no` holds "Langkah N") with "Langkah N" in Gold Highlight, a white step title and muted description.
 
-### Breakout Rooms (home-only)
+### Breakout Rooms (`.rooms`, `.room`, `.room__no`)
 One row per Ask!Jea bot: a navy square placard with the printed "BILIK" line and a Gold Highlight number, the bot name with its audience, a real example question in quotes and "Masuk" with an arrow. The whole row is the link (stretched link). Hover darkens the border and lifts the row; focus outlines the whole row. The stress bot's row carries the crisis notice.
 
-### Seminar Kits (home-only)
-Product covers on a Table Linen ground, five across at slight alternating tilts with the kit cover shadow, each with a name and a one-line description.
+### Seminar Kits (`.shelf`, `.covers`)
+Product covers on a Table Linen ground, five across at slight alternating tilts with the kit cover shadow, each with a name and a one-line description. Below 960px the covers become a horizontal scroll-snap row.
+
+### Finale (`.finale`)
+Closing navy section: reversed crest, headline, a line of text and a row of actions (primary plus `.btn--line`). The footer follows it with no gap.
+
+### Page Stage (`.page-stage`)
+The short inner-page hero on the navy ground (weave and spotlight): H1 in the page-title style with an optional gold `em` clause, a lead in On Stage Muted (max 56ch), an optional `.page-stage__actions` row, closed by the gold stage edge, which the component draws itself. No crest, because the header has it. About 260 to 340px tall on desktop (16rem minimum from 640px) and shorter on phones. An optional breadcrumb inside it is drawn in On Stage Muted. Markup: `<section class="page-stage on-stage"><div class="wrap"><h1>Title <em>clause.</em></h1><p class="page-stage__lead">Lead</p></div></section>`.
+
+### Shared building blocks in `base.css`
+- `.pentas`: page scope (paper ground, 1.0625rem/1.6 body, tight headings, 52px buttons).
+- `.wrap`: 1200px content width. `.sec`: 6rem section padding (4.5rem at 960px and below).
+- `.h2` and `.intro`: section heading and its intro paragraph.
+- `.on-stage`: navy section ground with on-stage text, heading and intro colours and the gold focus ring.
+- `.stage`: the stage ground (weave and spotlight) for a custom hero; `.floor`: the gold stage edge.
+- `.page-stage`: the inner-page stage hero above.
+- `.btn--line`: ghost button on navy.
+- `.lanyard`, `.lanyard--swing`, `.strap`, `.badge`, `.badge__head`, `.badge__count`, `.badge__note`: the participant badge.
+- `.chip-pick`, `.stepper`: chips and stepper.
+- `.reg-strip`, `.agenda-rows`, `.rooms`/`.room`, `.shelf`/`.covers`, `.finale`: the seminar objects.
+
+### Old components, restyled until their pages are rebuilt
+`.page-hero` (navy stage look, white title, gold edge; its `.gold` span turns Gold Highlight), `.features` (paper panel, hairline, 6px radius), `.cards` (flat white, hairline, 6px radius, square photo edges), `.cta-banner` (paper panel with a hairline) and `.section-title` (plain Poppins 800, no dash). Do not use them in new work; use `.page-stage`, `.h2` and the blocks above.
+
+### Home-only (`home.css`)
+The stage grid (`.stage__grid`, crest, lead, alternative links, the `.stage__cta` jump button), the home H1 size, the badge placement, the speaker photo and name plate, credentials list, pull quote and the free-account note under the rooms.
+The `.more` arrow text link is shared (`base.css`).
 
 ## Do's and Don'ts
 

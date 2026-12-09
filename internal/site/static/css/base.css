@@ -163,7 +163,187 @@ body.nav-locked { overflow: hidden; }
 .nav .icon--chevron { display: none; } /* mobile menu always shows sub-links, so a chevron would promise a toggle that isn't there */
 
 
-/* ---------- Page hero: plain text-only header for inner pages ----------
+/* ======================================================================
+   Pentas: the seminar-stage building blocks shared by every page.
+   Pages compose these; page CSS only adds layout that is truly its own.
+   ====================================================================== */
+
+/* Page scope: put class "pentas" on a page's wrapper div for the paper ground,
+   the 1.0625rem/1.6 body, tight headings and 52px buttons. */
+.pentas { font-size: 1.0625rem; line-height: 1.6; color: var(--navy); background: var(--paper); }
+.pentas h1, .pentas h2, .pentas h3 { line-height: 1.1; text-wrap: balance; letter-spacing: -.02em; }
+.pentas .btn { min-height: 52px; padding: 0 1.4rem; font-size: 1rem; }
+.pentas .btn .icon { width: 18px; height: 18px; }
+
+/* Page wrap, section rhythm, section heading and intro */
+.wrap { width: min(1200px, 100% - 2.5rem); margin-inline: auto; }
+.sec { padding-block: 6rem; }
+.h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; max-width: 20ch; }
+.h2:not(:first-child) { margin-top: 4.5rem; } /* more room above a heading than below it */
+.intro { color: var(--navy-soft); max-width: 58ch; margin: 1rem 0 0; }
+
+/* Navy section ground, and the colours of text on it */
+.on-stage { background: var(--navy); color: var(--on-stage); }
+.on-stage .h2 { color: var(--white); }
+.on-stage .intro { color: var(--on-stage-2); }
+
+/* The stage: navy ground with a fabric weave and a top-left spotlight, closed by the gold stage edge.
+   .stage is the ground for a custom hero; .page-stage is the short inner-page hero; .floor is the edge. */
+.stage, .page-stage, .page-hero {
+  position: relative; overflow: hidden; color: var(--on-stage);
+  background:
+    radial-gradient(60% 70% at 30% 0%, #2a3a78 0%, transparent 70%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .02) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, .08) 0 1px, transparent 1px 5px),
+    var(--navy);
+}
+.floor, .page-stage::after, .page-hero::after { height: 22px; background: linear-gradient(#1d2a5a, #0a1128); border-top: 2px solid var(--gold); }
+.floor { position: relative; }
+.page-stage::after, .page-hero::after { content: ""; display: block; }
+
+/* Inner-page stage hero. No crest: the header has it.
+   <section class="page-stage on-stage" aria-labelledby="t">
+     <div class="wrap">
+       <h1 id="t">Title <em>gold clause.</em></h1>
+       <p class="page-stage__lead">One or two sentences.</p>
+       <div class="page-stage__actions"><a class="btn btn--primary" href="...">Action</a></div>   (optional)
+     </div>
+   </section>
+   The gold edge draws itself. */
+.page-stage { padding-top: 1.75rem; }
+.page-stage .wrap { padding-bottom: 1.75rem; }
+.page-stage h1 { margin: 0; max-width: 22ch; font: 800 clamp(2rem, 4.6vw, 3.2rem)/1.1 var(--font-head); letter-spacing: -.02em; text-wrap: balance; color: var(--white); }
+.page-stage h1 em, .page-hero .gold { font-style: normal; color: var(--gold-hi); }
+.page-stage__lead { margin-top: 1rem; max-width: 56ch; font-size: 1rem; line-height: 1.6; color: var(--on-stage-2); }
+.page-stage__actions { display: flex; flex-wrap: wrap; gap: .75rem 1rem; margin-top: 1.5rem; }
+@media (min-width: 640px) { .page-stage { min-height: 16rem; padding-top: 2.5rem; } .page-stage .wrap { padding-bottom: 2.25rem; } .page-stage__lead { font-size: 1.15rem; } }
+
+/* Ghost button on navy */
+.btn--line { background: transparent; color: var(--white); box-shadow: none; border: 1px solid rgba(255, 255, 255, .25); }
+.btn--line:hover { background: rgba(255, 255, 255, .08); }
+
+/* Participant badge on a gold lanyard: a working form on a stage object.
+   <div class="lanyard [lanyard--swing]"><span class="strap" aria-hidden="true"></span><div class="badge">...</div></div>
+   Width is min(var(--lanyard-w, 360px), 100%): set --lanyard-w in page CSS or size the container.
+   Position it in page CSS (the home stage pulls it up under the header). */
+.lanyard { position: relative; width: min(var(--lanyard-w, 360px), 100%); transform-origin: 50% -40px; }
+.strap {
+  display: block; margin-inline: auto; width: 34px; height: 112px; position: relative;
+  background: repeating-linear-gradient(180deg, var(--gold) 0 30px, var(--gold-hi) 30px 31px), var(--gold);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .13);
+}
+.strap::after { content: ""; position: absolute; left: 50%; bottom: -18px; width: 20px; height: 24px; translate: -50% 0; border: 3px solid #c9ced9; border-radius: 10px 10px 4px 4px; }
+.badge { position: relative; margin-top: 14px; background: var(--white); color: var(--navy); border-radius: 14px; box-shadow: 0 24px 50px -12px rgba(0, 0, 0, .65), 0 2px 0 var(--white) inset; overflow: hidden; }
+.badge::before { content: ""; position: absolute; top: 12px; left: 50%; width: 56px; height: 9px; translate: -50% 0; border-radius: 6px; background: var(--navy); box-shadow: inset 0 2px 3px rgba(0, 0, 0, .65); }
+.badge__head { background: var(--stage-2); color: var(--white); padding: 2.1rem 1.5rem 1.1rem; text-align: center; }
+.badge__head p { font: 700 .78rem/1 var(--font-head); letter-spacing: .18em; color: var(--gold-hi); }
+.badge__count { font: 800 3.4rem/1 var(--font-head); margin-top: .5rem; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+.badge__count b { display: inline-block; font-weight: 800; }
+.badge__count small { display: block; font: 600 .8rem/1.2 var(--font-body); letter-spacing: .02em; color: var(--on-stage-2); margin-top: .35rem; }
+.badge form { padding: 1.25rem 1.4rem 1.5rem; display: grid; gap: 1.1rem; }
+.badge legend, .badge label.lbl { display: block; font: 600 .9rem/1.3 var(--font-body); margin-bottom: .5rem; padding: 0; }
+.badge fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.badge__note { margin: -.3rem 0 0; font-size: .8rem; color: var(--navy-soft); text-align: center; }
+
+/* Chips: a group of radio inputs (visually hidden) and their pill labels.
+   <div class="chip-pick"><input type="radio" id="a" ...><label for="a">Text</label> ...</div> */
+.chip-pick { display: flex; flex-wrap: wrap; gap: .4rem; }
+.chip-pick input { position: absolute; opacity: 0; pointer-events: none; }
+.chip-pick label { display: inline-flex; align-items: center; min-height: 44px; padding: .35rem .8rem; border: 1px solid #7c859f; border-radius: 999px; font-size: .86rem; cursor: pointer; transition: background-color .15s, border-color .15s; }
+.chip-pick label:hover { border-color: var(--navy); }
+.chip-pick input:checked + label { background: var(--navy); border-color: var(--navy); color: var(--white); }
+.chip-pick input:focus-visible + label { outline: 3px solid var(--navy); outline-offset: 2px; }
+
+/* Stepper: minus button, number input, plus button (buttons start `hidden`; a script reveals them) */
+.stepper { display: flex; align-items: center; border: 1px solid #7c859f; border-radius: 10px; overflow: hidden; width: max-content; }
+.stepper button { display: grid; place-items: center; width: 48px; height: 48px; border: 0; background: #f1f2f6; font: 600 1.3rem/1 var(--font-head); color: var(--navy); cursor: pointer; }
+.stepper button:hover { background: #e3e6ef; }
+.stepper input { width: 72px; height: 48px; border: 0; text-align: center; font: 700 1.1rem var(--font-head); font-variant-numeric: tabular-nums; color: var(--navy); background: var(--white); -moz-appearance: textfield; appearance: textfield; }
+.stepper input::-webkit-inner-spin-button, .stepper input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* Registration strip: white sponsor-backdrop band of logos with captions.
+   <section class="reg-strip"><div class="wrap"><p>Label</p><ul><li><img ...><span>Caption</span></li></ul></div></section> */
+.reg-strip { background: var(--white); color: var(--navy); }
+.reg-strip .wrap { display: flex; align-items: center; gap: 2.5rem; flex-wrap: wrap; padding-block: 1.4rem; }
+.reg-strip p { font: 600 .9rem/1.3 var(--font-body); color: var(--navy-soft); max-width: 16ch; }
+.reg-strip ul { display: flex; gap: 2.5rem; align-items: center; flex-wrap: wrap; }
+.reg-strip li { display: flex; align-items: center; gap: .75rem; font-size: .85rem; color: var(--navy-soft); line-height: 1.35; }
+.reg-strip li span { max-width: 18ch; }
+.reg-strip img { height: 44px; width: auto; flex: none; }
+
+/* Agenda: printed running order on a navy (.on-stage) section.
+   <ol class="agenda-rows"><li><span class="agenda-rows__no">Langkah 1</span><h3>Title</h3><p>Text</p></li></ol> */
+.agenda-rows { margin: 3rem 0 0; padding: 0; list-style: none; border-top: 1px solid rgba(255, 255, 255, .15); }
+.agenda-rows li { display: grid; grid-template-columns: 9rem minmax(0, 18rem) minmax(0, 1fr); gap: 2rem; padding: 1.6rem 0; border-bottom: 1px solid rgba(255, 255, 255, .15); align-items: baseline; }
+.agenda-rows__no { font: 700 .95rem/1 var(--font-head); color: var(--gold-hi); font-variant-numeric: tabular-nums; }
+.agenda-rows h3 { font-size: 1.3rem; color: var(--white); }
+.agenda-rows p { color: var(--on-stage-2); }
+
+/* Rooms: one row per item, with a navy placard. The whole row is the link (stretched link on the h3 link).
+   <ul class="rooms"><li class="room"><span class="room__no" aria-hidden="true"><span><small>BILIK</small><br>1</span></span>
+     <h3><a href="...">Name</a><span>Audience</span></h3><q>Example</q><span class="room__go" aria-hidden="true">Masuk</span>
+     <p class="room__notice">optional</p></li></ul> */
+.rooms { margin: 3rem 0 0; display: grid; gap: 1rem; }
+.room {
+  position: relative; display: grid; grid-template-columns: 4.5rem minmax(0, 15rem) minmax(0, 1fr) auto; gap: 1.75rem; align-items: center;
+  padding: 1.4rem 1.6rem; background: var(--white); border: 1px solid #e3e1d8; border-radius: 6px; transition: border-color .2s, box-shadow .2s;
+}
+.room:hover { border-color: var(--navy); box-shadow: 0 14px 28px -18px rgba(11, 20, 49, .5); }
+.room:has(a:focus-visible) { outline: 3px solid var(--navy); outline-offset: 3px; }
+.room h3 a { text-decoration: none; }
+.room h3 a:focus-visible { outline: none; }
+.room h3 a::after { content: ""; position: absolute; inset: 0; }
+.room__no { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; border-radius: 4px; background: var(--navy); color: var(--gold-hi); font: 800 1.6rem/1 var(--font-head); text-align: center; }
+.room__no small { font: 600 .7rem/1 var(--font-body); letter-spacing: .14em; color: var(--on-stage-2); }
+.room h3 { font-size: 1.15rem; }
+.room h3 span { display: block; font: 600 .8rem/1.4 var(--font-body); color: var(--navy-soft); letter-spacing: 0; }
+.room q { font-style: normal; color: var(--navy-soft); quotes: "\201C" "\201D"; }
+.room__go { font-weight: 600; white-space: nowrap; display: inline-flex; gap: .4rem; align-items: center; }
+.room__go .icon { width: 18px; height: 18px; }
+.room__notice { position: relative; z-index: 1; grid-column: 2 / -1; margin: -.4rem 0 0; font-size: .88rem; color: #7a2a12; }
+
+/* Covers shelf: product covers on a linen ground, five across (a scroll-snap row on phones).
+   <section class="sec shelf">...<ul class="covers"><li><img ...><h3>Name</h3><p>Text</p></li></ul> */
+.shelf { background: #ece8dc; }
+.covers { margin: 3rem 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; align-items: start; }
+.covers img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 3px; box-shadow: 0 16px 22px -14px rgba(11, 20, 49, .67), 0 1px 0 var(--white) inset; }
+.covers li:nth-child(odd) img { rotate: -1.5deg; }
+.covers li:nth-child(even) img { rotate: 1.2deg; }
+.covers h3 { font-size: 1rem; margin-top: 1rem; }
+.covers p { margin: .25rem 0 0; font-size: .85rem; color: var(--navy-soft); line-height: 1.4; }
+
+/* Finale: closing navy section; the footer follows it directly.
+   <section class="finale on-stage"><div class="wrap"><img ...><h2>Headline</h2><p>Text</p><div class="finale__acts">buttons</div></div></section> */
+.finale { color: var(--white); text-align: center; padding-block: 6rem 4rem; }
+.finale img { width: 150px; height: auto; margin: 0 auto 2rem; }
+.finale h2 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; max-width: 18ch; margin-inline: auto; color: var(--white); }
+.finale p { color: var(--on-stage-2); max-width: 48ch; margin: 1.25rem auto 2rem; }
+.finale__acts { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+main:has(.finale) + .site-footer { margin-top: 0; }
+
+/* Motion: .lanyard--swing swings once on load and settles; .bump nudges a changed number. Both off under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .lanyard--swing { animation: swing 2.4s cubic-bezier(.2, .7, .2, 1) .15s both; }
+  .bump { animation: bump .35s cubic-bezier(.2, .8, .2, 1); }
+}
+@keyframes swing { 0% { rotate: 9deg; } 25% { rotate: -5deg; } 48% { rotate: 2.6deg; } 70% { rotate: -1deg; } 100% { rotate: 0deg; } }
+@keyframes bump { 40% { transform: translateY(-4px); } }
+
+@media (max-width: 960px) {
+  .sec { padding-block: 4.5rem; }
+  .agenda-rows li { grid-template-columns: 1fr; gap: .4rem; }
+  .room { grid-template-columns: 3.5rem 1fr; gap: .4rem 1rem; padding: 1.1rem; }
+  .room__no { width: 3.5rem; height: 3.5rem; font-size: 1.3rem; grid-row: span 2; }
+  .room q { grid-column: 1 / -1; margin-top: .5rem; }
+  .room__go { grid-column: 1 / -1; }
+  .room__notice { grid-column: 1 / -1; margin: 0; }
+  .covers { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 0 1rem; margin-inline: -1.25rem; padding-inline: 1.25rem; scroll-padding-inline: 1.25rem; }
+  .covers li { scroll-snap-align: start; }
+  .reg-strip ul { flex-wrap: nowrap; gap: 1rem; align-items: flex-start; }
+  .reg-strip li { flex-direction: column; align-items: flex-start; gap: .5rem; font-size: .78rem; }
+}
+
+/* ---------- Page hero (old, until a page moves to .page-stage): the same stage look ----------
    Markup (the breadcrumb partial needs the page's Crumb set):
      <section class="page-hero">
        <div class="container">
@@ -174,15 +354,15 @@ body.nav-locked { overflow: hidden; }
        </div>
      </section>
    Compact on phones so the content starts above the fold. */
-.page-hero { background: linear-gradient(180deg, var(--paper) 0%, var(--white) 100%); border-bottom: 1px solid var(--line-soft); padding-bottom: 20px; }
-.page-hero__title {
-  margin-top: 4px; border-left: 4px solid var(--gold); padding-left: 14px;
-  font: 700 clamp(26px, 5.2vw, 40px)/1.15 var(--font-head); letter-spacing: -.01em; text-wrap: balance;
-}
-.page-hero__lead { margin-top: 12px; max-width: 40em; font-size: 16px; color: var(--navy-soft); }
-.page-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.page-hero .container { padding-bottom: 1.75rem; }
+.page-hero :focus-visible { outline-color: var(--gold-hi); }
+.page-hero .breadcrumb, .page-stage .breadcrumb { color: var(--on-stage-2); }
+.page-hero .breadcrumb strong, .page-stage .breadcrumb strong, .page-hero .breadcrumb a:hover, .page-stage .breadcrumb a:hover { color: var(--white); }
+.page-hero__title { margin-top: 4px; font: 800 clamp(2rem, 4.6vw, 3.2rem)/1.1 var(--font-head); letter-spacing: -.02em; text-wrap: balance; color: var(--white); }
+.page-hero__lead { margin-top: 1rem; max-width: 40em; font-size: 1rem; color: var(--on-stage-2); }
+.page-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.5rem; }
 @media (max-width: 639px) { .page-hero__actions .btn { flex: 1 1 100%; } }
-@media (min-width: 1100px) { .page-hero { padding-bottom: 32px; } .page-hero__lead { font-size: 18px; } }
+@media (min-width: 1100px) { .page-hero .container { padding-bottom: 2.25rem; } .page-hero__lead { font-size: 1.15rem; } }
 
 /* ---------- Breadcrumb ---------- */
 .breadcrumb { display: flex; align-items: center; gap: 8px; padding: 12px 0 8px; font-size: 14px; color: var(--navy); }
@@ -222,7 +402,7 @@ body.nav-locked { overflow: hidden; }
 /* ---------- Feature strip: icon beside a label, 2 columns on phones ---------- */
 .features {
   display: grid; grid-template-columns: 1fr 1fr; margin-top: 24px; padding: 6px;
-  background: var(--paper); border-radius: var(--r-md); box-shadow: var(--shadow-sm);
+  background: var(--paper); border: 1px solid var(--line); border-radius: 6px;
 }
 .feature {
   display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 12px;
@@ -231,30 +411,22 @@ body.nav-locked { overflow: hidden; }
 .feature span { text-wrap: balance; }
 .feature br { display: none; }
 .feature .icon { width: 32px; height: 32px; color: var(--navy); }
-.features--plain { padding: 0; background: none; box-shadow: none; margin-top: 0; }
+.features--plain { padding: 0; background: none; border: 0; margin-top: 0; }
 
-/* ---------- Section title with yellow dash ---------- */
-.section-title {
-  display: flex; align-items: center; gap: 12px; margin-bottom: 18px;
-  font: 700 var(--h2)/1.2 var(--font-head); color: var(--navy);
-}
-.section-title::before {
-  content: ""; width: 32px; height: 5px; border-radius: 3px; background: var(--gold-grad); flex: none;
-}
+/* ---------- Section title: plain Poppins 800 heading, no decoration ---------- */
+.section-title { margin-bottom: 18px; font: 800 var(--h2)/1.15 var(--font-head); letter-spacing: -.02em; text-wrap: balance; color: var(--navy); }
 
-/* ---------- Cards: photo with a slanted yellow edge, icon + title, text, outline pill ---------- */
+/* ---------- Cards: flat white with a hairline, photo, icon + title, text, outline button ---------- */
 .cards { display: grid; gap: 18px; }
 .card {
   display: flex; flex-direction: column; overflow: hidden; background: var(--white);
-  border-radius: var(--r-md); box-shadow: var(--shadow-md); border: 1px solid var(--line-soft);
+  border-radius: 6px; border: 1px solid var(--line);
 }
 .card__media {
-  position: relative; height: 170px; background: var(--gold-grad);
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), 0 100%);
+  position: relative; height: 170px; background: var(--line-soft);
 }
 .card__media img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 19px), 0 calc(100% - 5px));
 }
 .card__head { display: flex; align-items: center; gap: 10px; padding: 16px 18px 0; }
 .card__head .icon { width: 28px; height: 28px; color: var(--navy); }
@@ -263,20 +435,20 @@ body.nav-locked { overflow: hidden; }
 .card__cta {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   min-height: var(--tap); padding: 8px 18px; background: var(--white);
-  border: 2px solid var(--navy); border-radius: var(--r-pill);
+  border: 2px solid var(--navy); border-radius: var(--r-sm);
   font: 600 15px/1.2 var(--font-head); color: var(--navy);
   transition: background-color .15s ease;
 }
 .card__cta { margin: 16px 18px 18px; }
-.card__cta:hover { background: var(--pale-yellow); }
+.card__cta:hover { background: var(--paper); }
 .card__cta .icon { width: 18px; height: 18px; stroke-width: 2.2; }
 
-/* ---------- CTA banner: paper panel with a gold top edge, navy button ---------- */
+/* ---------- CTA banner: flat paper panel with a hairline ---------- */
 .cta-banner {
   display: grid; gap: 12px 16px; align-items: center;
   grid-template-columns: auto 1fr; grid-template-areas: "icon title" "text text" "btn btn";
-  padding: 20px; border-radius: var(--r-sm); border-top: 3px solid var(--gold); box-shadow: var(--shadow-sm);
-  background: #ece8dc;
+  padding: 20px; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--paper);
 }
 .cta-banner__icon { grid-area: icon; width: 48px; height: 48px; color: var(--navy); }
 .cta-banner__title { grid-area: title; font-size: 20px; text-wrap: balance; }
@@ -303,7 +475,6 @@ body.nav-locked { overflow: hidden; }
   .features > .feature:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .feature { gap: 10px; padding: 10px 8px; }
   .feature .icon { width: 28px; height: 28px; }
-  .section-title::before { width: 24px; }
   .hero__actions .btn { flex: 1 1 100%; }
   .breadcrumb a { padding-block: 14px; margin-block: -14px; }
   .footer__list { row-gap: 0; }
@@ -331,17 +502,16 @@ body.nav-locked { overflow: hidden; }
   .footer__brand { grid-column: 1 / -1; }
 }
 
-/* Tablet: one card per row, photo on the left with a slanted edge. */
+/* Tablet: one card per row, photo on the left. */
 @media (min-width: 640px) and (max-width: 1099px) {
   .card {
     display: grid; grid-template-columns: 38% 1fr; grid-template-rows: auto 1fr auto;
     grid-template-areas: "media head" "media text" "media cta";
   }
-  .card__media { grid-area: media; height: auto; min-height: 210px; clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 100%, 0 100%); }
-  .card__media img { clip-path: polygon(0 0, calc(100% - 10px) 0, calc(100% - 32px) 100%, 0 100%); }
-  .card__head { grid-area: head; padding: 18px 20px 0 8px; }
-  .card__text { grid-area: text; padding: 8px 20px 0 8px; }
-  .card__cta { grid-area: cta; justify-self: start; min-width: 250px; margin: 16px 20px 20px 8px; }
+  .card__media { grid-area: media; height: auto; min-height: 210px; }
+  .card__head { grid-area: head; padding: 18px 20px 0; }
+  .card__text { grid-area: text; padding: 8px 20px 0; }
+  .card__cta { grid-area: cta; justify-self: start; min-width: 250px; margin: 16px 20px 20px; }
 }
 @media (min-width: 1100px) {
   .cards { grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -377,8 +547,8 @@ body.nav-locked { overflow: hidden; }
     padding: 22px 36px; gap: 0 28px;
   }
   .cta-banner__icon { width: 60px; height: 60px; }
-  .cta-banner__title { font-size: clamp(20px, 2vw, 24px); border-left: 3px solid var(--gold); padding-left: 24px; }
-  .cta-banner__text { font-size: 16px; border-left: 3px solid var(--gold); padding-left: 24px; }
+  .cta-banner__title { font-size: clamp(20px, 2vw, 24px); border-left: 1px solid var(--line); padding-left: 24px; }
+  .cta-banner__text { font-size: 16px; border-left: 1px solid var(--line); padding-left: 24px; }
   .cta-banner .btn { padding: 14px 28px; font-size: 16px; }
 
   .footer__grid { padding-block: 40px; }
@@ -431,3 +601,8 @@ body.nav-locked { overflow: hidden; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .btn:hover { transform: none; }
 }
+
+/* Arrow text link */
+.more { display: inline-flex; align-items: center; gap: .45rem; min-height: var(--tap); font-weight: 600; margin-top: 1.5rem; text-decoration: underline; text-underline-offset: .2em; }
+.more .icon { width: 18px; height: 18px; transition: translate .2s; }
+.more:hover .icon { translate: 4px 0; }

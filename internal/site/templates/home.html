@@ -1,6 +1,6 @@
 {{define "head"}}<script src="/static/js/home.js" defer></script>{{end}}
 {{define "content"}}
-<div class="home">
+<div class="home pentas">
 <section class="stage on-stage" aria-labelledby="home-title">
   <div class="wrap stage__grid">
     <div>
@@ -15,7 +15,7 @@
       </div>
     </div>
 
-    <div class="lanyard" id="lencana">
+    <div class="lanyard lanyard--swing" id="lencana">
       <span class="strap" aria-hidden="true"></span>
       <div class="badge">
         <div class="badge__head" aria-live="polite">
@@ -25,7 +25,7 @@
         <form action="/corporate-training#rfq" method="get">
           <fieldset>
             <legend>Bidang latihan</legend>
-            <div class="pick">
+            <div class="chip-pick">
               {{range $i, $a := .Data.Areas}}<input type="radio" name="training_area" id="area-{{$i}}" value="{{$a.Name}}"{{if eq $i 0}} checked{{end}}><label for="area-{{$i}}">{{$a.Name}}</label>
               {{end}}
             </div>
@@ -47,7 +47,7 @@
   <div class="floor" aria-hidden="true"></div>
 </section>
 
-<section class="strip" aria-labelledby="strip-title">
+<section class="reg-strip" aria-labelledby="strip-title">
   <div class="wrap">
     <p id="strip-title">Berdaftar &amp; diiktiraf</p>
     <ul>
@@ -58,7 +58,7 @@
   </div>
 </section>
 
-<section class="speaker-sec" id="ucapan" aria-labelledby="speaker-title">
+<section class="sec" id="ucapan" aria-labelledby="speaker-title">
   <div class="wrap speaker">
     <div class="speaker__photo">
       <img src="/static/img/coach-adam.jpg" alt="Coach Adam Daniel berucap di podium" width="480" height="600" loading="lazy">
@@ -78,20 +78,20 @@
   </div>
 </section>
 
-<section class="agenda on-stage" id="atur-cara" aria-labelledby="agenda-title">
+<section class="sec on-stage" id="atur-cara" aria-labelledby="agenda-title">
   <div class="wrap">
     <h2 class="h2" id="agenda-title">Atur cara program latihan korporat</h2>
     <p class="intro">Setiap program disesuaikan dengan organisasi anda. Begini ia berjalan, dari panggilan pertama hingga penilaian.</p>
-    <ol class="steps">
-      <li><span class="steps__no">Langkah 1</span><h3>Perbincangan keperluan</h3><p>Kami fahamkan isu pasukan, sasaran dan peserta sebelum mencadangkan apa-apa.</p></li>
-      <li><span class="steps__no">Langkah 2</span><h3>Cadangan program</h3><p>Modul, tempoh dan sebut harga yang jelas, sesuai untuk tuntutan HRD Corp.</p></li>
-      <li><span class="steps__no">Langkah 3</span><h3>Pelaksanaan latihan</h3><p>Sesi bersemuka yang praktikal: latihan amali, perbincangan kes dan alat yang boleh terus diguna.</p></li>
-      <li><span class="steps__no">Langkah 4</span><h3>Penilaian &amp; impak</h3><p>Penilaian selepas program dan cadangan susulan untuk organisasi.</p></li>
+    <ol class="agenda-rows">
+      <li><span class="agenda-rows__no">Langkah 1</span><h3>Perbincangan keperluan</h3><p>Kami fahamkan isu pasukan, sasaran dan peserta sebelum mencadangkan apa-apa.</p></li>
+      <li><span class="agenda-rows__no">Langkah 2</span><h3>Cadangan program</h3><p>Modul, tempoh dan sebut harga yang jelas, sesuai untuk tuntutan HRD Corp.</p></li>
+      <li><span class="agenda-rows__no">Langkah 3</span><h3>Pelaksanaan latihan</h3><p>Sesi bersemuka yang praktikal: latihan amali, perbincangan kes dan alat yang boleh terus diguna.</p></li>
+      <li><span class="agenda-rows__no">Langkah 4</span><h3>Penilaian &amp; impak</h3><p>Penilaian selepas program dan cadangan susulan untuk organisasi.</p></li>
     </ol>
   </div>
 </section>
 
-<section class="rooms-sec" id="bilik" aria-labelledby="rooms-title">
+<section class="sec" id="bilik" aria-labelledby="rooms-title">
   <div class="wrap">
     <h2 class="h2" id="rooms-title">Empat bilik sesi Ask!Jea, buka 24 jam</h2>
     <p class="intro">Rakan AI berasaskan NLP, dilatih dengan pendekatan Coach Adam. Masuk mana-mana bilik dan tanya soalan sebenar anda.</p>
@@ -109,7 +109,7 @@
   </div>
 </section>
 
-<section class="shelf" id="bahan" aria-labelledby="shelf-title">
+<section class="sec shelf" id="bahan" aria-labelledby="shelf-title">
   <div class="wrap">
     <h2 class="h2" id="shelf-title">Bahan seminar yang boleh dibawa pulang</h2>
     <p class="intro">Management game, workbook dan eBook untuk pembelajaran selepas program tamat.</p>
