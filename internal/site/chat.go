@@ -196,7 +196,11 @@ func (s *Server) chatSend(u *User, bot Bot, msg string) chatResult {
 	var prev string
 	s.db.QueryRow(`SELECT content FROM chat_messages WHERE user_id = ? AND bot = ? AND session_id = ? AND role = 'user' ORDER BY id DESC LIMIT 1`,
 		u.ID, bot.Slug, sid).Scan(&prev)
-	turns := append([]orMessage{{"system", systemPrompt(bot) + s.coreContext(bot) + s.knowledgeContext(bot, msg+" "+prev)}}, s.chatHistory(u, bot, sid, historyTurns)...)
+	sys := systemPrompt(bot, u.Name) + s.coreContext(bot) + s.knowledgeContext(bot, msg+" "+prev)
+	if prev == "" { // no earlier question in this session: the first reply
+		sys += firstReplyNote
+	}
+	turns := append([]orMessage{{"system", sys}}, s.chatHistory(u, bot, sid, historyTurns)...)
 	turns = append(turns, orMessage{"user", msg})
 	reply, err := s.askModel(bot.Slug, turns)
 	if err != nil {

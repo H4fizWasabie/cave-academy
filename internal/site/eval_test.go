@@ -210,7 +210,7 @@ func TestEvalCore(t *testing.T) {
 	for i, q := range qs {
 		bot, _ := findBot(q.Bot)
 		reply, err := s.askModel(bot.Slug, []orMessage{
-			{"system", systemPrompt(bot) + s.coreContext(bot) + s.knowledgeContext(bot, q.Question)},
+			{"system", systemPrompt(bot, "Nur Aisyah binti Ahmad") + s.coreContext(bot) + s.knowledgeContext(bot, q.Question) + firstReplyNote},
 			{"user", q.Question},
 		})
 		verdict, why := "ERROR", ""
