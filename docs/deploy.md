@@ -13,7 +13,7 @@ Production is https://thecaveacademy.com/, on the same VPS as cave LMS (ssh host
 
 ## One-time setup
 
-1. **DNS.** A records for `thecaveacademy.com` and `www.thecaveacademy.com` to `13.140.65.183`, at whoever hosts the DNS. In Cloudflare set them to DNS only (grey cloud): Caddy gets its certificates from Let's Encrypt and needs to reach the VPS directly. Do this before the first deploy; without it Caddy cannot get a certificate and the smoke test fails.
+1. **DNS.** A records for `thecaveacademy.com` and `www.thecaveacademy.com` to `13.140.65.183`, at whoever hosts the DNS. In Cloudflare set them to DNS only (grey cloud): Caddy gets its certificates from Let's Encrypt and needs to reach the VPS directly. Do this before the first deploy; without it Caddy cannot get a certificate and the smoke test fails. The short domain `askjea.com` (and `www`) needs the same: A records to `13.140.65.183`, DNS only; Caddy redirects it to `/ai-nlp-bots` (issue #128).
 2. **Brevo domain authentication** (so mail from `noreply@thecaveacademy.com` is not marked as spam). In Brevo, Senders, Domains & Dedicated IPs, add `thecaveacademy.com` and create the records it shows: the `brevo-code` TXT, the two DKIM CNAMEs (`brevo1._domainkey`, `brevo2._domainkey`) and the DMARC TXT, with the proxy off (DNS only). Click Authenticate until it is green. Create a transactional API key (Settings, SMTP & API) for `BREVO_API_KEY`.
 3. **`sqlite3` and `restic`** are already on the VPS (`which sqlite3 restic`); nothing to install.
 4. **Env file.** The first `deploy/production.sh` creates `/etc/cave-academy/env` (mode 600), prints a reminder and stops. Edit it on the VPS (`ssh vps`, `nano /etc/cave-academy/env`) and fill in:
