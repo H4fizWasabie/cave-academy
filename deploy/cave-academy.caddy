@@ -15,3 +15,15 @@ www.thecaveacademy.com {
 	bind 13.140.65.183
 	redir https://thecaveacademy.com{uri} 308
 }
+
+# askjea.com is a short address for the Ask!Jea pages (issue #128); a path carries over: /stres -> /ai-nlp-bots/stres.
+# 302, not permanent, so browsers do not keep it if the domain gets its own landing page later.
+askjea.com, www.askjea.com {
+	bind 13.140.65.183
+	handle / {
+		redir https://thecaveacademy.com/ai-nlp-bots 302
+	}
+	handle {
+		redir https://thecaveacademy.com/ai-nlp-bots{uri} 302
+	}
+}
