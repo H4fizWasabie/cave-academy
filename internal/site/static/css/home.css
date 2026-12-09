@@ -4,7 +4,7 @@
 
 /* The stage */
 .stage__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .9fr); gap: 3rem; align-items: start; padding-block: 4.5rem 0; }
-.stage__crest { width: 118px; height: auto; margin-bottom: 2rem; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .45)); }
+.stage__crest { width: 118px; height: auto; margin-bottom: 2rem; }
 .home .stage h1 { font-size: clamp(2.4rem, 5.2vw, 4.4rem); font-weight: 800; color: var(--white); max-width: 13ch; }
 .home .stage h1 em { font-style: normal; color: var(--gold-hi); }
 .stage__lead { font-size: 1.15rem; color: var(--on-stage-2); max-width: 46ch; margin: 1.5rem 0 2rem; }
@@ -36,7 +36,7 @@
 
 @media (max-width: 960px) {
   .stage__grid { grid-template-columns: 1fr; padding-top: 2rem; gap: 0; }
-  .stage__crest { width: 64px; margin-bottom: 1.25rem; }
+  .stage__crest { width: 64px; margin-bottom: 1.25rem; padding: 6px; border-radius: 8px; }
   .stage__lead { margin-bottom: 1.25rem; }
   .stage__cta { display: inline-flex; margin-bottom: .75rem; }
   .stage .lanyard { margin-top: 2rem; }
