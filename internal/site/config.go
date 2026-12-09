@@ -44,7 +44,7 @@ func ConfigFromEnv() Config {
 		Addr:            env("ADDR", ":8080"),
 		DBPath:          env("DB_PATH", "cave-academy.db"),
 		OpenRouterKey:   os.Getenv("OPENROUTER_API_KEY"),
-		OpenRouterModel: env("OPENROUTER_MODEL", "deepseek/deepseek-v4.1-flash-1017"),
+		OpenRouterModel: env("OPENROUTER_MODEL", "openai/gpt-6-luna"),
 		OpenRouterHosts: splitList(os.Getenv("OPENROUTER_PROVIDERS")),
 		BrevoKey:        os.Getenv("BREVO_API_KEY"),
 		MailFrom:        env("MAIL_FROM", "The Cave Academy <noreply@thecaveacademy.com>"),

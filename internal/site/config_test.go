@@ -10,7 +10,7 @@ func TestConfigDefaults(t *testing.T) {
 		t.Setenv(k, "")
 	}
 	c := ConfigFromEnv()
-	if c.Addr != ":8080" || c.DBPath != "cave-academy.db" || c.OpenRouterModel != "deepseek/deepseek-v4.1-flash-1017" || c.OpenRouterHosts != nil ||
+	if c.Addr != ":8080" || c.DBPath != "cave-academy.db" || c.OpenRouterModel != "openai/gpt-6-luna" || c.OpenRouterHosts != nil ||
 		c.MailFrom != "The Cave Academy <noreply@thecaveacademy.com>" || c.AdminEmail != "adam.caveconsult@gmail.com" ||
 		c.OpenRouterKey != "" || c.BrevoKey != "" {
 		t.Errorf("defaults = %+v", c)

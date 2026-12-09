@@ -4,7 +4,7 @@
 //
 //	go run ./cmd/publish-core ~/Documents/askjea-nlp-vault > /tmp/core.sql
 //	ASKJEA_EVAL=~/Documents/askjea-nlp-vault/tests/soalan.md ASKJEA_EVAL_SQL=<knowledge export>,/tmp/core.sql \
-//	  ASKJEA_EVAL_OUT=<report> OPENROUTER_API_KEY=... OPENROUTER_PROVIDERS=deepinfra/fp8,sail-research/fp4 \
+//	  ASKJEA_EVAL_OUT=<report> OPENROUTER_API_KEY=... \
 //	  go test ./internal/site -run TestEvalCore -v -timeout 30m
 //
 // Env: ASKJEA_EVAL (question table; unset = skip), ASKJEA_EVAL_SQL (comma list of
@@ -173,7 +173,7 @@ func TestEvalCore(t *testing.T) {
 
 	s := newTestServer(t)
 	s.config.OpenRouterKey = key
-	s.config.OpenRouterModel = env("OPENROUTER_MODEL", "deepseek/deepseek-v4.1-flash-1017")
+	s.config.OpenRouterModel = env("OPENROUTER_MODEL", "openai/gpt-6-luna")
 	s.config.OpenRouterHosts = splitList(os.Getenv("OPENROUTER_PROVIDERS"))
 	s.chat.URL = os.Getenv("ASKJEA_EVAL_URL")
 	for _, f := range splitList(os.Getenv("ASKJEA_EVAL_SQL")) {
