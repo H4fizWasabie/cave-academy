@@ -1,65 +1,71 @@
-{{define "corp-icons"}}<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
-  <symbol id="c-target" viewBox="0 0 24 24"><circle cx="11" cy="13" r="8"/><circle cx="11" cy="13" r="4.2"/><circle cx="11" cy="13" r="1" class="fc"/><path d="M12 12l8-8M17 3h4v4" class="sa"/></symbol>
-  <symbol id="c-chat" viewBox="0 0 24 24"><path d="M4 5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M8 12h5M7 8.5h8" class="sa"/><path d="M19 9h1a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2v3l-3.5-3H12"/></symbol>
-  <symbol id="c-clipboard" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5M8 9.5h8M8 13h4"/><path d="M13 17.5l2 2 4-4" class="sa"/></symbol>
-  <symbol id="c-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5l1.6 2.4 2.8-.7.7 2.8 2.8.7-.7 2.8L21.5 12l-2.4 1.6.7 2.8-2.8.7-.7 2.8-2.8-.7L12 21.5l-1.6-2.4-2.8.7-.7-2.8-2.8-.7.7-2.8L2.5 12l2.4-1.6-.7-2.8 2.8-.7.7-2.8 2.8.7z"/></symbol>
-  <symbol id="c-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.5 15v-4.5a2.5 2.5 0 0 1 5 0V15M9.5 13h5" class="sa"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
-</svg>{{end}}
-
 {{define "rfq-error"}}{{with .}}<p class="rfq__error" role="alert">{{.}}</p>{{end}}{{end}}
 
 {{define "content"}}
-{{template "corp-icons"}}
 {{$e := .Data.Errors}}
-<section class="page-hero">
-  <div class="container">
+<div class="corp pentas">
+<section class="page-stage on-stage" aria-labelledby="corp-title">
+  <div class="wrap">
     {{template "breadcrumb" .}}
-    <h1 class="page-hero__title">Corporate Training &amp; <span class="gold">RFQ</span></h1>
-    <p class="page-hero__lead">Program latihan berimpak tinggi untuk organisasi, jabatan dan agensi.</p>
-    <div class="page-hero__actions">
-      <a class="btn btn--primary" href="#rfq"><svg class="icon" aria-hidden="true"><use href="#i-calendar-check"/></svg>Mohon Program / RFQ {{template "arrow"}}</a>
-      {{if .IntroVideo}}<a class="btn btn--outline" href="{{.IntroVideo}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Lihat Video Pengenalan (2 Minit)</a>{{end}}
+    <h1 id="corp-title">Corporate Training &amp; <em>RFQ</em></h1>
+    <p class="page-stage__lead">Program latihan berimpak tinggi untuk organisasi, jabatan dan agensi.</p>
+    <div class="page-stage__actions">
+      <a class="btn btn--primary" href="#rfq">Mohon Sebut Harga {{template "arrow"}}</a>
+      <a class="btn btn--line" href="https://wa.me/60123947200" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp 012-394 7200<span class="sr-only"> (tab baharu)</span></a>
+      {{if .IntroVideo}}<a class="btn btn--line" href="{{.IntroVideo}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Lihat Video Pengenalan (2 Minit)</a>{{end}}
     </div>
   </div>
 </section>
 
-<section class="container">
-  <ul class="features corp-features">
-    <li class="feature"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><span><b>Trainer</b> <br>Profesional</span></li>
-    <li class="feature"><svg class="icon" aria-hidden="true"><use href="#c-target"/></svg><span><b>Kandungan</b> <br>Praktikal &amp; Relevan</span></li>
-    <li class="feature"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><span><b>Boleh Disesuaikan</b> <br>(Customized)</span></li>
-    <li class="feature"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg><span><b>Berimpak Tinggi</b> <br>&amp; Boleh Diukur</span></li>
-  </ul>
+<section class="reg-strip" aria-labelledby="strip-title">
+  <div class="wrap">
+    <p id="strip-title">Berdaftar &amp; diiktiraf</p>
+    <ul>
+      <li><img src="/static/img/hrd-corp-logo.png" alt="Logo HRD Corp" width="153" height="44"><span>Penyedia Latihan Berdaftar HRD Corp</span></li>
+      <li><img src="/static/img/eperolehan-logo.png" alt="Logo ePerolehan Kementerian Kewangan" width="65" height="44"><span>Berdaftar dengan Kementerian Kewangan</span></li>
+      <li><img src="/static/img/jpk-logo.png" alt="Logo JPK" width="25" height="44"><span>Jurulatih Bertauliah JPK</span></li>
+    </ul>
+  </div>
 </section>
 
-<div class="container">
-  <section class="corp-areas section" aria-labelledby="areas-title">
-    <h2 class="section-title" id="areas-title">Bidang Latihan Popular</h2>
-    <ul class="areas">
-      {{range .Data.Areas}}
-      <li class="area">
-        <img class="area__img" src="/static/img/{{.Image}}" alt="" loading="lazy">
-        <div class="area__label"><svg class="icon" aria-hidden="true"><use href="#{{.Icon}}"/></svg><span>{{.Name}}</span></div>
+<section class="sec" id="bidang" aria-labelledby="areas-title">
+  <div class="wrap">
+    <h2 class="h2" id="areas-title">Bidang Latihan Popular</h2>
+    <p class="intro">Pilih bidang untuk memulakan permohonan, atau ceritakan keperluan lain dalam borang. Setiap program disesuaikan dengan organisasi anda.</p>
+    <ol class="sessions">
+      {{range .Data.Areas}}<li>
+        <h3>{{.Name}}</h3>
+        <p>{{.Description}}</p>
+        <a class="sessions__go" href="/corporate-training?training_area={{.Name}}#rfq">Mohon bidang ini {{template "arrow"}}<span class="sr-only">: {{.Name}}</span></a>
       </li>
       {{end}}
-    </ul>
-  </section>
-
-  <section class="corp-process section" aria-labelledby="process-title">
-    <h2 class="section-title" id="process-title">Proses Pelaksanaan Latihan</h2>
-    <ol class="steps">
-      <li class="step"><svg class="icon" aria-hidden="true"><use href="#c-chat"/></svg><span>1.&nbsp;Perbincangan <br>Keperluan</span></li>
-      <li class="step"><svg class="icon" aria-hidden="true"><use href="#c-clipboard"/></svg><span>2.&nbsp;Cadangan <br>Program</span></li>
-      <li class="step"><svg class="icon" aria-hidden="true"><use href="#i-calendar-check"/></svg><span>3.&nbsp;Pelaksanaan <br>Latihan</span></li>
-      <li class="step"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg><span>4.&nbsp;Penilaian <br>&amp; Impak</span></li>
     </ol>
-  </section>
-</div>
+  </div>
+</section>
 
-<section class="rfq section" id="rfq" aria-labelledby="rfq-title">
-  <div class="container">
-  <div class="rfq__card">
-    <h2 class="section-title" id="rfq-title">Mohon Sebut Harga (RFQ)</h2>
+<section class="sec on-stage" id="atur-cara" aria-labelledby="process-title">
+  <div class="wrap">
+    <h2 class="h2" id="process-title">Proses Pelaksanaan Latihan</h2>
+    <p class="intro">Dari perbincangan pertama hingga penilaian, begini program berjalan.</p>
+    <ol class="agenda-rows">
+      <li><span class="agenda-rows__no">Langkah 1</span><h3>Perbincangan keperluan</h3><p>Kami fahamkan isu pasukan, sasaran dan peserta sebelum mencadangkan apa-apa.</p></li>
+      <li><span class="agenda-rows__no">Langkah 2</span><h3>Cadangan program</h3><p>Modul, tempoh dan sebut harga yang jelas, sesuai untuk tuntutan HRD Corp.</p></li>
+      <li><span class="agenda-rows__no">Langkah 3</span><h3>Pelaksanaan latihan</h3><p>Sesi bersemuka yang praktikal: latihan amali, perbincangan kes dan alat yang boleh terus diguna.</p></li>
+      <li><span class="agenda-rows__no">Langkah 4</span><h3>Penilaian &amp; impak</h3><p>Penilaian selepas program dan cadangan susulan untuk organisasi.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec on-stage stage desk" id="rfq" aria-labelledby="rfq-title">
+  <div class="wrap">
+    <h2 class="h2" id="rfq-title">Mohon Sebut Harga (RFQ)</h2>
+    {{if not .Data.Sent}}<p class="intro">Isi butiran di bawah dan kami akan menghubungi anda dengan cadangan program dan sebut harga.</p>{{end}}
+    <a class="more desk__wa" href="https://wa.me/60123947200" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Lebih suka WhatsApp? 012-394 7200<span class="sr-only"> (tab baharu)</span></a>
+    <div class="desk__card">
+      <div class="desk__head">
+        <p>BORANG PERMOHONAN SEBUT HARGA</p>
+        {{if not .Data.Sent}}<small><span aria-hidden="true">*</span> Wajib diisi</small>{{end}}
+      </div>
+      <div class="desk__body">
     {{if .Data.Sent}}
     <div class="rfq__thanks" role="status">
       <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
@@ -68,66 +74,66 @@
       <a class="btn btn--outline btn--sm" href="/corporate-training#rfq">Hantar permintaan lain</a>
     </div>
     {{else}}
-    <p class="rfq__intro">Isi butiran di bawah dan kami akan menghubungi anda dengan cadangan program dan sebut harga.</p>
     {{if $e}}<p class="rfq__summary" role="alert">{{with $e.form}}{{.}}{{else}}Sila semak ruangan yang bertanda di bawah.{{end}}</p>{{end}}
-    <form class="rfq__form" method="post" action="/corporate-training#rfq">
-      <p class="rfq__note rfq__field--wide"><span class="req" aria-hidden="true">*</span> Wajib diisi</p>
-      <div class="rfq__field">
-        <label for="f-organisation">Nama organisasi <span class="req" aria-hidden="true">*</span></label>
-        <input id="f-organisation" name="organisation" type="text" required maxlength="200" autocomplete="organization" value="{{.Data.Form.Organisation}}"{{if $e.organisation}} aria-invalid="true"{{end}}>
-        {{template "rfq-error" $e.organisation}}
-      </div>
-      <div class="rfq__field">
-        <label for="f-contact">Nama untuk dihubungi <span class="req" aria-hidden="true">*</span></label>
-        <input id="f-contact" name="contact_name" type="text" required maxlength="200" autocomplete="name" value="{{.Data.Form.ContactName}}"{{if $e.contact_name}} aria-invalid="true"{{end}}>
-        {{template "rfq-error" $e.contact_name}}
-      </div>
-      <div class="rfq__field">
-        <label for="f-email">E-mel <span class="req" aria-hidden="true">*</span></label>
-        <input id="f-email" name="email" type="email" required maxlength="200" autocomplete="email" value="{{.Data.Form.Email}}"{{if $e.email}} aria-invalid="true"{{end}}>
-        {{template "rfq-error" $e.email}}
-      </div>
-      <div class="rfq__field">
-        <label for="f-phone">Nombor telefon <span class="req" aria-hidden="true">*</span></label>
-        <input id="f-phone" name="phone" type="tel" required maxlength="30" autocomplete="tel" value="{{.Data.Form.Phone}}"{{if $e.phone}} aria-invalid="true"{{end}}>
-        {{template "rfq-error" $e.phone}}
-      </div>
-      <div class="rfq__field">
-        <label for="f-area">Bidang latihan <span class="req" aria-hidden="true">*</span></label>
-        {{$sel := .Data.Form.TrainingArea}}
-        <select id="f-area" name="training_area" required{{if $e.training_area}} aria-invalid="true"{{end}}>
-          <option value="">Pilih bidang latihan</option>
-          {{range .Data.Areas}}<option value="{{.Name}}"{{if eq .Name $sel}} selected{{end}}>{{.Name}}</option>
-          {{end}}<option value="{{.Data.Other}}"{{if eq .Data.Other $sel}} selected{{end}}>{{.Data.Other}}</option>
-        </select>
-        {{template "rfq-error" $e.training_area}}
-      </div>
-      <div class="rfq__field">
-        <label for="f-participants">Bilangan peserta (anggaran)</label>
-        <input id="f-participants" name="participants" type="number" inputmode="numeric" min="1" max="100000" value="{{.Data.Form.Participants}}"{{if $e.participants}} aria-invalid="true"{{end}}>
-        {{template "rfq-error" $e.participants}}
-      </div>
-      <div class="rfq__field">
-        <label for="f-date">Tarikh pilihan</label>
-        <input id="f-date" name="preferred_date" type="date" min="{{.Data.Today}}" value="{{.Data.Form.PreferredDate}}"{{if $e.preferred_date}} aria-invalid="true"{{end}}>
-        {{template "rfq-error" $e.preferred_date}}
-      </div>
-      <div class="rfq__field rfq__field--wide">
-        <label for="f-notes">Catatan</label>
-        <textarea id="f-notes" name="notes" rows="4" maxlength="2000" placeholder="Objektif latihan, lokasi, tempoh atau keperluan khas"{{if $e.notes}} aria-invalid="true"{{end}}>{{.Data.Form.Notes}}</textarea>
-        {{template "rfq-error" $e.notes}}
-      </div>
-      <div class="rfq__hp" aria-hidden="true">
-        <label for="f-website">Laman web (jangan isi)</label>
-        <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
-      </div>
-      <input type="hidden" name="ts" value="{{.TS}}">
-      <div class="rfq__submit">
-        <button class="btn btn--primary" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Hantar Permintaan {{template "arrow"}}</button>
-      </div>
-    </form>
+      <form class="rfq__form" method="post" action="/corporate-training#rfq">
+        <div class="rfq__field">
+          <label for="f-organisation">Nama organisasi <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-organisation" name="organisation" type="text" required maxlength="200" autocomplete="organization" value="{{.Data.Form.Organisation}}"{{if $e.organisation}} aria-invalid="true"{{end}}>
+          {{template "rfq-error" $e.organisation}}
+        </div>
+        <div class="rfq__field">
+          <label for="f-contact">Nama untuk dihubungi <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-contact" name="contact_name" type="text" required maxlength="200" autocomplete="name" value="{{.Data.Form.ContactName}}"{{if $e.contact_name}} aria-invalid="true"{{end}}>
+          {{template "rfq-error" $e.contact_name}}
+        </div>
+        <div class="rfq__field">
+          <label for="f-email">E-mel <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-email" name="email" type="email" required maxlength="200" autocomplete="email" value="{{.Data.Form.Email}}"{{if $e.email}} aria-invalid="true"{{end}}>
+          {{template "rfq-error" $e.email}}
+        </div>
+        <div class="rfq__field">
+          <label for="f-phone">Nombor telefon <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-phone" name="phone" type="tel" required maxlength="30" autocomplete="tel" value="{{.Data.Form.Phone}}"{{if $e.phone}} aria-invalid="true"{{end}}>
+          {{template "rfq-error" $e.phone}}
+        </div>
+        <div class="rfq__field rfq__field--wide">
+          <label for="f-area">Bidang latihan <span class="req" aria-hidden="true">*</span></label>
+          {{$sel := .Data.Form.TrainingArea}}
+          <select id="f-area" name="training_area" required{{if $e.training_area}} aria-invalid="true"{{end}}>
+            <option value="">Pilih bidang latihan</option>
+            {{range .Data.Areas}}<option value="{{.Name}}"{{if eq .Name $sel}} selected{{end}}>{{.Name}}</option>
+            {{end}}<option value="{{.Data.Other}}"{{if eq .Data.Other $sel}} selected{{end}}>{{.Data.Other}}</option>
+          </select>
+          {{template "rfq-error" $e.training_area}}
+        </div>
+        <div class="rfq__field">
+          <label for="f-participants">Bilangan peserta (anggaran)</label>
+          <input id="f-participants" name="participants" type="number" inputmode="numeric" min="1" max="100000" value="{{.Data.Form.Participants}}"{{if $e.participants}} aria-invalid="true"{{end}}>
+          {{template "rfq-error" $e.participants}}
+        </div>
+        <div class="rfq__field">
+          <label for="f-date">Tarikh pilihan</label>
+          <input id="f-date" name="preferred_date" type="date" min="{{.Data.Today}}" value="{{.Data.Form.PreferredDate}}"{{if $e.preferred_date}} aria-invalid="true"{{end}}>
+          {{template "rfq-error" $e.preferred_date}}
+        </div>
+        <div class="rfq__field rfq__field--wide">
+          <label for="f-notes">Catatan</label>
+          <textarea id="f-notes" name="notes" rows="4" maxlength="2000" placeholder="Objektif latihan, lokasi, tempoh atau keperluan khas"{{if $e.notes}} aria-invalid="true"{{end}}>{{.Data.Form.Notes}}</textarea>
+          {{template "rfq-error" $e.notes}}
+        </div>
+        <div class="rfq__hp" aria-hidden="true">
+          <label for="f-website">Laman web (jangan isi)</label>
+          <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <input type="hidden" name="ts" value="{{.TS}}">
+        <div class="rfq__submit">
+          <button class="btn btn--primary" type="submit">Hantar Permintaan {{template "arrow"}}</button>
+        </div>
+      </form>
     {{end}}
-  </div>
+      </div>
+    </div>
   </div>
 </section>
+</div>
 {{end}}

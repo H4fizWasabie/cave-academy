@@ -1,76 +1,53 @@
 {{define "content"}}
-<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
-  <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M7 7h10a5 5 0 0 1 4.8 6.4l-.9 3.2a2.6 2.6 0 0 1-4.4 1l-1.8-2.1H9.3l-1.8 2.1a2.6 2.6 0 0 1-4.4-1l-.9-3.2A5 5 0 0 1 7 7z"/><path d="M8 10v3M6.5 11.5h3"/><circle cx="15.5" cy="10.5" r=".9" class="fa"/><circle cx="17.8" cy="12.5" r=".9" class="fa"/></symbol>
-  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 6.5 4.5 3 5v13c3.5-.5 7 0 9 1.5 2-1.5 5.5-2 9-1.5V5c-3.5-.5-7 0-9 1.5z"/><path d="M12 6.5v13"/><path d="M6 9.5h3M6 12.5h3" class="sa"/></symbol>
-  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="17" rx="2.5"/><path d="M9 4.5h6V3H9z"/><path d="M8.5 11h4M8.5 14.5h2.5"/><path d="M13.5 16.5l1.7 1.7 3.3-3.8" class="sa"/></symbol>
-  <symbol id="i-ebook" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 19h3"/><path d="M9 9.5l3-3 3 3" class="sa"/></symbol>
-</svg>
-
-<section class="page-hero">
-  <div class="container">
+<div class="produk pentas">
+<section class="page-stage on-stage" aria-labelledby="produk-title">
+  <div class="wrap">
     {{template "breadcrumb" .}}
-    <h1 class="page-hero__title">Produk <span class="gold">Digital</span></h1>
-    <p class="page-hero__lead">Management game, workbook, eBook dan bahan latihan digital untuk pembelajaran berterusan, praktikal dan berimpak.</p>
-    <div class="page-hero__actions">
-      <a class="btn btn--primary" href="#kategori"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Terokai Produk Digital {{template "arrow"}}</a>
-      {{if .IntroVideo}}<a class="btn btn--outline" href="{{.IntroVideo}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Lihat Pengenalan (2 Minit)</a>{{end}}
+    <h1 id="produk-title">Produk <em>Digital</em></h1>
+    <p class="page-stage__lead">Management game, workbook, eBook dan bahan latihan digital untuk pembelajaran berterusan, praktikal dan berimpak.</p>
+    <div class="page-stage__actions">
+      <a class="btn btn--primary" href="#kategori">Terokai Produk Digital {{template "arrow"}}</a>
+      <a class="btn btn--line" href="{{.Data.WA}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Tanya di WhatsApp<span class="sr-only"> (tab baharu)</span></a>
+      {{if .IntroVideo}}<a class="btn btn--line" href="{{.IntroVideo}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Lihat Pengenalan (2 Minit)</a>{{end}}
     </div>
   </div>
 </section>
 
-<div class="container">
-  <section id="kategori" class="produk-cats section">
-    <h2 class="section-title">Kategori Produk Digital</h2>
-    <div class="cards">
-      {{range .Data.Categories}}
-      <article class="card">
-        <div class="card__media"><img src="/static/img/{{.Image}}" alt="" width="267" height="127" loading="lazy"></div>
-        <div class="card__head"><svg class="icon" aria-hidden="true"><use href="#{{.Icon}}"/></svg><h3>{{.Name}}</h3></div>
-        <p class="card__text">{{.Description}}</p>
-        <a class="card__cta" href="{{.WA}}" target="_blank" rel="noopener"><span>{{.Button}}</span> <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
-      </article>
-      {{end}}
+<section class="sec shelf kits" id="kategori" aria-labelledby="kategori-title">
+  <div class="wrap">
+    <h2 class="h2" id="kategori-title">Kategori Produk Digital</h2>
+    <p class="intro">Tiada pembayaran dalam talian: tanya kami di WhatsApp tentang bahan yang anda perlukan.</p>
+    {{range .Data.Groups}}{{$type := .Type}}
+    <div class="kits__group" role="group" aria-labelledby="kit-{{.Slug}}">
+      <div class="kits__head">
+        <h3 id="kit-{{.Slug}}">{{.Name}}</h3>
+        <p>{{.Description}}</p>
+      </div>
+      <ul class="covers">
+        {{range .Items}}<li>
+          <img src="/static/img/{{.Image}}" alt="" width="122" height="146" loading="lazy">
+          <p class="kits__type">{{$type}}</p>
+          <h4>{{.Name}}</h4>
+          <p>{{.Description}}</p>
+          <a class="kits__wa" href="{{.WA}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Tanya di WhatsApp<span class="sr-only">: {{.Name}} (tab baharu)</span></a>
+        </li>
+        {{end}}
+      </ul>
     </div>
-  </section>
+    {{end}}
+  </div>
+</section>
 
-  <section id="produk-pilihan" class="produk-picks section">
-    <div class="produk-picks__head">
-      <h2 class="section-title">Produk Pilihan</h2>
+<section class="finale on-stage" aria-labelledby="finale-title">
+  <div class="wrap">
+    <img src="/static/img/crest-reversed.png" alt="" width="150" height="180" loading="lazy">
+    <h2 id="finale-title">Terokai Koleksi Produk Digital</h2>
+    <p>Tanya kami di WhatsApp tentang management game, workbook dan eBook untuk anda dan organisasi.</p>
+    <div class="finale__acts">
+      <a class="btn btn--wa" href="{{.Data.WA}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Tanya di WhatsApp<span class="sr-only"> (tab baharu)</span></a>
+      <a class="btn btn--line" href="/corporate-training#rfq">Mohon program korporat {{template "arrow"}}</a>
     </div>
-    <ul class="pprods" id="senarai-produk">
-      {{range .Data.Products}}
-      <li>
-        <a class="pprod" href="{{.WA}}" target="_blank" rel="noopener">
-          <span class="pprod__cover"><img src="/static/img/{{.Image}}" alt="" width="124" height="146" loading="lazy"></span>
-          <span class="pprod__body">
-            <span class="pprod__name">{{.Name}}</span>
-            <span class="pprod__desc">{{.Description}}</span>
-            <span class="pprod__cta"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Tanya di WhatsApp<span class="sr-only"> (tab baharu)</span></span>
-          </span>
-        </a>
-      </li>
-      {{end}}
-    </ul>
-  </section>
+  </div>
+</section>
 </div>
-
-<section class="container section">
-  <h2 class="section-title">Kenapa Pilih Produk Digital TCA?</h2>
-  <ul class="features features--plain">
-    <li class="feature"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg><span>Berasaskan <br>Pengalaman Sebenar</span></li>
-    <li class="feature"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg><span>Praktikal &amp; <br>Mudah Diaplikasi</span></li>
-    <li class="feature"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><span>Sesuai untuk <br>Individu &amp; Pasukan</span></li>
-    <li class="feature"><svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg><span>Akses Digital <br>Bila-bila Masa</span></li>
-    <li class="feature"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>Berkualiti &amp; <br>Berimpak Tinggi</span></li>
-  </ul>
-</section>
-
-<section class="container section">
-  <div class="cta-banner">
-    <svg class="icon cta-banner__icon" aria-hidden="true"><use href="#i-laptop"/></svg>
-    <h2 class="cta-banner__title">Terokai Koleksi Produk Digital</h2>
-    <p class="cta-banner__text">Dapatkan management game, workbook, eBook dan bahan latihan digital terbaik untuk anda dan organisasi.</p>
-    <a class="btn btn--navy" href="{{.Data.WA}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Tanya di WhatsApp</a>
-  </div>
-</section>
 {{end}}
