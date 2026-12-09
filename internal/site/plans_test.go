@@ -170,16 +170,19 @@ func TestPelanPageShowsActivePlans(t *testing.T) {
 	}
 }
 
-func TestBotsBannerDoesNotPromiseASubscription(t *testing.T) {
+// The landing page closes on a plans line (/pelan and WhatsApp); the stage action follows the visitor's state.
+func TestBotsLandingPlansLineAndStageAction(t *testing.T) {
 	s := newTestServer(t)
 	_, body := get(t, s, "/ai-nlp-bots")
-	if strings.Contains(body, `href="/pelan"`) || !strings.Contains(body, "Daftar Akaun Percuma") {
-		t.Error("logged-out banner should point to free sign-up, not /pelan")
+	// Plans are not on sale yet (/pelan says "akan datang"), so the landing must not send visitors there.
+	if strings.Contains(body, `href="/pelan"`) || !strings.Contains(body, "Daftar percuma") || strings.Contains(body, "Baki soalan hari ini") {
+		t.Error("logged-out landing: want the sign-up action, no /pelan link, no quota")
 	}
 	c := signUp(t, s, "siti@example.com")
 	body = request(s, "/ai-nlp-bots", c).Body.String()
-	if !strings.Contains(body, "Tanya Pelan di WhatsApp") || strings.Contains(body, `href="/pelan"`) || strings.Contains(body, "Daftar akaun percuma") {
-		t.Error("logged-in banner should point to WhatsApp and hide the sign-up note")
+	if strings.Contains(body, `href="/pelan"`) || !strings.Contains(body, "Tanya di WhatsApp") || !strings.Contains(body, "Baki soalan hari ini: 5/5") ||
+		!strings.Contains(body, `href="/ai-nlp-bots/educators">Masuk Bilik 1`) {
+		t.Error("logged-in landing: want WhatsApp, the quota and the link to room 1, no /pelan link")
 	}
 }
 

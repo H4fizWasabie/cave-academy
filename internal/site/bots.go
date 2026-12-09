@@ -7,8 +7,8 @@ import (
 
 // Bot is one of the NLP chatbots. Slug is the URL segment, Name the
 // short name ("Educators"); the full title is "Ask!Jea " + Name. Desc, Icon
-// (symbol id in partials.html) and CTA are for the landing page cards; the
-// media panel art is picked by Slug (.bot-art--<slug> in bots.css).
+// (symbol id in partials.html) and CTA are the landing page copy (the Pentas
+// pages draw rooms, so Icon and CTA are currently unused by the templates).
 // Examples are the three starter questions on the bot's page. Notice, when set,
 // is a short statement shown on the bot's page (logged out and in). The bot's system
 // prompt is server-side only (chat_prompts.go).
@@ -77,13 +77,23 @@ func findBot(slug string) (Bot, bool) {
 }
 
 func (s *Server) botsLanding(w http.ResponseWriter, r *http.Request) {
-	s.render(w, "bots", Page{Title: "Ask!Jea", Description: "Rakan AI berasaskan NLP untuk guru, pasukan jualan, pengurus HR dan pengurusan stres harian. Daftar percuma dan tanya 5 soalan sehari.", Nav: "bots", Crumb: "Ask!Jea", CSS: []string{"bots"},
-		Data: map[string]any{"Bots": bots, "WA": waLink("Salam, saya ingin tahu tentang pelan Ask!Jea The Cave Academy.")}})
+	rooms := make([]homeRoom, len(bots))
+	for i, b := range bots {
+		rooms[i] = homeRoom{Bot: b, No: i + 1, Audience: botAudience[b.Slug]}
+	}
+	data := map[string]any{"Rooms": rooms, "WA": waLink("Salam, saya ingin tahu tentang pelan Ask!Jea The Cave Academy.")}
+	if u := s.currentUser(r); u != nil {
+		e := s.entitlementOf(u)
+		data["Free"], data["Limit"], data["Remaining"], data["PlanNote"] = e.Limit >= 0, e.Limit, s.remaining(u), e.note()
+	}
+	s.render(w, "bots", Page{Title: "Ask!Jea", Description: "Rakan AI berasaskan NLP untuk guru, pasukan jualan, pengurus HR dan pengurusan stres harian. Daftar percuma dan tanya 5 soalan sehari.", Nav: "bots", Crumb: "Ask!Jea", CSS: []string{"bots"}, Data: data})
 }
 
 // botView is Page.Data for bot.html. Logged-out visitors only get Bot and Next.
 type botView struct {
 	Bot       Bot
+	No        int    // the bot's room number (its place in bots, from 1)
+	Audience  string // "Untuk guru"
 	LoggedIn  bool
 	Next      string // this page, for the daftar / log-masuk links
 	Messages  []chatMsg
@@ -114,7 +124,12 @@ func (s *Server) botPage(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) renderBot(w http.ResponseWriter, r *http.Request, status int, bot Bot, u *User, errMsg, draft string) {
-	v := botView{Bot: bot, Next: r.URL.Path, Limit: freeDaily, Draft: draft}
+	v := botView{Bot: bot, Audience: botAudience[bot.Slug], Next: r.URL.Path, Limit: freeDaily, Draft: draft}
+	for i, b := range bots {
+		if b.Slug == bot.Slug {
+			v.No = i + 1
+		}
+	}
 	if errMsg != "" {
 		v.Error = formatBody(errMsg)
 	}

@@ -1,74 +1,77 @@
-{{/* One bot's page: the intro and sign-up card when logged out, the chat when logged in. Page.Data is botView (bots.go). */}}
+{{/* One bot's room: the navy room header, then the chat when logged in or the sign-up gate when logged out. Page.Data is botView (bots.go). */}}
 {{define "content"}}
 {{with .Data}}
-<section class="bot{{if .LoggedIn}} bot--chat{{end}}">
-  <div class="container">
-    {{template "breadcrumb" $}}
-    {{if .LoggedIn}}
-    <div class="chat" data-chat>
-      <header class="chat__head">
-        <img class="chat__mark" src="/static/img/askjea-mark.webp" alt="" width="240" height="113">
-        <div class="chat__who">
-          <h1 class="chat__title">Ask!Jea {{.Bot.Name}}</h1>
-          <p class="chat__status">Bot AI. Bukan manusia.</p>
-          {{with .PlanNote}}<p class="chat__plan">{{.}}</p>{{end}}
-        </div>
-        {{if .Free}}<p class="chat__count" role="status" aria-live="polite" aria-atomic="true" data-count data-limit="{{.Limit}}">Baki soalan hari ini: {{.Remaining}}/{{.Limit}}</p>{{end}}
-      </header>
-
-      <div class="chat__log" role="log" aria-live="polite" aria-label="Perbualan" data-log>
-        <div class="msg msg--assistant"><div class="msg__body">Hai! Saya Ask!Jea {{.Bot.Name}}. {{.Bot.Desc}} Tanya saya apa-apa soalan.</div></div>
-        {{range .Messages}}<div class="msg msg--{{.Role}}"><div class="msg__body">{{.Body}}</div></div>
-        {{end}}<div id="terkini"></div>
-      </div>
-
-      <div class="chat__foot">
-        {{if .Error}}<p class="chat__error" role="alert">{{.Error}}</p>{{end}}
-        {{if not .Messages}}<div class="chat__chips" data-chips hidden>
-          {{range .Bot.Examples}}<button class="chip" type="button" data-example>{{.}}</button>
-          {{end}}
-        </div>{{end}}
-        <form class="chat__form" method="post" action="/ai-nlp-bots/{{.Bot.Slug}}" data-chat-form>
-          <label class="sr-only" for="chat-input">Soalan anda</label>
-          <textarea id="chat-input" name="message" rows="1" maxlength="1000" placeholder="Taip soalan anda di sini..." required>{{.Draft}}</textarea>
-          <button class="chat__send" type="submit" aria-label="Hantar soalan">
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/></svg>
-          </button>
-        </form>
-        {{with .Bot.Notice}}<p class="chat__note chat__note--notice"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>{{.}}</span></p>{{end}}
-        <p class="chat__note">Jawapan AI mungkin tidak tepat dan bukan nasihat perubatan, undang-undang atau kewangan.</p>
+<div class="pentas room-page{{if .LoggedIn}} room-page--chat{{end}}">
+<section class="stage on-stage room-head" aria-labelledby="room-title">
+  <div class="wrap">
+    <div class="room-head__top">
+      <a class="room-head__back" href="/ai-nlp-bots">{{template "arrow"}}Semua bilik</a>
+      {{if and .LoggedIn .Free}}<p class="chat__count" role="status" aria-live="polite" aria-atomic="true" data-count data-limit="{{.Limit}}">Baki soalan hari ini: {{.Remaining}}/{{.Limit}}</p>{{end}}
+    </div>
+    <div class="room-head__main">
+      <span class="room__no"><span><small>BILIK</small><br>{{.No}}</span></span>
+      <div>
+        <h1 id="room-title">Ask!Jea {{.Bot.Name}}</h1>
+        <p class="room-head__sub">{{.Audience}}. Bot AI, bukan manusia.</p>
+        {{if .LoggedIn}}{{with .PlanNote}}<p class="chat__plan">{{.}}</p>{{end}}{{end}}
       </div>
     </div>
-    {{else}}
-    <div class="bot__intro">
-      <div class="bot-art bot-art--{{.Bot.Slug}}" aria-hidden="true"><svg class="icon"><use href="#{{.Bot.Icon}}"/></svg></div>
-      <div class="bot__about">
-        <img class="bot__logo" src="/static/img/askjea-logo.webp" alt="" width="600" height="368">
-        <h1 class="bot__title">Ask!Jea {{.Bot.Name}}</h1>
-        <p class="bot__desc">{{.Bot.Desc}}</p>
-        {{with .Bot.Notice}}<p class="bot-notice" role="note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>{{.}}</span></p>{{end}}
-      </div>
-    </div>
-
-    <section class="bot__examples" aria-labelledby="contoh-soalan">
-      <h2 class="section-title" id="contoh-soalan">Contoh soalan</h2>
-      <ul class="bot__questions">
-        {{range .Bot.Examples}}<li>{{.}}</li>
-        {{end}}
-      </ul>
-    </section>
-
-    <div class="bot__signup">
-      <h2 class="bot__signup-title">Daftar percuma untuk bertanya 5 soalan sehari</h2>
-      <p>Log masuk atau daftar akaun percuma untuk berbual dengan Ask!Jea {{.Bot.Name}}.</p>
-      <div class="bot__signup-actions">
-        <a class="btn btn--primary" href="/daftar?next={{.Next}}">Daftar Percuma</a>
-        <a class="btn btn--outline" href="/log-masuk?next={{.Next}}">Log Masuk</a>
-      </div>
-    </div>
-    {{end}}
   </div>
+  <div class="floor" aria-hidden="true"></div>
 </section>
+
+{{if .LoggedIn}}
+<div class="chat" data-chat>
+  {{with .Bot.Notice}}<p class="chat__notice" role="note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>{{.}}</span></p>{{end}}
+
+  <div class="chat__log" role="log" aria-live="polite" aria-label="Perbualan" data-log>
+    <div class="msg msg--assistant"><div class="msg__body">Hai! Saya Ask!Jea {{.Bot.Name}}. {{.Bot.Desc}} Tanya saya apa-apa soalan.</div></div>
+    {{range .Messages}}<div class="msg msg--{{.Role}}"><div class="msg__body">{{.Body}}</div></div>
+    {{end}}<div id="terkini"></div>
+  </div>
+
+  <div class="chat__foot">
+    {{if .Error}}<p class="chat__error" role="alert">{{.Error}}</p>{{end}}
+    {{if not .Messages}}<div class="chat__chips" data-chips hidden>
+      {{range .Bot.Examples}}<button class="chip" type="button" data-example>{{.}}</button>
+      {{end}}
+    </div>{{end}}
+    <form class="chat__form" method="post" action="/ai-nlp-bots/{{.Bot.Slug}}" data-chat-form>
+      <label class="sr-only" for="chat-input">Soalan anda</label>
+      <textarea id="chat-input" name="message" rows="1" maxlength="1000" placeholder="Taip soalan anda di sini..." required>{{.Draft}}</textarea>
+      <button class="chat__send" type="submit" aria-label="Hantar soalan">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/></svg>
+      </button>
+    </form>
+    <p class="chat__note">Jawapan AI mungkin tidak tepat dan bukan nasihat perubatan, undang-undang atau kewangan.</p>
+  </div>
+</div>
+{{else}}
+<div class="wrap gate">
+  <div class="gate__about">
+    <p class="gate__desc">{{.Bot.Desc}}</p>
+    {{with .Bot.Notice}}<p class="chat__notice" role="note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>{{.}}</span></p>{{end}}
+  </div>
+
+  <div class="gate__signup">
+    <h2>Daftar percuma untuk bertanya 5 soalan sehari</h2>
+    <p>Log masuk atau daftar akaun percuma untuk berbual dengan Ask!Jea {{.Bot.Name}}.</p>
+    <div class="gate__acts">
+      <a class="btn btn--primary" href="/daftar?next={{.Next}}">Daftar Percuma</a>
+      <a class="btn btn--outline" href="/log-masuk?next={{.Next}}">Log Masuk</a>
+    </div>
+  </div>
+
+  <section class="gate__ask" aria-labelledby="contoh-soalan">
+    <h2 id="contoh-soalan">Contoh soalan</h2>
+    <ul>
+      {{range .Bot.Examples}}<li>{{.}}</li>
+      {{end}}
+    </ul>
+  </section>
+</div>
+{{end}}
+</div>
 {{end}}
 {{end}}
 {{define "head"}}{{if .User}}<script src="/static/js/chat.js" defer></script>{{end}}{{end}}

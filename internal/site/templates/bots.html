@@ -1,59 +1,59 @@
+{{/* Ask!Jea landing: the corridor of four breakout rooms. Page.Data: Rooms, WA, and for a logged-in user Free, Limit, Remaining, PlanNote (bots.go). */}}
 {{define "content"}}
-<section class="page-hero">
-  <div class="container">
-    {{template "breadcrumb" .}}
-    <h1 class="page-hero__title"><img class="askjea-logo" src="/static/img/askjea-logo.webp" alt="Ask!Jea" width="600" height="368"></h1>
-    <p class="page-hero__lead">Rakan AI pintar berteraskan NLP untuk komunikasi, kepimpinan, pengurusan dan pembuatan keputusan.</p>
-    <div class="page-hero__actions">
-      <a class="btn btn--primary" href="#senarai-bot"><svg class="icon" aria-hidden="true"><use href="#i-robot"/></svg>Terokai Ask!Jea {{template "arrow"}}</a>
-      <a class="btn btn--outline" href="/ai-nlp-bots/educators">Cuba Bot Percuma</a>
+<div class="bots pentas">
+<section class="page-stage on-stage" aria-labelledby="bots-title">
+  <div class="wrap bots-stage">
+    <div>
+      <h1 id="bots-title">Ask!Jea: empat bilik <em>buka 24 jam.</em></h1>
+      <p class="page-stage__lead">Rakan AI pintar berteraskan NLP untuk komunikasi, kepimpinan, pengurusan dan pembuatan keputusan.</p>
+      <div class="page-stage__actions">
+        {{if .User}}<a class="btn btn--primary" href="/ai-nlp-bots/{{(index .Data.Rooms 0).Slug}}">Masuk Bilik 1 {{template "arrow"}}</a>
+        {{else}}<a class="btn btn--primary" href="/daftar?next=/ai-nlp-bots">Daftar percuma</a>
+        <a class="btn btn--line" href="/log-masuk?next=/ai-nlp-bots">Log masuk</a>{{end}}
+      </div>
+      {{if .User}}<p class="bots-stage__note" role="status">{{if .Data.Free}}Baki soalan hari ini: {{.Data.Remaining}}/{{.Data.Limit}}.{{end}}{{with .Data.PlanNote}} {{.}}.{{end}}</p>
+      {{else}}<p class="bots-stage__note">Akaun percuma mendapat 5 soalan sehari.</p>{{end}}
+    </div>
+    <img class="bots-stage__mark" src="/static/img/askjea-mark.webp" alt="" width="240" height="113">
+  </div>
+</section>
+
+<section class="bots-rooms" id="bilik" aria-labelledby="bilik-title">
+  <div class="wrap">
+    <h2 class="sr-only" id="bilik-title">Empat bilik Ask!Jea</h2>
+    <ul class="rooms">
+      {{range .Data.Rooms}}<li class="room">
+        <span class="room__no" aria-hidden="true"><span><small>BILIK</small><br>{{.No}}</span></span>
+        <div class="room__body">
+          <div class="room__main">
+            <h3><a href="/ai-nlp-bots/{{.Slug}}">Ask!Jea {{.Name}}</a><span>{{.Audience}}</span></h3>
+            <p class="room__desc">{{.Desc}}</p>
+            <span class="room__go" aria-hidden="true">Masuk {{template "arrow"}}</span>
+          </div>
+          <div class="room__ask">
+            <p>Contoh soalan</p>
+            <ul>
+              {{range .Examples}}<li><q>{{.}}</q></li>
+              {{end}}
+            </ul>
+          </div>
+          {{with .Notice}}<p class="room__notice" role="note">{{.}}</p>{{end}}
+        </div>
+      </li>
+      {{end}}
+    </ul>
+  </div>
+</section>
+
+<section class="finale on-stage" aria-labelledby="pelan-title">
+  <div class="wrap">
+    <h2 id="pelan-title">Mahu bertanya lebih banyak sehari?</h2>
+    <p>Akaun percuma mendapat 5 soalan sehari. Pelan langganan akan datang; buat masa ini, tanya kami di WhatsApp.</p>
+    <div class="finale__acts">
+      {{if not .User}}<a class="btn btn--primary" href="/daftar?next=/ai-nlp-bots">Daftar percuma {{template "arrow"}}</a>{{end}}
+      <a class="btn {{if .User}}btn--primary{{else}}btn--line{{end}}" href="{{.Data.WA}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Tanya di WhatsApp</a>
     </div>
   </div>
 </section>
-
-<section class="container bots-list section" id="senarai-bot">
-  <div class="bots-list__head">
-    <h2 class="section-title">Pilihan Ask!Jea</h2>
-    {{if not .User}}<p class="bots-note">Akaun percuma mendapat 5 soalan sehari. <a href="/daftar">Daftar akaun percuma</a>.</p>{{end}}
-  </div>
-  <div class="bcards">
-    {{range .Data.Bots}}<article class="bcard">
-      <div class="bot-art bot-art--{{.Slug}}" aria-hidden="true"><svg class="icon"><use href="#{{.Icon}}"/></svg></div>
-      <h3 class="bcard__title"><span class="bcard__pre">Ask!Jea</span> {{.Name}}</h3>
-      <p class="bcard__text">{{.Desc}}</p>
-      <a class="bcard__cta" href="/ai-nlp-bots/{{.Slug}}"><span>{{.CTA}}</span> {{template "arrow"}}</a>
-    </article>
-    {{end}}
-  </div>
-</section>
-
-<section class="container section bots-help">
-  <h2 class="section-title">Bagaimana Ia Membantu Anda?</h2>
-  <ul class="features features--plain">
-    <li class="feature"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span>Komunikasi <br>Lebih Berkesan</span></li>
-    <li class="feature"><svg class="icon" aria-hidden="true"><use href="#i-trainer"/></svg><span>Kepimpinan <br>Lebih Berpengaruh</span></li>
-    <li class="feature"><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg><span>Pengurusan <br>Lebih Teratur</span></li>
-    <li class="feature"><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg><span>Pemikiran &amp; <br>Keputusan Lebih Jelas</span></li>
-    <li class="feature"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg><span>Produktiviti <br>Lebih Tinggi</span></li>
-  </ul>
-
-  <ul class="features bots-help__caps">
-    <li class="feature"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg><span>Respons Pantas <br>&amp; Relevan</span></li>
-    <li class="feature"><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg><span>Berpandukan <br>Prinsip NLP</span></li>
-    <li class="feature"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><span>Disesuaikan <br>Mengikut Niche</span></li>
-    <li class="feature"><svg class="icon" aria-hidden="true"><use href="#i-cloud"/></svg><span>Akses 24/7 <br>Di Web &amp; Mobile</span></li>
-    <li class="feature"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>Selamat, Mudah <br>&amp; Mesra Pengguna</span></li>
-  </ul>
-</section>
-
-<section class="container section">
-  <div class="cta-banner">
-    <svg class="icon cta-banner__icon" aria-hidden="true"><use href="#i-ai-screen"/></svg>
-    <h2 class="cta-banner__title">Cuba Ask!Jea<br>Percuma</h2>
-    {{if .User}}<p class="cta-banner__text">Akaun percuma mendapat 5 soalan sehari. Mahu lebih? Tanya kami tentang pelan di WhatsApp.</p>
-    <a class="btn btn--navy" href="{{.Data.WA}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Tanya Pelan di WhatsApp</a>
-    {{else}}<p class="cta-banner__text">Daftar akaun percuma dan tanya 5 soalan sehari kepada Ask!Jea yang praktikal dan mudah digunakan. Perlukan lebih? Tanya kami di WhatsApp.</p>
-    <a class="btn btn--navy" href="/daftar?next=/ai-nlp-bots">Daftar Akaun Percuma {{template "arrow"}}</a>{{end}}
-  </div>
-</section>
+</div>
 {{end}}
