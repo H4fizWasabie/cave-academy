@@ -3,6 +3,7 @@ package site
 import (
 	"html/template"
 	"net/http"
+	"strconv"
 )
 
 // Bot is one of the NLP chatbots. Slug is the URL segment, Name the
@@ -103,6 +104,13 @@ type botView struct {
 	Error     template.HTML // message of a refused or failed send (no-JS path)
 	Draft     string        // the refused message, so the user does not lose it
 	PlanNote  string        // "Pelan Pro hingga 12/12/2026" while a subscription runs, else ""
+
+	Sessions   []sesiRow // "Sesi lepas": the latest past sessions with this bot
+	ReadOnly   bool      // Messages are a past session's: no form, no chips
+	ViewID     int64     // the past session being read
+	ViewWhen   string    // when it began
+	NewHidden  bool      // the current session is empty, so "Sesi baharu" waits for its first reply
+	OverMemory bool      // the session has more questions than the bot remembers
 }
 
 // botPage is /ai-nlp-bots/{slug}: GET shows the bot (and the chat when logged
@@ -115,7 +123,15 @@ func (s *Server) botPage(w http.ResponseWriter, r *http.Request) {
 	}
 	switch {
 	case isGet(r):
-		s.renderBot(w, r, http.StatusOK, bot, s.currentUser(r), "", "")
+		var sid int64 // ?sesi=: a past session to read, 0 for the current one
+		if q := r.URL.Query().Get("sesi"); q != "" {
+			var err error
+			if sid, err = strconv.ParseInt(q, 10, 64); err != nil || sid <= 0 {
+				s.notFound(w, r)
+				return
+			}
+		}
+		s.renderBot(w, r, http.StatusOK, bot, s.currentUser(r), "", "", sid)
 	case r.Method == http.MethodPost:
 		s.chatPost(w, r, bot)
 	default:
@@ -123,7 +139,10 @@ func (s *Server) botPage(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-func (s *Server) renderBot(w http.ResponseWriter, r *http.Request, status int, bot Bot, u *User, errMsg, draft string) {
+// renderBot shows the bot page. sid is a past session to show read-only (0, or
+// the current session's id, for the current one); another user's or bot's
+// session is a 404.
+func (s *Server) renderBot(w http.ResponseWriter, r *http.Request, status int, bot Bot, u *User, errMsg, draft string, sid int64) {
 	v := botView{Bot: bot, Audience: botAudience[bot.Slug], Next: r.URL.Path, Limit: freeDaily, Draft: draft}
 	for i, b := range bots {
 		if b.Slug == bot.Slug {
@@ -135,7 +154,28 @@ func (s *Server) renderBot(w http.ResponseWriter, r *http.Request, status int, b
 	}
 	if u != nil {
 		v.LoggedIn = true
-		v.Messages = s.pageHistory(u, bot)
+		cur := s.currentSession(u, bot)
+		v.Messages = s.pageHistory(u, bot, cur)
+		v.NewHidden = len(v.Messages) == 0
+		if sid != 0 && sid != cur {
+			when, ok := s.sessionStart(u, bot, sid)
+			if !ok {
+				s.notFound(w, r)
+				return
+			}
+			v.ReadOnly, v.ViewID, v.ViewWhen = true, sid, when
+			v.Messages = s.pageHistory(u, bot, sid)
+		}
+		v.Sessions = s.pastSessions(u, bot, cur)
+		if !v.ReadOnly {
+			questions := 0
+			for _, m := range v.Messages {
+				if m.Role == "user" {
+					questions++
+				}
+			}
+			v.OverMemory = questions > historyTurns/2
+		}
 		e := s.entitlementOf(u)
 		v.Free, v.Limit, v.PlanNote = e.Limit >= 0, e.Limit, e.note()
 		v.Remaining = s.remaining(u)

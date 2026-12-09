@@ -107,6 +107,38 @@ main:has(.room-page) + .site-footer { margin-top: 0; }
   .chat__log { padding: 1rem .75rem; }
 }
 
+/* ---------- Sessions: "Sesi baharu", "Sesi lepas", memory line, read-only past view ---------- */
+.room-head { overflow: visible; z-index: 2; } /* lets the Sesi lepas list hang below the header */
+.room-head__acts { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.room-head .btn--sesi { min-height: 44px; padding: 0 1rem; font-size: .9375rem; gap: .45rem; }
+.btn--sesi .icon { width: 18px; height: 18px; }
+.sesi-lepas { position: relative; }
+.sesi-lepas > summary { list-style: none; cursor: pointer; }
+.sesi-lepas > summary::-webkit-details-marker { display: none; }
+.sesi-lepas > summary .icon--chevron { width: 16px; height: 16px; transition: rotate .15s; }
+.sesi-lepas[open] > summary .icon--chevron { rotate: 180deg; }
+.sesi-lepas__list {
+  position: absolute; right: 0; top: calc(100% + .4rem); z-index: 5; width: min(24rem, calc(100vw - 2.5rem)); max-height: 20rem; overflow-y: auto;
+  background: var(--white); border: 1px solid #cfcabb; border-radius: 6px; box-shadow: 0 18px 40px -18px rgba(11, 20, 49, .55); color: var(--navy);
+}
+.sesi-lepas__list h2 { padding: .75rem 1rem .5rem; font: 700 .8125rem/1.2 var(--font-head); letter-spacing: .06em; text-transform: uppercase; color: var(--navy-soft); }
+.sesi-lepas__list a { display: grid; gap: .15rem; padding: .65rem 1rem; border-top: 1px solid #ebe7dc; text-decoration: none; color: var(--navy); }
+.sesi-lepas__list a:hover { background: var(--paper); }
+.sesi-lepas__list a[aria-current] { background: var(--paper); box-shadow: inset 3px 0 0 var(--gold); }
+.sesi-lepas__list time { font: 600 .8125rem/1.3 var(--font-body); color: var(--navy-soft); }
+.sesi-lepas__list span { font-size: .9375rem; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat__trim { margin-bottom: .6rem; padding: .5rem .8rem; border-left: 3px solid var(--gold); background: var(--paper); font-size: .875rem; line-height: 1.45; color: var(--navy-soft); }
+.chat__past { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding: .75rem 1rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--white); border-top: 1px solid #cfcabb; }
+.chat__past p { font-size: .9375rem; color: var(--navy-soft); }
+.chat__past p strong { color: var(--navy); }
+.chat__past .btn { min-height: 44px; }
+@media (max-width: 639px) {
+  .room-head__top { padding-bottom: .25rem; justify-content: flex-start; }
+  .room-head__acts { display: contents; } /* back link and count share row one, the two session buttons row two */
+  .room-head__back { margin-right: auto; }
+  .sesi-lepas__list { right: auto; left: 0; }
+}
+
 /* ---------- Sign-up gate (logged out) ---------- */
 .gate { display: grid; gap: 2rem; padding-block: 2rem 3.5rem; }
 .gate__desc { max-width: 52ch; }

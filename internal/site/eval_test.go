@@ -209,7 +209,7 @@ func TestEvalCore(t *testing.T) {
 	var pass, semak, errs int
 	for i, q := range qs {
 		bot, _ := findBot(q.Bot)
-		reply, err := s.askModel([]orMessage{
+		reply, err := s.askModel(bot.Slug, []orMessage{
 			{"system", systemPrompt(bot) + s.coreContext(bot) + s.knowledgeContext(bot, q.Question)},
 			{"user", q.Question},
 		})

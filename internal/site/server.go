@@ -115,6 +115,7 @@ func (s *Server) routes() {
 	// Ask!Jea: landing and one chat page per bot (slug in bots.go).
 	s.mux.HandleFunc("/ai-nlp-bots", s.botsLanding)
 	s.mux.HandleFunc("/ai-nlp-bots/{slug}", s.botPage)
+	s.mux.HandleFunc("POST /ai-nlp-bots/{slug}/sesi-baharu", s.sesiBaharu)
 
 	// Produk Digital.
 	s.mux.HandleFunc("/produk-digital", s.produk)

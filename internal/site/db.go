@@ -51,9 +51,31 @@ func migrate(db *sql.DB) error {
 	}
 	rows.Close()
 	if !has["is_admin"] {
-		_, err = db.Exec(`ALTER TABLE users ADD COLUMN is_admin INTEGER NOT NULL DEFAULT 0`)
+		if _, err = db.Exec(`ALTER TABLE users ADD COLUMN is_admin INTEGER NOT NULL DEFAULT 0`); err != nil {
+			return err
+		}
 	}
-	return err
+	// Sessions (chat_sessions.go): each existing (user, bot) thread becomes one
+	// session created at its first message. Runs once, with the column.
+	var n int
+	if err := db.QueryRow(`SELECT COUNT(*) FROM pragma_table_info('chat_messages') WHERE name = 'session_id'`).Scan(&n); err != nil || n > 0 {
+		return err
+	}
+	tx, err := db.Begin()
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	for _, q := range []string{
+		`ALTER TABLE chat_messages ADD COLUMN session_id INTEGER REFERENCES chat_sessions(id)`,
+		`INSERT INTO chat_sessions (user_id, bot, created_at) SELECT user_id, bot, MIN(created_at) FROM chat_messages GROUP BY user_id, bot`,
+		`UPDATE chat_messages SET session_id = (SELECT s.id FROM chat_sessions s WHERE s.user_id = chat_messages.user_id AND s.bot = chat_messages.bot)`,
+	} {
+		if _, err := tx.Exec(q); err != nil {
+			return err
+		}
+	}
+	return tx.Commit()
 }
 
 const schema = `
@@ -90,6 +112,15 @@ CREATE TABLE IF NOT EXISTS chat_messages (
 	created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE INDEX IF NOT EXISTS chat_messages_user_bot ON chat_messages (user_id, bot, id);
+
+-- One conversation of a user with a bot. chat_messages.session_id (added in migrate) points here.
+CREATE TABLE IF NOT EXISTS chat_sessions (
+	id         INTEGER PRIMARY KEY AUTOINCREMENT,
+	user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+	bot        TEXT NOT NULL,
+	created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS chat_sessions_user_bot ON chat_sessions (user_id, bot, id);
 
 CREATE TABLE IF NOT EXISTS rfq_requests (
 	id            INTEGER PRIMARY KEY AUTOINCREMENT,

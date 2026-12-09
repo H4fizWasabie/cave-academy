@@ -3,6 +3,7 @@ package site
 import (
 	"bytes"
 	"context"
+	"database/sql"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -23,9 +24,10 @@ import (
 const (
 	freeDaily    = 5 // questions per KL day on the free plan
 	planPaid     = "paid"
-	maxMsgRunes  = 1000 // longest question
-	historyTurns = 10   // stored turns sent to the model
-	pageMessages = 50   // stored turns shown on the page
+	maxMsgRunes  = 1000           // longest question
+	historyTurns = 12             // stored turns of the current session sent to the model (6 question-and-answer pairs)
+	sessionIdle  = 24 * time.Hour // silence after which the next question opens a new session
+	pageMessages = 50             // stored turns shown on the page
 	maxTokens    = 800
 	orTimeout    = 30 * time.Second
 	orEndpoint   = "https://openrouter.ai/api/v1/chat/completions"
@@ -104,10 +106,27 @@ func (s *Server) chatCapReached() bool {
 	return n >= s.chatCap()
 }
 
-// chatHistory returns the user's last n stored turns with this bot, oldest first.
-func (s *Server) chatHistory(u *User, bot Bot, n int) []orMessage {
+// currentSession is the id of the user's latest session with this bot if it
+// is empty or its last message is under sessionIdle old, else 0: the next
+// question then opens a new session.
+func (s *Server) currentSession(u *User, bot Bot) int64 {
+	var id int64
+	var last sql.NullString
+	err := s.db.QueryRow(`SELECT id, (SELECT created_at FROM chat_messages WHERE user_id = ? AND bot = ? AND session_id = chat_sessions.id ORDER BY id DESC LIMIT 1)
+		FROM chat_sessions WHERE user_id = ? AND bot = ? ORDER BY id DESC LIMIT 1`, u.ID, bot.Slug, u.ID, bot.Slug).Scan(&id, &last)
+	if err != nil {
+		return 0
+	}
+	if t, err := time.ParseInLocation(dbTime, last.String, time.UTC); last.Valid && (err != nil || s.now().Sub(t) >= sessionIdle) {
+		return 0
+	}
+	return id
+}
+
+// chatHistory returns the last n stored turns of one session, oldest first.
+func (s *Server) chatHistory(u *User, bot Bot, sid int64, n int) []orMessage {
 	rows, err := s.db.Query(`SELECT role, content FROM (SELECT id, role, content FROM chat_messages
-		WHERE user_id = ? AND bot = ? ORDER BY id DESC LIMIT ?) ORDER BY id`, u.ID, bot.Slug, n)
+		WHERE user_id = ? AND bot = ? AND session_id = ? ORDER BY id DESC LIMIT ?) ORDER BY id`, u.ID, bot.Slug, sid, n)
 	if err != nil {
 		log.Printf("chat history: %v", err)
 		return nil
@@ -124,9 +143,9 @@ func (s *Server) chatHistory(u *User, bot Bot, n int) []orMessage {
 }
 
 // pageHistory is chatHistory rendered for the template.
-func (s *Server) pageHistory(u *User, bot Bot) []chatMsg {
+func (s *Server) pageHistory(u *User, bot Bot, sid int64) []chatMsg {
 	var out []chatMsg
-	for _, m := range s.chatHistory(u, bot, pageMessages) {
+	for _, m := range s.chatHistory(u, bot, sid, pageMessages) {
 		out = append(out, chatMsg{Role: m.Role, Body: formatBody(m.Content)})
 	}
 	return out
@@ -149,7 +168,7 @@ func (s *Server) chatSend(u *User, bot Bot, msg string) chatResult {
 	// cap say, and the model is never called. It is stored (and counts as one
 	// question) so the no-JS redirect shows it; a failed store still returns it.
 	if isCrisis(msg) {
-		if err := s.storeExchange(u, bot, msg, crisisReply); err != nil {
+		if err := s.storeExchange(u, bot, s.currentSession(u, bot), msg, crisisReply); err != nil {
 			log.Printf("chat store: %v", err)
 		}
 		return chatResult{Reply: crisisReply, Remaining: s.remaining(u)}
@@ -171,30 +190,47 @@ func (s *Server) chatSend(u *User, bot Bot, msg string) chatResult {
 		return res(http.StatusServiceUnavailable, "Chatbot sedang sibuk. Sila cuba lagi kemudian. Soalan anda tidak dikira dalam had harian.")
 	}
 
-	turns := append([]orMessage{{"system", systemPrompt(bot) + s.coreContext(bot) + s.knowledgeContext(bot, msg)}}, s.chatHistory(u, bot, historyTurns)...)
+	// The knowledge search also reads the session's previous question, so a
+	// follow-up whose own words match nothing still finds its reference text.
+	sid := s.currentSession(u, bot)
+	var prev string
+	s.db.QueryRow(`SELECT content FROM chat_messages WHERE user_id = ? AND bot = ? AND session_id = ? AND role = 'user' ORDER BY id DESC LIMIT 1`,
+		u.ID, bot.Slug, sid).Scan(&prev)
+	turns := append([]orMessage{{"system", systemPrompt(bot) + s.coreContext(bot) + s.knowledgeContext(bot, msg+" "+prev)}}, s.chatHistory(u, bot, sid, historyTurns)...)
 	turns = append(turns, orMessage{"user", msg})
-	reply, err := s.askModel(turns)
+	reply, err := s.askModel(bot.Slug, turns)
 	if err != nil {
 		log.Printf("chat: %v", err) // never includes the key
 		return res(http.StatusBadGateway, "Maaf, bot tidak dapat menjawab sekarang. Soalan anda tidak dikira dalam had harian. Sila cuba lagi sebentar lagi.")
 	}
-	if err := s.storeExchange(u, bot, msg, reply); err != nil {
+	if err := s.storeExchange(u, bot, sid, msg, reply); err != nil {
 		log.Printf("chat store: %v", err)
 		return res(http.StatusInternalServerError, "Maaf, berlaku ralat dalaman. Sila cuba lagi.")
 	}
 	return chatResult{Reply: reply, Remaining: s.remaining(u)}
 }
 
-func (s *Server) storeExchange(u *User, bot Bot, msg, reply string) error {
+// storeExchange stores one question and its answer in session sid, opening a
+// new session first when sid is 0.
+func (s *Server) storeExchange(u *User, bot Bot, sid int64, msg, reply string) error {
 	tx, err := s.db.Begin()
 	if err != nil {
 		return err
 	}
 	defer tx.Rollback()
 	at := s.now().UTC().Format(dbTime)
+	if sid == 0 {
+		r, err := tx.Exec(`INSERT INTO chat_sessions (user_id, bot, created_at) VALUES (?, ?, ?)`, u.ID, bot.Slug, at)
+		if err != nil {
+			return err
+		}
+		if sid, err = r.LastInsertId(); err != nil {
+			return err
+		}
+	}
 	for _, m := range [][2]string{{"user", msg}, {"assistant", reply}} {
-		if _, err := tx.Exec(`INSERT INTO chat_messages (user_id, bot, role, content, created_at) VALUES (?, ?, ?, ?, ?)`,
-			u.ID, bot.Slug, m[0], m[1], at); err != nil {
+		if _, err := tx.Exec(`INSERT INTO chat_messages (user_id, bot, session_id, role, content, created_at) VALUES (?, ?, ?, ?, ?, ?)`,
+			u.ID, bot.Slug, sid, m[0], m[1], at); err != nil {
 			return err
 		}
 	}
@@ -210,8 +246,8 @@ type orMessage struct {
 var orClient = &http.Client{Timeout: orTimeout}
 
 // askModel makes one non-streaming OpenRouter chat completion and returns the
-// assistant's text.
-func (s *Server) askModel(messages []orMessage) (string, error) {
+// assistant's text. bot is only for the prompt-size log line.
+func (s *Server) askModel(bot string, messages []orMessage) (string, error) {
 	// Reasoning off: reasoning tokens count against max_tokens and can leave no room for the answer.
 	payload := map[string]any{"model": s.config.OpenRouterModel, "messages": messages, "max_tokens": maxTokens, "reasoning": map[string]any{"enabled": false}}
 	if hosts := s.config.OpenRouterHosts; len(hosts) > 0 {
@@ -247,10 +283,14 @@ func (s *Server) askModel(messages []orMessage) (string, error) {
 				Content string `json:"content"`
 			} `json:"message"`
 		} `json:"choices"`
+		Usage struct {
+			PromptTokens int `json:"prompt_tokens"`
+		} `json:"usage"`
 	}
 	if err := json.Unmarshal(raw, &out); err != nil || len(out.Choices) == 0 {
 		return "", fmt.Errorf("%w: unreadable answer: %.200s", errUpstream, raw)
 	}
+	log.Printf("chat: bot=%s prompt_tokens=%d", bot, out.Usage.PromptTokens) // sizes only, never message text
 	reply := strings.TrimSpace(out.Choices[0].Message.Content)
 	if reply == "" {
 		return "", fmt.Errorf("%w: empty answer", errUpstream)
@@ -296,7 +336,7 @@ func (s *Server) chatPost(w http.ResponseWriter, r *http.Request, bot Bot) {
 	case wantJSON:
 		writeJSON(w, http.StatusOK, map[string]any{"reply": res.Reply, "remaining": res.Remaining})
 	case res.Err != "":
-		s.renderBot(w, r, res.Status, bot, u, res.Err, msg)
+		s.renderBot(w, r, res.Status, bot, u, res.Err, msg, 0)
 	default:
 		http.Redirect(w, r, r.URL.Path+"#terkini", http.StatusSeeOther)
 	}

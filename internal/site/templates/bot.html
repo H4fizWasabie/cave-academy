@@ -6,7 +6,16 @@
   <div class="wrap">
     <div class="room-head__top">
       <a class="room-head__back" href="/ai-nlp-bots">{{template "arrow"}}Semua bilik</a>
-      {{if and .LoggedIn .Free}}<p class="chat__count" role="status" aria-live="polite" aria-atomic="true" data-count data-limit="{{.Limit}}">Baki soalan hari ini: {{.Remaining}}/{{.Limit}}</p>{{end}}
+      {{if .LoggedIn}}<div class="room-head__acts">
+        {{if .Free}}<p class="chat__count" role="status" aria-live="polite" aria-atomic="true" data-count data-limit="{{.Limit}}">Baki soalan hari ini: {{.Remaining}}/{{.Limit}}</p>{{end}}
+        {{if .Sessions}}<details class="sesi-lepas">
+          <summary class="btn btn--line btn--sesi">Sesi lepas {{template "chevron"}}</summary>
+          <div class="sesi-lepas__list"><h2>Sesi lepas</h2><ul>
+            {{range .Sessions}}<li><a href="?sesi={{.ID}}"{{if eq .ID $.Data.ViewID}} aria-current="page"{{end}}><time>{{.When}}</time><span>{{.Title}}</span></a></li>
+            {{end}}</ul></div>
+        </details>{{end}}
+        <form method="post" action="/ai-nlp-bots/{{.Bot.Slug}}/sesi-baharu" data-new-session{{if .NewHidden}} hidden{{end}}><button class="btn btn--line btn--sesi" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Sesi baharu</button></form>
+      </div>{{end}}
     </div>
     <div class="room-head__main">
       <span class="room__no"><span><small>BILIK</small><br>{{.No}}</span></span>
@@ -30,7 +39,12 @@
     {{end}}<div id="terkini"></div>
   </div>
 
-  <div class="chat__foot">
+  {{if .ReadOnly}}<div class="chat__past">
+    <p><strong>Sesi lepas, {{.ViewWhen}}.</strong> Bacaan sahaja.</p>
+    <a class="btn btn--primary" href="/ai-nlp-bots/{{.Bot.Slug}}">Kembali ke sesi semasa</a>
+  </div>
+  {{else}}<div class="chat__foot">
+    <p class="chat__trim" data-trim{{if not .OverMemory}} hidden{{end}}>Bot hanya ingat 6 soalan terakhir dalam sesi ini. Mulakan sesi baharu untuk topik lain.</p>
     {{if .Error}}<p class="chat__error" role="alert">{{.Error}}</p>{{end}}
     {{if not .Messages}}<div class="chat__chips" data-chips hidden>
       {{range .Bot.Examples}}<button class="chip" type="button" data-example>{{.}}</button>
@@ -44,7 +58,7 @@
       </button>
     </form>
     <p class="chat__note">Jawapan AI mungkin tidak tepat dan bukan nasihat perubatan, undang-undang atau kewangan.</p>
-  </div>
+  </div>{{end}}
 </div>
 {{else}}
 <div class="wrap gate">
