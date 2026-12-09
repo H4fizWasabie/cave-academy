@@ -1,10 +1,14 @@
 {{define "content"}}
-<section class="stub">
-  <div class="container">
-    {{template "breadcrumb" .}}
-    <h1 class="stub__title">{{.Title}}</h1>
-    <p class="stub__text">Halaman ini akan datang</p>
-    <p><a class="btn btn--primary" href="/">Kembali ke Utama {{template "arrow"}}</a></p>
+<div class="pentas">
+<section class="stage on-stage err" aria-labelledby="err-title">
+  <div class="wrap">
+    <h1 id="err-title">{{.Title}}</h1>
+    <p class="err__text">Halaman ini akan datang</p>
+    <div class="err__acts">
+      <a class="btn btn--primary" href="/">Kembali ke Utama {{template "arrow"}}</a>
+    </div>
   </div>
+  <div class="floor" aria-hidden="true"></div>
 </section>
+</div>
 {{end}}

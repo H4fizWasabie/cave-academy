@@ -1,40 +1,57 @@
-{{/* Public pricing page: one card per active plan. Page.Data is pelanView (plans.go). */}}
+{{/* Public pricing page: one pass per active plan. Page.Data is pelanView (plans.go). */}}
 {{define "content"}}
 {{with .Data}}
-<section class="page-hero">
-  <div class="container">
+<div class="pentas">
+<section class="page-stage on-stage" aria-labelledby="pelan-title">
+  <div class="wrap">
     {{template "breadcrumb" $}}
-    <h1 class="page-hero__title">Pelan <span class="gold">Langganan</span></h1>
-    <p class="page-hero__lead">Tanya lebih banyak soalan kepada Ask!Jea The Cave Academy. Akaun percuma mendapat 5 soalan sehari.</p>
+    <h1 id="pelan-title">Pelan <em>Langganan</em></h1>
+    <p class="page-stage__lead">Tanya lebih banyak soalan kepada Ask!Jea The Cave Academy. Akaun percuma mendapat 5 soalan sehari.</p>
   </div>
 </section>
 
-<section class="container pelan">
-  {{if .Plans}}
-  <p class="pelan__note">Bayar menggunakan <strong>emel yang sama dengan akaun anda</strong>{{if .LoggedIn}} ({{.Email}}){{end}}, supaya langganan diaktifkan secara automatik selepas bayaran berjaya.</p>
-  <div class="plans">
-    {{$in := .LoggedIn}}
-    {{range .Plans}}<article class="plan">
-      <h2 class="plan__name">{{.Name}}</h2>
-      <p class="plan__price">{{.Price}}<span class="plan__per"> / {{.Duration}}</span></p>
-      <ul class="plan__list">
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>{{.Quota}}</li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Sah selama {{.Duration}}</li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Semua bot Ask!Jea</li>
-      </ul>
-      {{if $in}}<a class="btn btn--primary" href="{{.BCLLink}}" rel="noopener">Langgan {{template "arrow"}}</a>
-      {{else}}<a class="btn btn--primary" href="/daftar?next=/pelan">Langgan {{template "arrow"}}</a>{{end}}
-    </article>
+<section class="sec pelan">
+  <div class="wrap">
+    {{if .Plans}}
+    {{if .Sub}}<p class="pelan__sub"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Langganan aktif: {{.Sub}}. Bayaran baharu untuk pelan yang sama menyambung tempoh anda.</p>{{end}}
+    <p class="pelan__note">Bayar menggunakan <strong>emel yang sama dengan akaun anda</strong>{{if .LoggedIn}} ({{.Email}}){{end}}, supaya langganan diaktifkan secara automatik selepas bayaran berjaya.</p>
+    <div class="plans">
+      {{$in := .LoggedIn}}
+      {{range .Plans}}<article class="plan">
+        <header class="plan__head">
+          <h2 class="plan__name">{{.Name}}</h2>
+          <p class="plan__price">{{.Price}}<span class="plan__per"> / {{.Duration}}</span></p>
+          <p class="plan__quota">{{.Quota}}</p>
+        </header>
+        <div class="plan__tear" aria-hidden="true"></div>
+        <div class="plan__body">
+          <ul class="plan__list">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Sah selama {{.Duration}}</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Semua bot Ask!Jea</li>
+          </ul>
+          {{if $in}}<a class="btn btn--primary" href="{{.BCLLink}}" rel="noopener">Langgan {{template "arrow"}}</a>
+          {{else}}<a class="btn btn--primary" href="/daftar?next=/pelan">Langgan {{template "arrow"}}</a>{{end}}
+        </div>
+      </article>
+      {{end}}
+    </div>
+    {{if not .LoggedIn}}<p class="pelan__note">Anda perlu akaun dahulu. <a href="/daftar?next=/pelan">Daftar percuma</a> atau <a href="/log-masuk?next=/pelan">log masuk</a>, kemudian pilih pelan.</p>{{end}}
+    {{else}}
+    <div class="plans">
+      <article class="plan plan--soon">
+        <header class="plan__head">
+          <h2 class="plan__name">Pelan langganan akan datang</h2>
+        </header>
+        <div class="plan__tear" aria-hidden="true"></div>
+        <div class="plan__body">
+          <p>Kami sedang menyiapkan pelan langganan. Buat masa ini, hubungi kami di WhatsApp untuk mengetahui pilihan anda.</p>
+          <a class="btn btn--wa" href="{{.WA}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp Chat</a>
+        </div>
+      </article>
+    </div>
     {{end}}
   </div>
-  {{if not .LoggedIn}}<p class="pelan__note">Anda perlu akaun dahulu. <a href="/daftar?next=/pelan">Daftar percuma</a> atau <a href="/log-masuk?next=/pelan">log masuk</a>, kemudian pilih pelan.</p>{{end}}
-  {{else}}
-  <div class="pelan__soon">
-    <h2 class="plan__name">Pelan langganan akan datang</h2>
-    <p>Kami sedang menyiapkan pelan langganan. Buat masa ini, hubungi kami di WhatsApp untuk mengetahui pilihan anda.</p>
-    <a class="btn btn--wa" href="{{.WA}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp Chat</a>
-  </div>
-  {{end}}
 </section>
+</div>
 {{end}}
 {{end}}
