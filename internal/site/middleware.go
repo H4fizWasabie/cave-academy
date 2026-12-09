@@ -112,7 +112,7 @@ func (s *Server) errorPage(w http.ResponseWriter, r *http.Request, code int, hea
 	if _, ok := w.(*reqWriter); !ok {
 		w = &reqWriter{w, r}
 	}
-	s.renderStatus(w, code, "error", Page{Title: heading, CSS: []string{"pages"}, Data: errorData{code, heading, text}})
+	s.renderStatus(w, code, "error", Page{Title: heading, Data: errorData{code, heading, text}})
 }
 
 // healthz answers 200 "ok" when the database responds, else 503. No auth.

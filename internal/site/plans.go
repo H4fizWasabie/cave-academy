@@ -188,6 +188,7 @@ type pelanView struct {
 	Plans    []Plan
 	LoggedIn bool
 	Email    string
+	Sub      string // the running subscription ("Pelan Pro hingga 12/12/2026"), "" without one
 	WA       string
 }
 
@@ -203,6 +204,7 @@ func (s *Server) pelan(w http.ResponseWriter, r *http.Request) {
 	u := s.currentUser(r)
 	if u != nil {
 		v.LoggedIn, v.Email = true, u.Email
+		v.Sub = s.entitlementOf(u).note()
 	}
 	s.render(w, "pelan", Page{Title: "Pelan Langganan", Description: "Pelan langganan Ask!Jea The Cave Academy: lebih banyak soalan sehari untuk guru, pasukan jualan dan pengurus HR.",
 		Nav: "bots", Crumb: "Pelan Langganan", CSS: []string{"pelan"}, User: u, Data: v})
