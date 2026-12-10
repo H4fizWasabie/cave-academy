@@ -13,18 +13,68 @@ func TestHomeContent(t *testing.T) {
 		t.Fatalf("GET / = %d, want 200", code)
 	}
 	for _, want := range []string{
-		"Berdaftar &amp; diiktiraf", "Penyedia Latihan Berdaftar HRD Corp", "Jurulatih Bertauliah JPK",
-		"Produk Digital", ">Educators</a>", ">Pengurusan Stres</a>",
-		`href="/ai-nlp-bots/hr"`, "Coach Adam Daniel", `href="/tentang-kami"`, "Kenali Coach Adam",
+		"Selamat datang ke", "The Cave Academy</span></span></h1>", "Faham lebih baik", "Fikir lebih jelas", "Buat keputusan dengan yakin",
+		`href="#mula"`, `href="#bilik"`, `id="chat"`, `aria-pressed="true"`, `aria-live="polite"`,
+		"Berdaftar dan diiktiraf", "Penyedia Latihan Berdaftar HRD Corp", "Jurulatih Bertauliah JPK",
+		">Educators</a>", ">Pengurusan Stres</a>", `href="/ai-nlp-bots/hr"`,
+		"Coach Adam Daniel", `href="/tentang-kami"`, "Kenali Coach Adam",
 		`action="/corporate-training#rfq"`, `method="get"`, `name="training_area"`, `name="participants"`,
 		`value="AI, NLP &amp; Komunikasi Berimpak"`,
-		"Bot ini bukan ahli terapi", "Befrienders KL 03-7627 2929", "Akaun percuma: 5 soalan sehari untuk satu bot pilihan anda",
+		"Bot ini bukan ahli terapi", "Befrienders KL 03-7627 2929",
+		"Akaun percuma: pilih satu bot, 5 soalan sehari. Langgan untuk guna keempat-empat bot.", `href="/daftar?next=/ai-nlp-bots"`,
+		`href="/trainer-panel"`,
 	} {
 		if !strings.Contains(body, want) {
 			t.Errorf("home missing %q", want)
 		}
 	}
-	if strings.Contains(body, "Digital Products") {
-		t.Error("home still has the English title Digital Products")
+	for _, bad := range []string{"Digital Products", "Pratonton", "contoh", "style=", "<style", "onsubmit"} {
+		if strings.Contains(body, bad) {
+			t.Errorf("home should not contain %q", bad)
+		}
+	}
+	if strings.Contains(body, "Lihat Pengenalan") {
+		t.Error("intro video link shown without INTRO_VIDEO_URL")
+	}
+}
+
+func TestHomeTrainerBand(t *testing.T) {
+	s := newTestServer(t)
+	_, none := get(t, s, "/")
+	if strings.Contains(none, "Barisan Cave Trainer") || strings.Contains(none, `href="/trainer/`) {
+		t.Error("home shows a trainer band with no live trainers")
+	}
+	for _, want := range []string{"Sertai Trainer Panel", "Anda seorang jurulatih?", `href="/trainer-panel"`} {
+		if !strings.Contains(none, want) {
+			t.Errorf("home without trainers missing %q", want)
+		}
+	}
+
+	for _, n := range []struct{ email, name, expertise string }{
+		{"a@example.com", "Ana Alias", "NLP, Kepimpinan, Komunikasi"},
+		{"b@example.com", "Budi Bakar", "AI"},
+		{"c@example.com", "Cika Cahaya", "Lain"},
+		{"d@example.com", "Dina Dahan", "Strategi"},
+		{"e@example.com", "Edi Tersembunyi", "Rahsia"},
+	} {
+		c := signUp(t, s, n.email)
+		if code := tpSave(t, s, c, tpForm("display_name", n.name, "expertise", n.expertise, "headline", "Headline "+n.name)); code != http.StatusSeeOther {
+			t.Fatalf("save %s = %d", n.name, code)
+		}
+		tpSet(t, s, tpSlug(t, s, n.email), "cave_trainer", n.email != "e@example.com")
+	}
+	_, body := get(t, s, "/")
+	for _, want := range []string{
+		"Barisan Cave Trainer", `href="/trainer/ana-alias"`, `href="/trainer/budi-bakar"`, `href="/trainer/cika-cahaya"`,
+		"Headline Ana Alias", ">AA</span>", "<span>NLP</span>", "<span>Kepimpinan</span>", `href="/trainer-panel"`,
+	} {
+		if !strings.Contains(body, want) {
+			t.Errorf("home with trainers missing %q", want)
+		}
+	}
+	for _, bad := range []string{"Komunikasi</span>", "dina-dahan", "Edi Tersembunyi", `id="tr-title">Sertai`} {
+		if strings.Contains(body, bad) {
+			t.Errorf("home with trainers should not contain %q (max 3 cards, 2 tags, live only)", bad)
+		}
 	}
 }

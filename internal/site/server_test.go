@@ -55,7 +55,7 @@ func TestHomeHasKeyContent(t *testing.T) {
 	s := newTestServer(t)
 	_, body := get(t, s, "/")
 	for _, want := range []string{
-		"Latihan yang pasukan anda", "guna pada hari Isnin.", "Mohon Sebut Harga",
+		"Selamat datang ke", "Kami gembira anda di sini.", "Mohon Sebut Harga",
 		"Corporate Training &amp; RFQ", "Ask!Jea", "Produk Digital", `href="/trainer-panel"`,
 		`href="/corporate-training"`, `href="/ai-nlp-bots"`, `href="/produk-digital"`,
 		"https://wa.me/60123947200", "012-394 7200", "adam.caveconsult@gmail.com",
