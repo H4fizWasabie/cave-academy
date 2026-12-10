@@ -36,6 +36,17 @@
               <input type="password" name="password" autocomplete="{{if eq .Mode "daftar"}}new-password{{else}}current-password{{end}}" minlength="{{if eq .Mode "daftar"}}8{{else}}1{{end}}" required{{if .Error}} aria-describedby="auth-error"{{end}}>
               {{if eq .Mode "daftar"}}<small>Sekurang-kurangnya 8 aksara.</small>{{end}}
             </label>
+            {{if eq .Mode "daftar"}}
+            <fieldset class="auth__bots">
+              <legend>Pilih satu bot Ask!Jea <span class="req" aria-hidden="true">*</span></legend>
+              {{range .Bots}}<label class="auth__bot">
+                <input type="radio" name="bot" value="{{.Slug}}"{{if eq $.Data.Bot .Slug}} checked{{end}} required>
+                <span><strong>Ask!Jea {{.Name}}</strong><small>{{.Audience}}</small></span>
+              </label>
+              {{end}}
+              <p class="auth__bots-note">Pilihan ini kekal. Bot lain boleh digunakan dengan langganan.</p>
+            </fieldset>
+            {{end}}
             {{if eq .Mode "masuk"}}<p class="auth__forgot"><a href="/lupa-kata-laluan">Lupa kata laluan?</a></p>{{end}}
             <button class="btn btn--primary auth__submit" type="submit">{{if eq .Mode "daftar"}}Daftar{{else}}Log Masuk{{end}}</button>
             {{if eq .Mode "daftar"}}<p class="auth__consent">Dengan mendaftar, anda bersetuju dengan <a href="/terma">Terma</a> dan <a href="/dasar-privasi">Dasar Privasi</a> kami.</p>{{end}}

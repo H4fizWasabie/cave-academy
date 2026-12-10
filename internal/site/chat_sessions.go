@@ -96,6 +96,10 @@ func (s *Server) sesiBaharu(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
+	if !s.canUseBot(u, bot.Slug) {
+		http.Error(w, "Bot ini memerlukan langganan", http.StatusForbidden)
+		return
+	}
 	if sid := s.currentSession(u, bot); sid != 0 {
 		_, err := s.db.Exec(`INSERT INTO chat_sessions (user_id, bot, created_at)
 			SELECT ?, ?, ? WHERE EXISTS (SELECT 1 FROM chat_messages WHERE user_id = ? AND bot = ? AND session_id = ?)`,

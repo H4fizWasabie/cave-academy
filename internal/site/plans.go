@@ -172,6 +172,25 @@ func (s *Server) entitlementOf(u *User) entitlement {
 	return e
 }
 
+// canUseBot reports whether u may chat with the bot slug. A free account has
+// the one bot it chose at signup (users.free_bot); NULL means unrestricted
+// (accounts from before the choice existed), and any running subscription or
+// the manual paid override unlocks every bot.
+func (s *Server) canUseBot(u *User, slug string) bool {
+	return u.FreeBot == slug || s.unlockedAll(u)
+}
+
+// unlockedAll is true when u is not tied to one bot.
+func (s *Server) unlockedAll(u *User) bool {
+	return u.FreeBot == "" || u.Plan == planPaid || s.entitlementOf(u).Plan != ""
+}
+
+// lockedMsg is the refusal for a bot outside the user's free choice.
+func lockedMsg(u *User, baseURL string) string {
+	own, _ := findBot(u.FreeBot)
+	return "Bot ini memerlukan langganan. Akaun percuma anda hanya boleh menggunakan Ask!Jea " + own.Name + ". Lihat pelan langganan di " + baseURL + "/pelan"
+}
+
 // dailyLimit is the user's questions per KL day, -1 for unlimited.
 func (s *Server) dailyLimit(u *User) int { return s.entitlementOf(u).Limit }
 

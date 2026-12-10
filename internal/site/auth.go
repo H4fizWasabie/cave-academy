@@ -26,7 +26,8 @@ type User struct {
 	Name    string
 	Email   string
 	Plan    string
-	IsAdmin bool // set only by the make-admin CLI; see admin.go
+	IsAdmin bool   // set only by the make-admin CLI; see admin.go
+	FreeBot string // slug of the bot a free account may use; "" = unrestricted (see canUseBot)
 }
 
 // FirstName is the first word of the name, for the header.
@@ -43,11 +44,13 @@ func (s *Server) currentUser(r *http.Request) *User {
 		return nil
 	}
 	u := &User{}
-	err = s.db.QueryRow(`SELECT u.id, u.name, u.email, u.plan, u.is_admin FROM sessions s JOIN users u ON u.id = s.user_id
-		WHERE s.token = ? AND s.expires_at > datetime('now')`, c.Value).Scan(&u.ID, &u.Name, &u.Email, &u.Plan, &u.IsAdmin)
+	var free sql.NullString
+	err = s.db.QueryRow(`SELECT u.id, u.name, u.email, u.plan, u.is_admin, u.free_bot FROM sessions s JOIN users u ON u.id = s.user_id
+		WHERE s.token = ? AND s.expires_at > datetime('now')`, c.Value).Scan(&u.ID, &u.Name, &u.Email, &u.Plan, &u.IsAdmin, &free)
 	if err != nil {
 		return nil
 	}
+	u.FreeBot = free.String
 	return u
 }
 
@@ -77,6 +80,8 @@ type authData struct {
 	Email string
 	Next  string // only a safe, explicit next; "" when none was given
 	Error string
+	Bot   string     // the chosen (or, from next, preselected) bot slug on /daftar
+	Bots  []homeRoom // the bot picker on /daftar, filled by authPage
 }
 
 // safeNext returns next when it is a local path ("/x", not "//x" or "/\x"),
@@ -118,7 +123,25 @@ func authForm(w http.ResponseWriter, r *http.Request) bool {
 func isGet(r *http.Request) bool { return r.Method == http.MethodGet || r.Method == http.MethodHead }
 
 func (s *Server) authPage(w http.ResponseWriter, status int, title string, d authData) {
+	if d.Mode == "daftar" {
+		for i, b := range bots {
+			d.Bots = append(d.Bots, homeRoom{Bot: b, No: i + 1, Audience: botAudience[b.Slug]})
+		}
+	}
 	s.renderStatus(w, status, "auth", Page{Title: title, Crumb: title, Data: d})
+}
+
+// botFromNext is the bot slug when next is a bot page ("/ai-nlp-bots/hr"), else "".
+func botFromNext(next string) string {
+	u, err := url.Parse(next)
+	if err != nil {
+		return ""
+	}
+	slug, _ := strings.CutPrefix(u.Path, "/ai-nlp-bots/")
+	if _, ok := findBot(slug); ok {
+		return slug
+	}
+	return ""
 }
 
 func (s *Server) daftar(w http.ResponseWriter, r *http.Request) {
@@ -128,7 +151,7 @@ func (s *Server) daftar(w http.ResponseWriter, r *http.Request) {
 			http.Redirect(w, r, orDefault(next), http.StatusSeeOther)
 			return
 		}
-		s.authPage(w, http.StatusOK, "Daftar", authData{Mode: "daftar", Next: next})
+		s.authPage(w, http.StatusOK, "Daftar", authData{Mode: "daftar", Next: next, Bot: botFromNext(next)})
 		return
 	}
 	if !authForm(w, r) {
@@ -137,13 +160,15 @@ func (s *Server) daftar(w http.ResponseWriter, r *http.Request) {
 	ip := clientIP(r)
 	if s.limits.signupIP.over(ip) {
 		s.authPage(w, http.StatusTooManyRequests, "Daftar", authData{Mode: "daftar", Name: strings.TrimSpace(r.PostFormValue("name")),
-			Email: normalizeEmail(r.PostFormValue("email")), Next: next, Error: tooManyAttempts})
+			Email: normalizeEmail(r.PostFormValue("email")), Next: next, Bot: r.PostFormValue("bot"), Error: tooManyAttempts})
 		return
 	}
 	name := strings.TrimSpace(r.PostFormValue("name"))
 	email := normalizeEmail(r.PostFormValue("email"))
 	password := r.PostFormValue("password")
-	d := authData{Mode: "daftar", Name: name, Email: email, Next: next}
+	bot := r.PostFormValue("bot")
+	d := authData{Mode: "daftar", Name: name, Email: email, Next: next, Bot: bot}
+	_, botOK := findBot(bot)
 	switch {
 	case name == "":
 		d.Error = "Sila masukkan nama anda."
@@ -153,6 +178,8 @@ func (s *Server) daftar(w http.ResponseWriter, r *http.Request) {
 		d.Error = "Kata laluan mesti sekurang-kurangnya 8 aksara."
 	case len(password) > maxPassword:
 		d.Error = "Kata laluan terlalu panjang (maksimum 72 aksara)."
+	case !botOK:
+		d.Error = "Sila pilih satu bot Ask!Jea."
 	}
 	if d.Error != "" {
 		s.authPage(w, http.StatusUnprocessableEntity, "Daftar", d)
@@ -163,7 +190,7 @@ func (s *Server) daftar(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Ralat dalaman", http.StatusInternalServerError)
 		return
 	}
-	res, err := s.db.Exec(`INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)`, name, email, string(hash))
+	res, err := s.db.Exec(`INSERT INTO users (name, email, password_hash, free_bot) VALUES (?, ?, ?, ?)`, name, email, string(hash), bot)
 	if err != nil {
 		if strings.Contains(err.Error(), "UNIQUE") {
 			d.Error = "Emel ini sudah berdaftar. Sila log masuk."
