@@ -324,24 +324,31 @@ func (s *Server) trainerShow(w http.ResponseWriter, r *http.Request) {
 		Data: trainerView{P: p, Notice: !p.Live()}})
 }
 
-// trainerList is GET /trainer: every live Cave Trainer.
-func (s *Server) trainerList(w http.ResponseWriter, r *http.Request) {
-	rows, err := s.db.Query(`SELECT ` + profileCols + ` FROM trainer_profiles WHERE published = 1 AND status = 'cave_trainer' ORDER BY display_name COLLATE NOCASE`)
+// liveTrainers returns the live Cave Trainers by name; limit < 0 means all of them.
+func (s *Server) liveTrainers(limit int) ([]trainerProfile, error) {
+	rows, err := s.db.Query(`SELECT `+profileCols+` FROM trainer_profiles WHERE published = 1 AND status = 'cave_trainer' ORDER BY display_name COLLATE NOCASE LIMIT ?`, limit)
 	if err != nil {
-		log.Printf("trainer list: %v", err)
-		http.Error(w, "Ralat dalaman", http.StatusInternalServerError)
-		return
+		return nil, err
 	}
 	defer rows.Close()
 	var list []trainerProfile
 	for rows.Next() {
 		p, err := scanProfile(rows)
 		if err != nil {
-			log.Printf("trainer list: %v", err)
-			http.Error(w, "Ralat dalaman", http.StatusInternalServerError)
-			return
+			return nil, err
 		}
 		list = append(list, p)
+	}
+	return list, rows.Err()
+}
+
+// trainerList is GET /trainer: every live Cave Trainer.
+func (s *Server) trainerList(w http.ResponseWriter, r *http.Request) {
+	list, err := s.liveTrainers(-1)
+	if err != nil {
+		log.Printf("trainer list: %v", err)
+		http.Error(w, "Ralat dalaman", http.StatusInternalServerError)
+		return
 	}
 	s.render(w, "trainers", Page{Title: "Cave Trainer", Description: "Kenali trainer The Cave Academy: kepakaran, pengalaman dan cara menghubungi mereka.",
 		Nav: "program", Crumb: "Cave Trainer", CSS: []string{"pages", "trainer"}, Data: list})

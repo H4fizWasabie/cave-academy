@@ -1,76 +1,77 @@
 {{define "head"}}<script src="/static/js/home.js" defer></script>{{end}}
 {{define "content"}}
-<div class="home pentas">
-<section class="stage on-stage" aria-labelledby="home-title">
-  <div class="wrap stage__grid">
-    <div>
-      <img class="stage__crest crest-plate" src="/static/img/crest.png" alt="Lencana The Cave Academy" width="118" height="136">
-      <h1 id="home-title">Latihan yang pasukan anda <em>guna pada hari Isnin.</em></h1>
-      <p class="stage__lead">Program kepimpinan, pengurusan dan komunikasi untuk organisasi, jabatan dan agensi, dikendalikan oleh <strong>Coach Adam Daniel</strong>, jurulatih bertauliah HRD Corp.</p>
-      <a class="btn btn--primary stage__cta" href="#lencana">Mohon Sebut Harga {{template "arrow"}}</a>
-      <div class="stage__alt">
-        <a href="#atur-cara">Bagaimana program berjalan</a>
-        <a href="#bilik">Cuba Ask!Jea percuma</a>
-        {{if .IntroVideo}}<a href="{{.IntroVideo}}" target="_blank" rel="noopener">Lihat Pengenalan (2 Minit)</a>{{end}}
+<div class="home">
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="h-ribbon" viewBox="0 0 400 300"><path d="M-20 120C80 40 200 30 420 -10V40C230 70 110 110 -20 200Z" fill="#2952d9"/><path d="M-20 210C110 120 240 80 420 50V78C250 104 120 150 -20 240Z" fill="#ffc93c"/><path d="M-20 250C120 170 260 120 420 98V108C270 132 130 185 -20 262Z" fill="#8fb4ff"/></symbol>
+  <symbol id="h-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none" opacity=".15"/><path d="m7.5 12.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<section class="hero" aria-labelledby="hello">
+  <svg class="ribbon-bg ribbon-bg--tl" aria-hidden="true"><use href="#h-ribbon"/></svg>
+  <svg class="ribbon-bg ribbon-bg--br" aria-hidden="true"><use href="#h-ribbon"/></svg>
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <img class="hero__crest" src="/static/img/crest.png" alt="Lencana The Cave Academy" width="96" height="111">
+      <h1 id="hello"><span class="hello">Selamat datang ke</span><br><span class="title-ribbon"><span>The Cave Academy</span></span></h1>
+      <p class="lead">Kami gembira anda di sini. Bersama <strong>Coach Adam Daniel</strong> dan rakan AI <strong>Ask!Jea</strong>, pasukan anda belajar memimpin, berkomunikasi dan membuat keputusan dengan lebih yakin.</p>
+      <p class="highlight"><span>Faham lebih baik</span><span>Fikir lebih jelas</span><span>Buat keputusan dengan yakin</span></p>
+      <div class="acts">
+        <a class="btn btn--sun" href="#mula">Mohon Sebut Harga {{template "arrow"}}</a>
+        <a class="btn btn--blue" href="#bilik">Cuba Ask!Jea percuma</a>
       </div>
+      {{if .IntroVideo}}<a class="hero__video" href="{{.IntroVideo}}" target="_blank" rel="noopener">Lihat Pengenalan (2 Minit)</a>{{end}}
     </div>
 
-    <div class="lanyard lanyard--swing" id="lencana">
-      <span class="strap" aria-hidden="true"></span>
-      <div class="badge">
-        <div class="badge__head" aria-live="polite">
-          <p>PESERTA PROGRAM</p>
-          <div class="badge__count"><b id="count-out">25</b><small id="area-out">{{(index .Data.Areas 0).Name}}</small></div>
+    <div>
+      <div class="chat" id="chat" role="group" aria-label="Contoh perbualan Ask!Jea">
+        <div class="chat__bar">
+          <img src="/static/img/askjea-mark.webp" alt="Ask!Jea" width="86" height="40">
+          <div><small>Rakan AI The Cave Academy</small></div>
+          <span class="chat__live">Dalam talian</span>
         </div>
-        <form action="/corporate-training#rfq" method="get">
-          <fieldset>
-            <legend>Bidang latihan</legend>
-            <div class="chip-pick">
-              {{range $i, $a := .Data.Areas}}<input type="radio" name="training_area" id="area-{{$i}}" value="{{$a.Name}}"{{if eq $i 0}} checked{{end}}><label for="area-{{$i}}">{{$a.Name}}</label>
-              {{end}}
-            </div>
-          </fieldset>
-          <div>
-            <label class="lbl" for="participants">Bilangan peserta</label>
-            <div class="stepper">
-              <button type="button" data-step="-5" aria-label="Kurangkan 5 peserta" hidden><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
-              <input id="participants" name="participants" type="number" inputmode="numeric" min="5" max="500" value="25">
-              <button type="button" data-step="5" aria-label="Tambah 5 peserta" hidden><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
-            </div>
-          </div>
-          <button class="btn btn--primary" type="submit">Mohon Sebut Harga {{template "arrow"}}</button>
-          <p class="badge__note">Langkah seterusnya: butiran organisasi. Kami balas dengan cadangan program.</p>
-        </form>
+        <div class="chat__body" aria-live="polite">
+          <p class="msg msg--bot">Hai, selamat datang! Saya Ask!Jea. Pilih bilik di bawah dan lihat bagaimana saya membantu.</p>
+          <p class="msg msg--me" data-q>Dua orang pekerja saya selalu berkonflik. Bagaimana nak tangani?</p>
+          <p class="msg msg--bot msg--typing" aria-hidden="true"><i></i><i></i><i></i></p>
+          <p class="msg msg--bot" data-reply>Boleh saya tahu dahulu, konflik ini lebih kepada cara bekerja atau hubungan peribadi? Jawapan anda membantu saya cadangkan langkah pertama yang sesuai.</p>
+        </div>
+        <div class="chat__chips" role="group" aria-label="Pilih bilik Ask!Jea">
+          <button class="chip c-blue" type="button" aria-pressed="false" data-i="0">Educators</button>
+          <button class="chip c-green" type="button" aria-pressed="false" data-i="1">Sales &amp; Marketing</button>
+          <button class="chip c-violet" type="button" aria-pressed="true" data-i="2">HR &amp; People</button>
+          <button class="chip c-pink" type="button" aria-pressed="false" data-i="3">Pengurusan Stres</button>
+        </div>
+        <div class="chat__foot"><span>Percuma: 5 soalan sehari, satu bot</span><a href="#bilik">Mula berbual {{template "arrow"}}</a></div>
       </div>
+      <p class="demo-tag">Contoh perbualan. Jawapan sebenar bergantung pada soalan anda.</p>
     </div>
   </div>
-  <div class="floor" aria-hidden="true"></div>
 </section>
 
-<section class="reg-strip" aria-labelledby="strip-title">
+<section class="reg" aria-labelledby="reg-title">
   <div class="wrap">
-    <p id="strip-title">Berdaftar &amp; diiktiraf</p>
+    <h2 id="reg-title">Berdaftar dan diiktiraf</h2>
     <ul>
-      <li><img src="/static/img/hrd-corp-logo.png" alt="Logo HRD Corp" width="153" height="44"><span>Penyedia Latihan Berdaftar HRD Corp</span></li>
-      <li><img src="/static/img/eperolehan-logo.png" alt="Logo ePerolehan Kementerian Kewangan" width="65" height="44"><span>Berdaftar dengan Kementerian Kewangan</span></li>
-      <li><img src="/static/img/jpk-logo.png" alt="Logo JPK" width="25" height="44"><span>Jurulatih Bertauliah JPK</span></li>
+      <li><img src="/static/img/hrd-corp-logo.png" alt="Logo HRD Corp" width="140" height="40">Penyedia Latihan Berdaftar HRD Corp</li>
+      <li><img src="/static/img/eperolehan-logo.png" alt="Logo ePerolehan Kementerian Kewangan" width="59" height="40">Berdaftar dengan Kementerian Kewangan</li>
+      <li><img src="/static/img/jpk-logo.png" alt="Logo JPK" width="23" height="40">Jurulatih Bertauliah JPK</li>
     </ul>
   </div>
 </section>
 
-<section class="sec" id="ucapan" aria-labelledby="speaker-title">
-  <div class="wrap speaker">
-    <div class="speaker__photo">
+<section class="sec" aria-labelledby="coach-title">
+  <div class="wrap coach">
+    <figure class="coach__photo">
       <img src="/static/img/coach-adam.jpg" alt="Coach Adam Daniel berucap di podium" width="480" height="600" loading="lazy">
-      <div class="plate"><b>Coach Adam Daniel</b><span>Pengasas &amp; Ketua Perunding, The Cave Consult</span></div>
-    </div>
+      <figcaption><b>Coach Adam Daniel</b>Pengasas &amp; Ketua Perunding, The Cave Consult</figcaption>
+    </figure>
     <div>
-      <h2 class="h2" id="speaker-title">Satu jurulatih di pentas, dari sesi pertama hingga laporan impak.</h2>
+      <h2 class="h2" id="coach-title">Kenali jurulatih anda, <mark>dari sesi pertama hingga laporan impak.</mark></h2>
       <p class="intro">Anda berurusan terus dengan orang yang mengajar. NLP, kepimpinan dan AI praktikal, disampaikan dalam bahasa yang pasukan anda faham.</p>
       <ul class="creds">
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Executive Master in Business Management (Kepujian), UMPSA</li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Jurulatih Bertauliah HRD Corp</li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Certified Generative AI (Associates With Distinction), ICTC</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#h-check"/></svg>Executive Master in Business Management (Kepujian), UMPSA</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#h-check"/></svg>Jurulatih Bertauliah HRD Corp</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#h-check"/></svg>Certified Generative AI (Associates With Distinction), ICTC</li>
       </ul>
       <blockquote class="quote">Kepimpinan sebenar bukan tentang memegang kuasa, tetapi memperkasa orang lain untuk memimpin perubahan.</blockquote>
       <a class="more" href="/tentang-kami">Kenali Coach Adam {{template "arrow"}}</a>
@@ -78,58 +79,77 @@
   </div>
 </section>
 
-<section class="sec on-stage" id="atur-cara" aria-labelledby="agenda-title">
+<section class="sec askjea" id="bilik" aria-labelledby="bots-title">
   <div class="wrap">
-    <h2 class="h2" id="agenda-title">Atur cara program latihan korporat</h2>
-    <p class="intro">Setiap program disesuaikan dengan organisasi anda. Begini ia berjalan, dari panggilan pertama hingga penilaian.</p>
-    <ol class="agenda-rows">
-      <li><span class="agenda-rows__no">Langkah 1</span><h3>Perbincangan keperluan</h3><p>Kami fahamkan isu pasukan, sasaran dan peserta sebelum mencadangkan apa-apa.</p></li>
-      <li><span class="agenda-rows__no">Langkah 2</span><h3>Cadangan program</h3><p>Modul, tempoh dan sebut harga yang jelas, sesuai untuk tuntutan HRD Corp.</p></li>
-      <li><span class="agenda-rows__no">Langkah 3</span><h3>Pelaksanaan latihan</h3><p>Sesi bersemuka yang praktikal: latihan amali, perbincangan kes dan alat yang boleh terus diguna.</p></li>
-      <li><span class="agenda-rows__no">Langkah 4</span><h3>Penilaian &amp; impak</h3><p>Penilaian selepas program dan cadangan susulan untuk organisasi.</p></li>
+    <div class="askjea__head">
+      <img class="askjea__logo" src="/static/img/askjea-mark.webp" alt="Ask!Jea" width="300" height="141" loading="lazy">
+      <div>
+        <h2 class="h2" id="bots-title">Ada soalan? Ask!Jea sedia membantu, 24 jam.</h2>
+        <p class="intro">Rakan AI berasaskan NLP, dilatih dengan pendekatan Coach Adam. Pilih bot yang paling dekat dengan kerja anda dan tanya soalan sebenar.</p>
+      </div>
+    </div>
+    <ul class="doors">
+      {{range .Data.Rooms}}<li class="door {{.Color}}"><h3><a href="/ai-nlp-bots/{{.Slug}}">{{.Name}}</a></h3><p>{{.Audience}}</p><q>{{.Question}}</q><span class="door__go" aria-hidden="true">Masuk bilik {{template "arrow"}}</span>{{with .Notice}}<p class="door__notice">{{.}}</p>{{end}}</li>
+      {{end}}
+    </ul>
+    {{if not .User}}<p class="free">Akaun percuma: pilih satu bot, 5 soalan sehari. Langgan untuk guna keempat-empat bot. <a href="/daftar?next=/ai-nlp-bots">Daftar percuma</a></p>{{end}}
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="steps-title">
+  <div class="wrap">
+    <h2 class="h2" id="steps-title">Begini kita bekerjasama</h2>
+    <p class="intro">Setiap program disesuaikan dengan organisasi anda, dari panggilan pertama hingga penilaian.</p>
+    <ol class="steps">
+      <li class="step c-blue"><h3>Kita berbincang</h3><p>Kami fahamkan isu pasukan, sasaran dan peserta sebelum mencadangkan apa-apa.</p></li>
+      <li class="step c-green"><h3>Cadangan program</h3><p>Modul, tempoh dan sebut harga yang jelas, sesuai untuk tuntutan HRD Corp.</p></li>
+      <li class="step c-violet"><h3>Hari latihan</h3><p>Sesi bersemuka yang praktikal: latihan amali, perbincangan kes dan alat yang boleh terus diguna.</p></li>
+      <li class="step c-pink"><h3>Penilaian &amp; impak</h3><p>Penilaian selepas program dan cadangan susulan untuk organisasi.</p></li>
     </ol>
   </div>
 </section>
 
-<section class="sec" id="bilik" aria-labelledby="rooms-title">
+<section class="sec sec--flush" id="mula" aria-labelledby="rfq-title">
   <div class="wrap">
-    <h2 class="h2" id="rooms-title">Empat bilik sesi Ask!Jea, buka 24 jam</h2>
-    <p class="intro">Rakan AI berasaskan NLP, dilatih dengan pendekatan Coach Adam. Masuk mana-mana bilik dan tanya soalan sebenar anda.</p>
-    <ul class="rooms">
-      {{range .Data.Rooms}}<li class="room">
-        <span class="room__no" aria-hidden="true"><span><small>BILIK</small><br>{{.No}}</span></span>
-        <h3><a href="/ai-nlp-bots/{{.Slug}}">{{.Name}}</a><span>{{.Audience}}</span></h3>
-        <q>{{.Question}}</q>
-        <span class="room__go" aria-hidden="true">Masuk {{template "arrow"}}</span>
-        {{with .Notice}}<p class="room__notice">{{.}}</p>{{end}}
-      </li>
-      {{end}}
-    </ul>
-    {{if not .User}}<p class="rooms__free">Akaun percuma: 5 soalan sehari untuk satu bot pilihan anda. <a href="/daftar?next=/ai-nlp-bots">Daftar percuma</a></p>{{end}}
-  </div>
-</section>
-
-<section class="sec shelf" id="bahan" aria-labelledby="shelf-title">
-  <div class="wrap">
-    <h2 class="h2" id="shelf-title">Bahan seminar yang boleh dibawa pulang</h2>
-    <p class="intro">Management game, workbook dan eBook untuk pembelajaran selepas program tamat.</p>
-    <ul class="covers">
-      {{range .Data.Products}}<li><img src="/static/img/{{.Image}}" alt="" width="122" height="146" loading="lazy"><h3>{{.Name}}</h3><p>{{.Description}}</p></li>
-      {{end}}
-    </ul>
-    <a class="more" href="/produk-digital">Lihat semua produk digital {{template "arrow"}}</a>
-  </div>
-</section>
-
-<section class="finale on-stage" aria-labelledby="finale-title">
-  <div class="wrap">
-    <img class="crest-plate" src="/static/img/crest.png" alt="" width="150" height="173" loading="lazy">
-    <h2 id="finale-title">Bawa program ini ke organisasi anda.</h2>
-    <p>Hantar permohonan sebut harga, atau bincang dahulu dengan kami di WhatsApp.</p>
-    <div class="finale__acts">
-      <a class="btn btn--primary" href="/corporate-training#rfq">Mohon Sebut Harga {{template "arrow"}}</a>
-      <a class="btn btn--line" href="https://wa.me/60123947200" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp 012-394 7200</a>
+    <div class="rfq">
+      <svg class="ribbon-bg" aria-hidden="true"><use href="#h-ribbon"/></svg>
+      <div class="rfq__copy">
+        <h2 id="rfq-title">Jom mulakan program untuk pasukan anda.</h2>
+        <p>Pilih bidang dan bilangan peserta. Kami akan hubungi anda dengan cadangan program dan sebut harga.</p>
+        <a class="rfq__wa" href="https://wa.me/60123947200" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Atau sembang dahulu di WhatsApp</a>
+      </div>
+      <form action="/corporate-training#rfq" method="get">
+        <fieldset>
+          <legend>Bidang latihan</legend>
+          <div class="picks">
+            {{range $i, $a := .Data.Areas}}<input type="radio" name="training_area" id="area-{{$i}}" value="{{$a.Name}}"{{if eq $i 0}} checked{{end}}><label for="area-{{$i}}">{{$a.Name}}</label>
+            {{end}}
+          </div>
+        </fieldset>
+        <div>
+          <label class="rfq__lbl" for="participants">Bilangan peserta</label>
+          <div class="pax">
+            <button type="button" data-step="-5" aria-label="Kurangkan 5 peserta" hidden>&minus;</button>
+            <input id="participants" name="participants" type="number" inputmode="numeric" min="5" max="500" value="25">
+            <button type="button" data-step="5" aria-label="Tambah 5 peserta" hidden>+</button>
+          </div>
+        </div>
+        <button class="btn btn--sun btn--block" type="submit">Mohon Sebut Harga {{template "arrow"}}</button>
+        <p class="rfq__note">Langkah seterusnya: butiran organisasi. Kami balas dengan cadangan program.</p>
+      </form>
     </div>
+  </div>
+</section>
+
+<section class="sec sec--flush trainers" aria-labelledby="tr-title">
+  <div class="wrap">
+    {{if .Data.Trainers}}<h2 class="h2" id="tr-title">Barisan Cave Trainer</h2>
+    <p class="intro">Jurulatih yang telah disahkan oleh The Cave Academy. Lihat profil mereka, atau sertai panel kami.</p>
+    {{else}}<h2 class="h2" id="tr-title">Sertai Trainer Panel</h2>
+    {{end}}<ul class="trainers__grid{{if not .Data.Trainers}} trainers__grid--solo{{end}}">
+      {{range .Data.Trainers}}<li><a class="tcard" href="/trainer/{{.Slug}}"><span class="tcard__face {{.Color}}" aria-hidden="true">{{.Initials}}</span><span><b>{{.DisplayName}}</b>{{if .Headline}}<small>{{.Headline}}</small>{{end}}<span class="tcard__tags">{{range $i, $t := .Tags}}{{if lt $i 2}}<span>{{$t}}</span>{{end}}{{end}}</span></span></a></li>
+      {{end}}<li class="tjoin"><h3>Anda seorang jurulatih?</h3><p>Sertai Trainer Panel The Cave Academy dan bina profil anda.</p><a href="/trainer-panel">Jadi Trainer Panel {{template "arrow"}}</a></li>
+    </ul>
   </div>
 </section>
 </div>
