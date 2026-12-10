@@ -105,7 +105,7 @@ func TestFreeUserIsLockedOutOfOtherBots(t *testing.T) {
 	for _, path := range []string{"/ai-nlp-bots/educators", "/ai-nlp-bots/educators?sesi=1"} {
 		rec := request(g.s, path, c)
 		body := rec.Body.String()
-		for _, want := range []string{"Bot ini memerlukan langganan", `href="/pelan"`, `href="/ai-nlp-bots/hr"`, "Ask!Jea HR &amp; People Management"} {
+		for _, want := range []string{"perlu langganan", `href="/pelan"`, `href="/ai-nlp-bots/hr"`, "Ask!Jea HR &amp; People Management"} {
 			if !strings.Contains(body, want) {
 				t.Errorf("%s missing %q", path, want)
 			}
@@ -139,7 +139,7 @@ func TestSubscriptionUnlocksEveryBotAndExpiryLocksAgain(t *testing.T) {
 			t.Errorf("subscribed user, %s = %d, want 200", b.Slug, code)
 		}
 	}
-	if body := request(g.s, "/ai-nlp-bots/educators", c).Body.String(); !strings.Contains(body, "<textarea") || strings.Contains(body, "Bot ini memerlukan langganan") {
+	if body := request(g.s, "/ai-nlp-bots/educators", c).Body.String(); !strings.Contains(body, "<textarea") || strings.Contains(body, "perlu langganan") {
 		t.Error("subscribed user sees a locked page")
 	}
 	if body := request(g.s, "/ai-nlp-bots", c).Body.String(); strings.Contains(body, "Perlu langganan") {

@@ -4,6 +4,7 @@ import (
 	"html/template"
 	"net/http"
 	"strconv"
+	"strings"
 )
 
 // Bot is one of the NLP chatbots. Slug is the URL segment, Name the
@@ -21,12 +22,14 @@ type Bot struct {
 	CTA      string
 	Examples []string
 	Notice   string
+	Short    string // two letters on the bot's avatar
+	Hue      string // colour class (chat.css) of the avatar and the pills
 }
 
 var bots = []Bot{
 	{Slug: "educators", Name: "Educators",
 		Desc: "Sokongan AI untuk guru dalam komunikasi, pengurusan kelas, motivasi dan kesejahteraan diri.",
-		Icon: "i-mortarboard", CTA: "Terokai Educators Bot",
+		Icon: "i-mortarboard", CTA: "Terokai Educators Bot", Short: "ED", Hue: "c-blue",
 		Examples: []string{
 			"Macam mana nak pastikan murid fokus dalam kelas?",
 			"Bagaimana nak berkomunikasi dengan ibu bapa yang sukar?",
@@ -34,7 +37,7 @@ var bots = []Bot{
 		}},
 	{Slug: "sales-marketing", Name: "Sales & Marketing",
 		Desc: "Bantu tingkatkan kemahiran komunikasi, pengaruh, rundingan dan pencapaian jualan.",
-		Icon: "i-target", CTA: "Terokai Sales & Marketing Bot",
+		Icon: "i-target", CTA: "Terokai Sales & Marketing Bot", Short: "SM", Hue: "c-green",
 		Examples: []string{
 			"Macam mana nak bina rapport dengan pelanggan baharu dalam 5 minit pertama?",
 			"Pelanggan kata harga mahal. Bagaimana nak jawab?",
@@ -42,7 +45,7 @@ var bots = []Bot{
 		}},
 	{Slug: "hr", Name: "HR & People Management",
 		Desc: "Sokongan untuk pengurusan manusia, motivasi, prestasi, konflik dan pembangunan pasukan.",
-		Icon: "i-users", CTA: "Terokai HR Bot",
+		Icon: "i-users", CTA: "Terokai HR Bot", Short: "HR", Hue: "c-violet",
 		Examples: []string{
 			"Dua orang pekerja saya selalu berkonflik. Bagaimana nak tangani?",
 			"Macam mana nak beri maklum balas prestasi yang sukar tanpa mematahkan semangat?",
@@ -50,7 +53,7 @@ var bots = []Bot{
 		}},
 	{Slug: "stres", Name: "Pengurusan Stres",
 		Desc: "Teman AI untuk mengurus stres harian: tenangkan fikiran, ubah cara anda melihat tekanan dan ambil langkah kecil yang seterusnya.",
-		Icon: "i-shield", CTA: "Terokai Bot Pengurusan Stres",
+		Icon: "i-shield", CTA: "Terokai Bot Pengurusan Stres", Short: "PS", Hue: "c-pink",
 		Notice: "Bot ini bukan ahli terapi, kaunselor atau perkhidmatan perubatan. Jika anda dalam krisis, hubungi 999 atau Befrienders KL 03-7627 2929 (24 jam).",
 		Examples: []string{
 			"Saya rasa tertekan dengan beban kerja yang tak habis-habis. Apa saya boleh buat?",
@@ -115,9 +118,21 @@ type botView struct {
 	NewHidden  bool      // the current session is empty, so "Sesi baharu" waits for its first reply
 	OverMemory bool      // the session has more questions than the bot remembers
 
-	Locked  bool   // a free account's other bot: a subscription block instead of the chat
-	OwnName string // the free account's own bot, for the Locked block
-	OwnSlug string
+	Locked     bool   // a free account's other bot: a subscription block instead of the chat
+	Restricted bool   // a free account tied to one bot: locked bots in the sidebar and the subscription popup
+	OwnName    string // the free account's own bot, for the Locked block
+	OwnSlug    string
+
+	Bots    []botRow // the sidebar's bot list (logged in)
+	Initial string   // first letter of the user's name, for the sidebar avatar
+}
+
+// botRow is one bot in the chat sidebar.
+type botRow struct {
+	Bot     Bot
+	Current bool // the page's bot
+	Own     bool // a restricted account's chosen bot
+	Locked  bool // a restricted account's other bot
 }
 
 // botPage is /ai-nlp-bots/{slug}: GET shows the bot (and the chat when logged
@@ -159,11 +174,26 @@ func (s *Server) renderBot(w http.ResponseWriter, r *http.Request, status int, b
 	if errMsg != "" {
 		v.Error = formatBody(errMsg)
 	}
-	if u != nil && !s.canUseBot(u, bot.Slug) {
-		own, _ := findBot(u.FreeBot)
-		v.LoggedIn, v.Locked, v.OwnName, v.OwnSlug = true, true, own.Name, own.Slug
-	} else if u != nil {
+	if u != nil {
 		v.LoggedIn = true
+		for _, r := range u.Name {
+			v.Initial = strings.ToUpper(string(r))
+			break
+		}
+		if !s.unlockedAll(u) {
+			own, _ := findBot(u.FreeBot)
+			v.Restricted, v.OwnName, v.OwnSlug = true, own.Name, own.Slug
+		}
+		for _, b := range bots {
+			v.Bots = append(v.Bots, botRow{Bot: b, Current: b.Slug == bot.Slug, Own: v.Restricted && b.Slug == v.OwnSlug, Locked: v.Restricted && b.Slug != v.OwnSlug})
+		}
+		e := s.entitlementOf(u)
+		v.Free, v.Limit, v.PlanNote = e.Limit >= 0, e.Limit, e.note()
+		v.Remaining = s.remaining(u)
+	}
+	if u != nil && !s.canUseBot(u, bot.Slug) {
+		v.Locked = true
+	} else if u != nil {
 		cur := s.currentSession(u, bot)
 		v.Messages = s.pageHistory(u, bot, cur)
 		v.NewHidden = len(v.Messages) == 0
@@ -186,9 +216,6 @@ func (s *Server) renderBot(w http.ResponseWriter, r *http.Request, status int, b
 			}
 			v.OverMemory = questions > historyTurns/2
 		}
-		e := s.entitlementOf(u)
-		v.Free, v.Limit, v.PlanNote = e.Limit >= 0, e.Limit, e.note()
-		v.Remaining = s.remaining(u)
 	}
-	s.renderStatus(w, status, "bot", Page{Title: "Ask!Jea " + bot.Name, Description: bot.Desc, Nav: "bots", Crumb: bot.Name, CrumbParent: "Ask!Jea", CrumbParentURL: "/ai-nlp-bots", CSS: []string{"bots", "chat", "pelan"}, User: u, Data: v})
+	s.renderStatus(w, status, "bot", Page{Title: "Ask!Jea " + bot.Name, Description: bot.Desc, Nav: "bots", Crumb: bot.Name, CrumbParent: "Ask!Jea", CrumbParentURL: "/ai-nlp-bots", CSS: []string{"chat"}, User: u, Data: v})
 }

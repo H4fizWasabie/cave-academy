@@ -105,7 +105,7 @@ func TestChatUsesTheTierLimitAndPointsToPelan(t *testing.T) {
 
 	// The page shows the real counter and the plan with its end date (KL), not x/3.
 	body := request(g.s, "/ai-nlp-bots/hr", c).Body.String()
-	for _, want := range []string{"Baki soalan hari ini: 0/5", `data-limit="5"`, "Pelan Pro hingga 08/04/2026"} {
+	for _, want := range []string{"Baki soalan hari ini", `data-limit="5">0/5<`, "Anda sudah guna 5 soalan hari ini", "Pelan Pro hingga 08/04/2026"} {
 		if !strings.Contains(body, want) {
 			t.Errorf("bot page missing %q", want)
 		}
@@ -174,15 +174,15 @@ func TestPelanPageShowsActivePlans(t *testing.T) {
 func TestBotsLandingPlansLineAndStageAction(t *testing.T) {
 	s := newTestServer(t)
 	_, body := get(t, s, "/ai-nlp-bots")
-	// Plans are not on sale yet (/pelan says "akan datang"), so the landing must not send visitors there.
-	if strings.Contains(body, `href="/pelan"`) || !strings.Contains(body, "Daftar Percuma") || strings.Contains(body, "Baki soalan hari ini") {
-		t.Error("logged-out landing: want the sign-up action, no /pelan link, no quota")
+	// Plans exist now, so the closing line links to /pelan and no longer says they are coming.
+	if !strings.Contains(body, `href="/pelan">Lihat Pelan Langganan`) || strings.Contains(body, "akan datang") || !strings.Contains(body, "Daftar Percuma") || strings.Contains(body, "Baki soalan hari ini") {
+		t.Error("logged-out landing: want the sign-up action and the /pelan link, no 'akan datang', no quota")
 	}
 	c := signUp(t, s, "siti@example.com")
 	body = request(s, "/ai-nlp-bots", c).Body.String()
-	if strings.Contains(body, `href="/pelan"`) || !strings.Contains(body, "Tanya di WhatsApp") || !strings.Contains(body, "Baki soalan hari ini: 5/5") ||
+	if !strings.Contains(body, `href="/pelan">Lihat Pelan Langganan`) || !strings.Contains(body, "Tanya di WhatsApp") || !strings.Contains(body, "Baki soalan hari ini: 5/5") ||
 		!strings.Contains(body, `href="/ai-nlp-bots/educators">Masuk Bilik 1`) {
-		t.Error("logged-in landing: want WhatsApp, the quota and the link to room 1, no /pelan link")
+		t.Error("logged-in landing: want the /pelan link, WhatsApp, the quota and the link to room 1")
 	}
 }
 
