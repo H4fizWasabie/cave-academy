@@ -33,7 +33,7 @@ Visitors arrive mostly on phones, often from WhatsApp links. Buying runs through
 
 ## Brand Commitments
 
-- New logo (binding, client-approved 2026-12): a navy and gold crest. The image Abah supplied (1145x1373 JPEG on white) is the master file; `crest.png` is cut from it; it is never recoloured. A shield with an open book (navy panel) and mortarboard (gold panel), the "CAVE" wordmark with a gold chevron A, an AI-chip brain, laurel wreath, a gold star, "THE CAVE ACADEMY" above and the tagline "EMPOWER MINDS. SHAPE LEADERS." below. Navy about #0d1730, gold about #e8a50f.
+- Logo (binding, client-supplied 2026-12-10, replaces the flat crest of early 2026-12): a glossy navy and gold crest. `docs/client/logo-2026-12-10.jpg` (1098x673 JPEG on light grey) is the master file; `crest.png` is cut from it without the tagline and URL lines; it is never recoloured. A navy shield with an open book (navy panel) and mortarboard (gold panel), the white "CAVE" wordmark with a gold chevron A, a small AI-chip brain, laurel wreath, a gold star, "THE CAVE ACADEMY" above, and in the master the tagline "EMPOWER MINDS . SHAPE LEADERS" and www.thecaveacademy.com below. Navy about #0d1730, gold about #e8a50f.
 - Names: The Cave Academy (TCA), Ask!Jea, Coach Adam Daniel, The Cave Consult.
 - Anti-reference (client feedback, 2026-11): the 2026-11 revamp read as generic and AI-made. Do not use AI stock photos, the hero / icon strip / card grid / yellow banner template, or a navy panel with a big gold icon.
 
