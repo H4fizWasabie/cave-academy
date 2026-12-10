@@ -40,8 +40,9 @@ func TestSesiBaharuOpensASessionOnlyWhenTheCurrentOneHasMessages(t *testing.T) {
 	if g.sessions(t) != 2 {
 		t.Errorf("%d sessions after repeated clicks, want 2", g.sessions(t))
 	}
-	if body := chatLog(request(g.s, "/ai-nlp-bots/hr", c).Body.String()); strings.Contains(body, "Soalan pertama") || !strings.Contains(body, "Tanya saya apa-apa soalan") {
-		t.Error("the new session shows the old messages")
+	body := request(g.s, "/ai-nlp-bots/hr", c).Body.String()
+	if strings.Contains(chatLog(body), "Soalan pertama") || !strings.Contains(body, "data-welcome>") {
+		t.Error("the new session shows the old messages, or not the welcome state")
 	}
 	g.send("hr", "Soalan kedua", c)
 	if n := len(g.or.last()["messages"].([]any)); n != 2 {

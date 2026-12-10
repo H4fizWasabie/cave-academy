@@ -171,7 +171,7 @@ func TestChatHistoryIsPerUserAndPerBot(t *testing.T) {
 	if body = request(g.s, "/ai-nlp-bots/educators", siti).Body.String(); !strings.Contains(body, "Soalan rahsia Siti") || !strings.Contains(body, "Jawapan untuk Siti") {
 		t.Error("own history not shown")
 	}
-	if !strings.Contains(request(g.s, "/ai-nlp-bots/educators", siti).Body.String(), "Baki soalan hari ini: 5/5") {
+	if !strings.Contains(request(g.s, "/ai-nlp-bots/educators", siti).Body.String(), `data-limit="5">5/5<`) {
 		t.Error("old messages count against today")
 	}
 	for _, other := range []struct {
@@ -205,7 +205,7 @@ func TestSendStoresAndAnswers(t *testing.T) {
 	}
 	body := request(g.s, "/ai-nlp-bots/educators", c).Body.String()
 	if !strings.Contains(body, "Macam mana nak tenangkan kelas?") || !strings.Contains(body, "Jawapan ujian.") ||
-		!strings.Contains(body, `id="terkini"`) || !strings.Contains(body, fmt.Sprintf("Baki soalan hari ini: %d/%d", freeDaily-1, freeDaily)) {
+		!strings.Contains(body, `id="terkini"`) || !strings.Contains(body, fmt.Sprintf(`data-limit="%d">%d/%d<`, freeDaily, freeDaily-1, freeDaily)) {
 		t.Error("page after sending does not show the exchange, the anchor and the new counter")
 	}
 }
@@ -469,7 +469,7 @@ func TestChatPageWiring(t *testing.T) {
 	c := signUp(t, g.s, "siti@example.com")
 	body := request(g.s, "/ai-nlp-bots/sales-marketing", c).Body.String()
 	for _, want := range []string{
-		`<form`, `method="post"`, `<textarea`, `name="message"`, `maxlength="1000"`, "Baki soalan hari ini: 5/5",
+		`<form`, `method="post"`, `<textarea`, `name="message"`, `maxlength="1000"`, "Baki soalan hari ini", `data-limit="5">5/5<`,
 		"/static/css/chat.css", "/static/js/chat.js",
 	} {
 		if !strings.Contains(body, want) {

@@ -1,107 +1,177 @@
-{{/* One bot's room: the navy room header, then the chat when logged in or the sign-up gate when logged out. Page.Data is botView (bots.go). */}}
+{{/* One bot's page. Logged in: the chat app (sidebar, top bar, welcome or conversation, composer; a locked bot gets a subscription block instead; a restricted account also gets the subscription popup). Logged out: the sign-up gate. Page.Data is botView (bots.go). Styles in chat.css, behaviour in chat.js (the page works without it). */}}
 {{define "content"}}
 {{with .Data}}
-<div class="pentas room-page{{if and .LoggedIn (not .Locked)}} room-page--chat{{end}}">
-<section class="stage on-stage room-head" aria-labelledby="room-title">
-  <div class="wrap">
-    <div class="room-head__top">
-      <a class="room-head__back" href="/ai-nlp-bots">{{template "arrow"}}Semua bilik</a>
-      {{if and .LoggedIn (not .Locked)}}<div class="room-head__acts">
-        {{if .Free}}<p class="chat__count" role="status" aria-live="polite" aria-atomic="true" data-count data-limit="{{.Limit}}">Baki soalan hari ini: {{.Remaining}}/{{.Limit}}</p>{{end}}
-        {{if .Sessions}}<details class="sesi-lepas">
-          <summary class="btn btn--line btn--sesi">Sesi lepas {{template "chevron"}}</summary>
-          <div class="sesi-lepas__list"><h2>Sesi lepas</h2><ul>
-            {{range .Sessions}}<li><a href="?sesi={{.ID}}"{{if eq .ID $.Data.ViewID}} aria-current="page"{{end}}><time>{{.When}}</time><span>{{.Title}}</span></a></li>
-            {{end}}</ul></div>
-        </details>{{end}}
-        <form method="post" action="/ai-nlp-bots/{{.Bot.Slug}}/sesi-baharu" data-new-session{{if .NewHidden}} hidden{{end}}><button class="btn btn--line btn--sesi" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Sesi baharu</button></form>
-      </div>{{end}}
+<svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="j-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="j-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="j-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="j-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="j-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="j-spark" viewBox="0 0 24 24"><path d="M12 3c.5 4.2 2.8 6.5 7 7-4.2.5-6.5 2.8-7 7-.5-4.2-2.8-6.5-7-7 4.2-.5 6.5-2.8 7-7Z" fill="currentColor"/></symbol>
+  <symbol id="j-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".15"/><path d="m7.5 12.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="j-tick" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="j-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="j-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="j-back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+{{if .LoggedIn}}
+<div class="jea jea-app" data-app{{if .Locked}} data-auto-popup{{end}}>
+  <div class="scrim" data-close></div>
+  <aside class="side" id="jea-side" aria-label="Bot dan sesi">
+    <div class="side__top">
+      <img class="side__logo" src="/static/img/askjea-mark.webp" alt="Ask!Jea" width="118" height="56">
+      <button class="side__close" type="button" data-close aria-label="Tutup menu"><svg class="ji" aria-hidden="true"><use href="#j-x"/></svg></button>
     </div>
-    <div class="room-head__main">
-      <span class="room__no"><span><small>BILIK</small><br>{{.No}}</span></span>
-      <div>
-        <h1 id="room-title">Ask!Jea {{.Bot.Name}}</h1>
-        <p class="room-head__sub">{{.Audience}}. Bot AI, bukan manusia.</p>
-        {{if .LoggedIn}}{{with .PlanNote}}<p class="chat__plan">{{.}}</p>{{end}}{{end}}
+    {{if not .Locked}}<form class="side__newform" method="post" action="/ai-nlp-bots/{{.Bot.Slug}}/sesi-baharu" data-new-session{{if .NewHidden}} hidden{{end}}><button class="side__new" type="submit"><svg class="ji" aria-hidden="true"><use href="#j-plus"/></svg>Sesi baharu</button></form>{{end}}
+    <div class="side__scroll">
+      <h2>Bot Ask!Jea</h2>
+      <ul class="bots">
+        {{range .Bots}}<li><a class="bot {{.Bot.Hue}}{{if .Locked}} is-locked{{end}}" href="/ai-nlp-bots/{{.Bot.Slug}}"{{if .Current}} aria-current="page"{{end}}{{if .Locked}} data-lock-link{{end}}><span class="bot__dot" aria-hidden="true">{{.Bot.Short}}</span><span class="bot__name">{{.Bot.Name}}</span>{{if .Own}}<span class="bot__mine">Bot anda</span>{{end}}{{if .Locked}}<svg class="ji bot__lock" aria-hidden="true"><use href="#j-lock"/></svg><span class="sr-only">Perlu langganan</span>{{end}}</a></li>
+        {{end}}
+      </ul>
+      {{if .Sessions}}<h2>Sesi lepas</h2>
+      <ul class="past">
+        {{range .Sessions}}<li><a href="?sesi={{.ID}}"{{if eq .ID $.Data.ViewID}} aria-current="page"{{end}}><time>{{.When}}</time><span>{{.Title}}</span></a></li>
+        {{end}}
+      </ul>{{end}}
+    </div>
+    {{if .Free}}<div class="quota">
+      <p><span>Baki soalan hari ini</span><b data-quota>{{.Remaining}}/{{.Limit}}</b></p>
+      <progress class="meter" max="{{.Limit}}" value="{{.Remaining}}" aria-hidden="true" data-meter></progress>
+      <a class="quota__up" href="/pelan"{{if .Restricted}} data-upgrade{{end}}>{{if .Restricted}}Naik taraf untuk semua bot{{else}}Lihat pelan langganan{{end}}</a>
+    </div>{{end}}
+    <div class="who">
+      <span class="who__av" aria-hidden="true">{{.Initial}}</span>
+      <span class="who__name">{{$.User.FirstName}}</span>
+      <form method="post" action="/log-keluar"><button class="who__out" type="submit">Log Keluar</button></form>
+    </div>
+  </aside>
+
+  <div class="main" data-main>
+    <header class="bar">
+      <button class="bar__menu" type="button" data-open aria-label="Buka menu" aria-controls="jea-side" aria-expanded="false"><svg class="ji" aria-hidden="true"><use href="#j-menu"/></svg></button>
+      <div class="bar__bot {{.Bot.Hue}}">
+        <span class="bot__dot" aria-hidden="true">{{.Bot.Short}}</span>
+        <div>
+          <h1>Ask!Jea {{.Bot.Name}}</h1>
+          <small>Bot AI, bukan manusia</small>
+          {{with .PlanNote}}<small class="chat__plan">{{.}}</small>{{end}}
+        </div>
+      </div>
+      <a class="bar__home" href="/"><svg class="ji" aria-hidden="true"><use href="#j-back"/></svg><span>Laman utama</span></a>
+    </header>
+
+    {{if .Locked}}
+    <div class="scroll" data-scroll>
+      <section class="col locked">
+        <h2><svg class="ji locked__icon" aria-hidden="true"><use href="#j-lock"/></svg> Ask!Jea {{.Bot.Name}} perlu langganan</h2>
+        {{with .Error}}<p class="jea-err" role="alert">{{.}}</p>{{end}}
+        <p>Akaun percuma anda termasuk Ask!Jea {{.OwnName}}. Langgan untuk berbual dengan keempat-empat bot.</p>
+        <div class="acts"><a class="jbtn jbtn--jea" href="/pelan">Lihat pelan langganan</a><a class="jbtn jbtn--ghost" href="/ai-nlp-bots/{{.OwnSlug}}">Kembali ke bot anda</a></div>
+        {{with .Bot.Notice}}<p class="notice" role="note"><svg class="ji" aria-hidden="true"><use href="#j-shield"/></svg><span>{{.}}</span></p>{{end}}
+      </section>
+    </div>
+    {{else}}
+    <div class="scroll" data-scroll>
+      <section class="col hello" data-welcome{{if .Messages}} hidden{{end}}>
+        <img class="hello__mark" src="/static/img/askjea-mark.webp" alt="" width="150" height="71">
+        <h2>Hai {{$.User.FirstName}}, <span>apa yang boleh saya bantu hari ini?</span></h2>
+        <p>{{.Bot.Desc}}</p>
+        {{if not .ReadOnly}}<div class="starters" data-chips hidden>
+          {{range .Bot.Examples}}<button class="starter" type="button" data-example><svg class="ji" aria-hidden="true"><use href="#j-spark"/></svg><span>{{.}}</span></button>
+          {{end}}
+        </div>{{end}}
+      </section>
+      {{with .Bot.Notice}}<div class="col"><p class="notice" role="note"><svg class="ji" aria-hidden="true"><use href="#j-shield"/></svg><span>{{.}}</span></p></div>{{end}}
+      <div class="col log{{if not .Messages}} log--empty{{end}}" role="log" aria-live="polite" aria-label="Perbualan" data-log>
+        {{range .Messages}}{{if eq .Role "assistant"}}<div class="msg msg--assistant"><span class="msg__av" aria-hidden="true">AJ</span><div class="msg__main"><div class="msg__body">{{.Body}}</div><div class="msg__acts" hidden><button class="msg__copy" type="button" aria-label="Salin jawapan"><svg class="ji" aria-hidden="true"><use href="#j-copy"/></svg></button></div></div></div>
+        {{else}}<div class="msg msg--user"><div class="msg__body">{{.Body}}</div></div>
+        {{end}}{{end}}<div id="terkini"></div>
+      </div>
+      <p class="sr-only" role="status" data-copy-status></p>
+    </div>
+
+    <div class="dock">
+      <div class="col">
+        {{if .ReadOnly}}<div class="pastbar">
+          <p><strong>Sesi lepas, {{.ViewWhen}}.</strong> Bacaan sahaja.</p>
+          <a class="jbtn jbtn--ghost" href="/ai-nlp-bots/{{.Bot.Slug}}">Kembali ke sesi semasa</a>
+        </div>
+        {{else}}{{$atLimit := and .Free (eq .Remaining 0)}}
+        <p class="memo" data-trim{{if not .OverMemory}} hidden{{end}}>Bot hanya ingat 6 soalan terakhir dalam sesi ini. Mulakan sesi baharu untuk topik lain.</p>
+        {{with .Error}}<p class="jea-err" role="alert">{{.}}</p>{{end}}
+        {{if .Free}}<div class="limit" data-limit-box{{if not $atLimit}} hidden{{end}}>
+          <p>Anda sudah guna {{.Limit}} soalan hari ini. Soalan baharu dibuka esok, atau langgan untuk bertanya lebih banyak.</p>
+          <div class="acts"><a class="jbtn jbtn--jea" href="/pelan"{{if .Restricted}} data-upgrade{{end}}>Lihat pelan langganan</a></div>
+        </div>{{end}}
+        <div data-composer{{if $atLimit}} hidden{{end}}>
+          <p class="count"><span>Ask!Jea {{.Bot.Name}}</span>{{if .Free}}<span role="status" aria-live="polite" aria-atomic="true">Baki hari ini: <b data-count data-limit="{{.Limit}}">{{.Remaining}}/{{.Limit}}</b></span>{{end}}</p>
+          <form class="composer" method="post" action="/ai-nlp-bots/{{.Bot.Slug}}" data-chat-form>
+            <label class="sr-only" for="chat-input">Soalan anda</label>
+            <textarea id="chat-input" name="message" rows="1" maxlength="1000" placeholder="Tanya Ask!Jea apa sahaja..." required>{{.Draft}}</textarea>
+            <button class="send" type="submit" aria-label="Hantar soalan"><svg class="ji" aria-hidden="true"><use href="#j-send"/></svg></button>
+          </form>
+          <p class="fine">Jawapan AI mungkin tidak tepat dan bukan nasihat perubatan, undang-undang atau kewangan.</p>
+        </div>{{end}}
       </div>
     </div>
+    {{end}}
   </div>
-  <div class="floor" aria-hidden="true"></div>
-</section>
 
-{{if .Locked}}
-<div class="wrap gate">
-  <div class="gate__about">
-    <p class="gate__desc">{{.Bot.Desc}}</p>
-    {{with .Bot.Notice}}<p class="chat__notice" role="note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>{{.}}</span></p>{{end}}
-  </div>
-  <div class="gate__signup">
-    <h2>Bot ini memerlukan langganan</h2>
-    {{with .Error}}<p class="chat__error" role="alert">{{.}}</p>{{end}}
-    <p>Akaun percuma anda menggunakan Ask!Jea {{.OwnName}}. Langgan untuk menggunakan Ask!Jea {{.Bot.Name}} dan bot yang lain.</p>
-    <div class="gate__acts">
-      <a class="btn btn--primary" href="/pelan">Lihat Pelan Langganan</a>
-      <a class="btn btn--outline" href="/ai-nlp-bots/{{.OwnSlug}}">Kembali ke Ask!Jea {{.OwnName}}</a>
+  {{if .Restricted}}<dialog class="up" id="jea-up" aria-labelledby="jea-up-title">
+    <div class="up__head">
+      <button class="up__x" type="button" data-up-close aria-label="Tutup"><svg class="ji" aria-hidden="true"><use href="#j-x"/></svg></button>
+      <img class="up__logo" src="/static/img/askjea-mark.webp" alt="Ask!Jea" width="150" height="71">
+      <h2 id="jea-up-title">Buka keempat-empat bot Ask!Jea</h2>
     </div>
-  </div>
+    <div class="up__body">
+      <ul>
+        <li><svg class="ji" aria-hidden="true"><use href="#j-check"/></svg><span>Semua bot dalam satu akaun<span class="up__bots">{{range .Bots}}<span class="{{.Bot.Hue}}">{{.Bot.Name}}</span>{{end}}</span></span></li>
+        <li><svg class="ji" aria-hidden="true"><use href="#j-check"/></svg>Lebih banyak soalan setiap hari, ikut pelan anda</li>
+        <li><svg class="ji" aria-hidden="true"><use href="#j-check"/></svg>Dilatih dengan pendekatan NLP Coach Adam Daniel</li>
+      </ul>
+      <a class="jbtn jbtn--jea" href="/pelan">Lihat pelan dan harga</a>
+      <button class="up__later" type="button" data-up-close>Nanti dahulu</button>
+    </div>
+  </dialog>{{end}}
 </div>
-{{else if .LoggedIn}}
-<div class="chat" data-chat>
-  {{with .Bot.Notice}}<p class="chat__notice" role="note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>{{.}}</span></p>{{end}}
 
-  <div class="chat__log" role="log" aria-live="polite" aria-label="Perbualan" data-log>
-    <div class="msg msg--assistant"><div class="msg__body">Hai! Saya Ask!Jea {{.Bot.Name}}. {{.Bot.Desc}} Tanya saya apa-apa soalan.</div></div>
-    {{range .Messages}}<div class="msg msg--{{.Role}}"><div class="msg__body">{{.Body}}</div></div>
-    {{end}}<div id="terkini"></div>
-  </div>
-
-  {{if .ReadOnly}}<div class="chat__past">
-    <p><strong>Sesi lepas, {{.ViewWhen}}.</strong> Bacaan sahaja.</p>
-    <a class="btn btn--primary" href="/ai-nlp-bots/{{.Bot.Slug}}">Kembali ke sesi semasa</a>
-  </div>
-  {{else}}<div class="chat__foot">
-    <p class="chat__trim" data-trim{{if not .OverMemory}} hidden{{end}}>Bot hanya ingat 6 soalan terakhir dalam sesi ini. Mulakan sesi baharu untuk topik lain.</p>
-    {{if .Error}}<p class="chat__error" role="alert">{{.Error}}</p>{{end}}
-    {{if not .Messages}}<div class="chat__chips" data-chips hidden>
-      {{range .Bot.Examples}}<button class="chip" type="button" data-example>{{.}}</button>
-      {{end}}
-    </div>{{end}}
-    <form class="chat__form" method="post" action="/ai-nlp-bots/{{.Bot.Slug}}" data-chat-form>
-      <label class="sr-only" for="chat-input">Soalan anda</label>
-      <textarea id="chat-input" name="message" rows="1" maxlength="1000" placeholder="Taip soalan anda di sini..." required>{{.Draft}}</textarea>
-      <button class="chat__send" type="submit" aria-label="Hantar soalan">
-        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/></svg>
-      </button>
-    </form>
-    <p class="chat__note">Jawapan AI mungkin tidak tepat dan bukan nasihat perubatan, undang-undang atau kewangan.</p>
-  </div>{{end}}
-</div>
 {{else}}
-<div class="wrap gate">
-  <div class="gate__about">
-    <p class="gate__desc">{{.Bot.Desc}}</p>
-    {{with .Bot.Notice}}<p class="chat__notice" role="note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>{{.}}</span></p>{{end}}
-  </div>
-
-  <div class="gate__signup">
-    <h2>Daftar percuma dan pilih satu bot</h2>
-    <p>Akaun percuma: 5 soalan sehari untuk satu bot pilihan anda. Log masuk atau daftar untuk berbual dengan Ask!Jea {{.Bot.Name}}.</p>
-    <div class="gate__acts">
-      <a class="btn btn--primary" href="/daftar?next={{.Next}}">Daftar Percuma</a>
-      <a class="btn btn--outline" href="/log-masuk?next={{.Next}}">Log Masuk</a>
+<div class="jea jea-gate">
+  <div class="gate-top">
+    <div class="gate-wrap">
+      <a class="gate-back" href="/ai-nlp-bots"><svg class="ji" aria-hidden="true"><use href="#j-back"/></svg>Semua bilik</a>
+      <img class="gate-mark" src="/static/img/askjea-mark.webp" alt="" width="150" height="71">
+      <h1>Ask!Jea {{.Bot.Name}}</h1>
+      <p class="gate-sub">{{.Audience}}. Bot AI, bukan manusia.</p>
     </div>
   </div>
+  <div class="gate-wrap gate">
+    <div class="gate__about">
+      <p class="gate__desc">{{.Bot.Desc}}</p>
+      {{with .Bot.Notice}}<p class="notice" role="note"><svg class="ji" aria-hidden="true"><use href="#j-shield"/></svg><span>{{.}}</span></p>{{end}}
+    </div>
 
-  <section class="gate__ask" aria-labelledby="contoh-soalan">
-    <h2 id="contoh-soalan">Contoh soalan</h2>
-    <ul>
-      {{range .Bot.Examples}}<li>{{.}}</li>
-      {{end}}
-    </ul>
-  </section>
+    <div class="gate__signup">
+      <h2>Daftar percuma dan pilih satu bot</h2>
+      <p>Akaun percuma: 5 soalan sehari untuk satu bot pilihan anda. Log masuk atau daftar untuk berbual dengan Ask!Jea {{.Bot.Name}}.</p>
+      <div class="acts">
+        <a class="jbtn jbtn--jea" href="/daftar?next={{.Next}}">Daftar Percuma</a>
+        <a class="jbtn jbtn--ghost" href="/log-masuk?next={{.Next}}">Log Masuk</a>
+      </div>
+    </div>
+
+    <section class="gate__ask" aria-labelledby="contoh-soalan">
+      <h2 id="contoh-soalan">Contoh soalan</h2>
+      <ul>
+        {{range .Bot.Examples}}<li><svg class="ji" aria-hidden="true"><use href="#j-spark"/></svg><span>{{.}}</span></li>
+        {{end}}
+      </ul>
+    </section>
+  </div>
 </div>
 {{end}}
-</div>
 {{end}}
 {{end}}
 {{define "head"}}{{if .User}}<script src="/static/js/chat.js" defer></script>{{end}}{{end}}
