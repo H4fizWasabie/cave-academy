@@ -12,8 +12,8 @@ import (
 func TestLegalPagesRender(t *testing.T) {
 	s := newTestServer(t)
 	for path, wants := range map[string][]string{
-		"/dasar-privasi": {"Dasar Privasi", "Akta Perlindungan Data Peribadi 2010", "OpenRouter", "Brevo", "adam.caveconsult@gmail.com", "Kemas kini terakhir: 24 November 2026", "PG0512993-H"},
-		"/terma":         {"Terma Penggunaan", "5 soalan sehari", "bukan nasihat profesional", "undang-undang Malaysia", "Kemas kini terakhir: 24 November 2026", "Idea Niaga Ventures"},
+		"/dasar-privasi": {"Dasar Privasi", "Akta Perlindungan Data Peribadi 2010", "OpenRouter", "Brevo", "adam.caveconsult@gmail.com", "Kemas kini terakhir: 10 Disember 2026", "PG0512993-H"},
+		"/terma":         {"Terma Penggunaan", "5 soalan sehari kepada satu bot Ask!Jea pilihan anda", "bukan nasihat profesional", "undang-undang Malaysia", "Kemas kini terakhir: 10 Disember 2026", "Idea Niaga Ventures"},
 	} {
 		code, body := get(t, s, path)
 		if code != http.StatusOK {

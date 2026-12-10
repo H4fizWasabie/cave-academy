@@ -4,7 +4,7 @@ import "net/http"
 
 // Both pages are static Malay text in templates/privasi.html and terma.html.
 // Keep legalUpdated in step with the "Kemas kini terakhir" line when the text changes.
-const legalUpdated = "24 November 2026"
+const legalUpdated = "10 Disember 2026"
 
 func (s *Server) privasi(w http.ResponseWriter, r *http.Request) {
 	s.render(w, "privasi", Page{
@@ -16,6 +16,6 @@ func (s *Server) privasi(w http.ResponseWriter, r *http.Request) {
 func (s *Server) terma(w http.ResponseWriter, r *http.Request) {
 	s.render(w, "terma", Page{
 		Title: "Terma Penggunaan", Crumb: "Terma Penggunaan", CSS: []string{"legal"}, Data: legalUpdated,
-		Description: "Terma Penggunaan The Cave Academy: had jawapan AI, penggunaan yang dibenarkan, had 5 soalan sehari, akaun dan liabiliti.",
+		Description: "Terma Penggunaan The Cave Academy: had jawapan AI, penggunaan yang dibenarkan, had 5 soalan sehari untuk satu bot pilihan anda, akaun dan liabiliti.",
 	})
 }

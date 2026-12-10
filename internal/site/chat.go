@@ -158,6 +158,9 @@ func (s *Server) chatSend(u *User, bot Bot, msg string) chatResult {
 	res := func(status int, e string) chatResult {
 		return chatResult{Err: e, Status: status, Remaining: s.remaining(u)}
 	}
+	if !s.canUseBot(u, bot.Slug) { // before anything is stored or sent to the model
+		return res(http.StatusForbidden, lockedMsg(u, s.baseURL()))
+	}
 	switch n := utf8.RuneCountInString(msg); {
 	case n == 0:
 		return res(http.StatusBadRequest, "Sila taip soalan anda.")

@@ -1,12 +1,12 @@
 {{/* One bot's room: the navy room header, then the chat when logged in or the sign-up gate when logged out. Page.Data is botView (bots.go). */}}
 {{define "content"}}
 {{with .Data}}
-<div class="pentas room-page{{if .LoggedIn}} room-page--chat{{end}}">
+<div class="pentas room-page{{if and .LoggedIn (not .Locked)}} room-page--chat{{end}}">
 <section class="stage on-stage room-head" aria-labelledby="room-title">
   <div class="wrap">
     <div class="room-head__top">
       <a class="room-head__back" href="/ai-nlp-bots">{{template "arrow"}}Semua bilik</a>
-      {{if .LoggedIn}}<div class="room-head__acts">
+      {{if and .LoggedIn (not .Locked)}}<div class="room-head__acts">
         {{if .Free}}<p class="chat__count" role="status" aria-live="polite" aria-atomic="true" data-count data-limit="{{.Limit}}">Baki soalan hari ini: {{.Remaining}}/{{.Limit}}</p>{{end}}
         {{if .Sessions}}<details class="sesi-lepas">
           <summary class="btn btn--line btn--sesi">Sesi lepas {{template "chevron"}}</summary>
@@ -29,7 +29,23 @@
   <div class="floor" aria-hidden="true"></div>
 </section>
 
-{{if .LoggedIn}}
+{{if .Locked}}
+<div class="wrap gate">
+  <div class="gate__about">
+    <p class="gate__desc">{{.Bot.Desc}}</p>
+    {{with .Bot.Notice}}<p class="chat__notice" role="note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>{{.}}</span></p>{{end}}
+  </div>
+  <div class="gate__signup">
+    <h2>Bot ini memerlukan langganan</h2>
+    {{with .Error}}<p class="chat__error" role="alert">{{.}}</p>{{end}}
+    <p>Akaun percuma anda menggunakan Ask!Jea {{.OwnName}}. Langgan untuk menggunakan Ask!Jea {{.Bot.Name}} dan bot yang lain.</p>
+    <div class="gate__acts">
+      <a class="btn btn--primary" href="/pelan">Lihat Pelan Langganan</a>
+      <a class="btn btn--outline" href="/ai-nlp-bots/{{.OwnSlug}}">Kembali ke Ask!Jea {{.OwnName}}</a>
+    </div>
+  </div>
+</div>
+{{else if .LoggedIn}}
 <div class="chat" data-chat>
   {{with .Bot.Notice}}<p class="chat__notice" role="note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>{{.}}</span></p>{{end}}
 
@@ -68,8 +84,8 @@
   </div>
 
   <div class="gate__signup">
-    <h2>Daftar percuma untuk bertanya 5 soalan sehari</h2>
-    <p>Log masuk atau daftar akaun percuma untuk berbual dengan Ask!Jea {{.Bot.Name}}.</p>
+    <h2>Daftar percuma dan pilih satu bot</h2>
+    <p>Akaun percuma: 5 soalan sehari untuk satu bot pilihan anda. Log masuk atau daftar untuk berbual dengan Ask!Jea {{.Bot.Name}}.</p>
     <div class="gate__acts">
       <a class="btn btn--primary" href="/daftar?next={{.Next}}">Daftar Percuma</a>
       <a class="btn btn--outline" href="/log-masuk?next={{.Next}}">Log Masuk</a>

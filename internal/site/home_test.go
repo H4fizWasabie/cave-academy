@@ -18,7 +18,7 @@ func TestHomeContent(t *testing.T) {
 		`href="/ai-nlp-bots/hr"`, "Coach Adam Daniel", `href="/tentang-kami"`, "Kenali Coach Adam",
 		`action="/corporate-training#rfq"`, `method="get"`, `name="training_area"`, `name="participants"`,
 		`value="AI, NLP &amp; Komunikasi Berimpak"`,
-		"Bot ini bukan ahli terapi", "Befrienders KL 03-7627 2929", "Akaun percuma: 5 soalan sehari",
+		"Bot ini bukan ahli terapi", "Befrienders KL 03-7627 2929", "Akaun percuma: 5 soalan sehari untuk satu bot pilihan anda",
 	} {
 		if !strings.Contains(body, want) {
 			t.Errorf("home missing %q", want)

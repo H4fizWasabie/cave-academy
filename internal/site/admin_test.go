@@ -68,7 +68,7 @@ func TestAdminNonAdminGets404(t *testing.T) {
 
 func TestSignupNeverMakesAdmin(t *testing.T) {
 	s := newTestServer(t)
-	rec := authPost(t, s, "/daftar", url.Values{"name": {"X"}, "email": {"admin@example.com"}, "password": {"rahsia123"}, "is_admin": {"1"}}, nil)
+	rec := authPost(t, s, "/daftar", url.Values{"name": {"X"}, "email": {"admin@example.com"}, "password": {"rahsia123"}, "bot": {"hr"}, "is_admin": {"1"}}, nil)
 	if rec.Code != http.StatusSeeOther {
 		t.Fatal(rec.Code)
 	}
