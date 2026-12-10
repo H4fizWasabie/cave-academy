@@ -188,3 +188,17 @@ func TestSesiBaharuOnALockedBotIsRefused(t *testing.T) {
 		t.Errorf("sesi-baharu on a locked bot = %d, sessions %d -> %d", rec.Code, before, g.sessions(t))
 	}
 }
+
+// A crisis message still gets the help lines on a locked bot; nothing is
+// stored there and the model is not called.
+func TestCrisisMessageOnALockedBotGetsTheHelpLines(t *testing.T) {
+	g := newChatRig(t)
+	c := signUpWith(t, g.s, "aminah@example.com", "hr")
+	code, out := g.sendJSON("stres", "Saya nak mati", c)
+	if reply, _ := out["reply"].(string); code != http.StatusOK || reply != crisisReply {
+		t.Errorf("crisis on a locked bot = %d %v", code, out)
+	}
+	if g.or.count() != 0 || g.rows(t, "1=1") != 0 {
+		t.Error("crisis on a locked bot reached the model or was stored")
+	}
+}
