@@ -29,6 +29,12 @@
   --wa: #15803d;
   --wa-deep: #166534;
   --text: #0b1431;
+  --navy-brand: #0d1a4a;  /* header text, footer and the home page ink for headings */
+  --ink: #33406b;         /* body ink on the white header and the home page */
+  --royal: #1d3fae;
+  --royal-2: #2952d9;
+  --sun: #ffc93c;
+  --header-line: #e3ecfb;
 
   --shadow-sm: 0 2px 8px rgba(11, 20, 49, .08);
   --shadow-md: 0 8px 24px rgba(11, 20, 49, .10);
@@ -73,7 +79,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); color: var(--navy); line-height:
 p { margin: 0; text-wrap: pretty; }
 ul { margin: 0; padding: 0; list-style: none; }
 :focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
-.site-header :focus-visible, .site-footer :focus-visible, .btn--navy:focus-visible,
+.site-footer :focus-visible, .btn--navy:focus-visible,
 .on-stage :focus-visible { outline-color: var(--gold-hi); }
 .on-stage .badge :focus-visible { outline-color: var(--navy); }
 ::placeholder { color: #5d6788; opacity: 1; }
@@ -118,31 +124,33 @@ body.nav-locked { overflow: hidden; }
 .btn--wa:hover { background: var(--wa-deep); }
 .btn--sm { padding: 8px 18px; }
 
-/* ---------- Header: the stage bar ---------- */
-.site-header { position: sticky; top: 0; z-index: 50; background: var(--navy); color: var(--on-stage); border-bottom: 1px solid rgba(255, 255, 255, .08); }
+/* ---------- Header: white bar with the crest, nav and a green WhatsApp pill ---------- */
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, .92); -webkit-backdrop-filter: saturate(1.4) blur(10px); backdrop-filter: saturate(1.4) blur(10px); color: var(--ink); border-bottom: 1px solid var(--header-line); }
 .header__bar { display: flex; align-items: center; gap: 8px; min-height: var(--header-h); }
 
 .brand { display: flex; align-items: center; gap: 10px; flex: none; min-width: 0; }
-/* The crest keeps its own colours: on navy it sits on a white plate, as printed on white. */
+/* On navy (the footer) the crest sits on a white plate, as printed on white. */
 .crest-plate { box-sizing: content-box; background: var(--white); border-radius: 12px; padding: 10px; box-shadow: 0 10px 18px -10px rgba(0, 0, 0, .55); }
-.brand__logo { width: 38px; height: auto; }
-.brand__logo.crest-plate { padding: 3px; border-radius: 6px; box-shadow: none; }
-.brand__name { font: 700 16px/1.1 var(--font-head); color: var(--white); letter-spacing: .02em; white-space: nowrap; }
+.brand__logo { width: 40px; height: auto; }
+.brand__logo.crest-plate { padding: 3px; border-radius: 8px; box-shadow: none; }
+.brand__name { font: 700 1.02rem/1.1 var(--font-head); color: var(--navy-brand); white-space: nowrap; }
 .brand--light .brand__logo { width: 64px; }
-.brand--light .brand__name { font-size: 18px; }
+.brand--light .brand__name { font-size: 18px; color: var(--white); letter-spacing: .02em; }
 
 .header__actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .wa-pill {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: var(--tap); min-height: var(--tap); padding: 0 16px;
-  border: 1px solid rgba(255, 255, 255, .3); border-radius: var(--r-pill);
-  font: 600 14px/1 var(--font-body); color: var(--white); white-space: nowrap;
+  display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-width: var(--tap); min-height: var(--tap); padding: 0 1rem;
+  border-radius: var(--r-pill); background: var(--wa);
+  font: 600 .9rem/1 var(--font-head); color: var(--white); white-space: nowrap;
 }
-.wa-pill:hover { border-color: var(--gold); color: var(--gold-hi); }
+.wa-pill:hover { background: var(--wa-deep); }
 .wa-pill .icon { width: 18px; height: 18px; }
+.wa-num { display: none; }
+@media (min-width: 640px) { .wa-num { display: inline; } .wa-short { display: none; } }
 
 .burger {
   display: inline-grid; place-items: center; width: var(--tap); height: var(--tap); padding: 0;
-  background: none; border: 0; color: var(--white); cursor: pointer;
+  background: none; border: 0; color: var(--navy-brand); cursor: pointer;
 }
 .burger .icon { width: 30px; height: 30px; stroke-width: 2.2; }
 .burger .icon--close, .is-open .burger .icon--menu { display: none; }
@@ -151,17 +159,23 @@ body.nav-locked { overflow: hidden; }
 /* Mobile menu panel */
 .nav {
   display: none; position: absolute; left: 0; right: 0; top: 100%;
-  background: var(--stage-2); box-shadow: 0 18px 30px -12px rgba(0, 0, 0, .5); padding: 8px 16px 18px;
+  background: var(--white); border-bottom: 1px solid var(--header-line); box-shadow: 0 18px 30px -12px rgba(13, 26, 74, .3); padding: 8px 16px 18px;
   max-height: calc(100vh - var(--header-h)); overflow-y: auto;
 }
 .is-open .nav { display: block; }
 .nav__list > li > a {
   display: flex; align-items: center; gap: 6px; padding: 12px 4px;
-  font: 600 16px var(--font-head); color: var(--on-stage); border-bottom: 1px solid rgba(255, 255, 255, .12);
+  font: 600 16px var(--font-head); color: var(--navy-brand); border-bottom: 1px solid var(--header-line);
 }
-.nav__list a[aria-current="page"] { color: var(--gold-hi); }
+.nav__list a[aria-current="page"] { color: var(--royal); }
 .nav__sub { padding: 4px 0 6px 16px; }
-.nav__sub a { display: block; padding: 8px 4px; font-size: 15px; color: var(--on-stage-2); }
+.nav__sub a { display: block; padding: 8px 4px; font-size: 15px; color: var(--ink); }
+
+/* The account item sits in the same list; auth.css styles it for a dark bar, so it is restyled here (more specific, so it wins). */
+.site-header .nav__user { border-bottom-color: var(--header-line); color: var(--navy-brand); }
+.site-header .nav__logout { border-color: #c9d6f5; color: var(--navy-brand); }
+.site-header .nav__logout:hover { background: #eef5ff; }
+.site-header .nav__user span { color: var(--ink); }
 .icon--chevron { width: 16px; height: 16px; stroke-width: 2.4; }
 .nav .icon--chevron { display: none; } /* mobile menu always shows sub-links, so a chevron would promise a toggle that isn't there */
 
@@ -357,8 +371,9 @@ main:has(.pentas) + .site-footer { margin-top: 0; }
 .page-stage .breadcrumb strong, .page-stage .breadcrumb a:hover { color: var(--white); }
 
 /* ---------- Footer ---------- */
-.site-footer { margin-top: var(--space-section); background: var(--stage-deep); color: var(--on-stage); }
+.site-footer { margin-top: var(--space-section); background: var(--navy-brand); color: var(--on-stage); }
 .footer__grid { display: grid; gap: 24px; padding-block: 32px; }
+.footer__thanks { margin-top: 10px; font-size: 15px; color: var(--on-stage-2); }
 .footer__title { font-size: 16px; color: var(--gold-hi); margin-bottom: 10px; }
 .footer__list { display: grid; gap: 6px; font-size: 15px; }
 .footer__list a:hover { color: var(--gold-hi); }
@@ -372,10 +387,6 @@ main:has(.pentas) + .site-footer { margin-top: 0; }
   .footer__list { row-gap: 0; }
   .footer__list a { display: flex; align-items: center; min-height: var(--tap); }
   .nav__sub a { padding-block: 12px; }
-}
-@media (max-width: 519px) {
-  .wa-pill { padding: 0; width: var(--tap); }
-  .wa-pill span { display: none; }
 }
 
 /* ---------- Tablet ---------- */
@@ -403,6 +414,8 @@ main:has(.pentas) + .site-footer { margin-top: 0; }
 @media (min-width: 1280px) {
   :root { --header-h: 72px; }
 
+  .site-header .nav__logout { text-decoration-color: var(--royal); }
+  .site-header .nav__logout:hover { background: none; }
   .burger, .nav__signup { display: none; } /* desktop header has room for Log Masuk only; Daftar is a mobile-menu shortcut */
   .header__actions { margin-left: 0; gap: 10px; }
   .header__bar { gap: 10px; }
@@ -412,22 +425,32 @@ main:has(.pentas) + .site-footer { margin-top: 0; }
   }
   .nav__list { display: flex; align-items: center; gap: 14px; }
   .nav__list > li { position: relative; }
-  .nav__list > li > a { padding: 10px 0; border: 0; font-size: 14px; font-weight: 600; position: relative; color: var(--on-stage-2); }
-  .nav__list > li > a:hover, .nav__list > li > a[aria-current="page"] { color: var(--white); }
+  .nav__list > li > a { padding: 10px 0; border: 0; font-size: 14px; font-weight: 600; position: relative; color: var(--ink); }
+  .nav__list > li > a:hover, .nav__list > li > a[aria-current="page"] { color: var(--royal); }
   .nav .icon--chevron { display: inline-block; }
   .nav__list a[aria-current="page"] { box-shadow: none; padding-left: 0; }
   .nav__list > li > a[aria-current="page"]::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 2px; background: var(--gold);
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 2px; background: var(--sun);
   }
   .nav__sub {
     display: none; position: absolute; top: 100%; left: -14px; min-width: 240px; padding: 8px;
-    background: var(--stage-2); border: 1px solid rgba(255, 255, 255, .1); border-radius: var(--r-sm); box-shadow: 0 18px 30px -12px rgba(0, 0, 0, .6);
+    background: var(--white); border: 1px solid var(--header-line); border-radius: var(--r-sm); box-shadow: 0 18px 30px -12px rgba(13, 26, 74, .35);
   }
   .has-sub:hover > .nav__sub, .has-sub:focus-within > .nav__sub { display: block; }
-  .nav__sub a { padding: 9px 12px; border-radius: 8px; color: var(--on-stage); }
-  .nav__sub a:hover { background: var(--stage-3); color: var(--white); }
+  .nav__sub a { padding: 9px 12px; border-radius: 8px; color: var(--ink); }
+  .nav__sub a:hover { background: #eef5ff; color: var(--royal); }
 }
 @media (min-width: 1280px) and (max-width: 1319px) { .nav__list { gap: 10px; } }
+
+/* Phones up to 400px: a slightly smaller brand so the WhatsApp pill and menu button fit. */
+@media (max-width: 400px) {
+  .site-header .container { padding-inline: 12px; }
+  .header__bar, .header__actions { gap: 6px; }
+  .wa-pill { padding: 0 .7rem; gap: .35rem; font-size: .85rem; }
+  .site-header .brand { gap: .45rem; }
+  .site-header .brand__name { font-size: .85rem; }
+  .site-header .brand__logo { width: 32px; }
+}
 
 /* Narrow phones (320 to 374px): tighten the header so the menu button stays on screen. */
 @media (max-width: 374px) {
@@ -436,6 +459,11 @@ main:has(.pentas) + .site-footer { margin-top: 0; }
   .site-header .brand { gap: 6px; }
   .site-header .brand__logo { width: 32px; }
   .site-header .brand__name { font-size: 14px; }
+}
+/* Below 360px the pill keeps only its icon. */
+@media (max-width: 359px) {
+  .wa-pill { padding: 0; width: var(--tap); }
+  .wa-short { display: none; }
 }
 
 /* Respect the OS "reduce motion" setting: no smooth scroll, no hover lifts, no loops. */
