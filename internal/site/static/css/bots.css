@@ -21,6 +21,10 @@
 .bots .room h3 span { margin-top: .25rem; font-size: .9375rem; }
 .room__desc { margin-top: .75rem; max-width: 46ch; color: var(--navy-soft); }
 .bots .room__go { margin-top: 1rem; }
+/* "Bot anda" / "Perlu langganan" under a room's name for a free account */
+.room__tag { margin-top: .6rem; font: 700 .875rem/1.3 var(--font-head); color: var(--navy-soft); }
+.room__tag--own { color: var(--gold-text); }
+.room__tag a { display: inline-flex; align-items: center; min-height: 44px; color: var(--navy); text-decoration: underline; text-decoration-color: var(--gold-deep); text-underline-offset: 3px; }
 .room__ask p { margin-bottom: .5rem; font: 600 .9375rem/1.4 var(--font-body); color: var(--navy-soft); }
 .room__ask ul { display: grid; gap: .6rem; }
 .room__ask li { padding-left: .9rem; border-left: 1px solid var(--line); line-height: 1.5; }

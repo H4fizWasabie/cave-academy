@@ -1,4 +1,4 @@
-{{/* Ask!Jea landing: the corridor of four breakout rooms. Page.Data: Rooms, WA, and for a logged-in user Free, Limit, Remaining, PlanNote (bots.go). */}}
+{{/* Ask!Jea landing: the corridor of four breakout rooms. Page.Data: Rooms, WA, and for a logged-in user Free, Limit, Remaining, PlanNote, and Own (a free account's chosen bot slug; unset when unrestricted) (bots.go). */}}
 {{define "content"}}
 <div class="bots pentas">
 <section class="page-stage on-stage" aria-labelledby="bots-title">
@@ -12,7 +12,7 @@
         <a class="btn btn--line" href="/log-masuk?next=/ai-nlp-bots">Log Masuk</a>{{end}}
       </div>
       {{if .User}}<p class="bots-stage__note" role="status">{{if .Data.Free}}Baki soalan hari ini: {{.Data.Remaining}}/{{.Data.Limit}}.{{end}}{{with .Data.PlanNote}} {{.}}.{{end}}</p>
-      {{else}}<p class="bots-stage__note">Akaun percuma mendapat 5 soalan sehari.</p>{{end}}
+      {{else}}<p class="bots-stage__note">Akaun percuma: 5 soalan sehari untuk satu bot pilihan anda.</p>{{end}}
     </div>
     <img class="bots-stage__mark" src="/static/img/askjea-mark.webp" alt="" width="240" height="113">
   </div>
@@ -27,6 +27,7 @@
         <div class="room__body">
           <div class="room__main">
             <h3><a href="/ai-nlp-bots/{{.Slug}}">Ask!Jea {{.Name}}</a><span>{{.Audience}}</span></h3>
+            {{if $.Data.Own}}{{if eq .Slug $.Data.Own}}<p class="room__tag room__tag--own">Bot anda</p>{{else}}<p class="room__tag"><a href="/pelan">Perlu langganan</a></p>{{end}}{{end}}
             <p class="room__desc">{{.Desc}}</p>
             <span class="room__go" aria-hidden="true">Masuk {{template "arrow"}}</span>
           </div>
@@ -48,7 +49,7 @@
 <section class="finale on-stage" aria-labelledby="pelan-title">
   <div class="wrap">
     <h2 id="pelan-title">Mahu bertanya lebih banyak sehari?</h2>
-    <p>Akaun percuma mendapat 5 soalan sehari. Pelan langganan akan datang; buat masa ini, tanya kami di WhatsApp.</p>
+    <p>Akaun percuma: 5 soalan sehari untuk satu bot pilihan anda. Pelan langganan akan datang; buat masa ini, tanya kami di WhatsApp.</p>
     <div class="finale__acts">
       {{if not .User}}<a class="btn btn--primary" href="/daftar?next=/ai-nlp-bots">Daftar Percuma {{template "arrow"}}</a>{{end}}
       <a class="btn {{if .User}}btn--primary{{else}}btn--line{{end}}" href="{{.Data.WA}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Tanya di WhatsApp</a>

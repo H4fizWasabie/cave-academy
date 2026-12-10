@@ -55,6 +55,11 @@ func migrate(db *sql.DB) error {
 			return err
 		}
 	}
+	if !has["free_bot"] { // existing accounts stay NULL (unrestricted)
+		if _, err = db.Exec(`ALTER TABLE users ADD COLUMN free_bot TEXT`); err != nil {
+			return err
+		}
+	}
 	// Sessions (chat_sessions.go): each existing (user, bot) thread becomes one
 	// session created at its first message. Runs once, with the column.
 	var n int
@@ -86,7 +91,8 @@ CREATE TABLE IF NOT EXISTS users (
 	password_hash TEXT NOT NULL,
 	plan          TEXT NOT NULL DEFAULT 'free',
 	created_at    TEXT NOT NULL DEFAULT (datetime('now')),
-	is_admin      INTEGER NOT NULL DEFAULT 0 -- set only by the make-admin CLI (admin.go)
+	is_admin      INTEGER NOT NULL DEFAULT 0, -- set only by the make-admin CLI (admin.go)
+	free_bot      TEXT -- the one bot a free account may use, chosen at signup (plans.go canUseBot); NULL = unrestricted
 );
 
 CREATE TABLE IF NOT EXISTS sessions (

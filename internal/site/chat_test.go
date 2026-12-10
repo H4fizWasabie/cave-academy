@@ -136,7 +136,7 @@ func TestBotPageLoggedOutShowsBotAndSignupCard(t *testing.T) {
 	}
 	for _, want := range []string{
 		"Ask!Jea Educators", "Sokongan AI untuk guru", "Bilik",
-		"Daftar percuma untuk bertanya 5 soalan sehari",
+		"Daftar percuma dan pilih satu bot", "Akaun percuma: 5 soalan sehari untuk satu bot pilihan anda",
 		`href="/daftar?next=%2fai-nlp-bots%2feducators"`, `href="/log-masuk?next=%2fai-nlp-bots%2feducators"`,
 	} {
 		if !strings.Contains(strings.ToLower(body), strings.ToLower(want)) {

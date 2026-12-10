@@ -86,8 +86,11 @@ func (s *Server) botsLanding(w http.ResponseWriter, r *http.Request) {
 	if u := s.currentUser(r); u != nil {
 		e := s.entitlementOf(u)
 		data["Free"], data["Limit"], data["Remaining"], data["PlanNote"] = e.Limit >= 0, e.Limit, s.remaining(u), e.note()
+		if !s.unlockedAll(u) { // free account with a chosen bot: the others are locked
+			data["Own"] = u.FreeBot
+		}
 	}
-	s.render(w, "bots", Page{Title: "Ask!Jea", Description: "Rakan AI berasaskan NLP untuk guru, pasukan jualan, pengurus HR dan pengurusan stres harian. Daftar percuma dan tanya 5 soalan sehari.", Nav: "bots", Crumb: "Ask!Jea", CSS: []string{"bots"}, Data: data})
+	s.render(w, "bots", Page{Title: "Ask!Jea", Description: "Rakan AI berasaskan NLP untuk guru, pasukan jualan, pengurus HR dan pengurusan stres harian. Daftar percuma, pilih satu bot dan tanya 5 soalan sehari.", Nav: "bots", Crumb: "Ask!Jea", CSS: []string{"bots"}, Data: data})
 }
 
 // botView is Page.Data for bot.html. Logged-out visitors only get Bot and Next.
@@ -111,6 +114,10 @@ type botView struct {
 	ViewWhen   string    // when it began
 	NewHidden  bool      // the current session is empty, so "Sesi baharu" waits for its first reply
 	OverMemory bool      // the session has more questions than the bot remembers
+
+	Locked  bool   // a free account's other bot: a subscription block instead of the chat
+	OwnName string // the free account's own bot, for the Locked block
+	OwnSlug string
 }
 
 // botPage is /ai-nlp-bots/{slug}: GET shows the bot (and the chat when logged
@@ -152,7 +159,10 @@ func (s *Server) renderBot(w http.ResponseWriter, r *http.Request, status int, b
 	if errMsg != "" {
 		v.Error = formatBody(errMsg)
 	}
-	if u != nil {
+	if u != nil && !s.canUseBot(u, bot.Slug) {
+		own, _ := findBot(u.FreeBot)
+		v.LoggedIn, v.Locked, v.OwnName, v.OwnSlug = true, true, own.Name, own.Slug
+	} else if u != nil {
 		v.LoggedIn = true
 		cur := s.currentSession(u, bot)
 		v.Messages = s.pageHistory(u, bot, cur)

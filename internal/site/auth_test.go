@@ -35,16 +35,31 @@ func sessionOf(rec *httptest.ResponseRecorder) *http.Cookie {
 }
 
 func signupForm(email string) url.Values {
-	return url.Values{"name": {"Siti Aminah"}, "email": {email}, "password": {"rahsia123"}}
+	return url.Values{"name": {"Siti Aminah"}, "email": {email}, "password": {"rahsia123"}, "bot": {"hr"}}
 }
 
-// signUp registers a user and returns the session cookie.
-func signUp(t *testing.T, s *Server, email string) *http.Cookie {
+// signUpWith registers a user who picks bot and returns the session cookie.
+func signUpWith(t *testing.T, s *Server, email, bot string) *http.Cookie {
 	t.Helper()
-	rec := authPost(t, s, "/daftar", signupForm(email), nil)
+	form := signupForm(email)
+	form.Set("bot", bot)
+	rec := authPost(t, s, "/daftar", form, nil)
 	c := sessionOf(rec)
 	if rec.Code != http.StatusSeeOther || c == nil {
 		t.Fatalf("signup = %d, cookie %v", rec.Code, c)
+	}
+	return c
+}
+
+// signUp registers a user and returns the session cookie. The account is then
+// made unrestricted (free_bot NULL, like the accounts from before the choice
+// existed), so tests that use several bots need no subscription; the free
+// one-bot rule has its own tests (free_bot_test.go).
+func signUp(t *testing.T, s *Server, email string) *http.Cookie {
+	t.Helper()
+	c := signUpWith(t, s, email, "hr")
+	if _, err := s.db.Exec(`UPDATE users SET free_bot = NULL WHERE email = ?`, normalizeEmail(email)); err != nil {
+		t.Fatal(err)
 	}
 	return c
 }
@@ -112,6 +127,8 @@ func TestSignupErrorsKeepValuesNeverPassword(t *testing.T) {
 		"sekurang-kurangnya 8 aksara": {"name": {"Ali"}, "email": {"ali@example.com"}, "password": {"pendek1"}},
 		"Sila masukkan nama":          {"name": {" "}, "email": {"ali@example.com"}, "password": {"rahsia123"}},
 		"Sila masukkan emel yang sah": {"name": {"Ali"}, "email": {"bukan-emel"}, "password": {"rahsia123"}},
+		"Sila pilih satu bot":         {"name": {"Ali"}, "email": {"ali@example.com"}, "password": {"rahsia123"}},
+		"Sila pilih satu bot Ask!Jea": {"name": {"Ali"}, "email": {"ali@example.com"}, "password": {"rahsia123"}, "bot": {"bukan-bot"}},
 	}
 	for want, form := range cases {
 		rec := authPost(t, s, "/daftar", form, nil)
