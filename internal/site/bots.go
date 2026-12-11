@@ -93,7 +93,7 @@ func (s *Server) botsLanding(w http.ResponseWriter, r *http.Request) {
 			data["Own"] = u.FreeBot
 		}
 	}
-	s.render(w, "bots", Page{Title: "Ask!Jea", Description: "Rakan AI berasaskan NLP untuk guru, pasukan jualan, pengurus HR dan pengurusan stres harian. Daftar percuma, pilih satu bot dan tanya 5 soalan sehari.", Nav: "bots", Crumb: "Ask!Jea", CSS: []string{"bots"}, Data: data})
+	s.render(w, "bots", Page{Title: "Ask!Jea", Description: "Rakan AI berasaskan NLP untuk guru, pasukan jualan, pengurus HR dan pengurusan stres harian. Daftar percuma, pilih satu bot dan tanya 5 soalan sebulan.", Nav: "bots", Crumb: "Ask!Jea", CSS: []string{"bots"}, Data: data})
 }
 
 // botView is Page.Data for bot.html. Logged-out visitors only get Bot and Next.
@@ -104,7 +104,7 @@ type botView struct {
 	LoggedIn  bool
 	Next      string // this page, for the daftar / log-masuk links
 	Messages  []chatMsg
-	Free      bool // free plan: show the daily counter
+	Free      bool // free plan: show the monthly counter
 	Remaining int
 	Limit     int
 	Error     template.HTML // message of a refused or failed send (no-JS path)
@@ -165,7 +165,7 @@ func (s *Server) botPage(w http.ResponseWriter, r *http.Request) {
 // the current session's id, for the current one); another user's or bot's
 // session is a 404.
 func (s *Server) renderBot(w http.ResponseWriter, r *http.Request, status int, bot Bot, u *User, errMsg, draft string, sid int64) {
-	v := botView{Bot: bot, Audience: botAudience[bot.Slug], Next: r.URL.Path, Limit: freeDaily, Draft: draft}
+	v := botView{Bot: bot, Audience: botAudience[bot.Slug], Next: r.URL.Path, Limit: freeMonthly, Draft: draft}
 	for i, b := range bots {
 		if b.Slug == bot.Slug {
 			v.No = i + 1

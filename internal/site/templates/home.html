@@ -41,7 +41,7 @@
           <button class="chip c-violet" type="button" aria-pressed="true" data-i="2">HR &amp; People</button>
           <button class="chip c-pink" type="button" aria-pressed="false" data-i="3">Pengurusan Stres</button>
         </div>
-        <div class="chat__foot"><span>Percuma: 5 soalan sehari, satu bot</span><a href="#bilik">Mula berbual {{template "arrow"}}</a></div>
+        <div class="chat__foot"><span>Percuma: 5 soalan sebulan, satu bot</span><a href="#bilik">Mula berbual {{template "arrow"}}</a></div>
       </div>
       <p class="demo-tag">Contoh perbualan. Jawapan sebenar bergantung pada soalan anda.</p>
     </div>
@@ -92,7 +92,7 @@
       {{range .Data.Rooms}}<li class="door {{.Color}}"><h3><a href="/ai-nlp-bots/{{.Slug}}">{{.Name}}</a></h3><p>{{.Audience}}</p><q>{{.Question}}</q><span class="door__go" aria-hidden="true">Masuk bilik {{template "arrow"}}</span>{{with .Notice}}<p class="door__notice">{{.}}</p>{{end}}</li>
       {{end}}
     </ul>
-    {{if not .User}}<p class="free">Akaun percuma: pilih satu bot, 5 soalan sehari. Langgan untuk guna keempat-empat bot. <a href="/daftar?next=/ai-nlp-bots">Daftar percuma</a></p>{{end}}
+    {{if not .User}}<p class="free">Akaun percuma: pilih satu bot, 5 soalan sebulan. Langgan untuk guna keempat-empat bot. <a href="/daftar?next=/ai-nlp-bots">Daftar percuma</a></p>{{end}}
   </div>
 </section>
 

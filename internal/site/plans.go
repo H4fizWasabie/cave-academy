@@ -14,22 +14,22 @@ import (
 )
 
 // Paid tiers. Plans are rows (table plans), edited by admins at /admin/pelan; a
-// user's daily question limit is the best subscription that is running now,
-// else the free freeDaily. users.plan = 'paid' stays a manual unlimited override.
+// user's monthly question limit is the best subscription that is running now,
+// else the free freeMonthly. users.plan = 'paid' stays a manual unlimited override.
 // BCL payments become subscriptions in bcl.go.
 
 const minBCLKey = 32 // shortest BCL_WEBHOOK_KEY
 
 // Plan is one row of the plans table.
 type Plan struct {
-	ID             int64
-	Name           string
-	PriceSen       int
-	DailyQuestions int // 0 = unlimited
-	Days           int
-	BCLLink        string
-	Active         bool
-	Sort           int
+	ID               int64
+	Name             string
+	PriceSen         int
+	MonthlyQuestions int // 0 = unlimited
+	Days             int
+	BCLLink          string
+	Active           bool
+	Sort             int
 }
 
 // Price is "RM29" or "RM29.50".
@@ -38,12 +38,12 @@ func (p Plan) Price() string { return formatRM(p.PriceSen) }
 // PriceInput is the price as the admin form edits it: "29" or "29.50", no "RM".
 func (p Plan) PriceInput() string { return strings.TrimPrefix(formatRM(p.PriceSen), "RM") }
 
-// Quota is the questions-per-day line of a plan card.
+// Quota is the questions-per-month line of a plan card.
 func (p Plan) Quota() string {
-	if p.DailyQuestions == 0 {
-		return "Soalan tanpa had setiap hari"
+	if p.MonthlyQuestions == 0 {
+		return "Soalan tanpa had setiap bulan"
 	}
-	return fmt.Sprintf("%d soalan sehari", p.DailyQuestions)
+	return fmt.Sprintf("%d soalan sebulan", p.MonthlyQuestions)
 }
 
 // Duration is the length of one purchase.
@@ -92,7 +92,7 @@ func validBCLLink(link string) bool {
 	return h == "bcl.my" || strings.HasSuffix(h, ".bcl.my")
 }
 
-const planCols = `id, name, price_sen, daily_questions, days, bcl_link, active, sort`
+const planCols = `id, name, price_sen, monthly_questions, days, bcl_link, active, sort`
 
 // plans lists every plan, or only the active ones, by sort then id.
 func (s *Server) plans(activeOnly bool) ([]Plan, error) {
@@ -108,7 +108,7 @@ func (s *Server) plans(activeOnly bool) ([]Plan, error) {
 	var out []Plan
 	for rows.Next() {
 		var p Plan
-		if err := rows.Scan(&p.ID, &p.Name, &p.PriceSen, &p.DailyQuestions, &p.Days, &p.BCLLink, &p.Active, &p.Sort); err != nil {
+		if err := rows.Scan(&p.ID, &p.Name, &p.PriceSen, &p.MonthlyQuestions, &p.Days, &p.BCLLink, &p.Active, &p.Sort); err != nil {
 			return nil, err
 		}
 		out = append(out, p)
@@ -128,10 +128,10 @@ type entitlement struct {
 // number, then the higher number, then the later end); none gives the free
 // limit. The users.plan = 'paid' override is unlimited whatever else is there.
 func (s *Server) entitlementOf(u *User) entitlement {
-	e := entitlement{Limit: freeDaily}
+	e := entitlement{Limit: freeMonthly}
 	now := s.now().UTC().Format(dbTime)
 	var bestPlan int64
-	rows, err := s.db.Query(`SELECT p.id, p.name, p.daily_questions, sub.ends_at FROM subscriptions sub JOIN plans p ON p.id = sub.plan_id
+	rows, err := s.db.Query(`SELECT p.id, p.name, p.monthly_questions, sub.ends_at FROM subscriptions sub JOIN plans p ON p.id = sub.plan_id
 		WHERE sub.user_id = ? AND sub.starts_at <= ? AND sub.ends_at > ?`, u.ID, now, now)
 	if err != nil {
 		log.Printf("entitlement: %v", err)
@@ -140,17 +140,17 @@ func (s *Server) entitlementOf(u *User) entitlement {
 		best := 0 // rank of the plan behind e; 0 = none yet
 		for rows.Next() {
 			var name, ends string
-			var daily int
+			var monthly int
 			var pid int64
-			if rows.Scan(&pid, &name, &daily, &ends) != nil {
+			if rows.Scan(&pid, &name, &monthly, &ends) != nil {
 				continue
 			}
 			t, err := time.ParseInLocation(dbTime, ends, time.UTC)
 			if err != nil {
 				continue
 			}
-			rank, limit := daily, daily
-			if daily == 0 { // unlimited outranks any number
+			rank, limit := monthly, monthly
+			if monthly == 0 { // unlimited outranks any number
 				rank, limit = math.MaxInt32, -1
 			}
 			if rank > best || rank == best && t.After(e.Ends) {
@@ -191,8 +191,8 @@ func lockedMsg(u *User, baseURL string) string {
 	return "Bot ini memerlukan langganan. Akaun percuma anda hanya boleh menggunakan Ask!Jea " + own.Name + ". Lihat pelan langganan di " + baseURL + "/pelan"
 }
 
-// dailyLimit is the user's questions per KL day, -1 for unlimited.
-func (s *Server) dailyLimit(u *User) int { return s.entitlementOf(u).Limit }
+// monthlyLimit is the user's questions per KL month, -1 for unlimited.
+func (s *Server) monthlyLimit(u *User) int { return s.entitlementOf(u).Limit }
 
 // note is the bot page's "Pelan Pro hingga 12/12/2026" line, "" without a subscription.
 func (e entitlement) note() string {
@@ -225,6 +225,6 @@ func (s *Server) pelan(w http.ResponseWriter, r *http.Request) {
 		v.LoggedIn, v.Email = true, u.Email
 		v.Sub = s.entitlementOf(u).note()
 	}
-	s.render(w, "pelan", Page{Title: "Pelan Langganan", Description: "Pelan langganan Ask!Jea The Cave Academy: lebih banyak soalan sehari untuk guru, pasukan jualan dan pengurus HR.",
+	s.render(w, "pelan", Page{Title: "Pelan Langganan", Description: "Pelan langganan Ask!Jea The Cave Academy: lebih banyak soalan sebulan untuk guru, pasukan jualan dan pengurus HR.",
 		Nav: "bots", Crumb: "Pelan Langganan", CSS: []string{"pelan"}, User: u, Data: v})
 }

@@ -90,3 +90,31 @@ func TestMigrateBackfillsOneSessionPerThreadOnce(t *testing.T) {
 		}
 	}
 }
+
+func TestMigrateRenamesDailyQuestionsToMonthlyAndKeepsValues(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "old.db")
+	old, err := sql.Open("sqlite", "file:"+path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := old.Exec(`CREATE TABLE plans (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, price_sen INTEGER NOT NULL,
+		daily_questions INTEGER NOT NULL DEFAULT 0, days INTEGER NOT NULL, bcl_link TEXT NOT NULL DEFAULT '', active INTEGER NOT NULL DEFAULT 1, sort INTEGER NOT NULL DEFAULT 0);
+		INSERT INTO plans (name, price_sen, daily_questions, days) VALUES ('Lama', 9900, 20, 365)`); err != nil {
+		t.Fatal(err)
+	}
+	old.Close()
+	for range 2 { // the second open must change nothing
+		db, err := OpenDB(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var n int
+		if err := db.QueryRow(`SELECT monthly_questions FROM plans WHERE name = 'Lama'`).Scan(&n); err != nil || n != 20 {
+			t.Fatalf("monthly_questions = %d, err %v; want 20", n, err)
+		}
+		if err := db.QueryRow(`SELECT COUNT(*) FROM pragma_table_info('plans') WHERE name = 'daily_questions'`).Scan(&n); err != nil || n != 0 {
+			t.Fatalf("daily_questions still there: %d, %v", n, err)
+		}
+		db.Close()
+	}
+}
