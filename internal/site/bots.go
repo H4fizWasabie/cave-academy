@@ -88,12 +88,12 @@ func (s *Server) botsLanding(w http.ResponseWriter, r *http.Request) {
 	data := map[string]any{"Rooms": rooms, "WA": waLink("Salam, saya ingin tahu tentang pelan Ask!Jea The Cave Academy.")}
 	if u := s.currentUser(r); u != nil {
 		e := s.entitlementOf(u)
-		data["Free"], data["Limit"], data["Remaining"], data["PlanNote"] = e.Limit >= 0, e.Limit, s.remaining(u), e.note()
+		data["Free"], data["Monthly"], data["Limit"], data["Remaining"], data["PlanNote"] = e.Limit >= 0, e.Monthly, e.Limit, s.remaining(u), e.note()
 		if !s.unlockedAll(u) { // free account with a chosen bot: the others are locked
 			data["Own"] = u.FreeBot
 		}
 	}
-	s.render(w, "bots", Page{Title: "Ask!Jea", Description: "Rakan AI berasaskan NLP untuk guru, pasukan jualan, pengurus HR dan pengurusan stres harian. Daftar percuma, pilih satu bot dan tanya 5 soalan sebulan.", Nav: "bots", Crumb: "Ask!Jea", CSS: []string{"bots"}, Data: data})
+	s.render(w, "bots", Page{Title: "Ask!Jea", Description: "Rakan AI berasaskan NLP untuk guru, pasukan jualan, pengurus HR dan pengurusan stres harian. Daftar percuma, pilih satu bot dan tanya 5 soalan sehari.", Nav: "bots", Crumb: "Ask!Jea", CSS: []string{"bots"}, Data: data})
 }
 
 // botView is Page.Data for bot.html. Logged-out visitors only get Bot and Next.
@@ -104,7 +104,8 @@ type botView struct {
 	LoggedIn  bool
 	Next      string // this page, for the daftar / log-masuk links
 	Messages  []chatMsg
-	Free      bool // free plan: show the monthly counter
+	Free      bool // the user has a question limit: show the counter
+	Monthly   bool // the limit is per KL month (a subscription), else per KL day
 	Remaining int
 	Limit     int
 	Error     template.HTML // message of a refused or failed send (no-JS path)
@@ -165,7 +166,7 @@ func (s *Server) botPage(w http.ResponseWriter, r *http.Request) {
 // the current session's id, for the current one); another user's or bot's
 // session is a 404.
 func (s *Server) renderBot(w http.ResponseWriter, r *http.Request, status int, bot Bot, u *User, errMsg, draft string, sid int64) {
-	v := botView{Bot: bot, Audience: botAudience[bot.Slug], Next: r.URL.Path, Limit: freeMonthly, Draft: draft}
+	v := botView{Bot: bot, Audience: botAudience[bot.Slug], Next: r.URL.Path, Limit: freeDaily, Draft: draft}
 	for i, b := range bots {
 		if b.Slug == bot.Slug {
 			v.No = i + 1
@@ -188,7 +189,7 @@ func (s *Server) renderBot(w http.ResponseWriter, r *http.Request, status int, b
 			v.Bots = append(v.Bots, botRow{Bot: b, Current: b.Slug == bot.Slug, Own: v.Restricted && b.Slug == v.OwnSlug, Locked: v.Restricted && b.Slug != v.OwnSlug})
 		}
 		e := s.entitlementOf(u)
-		v.Free, v.Limit, v.PlanNote = e.Limit >= 0, e.Limit, e.note()
+		v.Free, v.Monthly, v.Limit, v.PlanNote = e.Limit >= 0, e.Monthly, e.Limit, e.note()
 		v.Remaining = s.remaining(u)
 	}
 	if u != nil && !s.canUseBot(u, bot.Slug) {

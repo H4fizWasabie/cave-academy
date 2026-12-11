@@ -22,7 +22,7 @@ import (
 )
 
 const (
-	freeMonthly  = 5 // questions per KL calendar month on the free plan
+	freeDaily    = 5 // questions per KL day on the free plan
 	planPaid     = "paid"
 	maxMsgRunes  = 1000           // longest question
 	historyTurns = 12             // stored turns of the current session sent to the model (6 question-and-answer pairs)
@@ -80,15 +80,26 @@ func monthStart(t time.Time) string {
 	return time.Date(k.Year(), k.Month(), 1, 0, 0, 0, 0, klZone).UTC().Format(dbTime)
 }
 
-// remaining is the questions the user has left this KL month, -1 when unlimited.
+// dayStart is 00:00 KL on the day t falls in (KL time), as a UTC dbTime string.
+func dayStart(t time.Time) string {
+	k := t.In(klZone)
+	return time.Date(k.Year(), k.Month(), k.Day(), 0, 0, 0, 0, klZone).UTC().Format(dbTime)
+}
+
+// remaining is the questions the user has left in their period (the KL day on
+// the free plan, the KL month on a subscription), -1 when unlimited.
 func (s *Server) remaining(u *User) int {
-	limit := s.monthlyLimit(u) // plans.go: free freeMonthly, a tier's, or -1 for unlimited
-	if limit < 0 {
+	e := s.entitlementOf(u) // plans.go: free freeDaily a day, a tier's monthly number, or -1 for unlimited
+	if e.Limit < 0 {
 		return -1
 	}
+	start := dayStart(s.now())
+	if e.Monthly {
+		start = monthStart(s.now())
+	}
 	n := 0
-	s.db.QueryRow(`SELECT COUNT(*) FROM chat_messages WHERE user_id = ? AND role = 'user' AND created_at >= ?`, u.ID, monthStart(s.now())).Scan(&n)
-	return max(0, limit-n)
+	s.db.QueryRow(`SELECT COUNT(*) FROM chat_messages WHERE user_id = ? AND role = 'user' AND created_at >= ?`, u.ID, start).Scan(&n)
+	return max(0, e.Limit-n)
 }
 
 // chatCap is the most answers the site buys from OpenRouter per KL day.
@@ -155,7 +166,7 @@ func (s *Server) pageHistory(u *User, bot Bot, sid int64) []chatMsg {
 	return out
 }
 
-// chatSend validates the question, enforces the monthly limit, asks the model
+// chatSend validates the question, enforces the question limit, asks the model
 // and stores the exchange. Nothing is stored unless the model answered, so a
 // failed call never costs the user a question.
 func (s *Server) chatSend(u *User, bot Bot, msg string) chatResult {
@@ -194,7 +205,11 @@ func (s *Server) chatSend(u *User, bot Bot, msg string) chatResult {
 	}
 	defer s.chat.busy.Delete(u.ID)
 	if s.remaining(u) == 0 {
-		return res(http.StatusTooManyRequests, fmt.Sprintf("Anda sudah menggunakan had soalan bulan ini (%d soalan sebulan). Soalan baharu dibuka pada 1 haribulan depan, atau lihat pelan langganan di %s/pelan atau hubungi kami di WhatsApp: %s", s.monthlyLimit(u), s.baseURL(), waURL))
+		e := s.entitlementOf(u)
+		if e.Monthly {
+			return res(http.StatusTooManyRequests, fmt.Sprintf("Anda sudah menggunakan had soalan bulan ini (%d soalan sebulan). Soalan baharu dibuka pada 1 haribulan depan, atau lihat pelan langganan di %s/pelan atau hubungi kami di WhatsApp: %s", e.Limit, s.baseURL(), waURL))
+		}
+		return res(http.StatusTooManyRequests, fmt.Sprintf("Anda sudah menggunakan had soalan hari ini (%d soalan sehari). Cuba lagi esok, atau lihat pelan langganan di %s/pelan atau hubungi kami di WhatsApp: %s", e.Limit, s.baseURL(), waURL))
 	}
 
 	if s.chatCapReached() {

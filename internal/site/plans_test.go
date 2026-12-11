@@ -4,6 +4,7 @@ import (
 	"net/http"
 	"strings"
 	"testing"
+	"time"
 )
 
 // subscribe gives the user a running (or, with days negative, expired) subscription at the rig's clock.
@@ -33,22 +34,22 @@ func TestDailyLimitFollowsTheBestRunningTier(t *testing.T) {
 	g := newBCLRig(t)
 	signUp(t, g.s, "siti@example.com")
 	u := g.user("siti@example.com")
-	if l := g.s.monthlyLimit(u); l != freeMonthly {
-		t.Fatalf("no subscription: limit %d, want %d", l, freeMonthly)
+	if l := g.s.questionLimit(u); l != freeDaily {
+		t.Fatalf("no subscription: limit %d, want %d", l, freeDaily)
 	}
 	small := g.plan("Kecil", 900, 10, 30, "https://m.bcl.my/form/kecil")
 	big := g.plan("Besar", 2900, 50, 30, "https://m.bcl.my/form/besar")
 	all := g.plan("Tanpa Had", 9900, 0, 30, "https://m.bcl.my/form/tanpa-had")
 	g.subscribe("siti@example.com", small, -1, 29, "A")
-	if l := g.s.monthlyLimit(u); l != 10 {
+	if l := g.s.questionLimit(u); l != 10 {
 		t.Errorf("one tier: limit %d, want 10", l)
 	}
 	g.subscribe("siti@example.com", big, -1, 5, "B")
-	if l := g.s.monthlyLimit(u); l != 50 {
+	if l := g.s.questionLimit(u); l != 50 {
 		t.Errorf("two tiers: limit %d, want the best, 50", l)
 	}
 	g.subscribe("siti@example.com", all, -1, 3, "C")
-	if l := g.s.monthlyLimit(u); l != -1 || g.s.remaining(u) != -1 {
+	if l := g.s.questionLimit(u); l != -1 || g.s.remaining(u) != -1 {
 		t.Errorf("unlimited tier: limit %d, remaining %d, want -1", l, g.s.remaining(u))
 	}
 	if e := g.s.entitlementOf(u); e.Plan != "Tanpa Had" {
@@ -62,17 +63,17 @@ func TestSubscriptionExpiryFallsBackToFree(t *testing.T) {
 	u := g.user("siti@example.com")
 	pid := g.plan("Pro", 2900, 20, 30, proLink)
 	g.subscribe("siti@example.com", pid, -10, 20, "A")
-	if l := g.s.monthlyLimit(u); l != 20 {
+	if l := g.s.questionLimit(u); l != 20 {
 		t.Fatalf("running: %d", l)
 	}
 	g.clock = g.clock.AddDate(0, 0, 21)
-	if l := g.s.monthlyLimit(u); l != freeMonthly {
-		t.Errorf("after the end: limit %d, want %d", l, freeMonthly)
+	if l := g.s.questionLimit(u); l != freeDaily {
+		t.Errorf("after the end: limit %d, want %d", l, freeDaily)
 	}
 	// A subscription that has not started (a queued purchase) gives nothing yet.
 	g.subscribe("siti@example.com", pid, 5, 35, "B")
-	if l := g.s.monthlyLimit(u); l != freeMonthly {
-		t.Errorf("not started: limit %d, want %d", l, freeMonthly)
+	if l := g.s.questionLimit(u); l != freeDaily {
+		t.Errorf("not started: limit %d, want %d", l, freeDaily)
 	}
 }
 
@@ -80,7 +81,7 @@ func TestManualPaidSwitchStaysUnlimited(t *testing.T) {
 	g := newBCLRig(t)
 	signUp(t, g.s, "siti@example.com")
 	g.s.db.Exec(`UPDATE users SET plan = 'paid' WHERE email = 'siti@example.com'`)
-	if l := g.s.monthlyLimit(g.user("siti@example.com")); l != -1 {
+	if l := g.s.questionLimit(g.user("siti@example.com")); l != -1 {
 		t.Errorf("manual paid: limit %d, want -1", l)
 	}
 }
@@ -175,12 +176,12 @@ func TestBotsLandingPlansLineAndStageAction(t *testing.T) {
 	s := newTestServer(t)
 	_, body := get(t, s, "/ai-nlp-bots")
 	// Plans exist now, so the closing line links to /pelan and no longer says they are coming.
-	if !strings.Contains(body, `href="/pelan">Lihat Pelan Langganan`) || strings.Contains(body, "akan datang") || !strings.Contains(body, "Daftar Percuma") || strings.Contains(body, "Baki soalan bulan ini") {
+	if !strings.Contains(body, `href="/pelan">Lihat Pelan Langganan`) || strings.Contains(body, "akan datang") || !strings.Contains(body, "Daftar Percuma") || strings.Contains(body, "Baki soalan") {
 		t.Error("logged-out landing: want the sign-up action and the /pelan link, no 'akan datang', no quota")
 	}
 	c := signUp(t, s, "siti@example.com")
 	body = request(s, "/ai-nlp-bots", c).Body.String()
-	if !strings.Contains(body, `href="/pelan">Lihat Pelan Langganan`) || !strings.Contains(body, "Tanya di WhatsApp") || !strings.Contains(body, "Baki soalan bulan ini: 5/5") ||
+	if !strings.Contains(body, `href="/pelan">Lihat Pelan Langganan`) || !strings.Contains(body, "Tanya di WhatsApp") || !strings.Contains(body, "Baki soalan hari ini: 5/5") ||
 		!strings.Contains(body, `href="/ai-nlp-bots/educators">Masuk Bilik 1`) {
 		t.Error("logged-in landing: want the /pelan link, WhatsApp, the quota and the link to room 1")
 	}
@@ -276,10 +277,74 @@ func TestPlanWithAThousandQuestionsAMonth(t *testing.T) {
 	pid := g.plan("RM99", 9900, 1000, 365, "https://m.bcl.my/form/rm99")
 	g.subscribe("siti@example.com", pid, -1, 364, "A")
 	u := g.user("siti@example.com")
-	if l := g.s.monthlyLimit(u); l != 1000 {
+	if l := g.s.questionLimit(u); l != 1000 {
 		t.Errorf("limit %d, want 1000", l)
 	}
 	if q := (Plan{MonthlyQuestions: 1000}).Quota(); q != "1000 soalan sebulan" {
 		t.Errorf("Quota() = %q", q)
+	}
+}
+
+// A subscriber's limit is the plan's number per KL calendar month: it holds across days and resets on the 1st.
+func TestSubscriberLimitIsPerKLMonth(t *testing.T) {
+	g := newChatRig(t)
+	rig := &bclRig{t: t, s: g.s, clock: g.clock}
+	c := signUp(t, g.s, "siti@example.com")
+	pid := rig.plan("Kecil", 900, 3, 60, "https://m.bcl.my/form/kecil")
+	rig.subscribe("siti@example.com", pid, -1, 55, "A")
+	for i := 0; i < 3; i++ {
+		if code, out := g.sendJSON("hr", "Soalan", c); code != http.StatusOK || out["remaining"] != float64(2-i) {
+			t.Fatalf("question %d: %d %v", i+1, code, out)
+		}
+	}
+	refused := func(when string) {
+		t.Helper()
+		code, out := g.sendJSON("hr", "Soalan lebih", c)
+		msg, _ := out["error"].(string)
+		if code != http.StatusTooManyRequests || !strings.Contains(msg, "had soalan bulan ini (3 soalan sebulan)") || !strings.Contains(msg, "1 haribulan depan") || strings.Contains(msg, "hari ini") || !strings.Contains(msg, "https://thecaveacademy.com/pelan") {
+			t.Errorf("%s: %d %q", when, code, msg)
+		}
+	}
+	refused("4th question the same day")
+	g.clock = time.Date(2026, 3, 11, 9, 0, 0, 0, testKL) // another KL day, same month
+	refused("4th question the next day")
+	g.clock = time.Date(2026, 3, 31, 23, 59, 0, 0, testKL)
+	refused("last minute of the month")
+	body := request(g.s, "/ai-nlp-bots/hr", c).Body.String()
+	for _, want := range []string{"Baki soalan bulan ini", "Baki bulan ini: ", "Anda sudah guna 3 soalan bulan ini", "1 haribulan depan"} {
+		if !strings.Contains(body, want) {
+			t.Errorf("bot page missing %q", want)
+		}
+	}
+	if strings.Contains(body, "hari ini") && strings.Contains(body, "Baki soalan hari ini") {
+		t.Error("subscriber sees the daily counter")
+	}
+	g.clock = time.Date(2026, 4, 1, 0, 0, 1, 0, testKL) // 1 April KL
+	if code, out := g.sendJSON("hr", "Bulan baharu", c); code != http.StatusOK || out["remaining"] != float64(2) {
+		t.Errorf("after the 1st: %d %v", code, out)
+	}
+}
+
+// The month window is KL time: 2026-11-30 16:30 UTC is already 1 Dec in KL.
+func TestMonthWindowIsKLTime(t *testing.T) {
+	g := newChatRig(t)
+	rig := &bclRig{t: t, s: g.s, clock: time.Date(2026, 11, 20, 10, 0, 0, 0, testKL)}
+	signUp(t, g.s, "siti@example.com")
+	u := rig.user("siti@example.com")
+	pid := rig.plan("Kecil", 900, 5, 90, "https://m.bcl.my/form/kecil")
+	rig.subscribe("siti@example.com", pid, -1, 80, "A")
+	g.seed(t, u.ID, "hr", "2026-11-30 15:30:00", "Soalan November", "Jawapan") // 23:30 KL on 30 Nov
+	g.clock = time.Date(2026, 11, 30, 23, 45, 0, 0, testKL)
+	if r := g.s.remaining(u); r != 4 {
+		t.Errorf("late on 30 Nov KL: remaining %d, want 4", r)
+	}
+	g.clock = time.Date(2026, 12, 1, 0, 0, 0, 0, testKL)
+	if r := g.s.remaining(u); r != 5 {
+		t.Errorf("1 Dec 00:00 KL: remaining %d, want 5 (November does not count)", r)
+	}
+	g.seed(t, u.ID, "hr", "2026-11-30 16:30:00", "Soalan Disember", "Jawapan") // 00:30 KL on 1 Dec
+	g.clock = time.Date(2026, 12, 20, 12, 0, 0, 0, testKL)
+	if r := g.s.remaining(u); r != 4 {
+		t.Errorf("later in December: remaining %d, want 4", r)
 	}
 }
