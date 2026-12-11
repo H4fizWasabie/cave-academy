@@ -9,9 +9,16 @@ cave-academy.13-140-65-183.sslip.io {
 		X-Robots-Tag "noindex, nofollow"
 	}
 	encode zstd gzip
-	# The same staging login as cave LMS staging; the file lives only on the VPS.
-	basic_auth {
-		import /etc/caddy/cave-lms-staging-login
+	# BCL's webhook cannot log in; the secret key in its path guards it, as in production.
+	@bclhook path /bcl/webhook/*
+	handle @bclhook {
+		reverse_proxy 127.0.0.1:8096
 	}
-	reverse_proxy 127.0.0.1:8096
+	handle {
+		# The same staging login as cave LMS staging; the file lives only on the VPS.
+		basic_auth {
+			import /etc/caddy/cave-lms-staging-login
+		}
+		reverse_proxy 127.0.0.1:8096
+	}
 }

@@ -173,7 +173,7 @@ func (s *Server) bclWebhook(w http.ResponseWriter, r *http.Request) {
 	switch {
 	case hook.Event != "" && hook.Event != "payment-success":
 		log.Printf("bcl: event %q ignored", hook.Event)
-	case strings.EqualFold(hook.Data.Main.Kind.String(), "test"):
+	case strings.EqualFold(hook.Data.Main.Kind.String(), "test") && !s.config.BCLAcceptTest:
 		log.Printf("bcl: order %q is a Test Mode payment; nothing given", order)
 	case order == "" || len(order) > 64:
 		http.Error(w, "bad request", http.StatusBadRequest)
@@ -210,7 +210,8 @@ func (s *Server) takeBCLOrder(ctx context.Context, order string) (string, error)
 	if m.Order.String() != order {
 		return "", errors.New("BCL's order detail names another order number")
 	}
-	if m.Status != "3" || (m.Paid != "1" && m.Paid != "true") || !strings.EqualFold(m.Kind.String(), "live") {
+	kindOK := strings.EqualFold(m.Kind.String(), "live") || s.config.BCLAcceptTest && strings.EqualFold(m.Kind.String(), "test")
+	if m.Status != "3" || (m.Paid != "1" && m.Paid != "true") || !kindOK {
 		return "", fmt.Errorf("%w (status %s, is_paid %s, type %s)", errBCLNotReady, m.Status, m.Paid, m.Kind)
 	}
 	formID := d.Data.FormableID.String()

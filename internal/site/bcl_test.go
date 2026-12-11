@@ -359,3 +359,32 @@ func TestBCLReplayOfAnOrderGrantedByHandIsNotHeldAgain(t *testing.T) {
 		t.Errorf("%d subs", g.subs("1=1"))
 	}
 }
+
+// Staging sets BCL_ACCEPT_TEST=1 so a BCL Test Mode payment can prove the
+// whole chain without real money; production refuses to start with it.
+func TestBCLTestModeOrdersGrantOnlyWhenAccepted(t *testing.T) {
+	g := newBCLRig(t)
+	signUp(t, g.s, "siti@example.com")
+	g.plan("Pro", 2900, 20, 30, proLink)
+	g.order("TEST1", "siti@example.com", map[string]any{"transaction_type": "test"})
+	body := `{"event":"payment-success","data":{"main_data":{"order_number":"TEST1","transaction_type":"test"}}}`
+	g.hook(testBCLKey, body)
+	if g.subs("1=1") != 0 {
+		t.Fatal("a Test Mode order granted without BCL_ACCEPT_TEST")
+	}
+	g.s.config.BCLAcceptTest = true
+	if rec := g.hook(testBCLKey, body); rec.Code != http.StatusOK {
+		t.Fatalf("accepted Test Mode order: %d, want 200", rec.Code)
+	}
+	if g.subs("bcl_order = 'TEST1'") != 1 {
+		t.Error("an accepted Test Mode order granted nothing")
+	}
+}
+
+func TestProductionRefusesBCLAcceptTest(t *testing.T) {
+	c := Config{Env: "production", OpenRouterKey: "k", BrevoKey: "k", BaseURL: "https://thecaveacademy.com",
+		MailFrom: "The Cave Academy <noreply@thecaveacademy.com>", BCLAcceptTest: true}
+	if err := c.Validate(); err == nil || !strings.Contains(err.Error(), "BCL_ACCEPT_TEST") {
+		t.Errorf("Validate = %v, want a BCL_ACCEPT_TEST refusal", err)
+	}
+}
