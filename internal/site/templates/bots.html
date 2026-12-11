@@ -11,8 +11,8 @@
         {{else}}<a class="btn btn--primary" href="/daftar?next=/ai-nlp-bots">Daftar Percuma {{template "arrow"}}</a>
         <a class="btn btn--line" href="/log-masuk?next=/ai-nlp-bots">Log Masuk</a>{{end}}
       </div>
-      {{if .User}}<p class="bots-stage__note" role="status">{{if .Data.Free}}Baki soalan hari ini: {{.Data.Remaining}}/{{.Data.Limit}}.{{end}}{{with .Data.PlanNote}} {{.}}.{{end}}</p>
-      {{else}}<p class="bots-stage__note">Akaun percuma: 5 soalan sehari untuk satu bot pilihan anda.</p>{{end}}
+      {{if .User}}<p class="bots-stage__note" role="status">{{if .Data.Free}}Baki soalan bulan ini: {{.Data.Remaining}}/{{.Data.Limit}}.{{end}}{{with .Data.PlanNote}} {{.}}.{{end}}</p>
+      {{else}}<p class="bots-stage__note">Akaun percuma: 5 soalan sebulan untuk satu bot pilihan anda.</p>{{end}}
     </div>
     <img class="bots-stage__mark" src="/static/img/askjea-mark.webp" alt="" width="240" height="113">
   </div>
@@ -48,8 +48,8 @@
 
 <section class="finale on-stage" aria-labelledby="pelan-title">
   <div class="wrap">
-    <h2 id="pelan-title">Mahu bertanya lebih banyak sehari?</h2>
-    <p>Akaun percuma: 5 soalan sehari untuk satu bot pilihan anda. Langgan untuk membuka keempat-empat bot dan bertanya lebih banyak.</p>
+    <h2 id="pelan-title">Mahu bertanya lebih banyak soalan?</h2>
+    <p>Akaun percuma: 5 soalan sebulan untuk satu bot pilihan anda. Langgan untuk membuka keempat-empat bot dan bertanya lebih banyak.</p>
     <div class="finale__acts">
       {{if not .User}}<a class="btn btn--primary" href="/daftar?next=/ai-nlp-bots">Daftar Percuma {{template "arrow"}}</a>{{end}}
       <a class="btn btn--line" href="/pelan">Lihat Pelan Langganan</a>

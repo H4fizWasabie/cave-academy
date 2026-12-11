@@ -10,7 +10,7 @@ web
 
 Primary: an HR or training manager at a Malaysian company, government department or agency, looking for a training provider for their staff. They need a provider that is HRD Corp claimable and MOF registered, they read Malay, and their job is to shortlist and send a request for quote (RFQ).
 
-Secondary: teachers, salespeople, HR practitioners and individuals who try the Ask!Jea AI NLP bots (free account: 5 questions a day for one bot chosen at signup; paid plans via BCL), people browsing the digital products, and trainers applying to the Trainer Panel.
+Secondary: teachers, salespeople, HR practitioners and individuals who try the Ask!Jea AI NLP bots (free account: 5 questions a month for one bot chosen at signup; paid plans via BCL), people browsing the digital products, and trainers applying to the Trainer Panel.
 
 ## Product Purpose
 

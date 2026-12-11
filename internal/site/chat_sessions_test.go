@@ -73,7 +73,7 @@ func TestNewSessionCostsNoQuestion(t *testing.T) {
 	g.send("hr", "Soalan", c)
 	before := g.s.remaining(&User{ID: uid})
 	g.sesiBaharu("hr", c)
-	if after := g.s.remaining(&User{ID: uid}); after != before || before != freeDaily-1 {
+	if after := g.s.remaining(&User{ID: uid}); after != before || before != freeMonthly-1 {
 		t.Errorf("remaining %d -> %d", before, after)
 	}
 }

@@ -60,6 +60,16 @@ func migrate(db *sql.DB) error {
 			return err
 		}
 	}
+	// plans.daily_questions became monthly_questions (quotas are per KL month); values are kept.
+	var hasDaily int
+	if err := db.QueryRow(`SELECT COUNT(*) FROM pragma_table_info('plans') WHERE name = 'daily_questions'`).Scan(&hasDaily); err != nil {
+		return err
+	}
+	if hasDaily > 0 {
+		if _, err = db.Exec(`ALTER TABLE plans RENAME COLUMN daily_questions TO monthly_questions`); err != nil {
+			return err
+		}
+	}
 	// Sessions (chat_sessions.go): each existing (user, bot) thread becomes one
 	// session created at its first message. Runs once, with the column.
 	var n int
@@ -166,7 +176,7 @@ CREATE TABLE IF NOT EXISTS plans (
 	id              INTEGER PRIMARY KEY AUTOINCREMENT,
 	name            TEXT NOT NULL,
 	price_sen       INTEGER NOT NULL,
-	daily_questions INTEGER NOT NULL DEFAULT 0, -- 0 = unlimited
+	monthly_questions INTEGER NOT NULL DEFAULT 0, -- 0 = unlimited
 	days            INTEGER NOT NULL,
 	bcl_link        TEXT NOT NULL DEFAULT '',   -- the BCL payment form; its last path part (slug) identifies the plan
 	active          INTEGER NOT NULL DEFAULT 1,

@@ -22,7 +22,7 @@ import (
 )
 
 const (
-	freeDaily    = 5 // questions per KL day on the free plan
+	freeMonthly  = 5 // questions per KL calendar month on the free plan
 	planPaid     = "paid"
 	maxMsgRunes  = 1000           // longest question
 	historyTurns = 12             // stored turns of the current session sent to the model (6 question-and-answer pairs)
@@ -74,16 +74,20 @@ type chatResult struct {
 
 var errUpstream = errors.New("openrouter")
 
-// remaining is the free questions the user has left today, -1 when unlimited.
+// monthStart is 00:00 KL on the 1st of the month t falls in (KL time), as a UTC dbTime string.
+func monthStart(t time.Time) string {
+	k := t.In(klZone)
+	return time.Date(k.Year(), k.Month(), 1, 0, 0, 0, 0, klZone).UTC().Format(dbTime)
+}
+
+// remaining is the questions the user has left this KL month, -1 when unlimited.
 func (s *Server) remaining(u *User) int {
-	limit := s.dailyLimit(u) // plans.go: free freeDaily, a tier's, or -1 for unlimited
+	limit := s.monthlyLimit(u) // plans.go: free freeMonthly, a tier's, or -1 for unlimited
 	if limit < 0 {
 		return -1
 	}
 	n := 0
-	n0 := s.now().In(klZone)
-	start := time.Date(n0.Year(), n0.Month(), n0.Day(), 0, 0, 0, 0, klZone).UTC().Format(dbTime)
-	s.db.QueryRow(`SELECT COUNT(*) FROM chat_messages WHERE user_id = ? AND role = 'user' AND created_at >= ?`, u.ID, start).Scan(&n)
+	s.db.QueryRow(`SELECT COUNT(*) FROM chat_messages WHERE user_id = ? AND role = 'user' AND created_at >= ?`, u.ID, monthStart(s.now())).Scan(&n)
 	return max(0, limit-n)
 }
 
@@ -151,7 +155,7 @@ func (s *Server) pageHistory(u *User, bot Bot, sid int64) []chatMsg {
 	return out
 }
 
-// chatSend validates the question, enforces the daily limit, asks the model
+// chatSend validates the question, enforces the monthly limit, asks the model
 // and stores the exchange. Nothing is stored unless the model answered, so a
 // failed call never costs the user a question.
 func (s *Server) chatSend(u *User, bot Bot, msg string) chatResult {
@@ -190,12 +194,12 @@ func (s *Server) chatSend(u *User, bot Bot, msg string) chatResult {
 	}
 	defer s.chat.busy.Delete(u.ID)
 	if s.remaining(u) == 0 {
-		return res(http.StatusTooManyRequests, fmt.Sprintf("Anda sudah menggunakan had soalan hari ini (%d soalan sehari). Cuba lagi esok, atau lihat pelan langganan di %s/pelan atau hubungi kami di WhatsApp: %s", s.dailyLimit(u), s.baseURL(), waURL))
+		return res(http.StatusTooManyRequests, fmt.Sprintf("Anda sudah menggunakan had soalan bulan ini (%d soalan sebulan). Soalan baharu dibuka pada 1 haribulan depan, atau lihat pelan langganan di %s/pelan atau hubungi kami di WhatsApp: %s", s.monthlyLimit(u), s.baseURL(), waURL))
 	}
 
 	if s.chatCapReached() {
 		log.Printf("chat: daily cap of %d reached, not calling OpenRouter", s.chatCap())
-		return res(http.StatusServiceUnavailable, "Chatbot sedang sibuk. Sila cuba lagi kemudian. Soalan anda tidak dikira dalam had harian.")
+		return res(http.StatusServiceUnavailable, "Chatbot sedang sibuk. Sila cuba lagi kemudian. Soalan anda tidak dikira dalam baki soalan anda.")
 	}
 
 	// The knowledge search also reads the session's previous question, so a
@@ -213,7 +217,7 @@ func (s *Server) chatSend(u *User, bot Bot, msg string) chatResult {
 	reply, err := s.askModel(bot.Slug, turns)
 	if err != nil {
 		log.Printf("chat: %v", err) // never includes the key
-		return res(http.StatusBadGateway, "Maaf, bot tidak dapat menjawab sekarang. Soalan anda tidak dikira dalam had harian. Sila cuba lagi sebentar lagi.")
+		return res(http.StatusBadGateway, "Maaf, bot tidak dapat menjawab sekarang. Soalan anda tidak dikira dalam baki soalan anda. Sila cuba lagi sebentar lagi.")
 	}
 	if err := s.storeExchange(u, bot, sid, msg, reply); err != nil {
 		log.Printf("chat store: %v", err)

@@ -9,7 +9,7 @@ import (
 )
 
 func planForm1() url.Values {
-	return url.Values{"action": {"save"}, "name": {"Pro"}, "price": {"29.90"}, "daily_questions": {"20"}, "days": {"30"},
+	return url.Values{"action": {"save"}, "name": {"Pro"}, "price": {"29.90"}, "monthly_questions": {"20"}, "days": {"30"},
 		"bcl_link": {proLink}, "sort": {"1"}, "active": {"1"}}
 }
 
@@ -59,7 +59,7 @@ func TestAdminPelanCreateEditDeactivate(t *testing.T) {
 	var name, link string
 	var price, daily, days, sortN int
 	var active bool
-	if err := s.db.QueryRow(`SELECT id, name, price_sen, daily_questions, days, bcl_link, active, sort FROM plans`).Scan(&id, &name, &price, &daily, &days, &link, &active, &sortN); err != nil {
+	if err := s.db.QueryRow(`SELECT id, name, price_sen, monthly_questions, days, bcl_link, active, sort FROM plans`).Scan(&id, &name, &price, &daily, &days, &link, &active, &sortN); err != nil {
 		t.Fatal(err)
 	}
 	if name != "Pro" || price != 2990 || daily != 20 || days != 30 || link != proLink || !active || sortN != 1 {
@@ -73,12 +73,12 @@ func TestAdminPelanCreateEditDeactivate(t *testing.T) {
 	edit.Set("id", "1")
 	edit.Set("name", "Pro Plus")
 	edit.Set("price", "39")
-	edit.Set("daily_questions", "0")
+	edit.Set("monthly_questions", "0")
 	edit.Del("active") // an unticked box is off
 	if rec := authPost(t, s, "/admin/pelan", edit, ck); rec.Code != http.StatusSeeOther {
 		t.Fatalf("edit: %d", rec.Code)
 	}
-	s.db.QueryRow(`SELECT name, price_sen, daily_questions, active FROM plans WHERE id = 1`).Scan(&name, &price, &daily, &active)
+	s.db.QueryRow(`SELECT name, price_sen, monthly_questions, active FROM plans WHERE id = 1`).Scan(&name, &price, &daily, &active)
 	if name != "Pro Plus" || price != 3900 || daily != 0 || active || count(t, s, "plans") != 1 {
 		t.Errorf("after edit: %q %d %d %v, %d plans", name, price, daily, active, count(t, s, "plans"))
 	}
@@ -124,8 +124,8 @@ func TestAdminPelanValidatesInput(t *testing.T) {
 		"zero price":     func(v url.Values) { v.Set("price", "0") },
 		"price text":     func(v url.Values) { v.Set("price", "RM29") },
 		"huge price":     func(v url.Values) { v.Set("price", "999999") },
-		"negative daily": func(v url.Values) { v.Set("daily_questions", "-1") },
-		"daily text":     func(v url.Values) { v.Set("daily_questions", "ramai") },
+		"negative daily": func(v url.Values) { v.Set("monthly_questions", "-1") },
+		"daily text":     func(v url.Values) { v.Set("monthly_questions", "ramai") },
 		"zero days":      func(v url.Values) { v.Set("days", "0") },
 		"too many days":  func(v url.Values) { v.Set("days", "99999") },
 		"bad sort":       func(v url.Values) { v.Set("sort", "x") },

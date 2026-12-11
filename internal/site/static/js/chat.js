@@ -89,7 +89,7 @@
   var chips = document.querySelector('[data-chips]');
   var welcome = document.querySelector('[data-welcome]');
   // The starters need JS (they fill and send the composer), so they are hidden until now.
-  // The daily limit may already be used up when the page loads: then no starters.
+  // The question limit may already be used up when the page loads: then no starters.
   if (chips) chips.hidden = !!(limitBox && !limitBox.hidden);
   if (scroller && log && !log.classList.contains('log--empty')) scroller.scrollTop = scroller.scrollHeight; // a conversation opens at its latest message
   if (!form) return;
@@ -284,7 +284,7 @@
       grow();
     }
 
-    // The daily limit was hit: the limit box takes the composer's place and the
+    // The question limit was hit: the limit box takes the composer's place and the
     // popup opens once. The question was not used up, so drop it from the log.
     function limited() {
       typing.remove();

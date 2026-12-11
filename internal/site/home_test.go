@@ -21,7 +21,7 @@ func TestHomeContent(t *testing.T) {
 		`action="/corporate-training#rfq"`, `method="get"`, `name="training_area"`, `name="participants"`,
 		`value="AI, NLP &amp; Komunikasi Berimpak"`,
 		"Bot ini bukan ahli terapi", "Befrienders KL 03-7627 2929",
-		"Akaun percuma: pilih satu bot, 5 soalan sehari. Langgan untuk guna keempat-empat bot.", `href="/daftar?next=/ai-nlp-bots"`,
+		"Akaun percuma: pilih satu bot, 5 soalan sebulan. Langgan untuk guna keempat-empat bot.", `href="/daftar?next=/ai-nlp-bots"`,
 		`href="/trainer-panel"`,
 	} {
 		if !strings.Contains(body, want) {

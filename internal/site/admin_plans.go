@@ -16,11 +16,11 @@ import (
 // are never deleted: subscriptions point at them.
 
 const (
-	maxPlanName   = 60
-	maxPlanPrice  = 10_000_000 // sen: RM100,000
-	maxPlanDaily  = 10_000
-	maxPlanDays   = 3650
-	maxPlanSortAb = 1000
+	maxPlanName    = 60
+	maxPlanPrice   = 10_000_000 // sen: RM100,000
+	maxPlanMonthly = 10_000
+	maxPlanDays    = 3650
+	maxPlanSortAb  = 1000
 )
 
 type unmatchedRow struct {
@@ -179,13 +179,13 @@ func (s *Server) parsePlanForm(r *http.Request) (p Plan, priceText, msg string) 
 	f := r.PostFormValue
 	p.ID, _ = strconv.ParseInt(f("id"), 10, 64)
 	p.Name, priceText, p.BCLLink, p.Active = strings.TrimSpace(f("name")), strings.TrimSpace(f("price")), strings.TrimSpace(f("bcl_link")), f("active") == "1"
-	daily, derr := strconv.Atoi(strings.TrimSpace(f("daily_questions")))
+	monthly, derr := strconv.Atoi(strings.TrimSpace(f("monthly_questions")))
 	days, yerr := strconv.Atoi(strings.TrimSpace(f("days")))
 	sortN, serr := 0, error(nil)
 	if t := strings.TrimSpace(f("sort")); t != "" {
 		sortN, serr = strconv.Atoi(t)
 	}
-	p.DailyQuestions, p.Days, p.Sort = daily, days, sortN
+	p.MonthlyQuestions, p.Days, p.Sort = monthly, days, sortN
 	var priceOK bool
 	p.PriceSen, priceOK = parseRM(priceText)
 	switch {
@@ -193,8 +193,8 @@ func (s *Server) parsePlanForm(r *http.Request) (p Plan, priceText, msg string) 
 		msg = fmt.Sprintf("Nama pelan wajib diisi (maksimum %d aksara).", maxPlanName)
 	case !priceOK || p.PriceSen <= 0 || p.PriceSen > maxPlanPrice:
 		msg = "Harga mesti dalam RM, contohnya 29 atau 29.90."
-	case derr != nil || daily < 0 || daily > maxPlanDaily:
-		msg = fmt.Sprintf("Soalan sehari mesti nombor 0 hingga %d (0 = tanpa had).", maxPlanDaily)
+	case derr != nil || monthly < 0 || monthly > maxPlanMonthly:
+		msg = fmt.Sprintf("Soalan sebulan mesti nombor 0 hingga %d (0 = tanpa had).", maxPlanMonthly)
 	case yerr != nil || days < 1 || days > maxPlanDays:
 		msg = fmt.Sprintf("Tempoh mesti 1 hingga %d hari.", maxPlanDays)
 	case serr != nil || sortN < -maxPlanSortAb || sortN > maxPlanSortAb:
@@ -219,12 +219,12 @@ func (s *Server) parsePlanForm(r *http.Request) (p Plan, priceText, msg string) 
 // savePlan inserts a plan (ID 0) or updates one; sql.ErrNoRows when the id is unknown.
 func (s *Server) savePlan(p Plan) error {
 	if p.ID == 0 {
-		_, err := s.db.Exec(`INSERT INTO plans (name, price_sen, daily_questions, days, bcl_link, active, sort) VALUES (?, ?, ?, ?, ?, ?, ?)`,
-			p.Name, p.PriceSen, p.DailyQuestions, p.Days, p.BCLLink, p.Active, p.Sort)
+		_, err := s.db.Exec(`INSERT INTO plans (name, price_sen, monthly_questions, days, bcl_link, active, sort) VALUES (?, ?, ?, ?, ?, ?, ?)`,
+			p.Name, p.PriceSen, p.MonthlyQuestions, p.Days, p.BCLLink, p.Active, p.Sort)
 		return err
 	}
-	res, err := s.db.Exec(`UPDATE plans SET name = ?, price_sen = ?, daily_questions = ?, days = ?, bcl_link = ?, active = ?, sort = ? WHERE id = ?`,
-		p.Name, p.PriceSen, p.DailyQuestions, p.Days, p.BCLLink, p.Active, p.Sort, p.ID)
+	res, err := s.db.Exec(`UPDATE plans SET name = ?, price_sen = ?, monthly_questions = ?, days = ?, bcl_link = ?, active = ?, sort = ? WHERE id = ?`,
+		p.Name, p.PriceSen, p.MonthlyQuestions, p.Days, p.BCLLink, p.Active, p.Sort, p.ID)
 	if err != nil {
 		return err
 	}

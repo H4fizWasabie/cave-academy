@@ -78,9 +78,9 @@ func (g *bclRig) order(number, email string, over map[string]any) {
 	g.orders[number] = map[string]any{"data": map[string]any{"formable_id": form, "main_data": m}}
 }
 
-func (g *bclRig) plan(name string, priceSen, daily, days int, link string) int64 {
+func (g *bclRig) plan(name string, priceSen, monthly, days int, link string) int64 {
 	g.t.Helper()
-	res, err := g.s.db.Exec(`INSERT INTO plans (name, price_sen, daily_questions, days, bcl_link) VALUES (?, ?, ?, ?, ?)`, name, priceSen, daily, days, link)
+	res, err := g.s.db.Exec(`INSERT INTO plans (name, price_sen, monthly_questions, days, bcl_link) VALUES (?, ?, ?, ?, ?)`, name, priceSen, monthly, days, link)
 	if err != nil {
 		g.t.Fatal(err)
 	}
