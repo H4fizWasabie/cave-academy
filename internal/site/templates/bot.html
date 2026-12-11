@@ -37,7 +37,7 @@
       </ul>{{end}}
     </div>
     {{if .Free}}<div class="quota">
-      <p><span>Baki soalan bulan ini</span><b data-quota>{{.Remaining}}/{{.Limit}}</b></p>
+      <p><span>Baki soalan {{if .Monthly}}bulan ini{{else}}hari ini{{end}}</span><b data-quota>{{.Remaining}}/{{.Limit}}</b></p>
       <progress class="meter" max="{{.Limit}}" value="{{.Remaining}}" aria-hidden="true" data-meter></progress>
       <a class="quota__up" href="/pelan"{{if .Restricted}} data-upgrade{{end}}>{{if .Restricted}}Naik taraf untuk semua bot{{else}}Lihat pelan langganan{{end}}</a>
     </div>{{end}}
@@ -102,11 +102,11 @@
         <p class="memo" data-trim{{if not .OverMemory}} hidden{{end}}>Bot hanya ingat 6 soalan terakhir dalam sesi ini. Mulakan sesi baharu untuk topik lain.</p>
         {{with .Error}}<p class="jea-err" role="alert">{{.}}</p>{{end}}
         {{if .Free}}<div class="limit" data-limit-box{{if not $atLimit}} hidden{{end}}>
-          <p>Anda sudah guna {{.Limit}} soalan bulan ini. Soalan baharu dibuka bulan depan, atau langgan untuk bertanya lebih banyak.</p>
+          <p>{{if .Monthly}}Anda sudah guna {{.Limit}} soalan bulan ini. Soalan baharu dibuka pada 1 haribulan depan, atau langgan untuk bertanya lebih banyak.{{else}}Anda sudah guna {{.Limit}} soalan hari ini. Soalan baharu dibuka esok, atau langgan untuk bertanya lebih banyak.{{end}}</p>
           <div class="acts"><a class="jbtn jbtn--jea" href="/pelan"{{if .Restricted}} data-upgrade{{end}}>Lihat pelan langganan</a></div>
         </div>{{end}}
         <div data-composer{{if $atLimit}} hidden{{end}}>
-          <p class="count"><span>Ask!Jea {{.Bot.Name}}</span>{{if .Free}}<span role="status" aria-live="polite" aria-atomic="true">Baki bulan ini: <b data-count data-limit="{{.Limit}}">{{.Remaining}}/{{.Limit}}</b></span>{{end}}</p>
+          <p class="count"><span>Ask!Jea {{.Bot.Name}}</span>{{if .Free}}<span role="status" aria-live="polite" aria-atomic="true">Baki {{if .Monthly}}bulan ini{{else}}hari ini{{end}}: <b data-count data-limit="{{.Limit}}">{{.Remaining}}/{{.Limit}}</b></span>{{end}}</p>
           <form class="composer" method="post" action="/ai-nlp-bots/{{.Bot.Slug}}" data-chat-form>
             <label class="sr-only" for="chat-input">Soalan anda</label>
             <textarea id="chat-input" name="message" rows="1" maxlength="1000" placeholder="Tanya Ask!Jea apa sahaja..." required>{{.Draft}}</textarea>
@@ -155,7 +155,7 @@
 
     <div class="gate__signup">
       <h2>Daftar percuma dan pilih satu bot</h2>
-      <p>Akaun percuma: 5 soalan sebulan untuk satu bot pilihan anda. Log masuk atau daftar untuk berbual dengan Ask!Jea {{.Bot.Name}}.</p>
+      <p>Akaun percuma: 5 soalan sehari untuk satu bot pilihan anda. Log masuk atau daftar untuk berbual dengan Ask!Jea {{.Bot.Name}}.</p>
       <div class="acts">
         <a class="jbtn jbtn--jea" href="/daftar?next={{.Next}}">Daftar Percuma</a>
         <a class="jbtn jbtn--ghost" href="/log-masuk?next={{.Next}}">Log Masuk</a>

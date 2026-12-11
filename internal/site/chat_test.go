@@ -136,7 +136,7 @@ func TestBotPageLoggedOutShowsBotAndSignupCard(t *testing.T) {
 	}
 	for _, want := range []string{
 		"Ask!Jea Educators", "Sokongan AI untuk guru", "Bilik",
-		"Daftar percuma dan pilih satu bot", "Akaun percuma: 5 soalan sebulan untuk satu bot pilihan anda",
+		"Daftar percuma dan pilih satu bot", "Akaun percuma: 5 soalan sehari untuk satu bot pilihan anda",
 		`href="/daftar?next=%2fai-nlp-bots%2feducators"`, `href="/log-masuk?next=%2fai-nlp-bots%2feducators"`,
 	} {
 		if !strings.Contains(strings.ToLower(body), strings.ToLower(want)) {
@@ -173,7 +173,7 @@ func TestChatHistoryIsPerUserAndPerBot(t *testing.T) {
 		t.Error("own history not shown")
 	}
 	if !strings.Contains(request(g.s, "/ai-nlp-bots/educators", siti).Body.String(), `data-limit="5">5/5<`) {
-		t.Error("last month's messages count against this month")
+		t.Error("last month's messages count against today")
 	}
 	for _, other := range []struct {
 		slug string
@@ -206,7 +206,7 @@ func TestSendStoresAndAnswers(t *testing.T) {
 	}
 	body := request(g.s, "/ai-nlp-bots/educators", c).Body.String()
 	if !strings.Contains(body, "Macam mana nak tenangkan kelas?") || !strings.Contains(body, "Jawapan ujian.") ||
-		!strings.Contains(body, `id="terkini"`) || !strings.Contains(body, fmt.Sprintf(`data-limit="%d">%d/%d<`, freeMonthly, freeMonthly-1, freeMonthly)) {
+		!strings.Contains(body, `id="terkini"`) || !strings.Contains(body, fmt.Sprintf(`data-limit="%d">%d/%d<`, freeDaily, freeDaily-1, freeDaily)) {
 		t.Error("page after sending does not show the exchange, the anchor and the new counter")
 	}
 }
@@ -278,65 +278,65 @@ func TestEachBotHasItsOwnPrompt(t *testing.T) {
 	}
 }
 
-func TestFreeUserLimitedToFivePerKLMonth(t *testing.T) {
+func TestFreeUserLimitedToFivePerKLDay(t *testing.T) {
 	g := newChatRig(t)
 	c := signUp(t, g.s, "siti@example.com")
-	g.clock = time.Date(2026, 3, 31, 23, 58, 0, 0, testKL) // two minutes before KL month end
+	g.clock = time.Date(2026, 3, 10, 23, 58, 0, 0, testKL) // two minutes before KL midnight
 
 	slugs := []string{"educators", "hr", "sales-marketing"} // the limit is across bots
-	for i := 0; i < freeMonthly; i++ {
+	for i := 0; i < freeDaily; i++ {
 		code, out := g.sendJSON(slugs[i%len(slugs)], "Soalan", c)
-		if code != http.StatusOK || out["remaining"] != float64(freeMonthly-1-i) {
+		if code != http.StatusOK || out["remaining"] != float64(freeDaily-1-i) {
 			t.Fatalf("question %d: %d %v", i+1, code, out)
 		}
 	}
 	code, out := g.sendJSON("educators", "Soalan lebih", c)
 	msg, _ := out["error"].(string)
-	if code != http.StatusTooManyRequests || !strings.Contains(msg, "had soalan bulan ini (5 soalan sebulan)") || !strings.Contains(msg, "1 haribulan depan") || !strings.Contains(msg, "https://wa.me/60123947200") || out["remaining"] != float64(0) {
+	if code != http.StatusTooManyRequests || !strings.Contains(msg, "had soalan hari ini (5 soalan sehari)") || !strings.Contains(msg, "Cuba lagi esok") || strings.Contains(msg, "bulan") || !strings.Contains(msg, "https://wa.me/60123947200") || out["remaining"] != float64(0) {
 		t.Errorf("question over the limit: %d %v", code, out)
 	}
-	if g.or.count() != freeMonthly || g.rows(t, `1=1`) != 2*freeMonthly {
+	if g.or.count() != freeDaily || g.rows(t, `1=1`) != 2*freeDaily {
 		t.Errorf("question over the limit reached OpenRouter or was stored: %d calls, %d rows", g.or.count(), g.rows(t, `1=1`))
 	}
 	if body := g.send("hr", "Soalan keenam", c).Body.String(); !strings.Contains(body, "had soalan") || !strings.Contains(body, "Soalan keenam") {
 		t.Error("no-JS refusal does not show the message and keep the draft")
 	}
 
-	g.clock = time.Date(2026, 4, 1, 0, 0, 1, 0, testKL) // next KL month
-	if code, out := g.sendJSON("educators", "Bulan baharu", c); code != http.StatusOK || out["remaining"] != float64(freeMonthly-1) {
-		t.Errorf("after KL month end: %d %v", code, out)
+	g.clock = time.Date(2026, 3, 11, 0, 0, 1, 0, testKL) // next KL day
+	if code, out := g.sendJSON("educators", "Hari baharu", c); code != http.StatusOK || out["remaining"] != float64(freeDaily-1) {
+		t.Errorf("after KL midnight: %d %v", code, out)
 	}
 }
 
-// The month window is KL time: a question at 2026-11-30 23:30 KL (15:30 UTC) counts for November,
-// one at 2026-12-01 00:30 KL (2026-11-30 16:30 UTC) for December.
-func TestMonthWindowIsKLTime(t *testing.T) {
+// The day window is KL time: a question at 2026-12-01 23:30 KL (15:30 UTC) counts for 1 Dec,
+// one at 2026-12-02 00:30 KL (2026-12-01 16:30 UTC) for 2 Dec; the free count ignores earlier days.
+func TestFreeDayWindowIsKLTime(t *testing.T) {
 	g := newChatRig(t)
 	signUp(t, g.s, "siti@example.com")
 	u := &User{ID: g.userID(t, "siti@example.com")}
-	g.seed(t, u.ID, "hr", "2026-11-30 15:30:00", "Soalan November", "Jawapan")
-	g.clock = time.Date(2026, 11, 30, 23, 45, 0, 0, testKL)
-	if r := g.s.remaining(u); r != freeMonthly-1 {
-		t.Errorf("late on 30 Nov KL: remaining %d, want %d", r, freeMonthly-1)
+	g.seed(t, u.ID, "hr", "2026-12-01 15:30:00", "Soalan semalam", "Jawapan")
+	g.clock = time.Date(2026, 12, 1, 23, 45, 0, 0, testKL)
+	if r := g.s.remaining(u); r != freeDaily-1 {
+		t.Errorf("late on 1 Dec KL: remaining %d, want %d", r, freeDaily-1)
 	}
-	g.clock = time.Date(2026, 12, 1, 0, 0, 0, 0, testKL)
-	if r := g.s.remaining(u); r != freeMonthly {
-		t.Errorf("1 Dec 00:00 KL: remaining %d, want %d (November does not count)", r, freeMonthly)
+	g.clock = time.Date(2026, 12, 2, 0, 0, 0, 0, testKL)
+	if r := g.s.remaining(u); r != freeDaily {
+		t.Errorf("2 Dec 00:00 KL: remaining %d, want %d (1 Dec does not count)", r, freeDaily)
 	}
-	g.seed(t, u.ID, "hr", "2026-11-30 16:30:00", "Soalan Disember", "Jawapan") // 00:30 KL on 1 Dec
-	if r := g.s.remaining(u); r != freeMonthly-1 {
-		t.Errorf("after a question at 00:30 KL on 1 Dec: remaining %d, want %d", r, freeMonthly-1)
+	g.seed(t, u.ID, "hr", "2026-12-01 16:30:00", "Soalan hari ini", "Jawapan") // 00:30 KL on 2 Dec
+	if r := g.s.remaining(u); r != freeDaily-1 {
+		t.Errorf("after a question at 00:30 KL on 2 Dec: remaining %d, want %d", r, freeDaily-1)
 	}
-	g.clock = time.Date(2026, 12, 31, 23, 59, 0, 0, testKL)
-	if r := g.s.remaining(u); r != freeMonthly-1 {
-		t.Errorf("end of December: remaining %d, want %d", r, freeMonthly-1)
+	g.clock = time.Date(2026, 12, 2, 23, 59, 0, 0, testKL)
+	if r := g.s.remaining(u); r != freeDaily-1 {
+		t.Errorf("end of 2 Dec: remaining %d, want %d", r, freeDaily-1)
 	}
 }
 
 func TestOtherUsersDoNotShareTheLimit(t *testing.T) {
 	g := newChatRig(t)
 	siti, ali := signUp(t, g.s, "siti@example.com"), signUp(t, g.s, "ali@example.com")
-	for i := 0; i < freeMonthly; i++ {
+	for i := 0; i < freeDaily; i++ {
 		g.sendJSON("hr", "Soalan", siti)
 	}
 	if code, _ := g.sendJSON("hr", "Soalan", ali); code != http.StatusOK {
@@ -353,7 +353,7 @@ func TestPaidUserIsUnlimited(t *testing.T) {
 			t.Fatalf("paid question %d: %d %v", i+1, code, out)
 		}
 	}
-	if body := request(g.s, "/ai-nlp-bots/hr", c).Body.String(); strings.Contains(body, "Baki soalan bulan ini") {
+	if body := request(g.s, "/ai-nlp-bots/hr", c).Body.String(); strings.Contains(body, "Baki soalan") {
 		t.Error("paid user sees the free counter")
 	}
 }
@@ -365,7 +365,7 @@ func TestOpenRouterFailureDoesNotConsumeAQuestion(t *testing.T) {
 
 	code, out := g.sendJSON("hr", "Soalan penting", c)
 	msg, _ := out["error"].(string)
-	if code != http.StatusBadGateway || !strings.Contains(msg, "Maaf") || out["remaining"] != float64(freeMonthly) {
+	if code != http.StatusBadGateway || !strings.Contains(msg, "Maaf") || out["remaining"] != float64(freeDaily) {
 		t.Errorf("failure: %d %v", code, out)
 	}
 	if strings.Contains(msg, "boom") || strings.Contains(msg, "sk-test-key") {
@@ -379,7 +379,7 @@ func TestOpenRouterFailureDoesNotConsumeAQuestion(t *testing.T) {
 		t.Errorf("no-JS failure = %d", rec.Code)
 	}
 	g.or.status = http.StatusOK
-	for i := 0; i < freeMonthly; i++ { // every question is still available
+	for i := 0; i < freeDaily; i++ { // every question is still available
 		if code, _ := g.sendJSON("hr", "Soalan", c); code != http.StatusOK {
 			t.Fatalf("question %d after failures refused: %d", i+1, code)
 		}
@@ -401,7 +401,7 @@ func TestMissingKeyAnswersNotConfigured(t *testing.T) {
 	c := signUp(t, g.s, "siti@example.com")
 	code, out := g.sendJSON("hr", "Soalan", c)
 	msg, _ := out["error"].(string)
-	if code != http.StatusServiceUnavailable || !strings.Contains(msg, "belum dikonfigurasi") || out["remaining"] != float64(freeMonthly) {
+	if code != http.StatusServiceUnavailable || !strings.Contains(msg, "belum dikonfigurasi") || out["remaining"] != float64(freeDaily) {
 		t.Errorf("no key: %d %v", code, out)
 	}
 	if g.or.count() != 0 || g.rows(t, `1=1`) != 0 {
@@ -437,7 +437,7 @@ func TestMessageIsValidated(t *testing.T) {
 	g := newChatRig(t)
 	c := signUp(t, g.s, "siti@example.com")
 	for name, msg := range map[string]string{"empty": "", "blank": " \n\t ", "too long": strings.Repeat("a", 1001)} {
-		if code, out := g.sendJSON("hr", msg, c); code != http.StatusBadRequest || out["error"] == nil || out["remaining"] != float64(freeMonthly) {
+		if code, out := g.sendJSON("hr", msg, c); code != http.StatusBadRequest || out["error"] == nil || out["remaining"] != float64(freeDaily) {
 			t.Errorf("%s: %d %v", name, code, out)
 		}
 	}
@@ -496,7 +496,7 @@ func TestChatPageWiring(t *testing.T) {
 	c := signUp(t, g.s, "siti@example.com")
 	body := request(g.s, "/ai-nlp-bots/sales-marketing", c).Body.String()
 	for _, want := range []string{
-		`<form`, `method="post"`, `<textarea`, `name="message"`, `maxlength="1000"`, "Baki soalan bulan ini", `data-limit="5">5/5<`,
+		`<form`, `method="post"`, `<textarea`, `name="message"`, `maxlength="1000"`, "Baki soalan hari ini", `data-limit="5">5/5<`,
 		"/static/css/chat.css", "/static/js/chat.js",
 	} {
 		if !strings.Contains(body, want) {

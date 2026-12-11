@@ -74,13 +74,13 @@ func TestLimitReachedReplacesTheComposer(t *testing.T) {
 	if !strings.Contains(body, "data-limit-box hidden") || strings.Contains(body, "data-composer hidden") {
 		t.Error("limit box shown, or composer hidden, with questions left")
 	}
-	for i := 0; i < freeMonthly; i++ {
+	for i := 0; i < freeDaily; i++ {
 		if code, _ := g.sendJSON("hr", fmt.Sprintf("Soalan %d", i), c); code != http.StatusOK {
 			t.Fatalf("question %d = %d", i, code)
 		}
 	}
 	body = request(g.s, "/ai-nlp-bots/hr", c).Body.String()
-	for _, want := range []string{"data-limit-box>", "data-composer hidden", fmt.Sprintf("Anda sudah guna %d soalan bulan ini", freeMonthly), `<progress class="meter" max="5" value="0"`} {
+	for _, want := range []string{"data-limit-box>", "data-composer hidden", fmt.Sprintf("Anda sudah guna %d soalan hari ini", freeDaily), `<progress class="meter" max="5" value="0"`} {
 		if !strings.Contains(body, want) {
 			t.Errorf("page at the limit lacks %q", want)
 		}

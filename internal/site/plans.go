@@ -15,7 +15,7 @@ import (
 
 // Paid tiers. Plans are rows (table plans), edited by admins at /admin/pelan; a
 // user's monthly question limit is the best subscription that is running now,
-// else the free freeMonthly. users.plan = 'paid' stays a manual unlimited override.
+// else the free freeDaily a day. users.plan = 'paid' stays a manual unlimited override.
 // BCL payments become subscriptions in bcl.go.
 
 const minBCLKey = 32 // shortest BCL_WEBHOOK_KEY
@@ -116,19 +116,22 @@ func (s *Server) plans(activeOnly bool) ([]Plan, error) {
 	return out, rows.Err()
 }
 
-// entitlement is what a user may do today. Limit is the questions per KL day,
-// -1 for unlimited. Plan and Ends describe the subscription behind it ("" when none).
+// entitlement is what a user may do today. Limit is the questions per period,
+// -1 for unlimited; the period is the KL calendar month when Monthly (a
+// subscription) and the KL day otherwise (free). Plan and Ends describe the
+// subscription behind it ("" when none).
 type entitlement struct {
-	Limit int
-	Plan  string
-	Ends  time.Time
+	Limit   int
+	Monthly bool
+	Plan    string
+	Ends    time.Time
 }
 
 // entitlementOf is the best subscription running now (unlimited beats any
 // number, then the higher number, then the later end); none gives the free
 // limit. The users.plan = 'paid' override is unlimited whatever else is there.
 func (s *Server) entitlementOf(u *User) entitlement {
-	e := entitlement{Limit: freeMonthly}
+	e := entitlement{Limit: freeDaily}
 	now := s.now().UTC().Format(dbTime)
 	var bestPlan int64
 	rows, err := s.db.Query(`SELECT p.id, p.name, p.monthly_questions, sub.ends_at FROM subscriptions sub JOIN plans p ON p.id = sub.plan_id
@@ -154,7 +157,7 @@ func (s *Server) entitlementOf(u *User) entitlement {
 				rank, limit = math.MaxInt32, -1
 			}
 			if rank > best || rank == best && t.After(e.Ends) {
-				best, bestPlan, e = rank, pid, entitlement{Limit: limit, Plan: name, Ends: t}
+				best, bestPlan, e = rank, pid, entitlement{Limit: limit, Monthly: true, Plan: name, Ends: t}
 			}
 		}
 		rows.Close()
@@ -191,8 +194,8 @@ func lockedMsg(u *User, baseURL string) string {
 	return "Bot ini memerlukan langganan. Akaun percuma anda hanya boleh menggunakan Ask!Jea " + own.Name + ". Lihat pelan langganan di " + baseURL + "/pelan"
 }
 
-// monthlyLimit is the user's questions per KL month, -1 for unlimited.
-func (s *Server) monthlyLimit(u *User) int { return s.entitlementOf(u).Limit }
+// questionLimit is the user's questions per period (see entitlement), -1 for unlimited.
+func (s *Server) questionLimit(u *User) int { return s.entitlementOf(u).Limit }
 
 // note is the bot page's "Pelan Pro hingga 12/12/2026" line, "" without a subscription.
 func (e entitlement) note() string {
