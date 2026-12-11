@@ -83,6 +83,24 @@
         ],
         "createdAt": "2026-12-09T03:06:52.571Z",
         "reason": "agent decided: the font is Noto Sans, which DESIGN.md documents; the detector splits the quoted family name; static reference previews"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "docs/previews/home-colour/index.html"
+        ],
+        "createdAt": "2026-12-10T07:09:22.999Z",
+        "reason": "Agent decision: the animated dots are the chat demo's 700ms typing beat shown only after a bot chip is clicked (the preview's signature interaction); the 'Dalam talian' dot is static"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "docs/previews/askjea-chat/index.html"
+        ],
+        "createdAt": "2026-12-10T07:27:59.071Z",
+        "reason": "Agent decision: the animated dots are the chat's typing indicator, shown only while a reply is being generated"
       }
     ]
   }
