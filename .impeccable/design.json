@@ -1,202 +1,172 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-09T03:04:33+00:00",
+  "generatedAt": "2026-12-11T02:10:27+00:00",
   "title": "Design System: The Cave Academy",
   "extensions": {
     "colorMeta": {
-      "stage-navy": {
+      "navy-brand": {
         "role": "primary",
-        "displayName": "Stage Navy",
-        "canonical": "#0b1431",
+        "displayName": "Navy Brand",
+        "canonical": "#0d1a4a",
         "tonalRamp": [
-          "oklch(15% 0.009 268)",
-          "oklch(26% 0.019 268)",
-          "oklch(38% 0.033 268)",
-          "oklch(49% 0.046 268)",
-          "oklch(61% 0.058 268)",
-          "oklch(72% 0.045 268)",
-          "oklch(84% 0.031 268)",
-          "oklch(95% 0.018 268)"
+          "oklch(15% 0.053 267)",
+          "oklch(26% 0.069 267)",
+          "oklch(38% 0.086 267)",
+          "oklch(49% 0.091 267)",
+          "oklch(61% 0.091 267)",
+          "oklch(72% 0.086 267)",
+          "oklch(84% 0.069 267)",
+          "oklch(95% 0.053 267)"
         ]
       },
-      "stage-raised": {
-        "role": "primary",
-        "displayName": "Stage Raised",
-        "canonical": "#111c40",
-        "tonalRamp": [
-          "oklch(15% 0.011 268)",
-          "oklch(26% 0.023 268)",
-          "oklch(38% 0.039 268)",
-          "oklch(49% 0.055 268)",
-          "oklch(61% 0.069 268)",
-          "oklch(72% 0.053 268)",
-          "oklch(84% 0.037 268)",
-          "oklch(95% 0.021 268)"
-        ]
-      },
-      "stage-hover": {
-        "role": "primary",
-        "displayName": "Stage Hover",
-        "canonical": "#1a2754",
-        "tonalRamp": [
-          "oklch(15% 0.013 269)",
-          "oklch(26% 0.027 269)",
-          "oklch(38% 0.046 269)",
-          "oklch(49% 0.066 269)",
-          "oklch(61% 0.082 269)",
-          "oklch(72% 0.063 269)",
-          "oklch(84% 0.044 269)",
-          "oklch(95% 0.025 269)"
-        ]
-      },
-      "stage-deep": {
-        "role": "primary",
-        "displayName": "Stage Deep",
-        "canonical": "#070d22",
-        "tonalRamp": [
-          "oklch(15% 0.007 269)",
-          "oklch(26% 0.015 269)",
-          "oklch(38% 0.025 269)",
-          "oklch(49% 0.035 269)",
-          "oklch(61% 0.044 269)",
-          "oklch(72% 0.034 269)",
-          "oklch(84% 0.024 269)",
-          "oklch(95% 0.013 269)"
-        ]
-      },
-      "spotlight": {
-        "role": "primary",
-        "displayName": "Spotlight",
-        "canonical": "#2a3a78",
-        "tonalRamp": [
-          "oklch(15% 0.016 270)",
-          "oklch(26% 0.035 270)",
-          "oklch(38% 0.060 270)",
-          "oklch(49% 0.084 270)",
-          "oklch(61% 0.106 270)",
-          "oklch(72% 0.081 270)",
-          "oklch(84% 0.057 270)",
-          "oklch(95% 0.032 270)"
-        ]
-      },
-      "ink-soft": {
+      "ink": {
         "role": "neutral",
-        "displayName": "Ink Soft",
-        "canonical": "#3c4566",
+        "displayName": "Ink",
+        "canonical": "#33406b",
         "tonalRamp": [
-          "oklch(15% 0.009 272)",
-          "oklch(26% 0.019 272)",
-          "oklch(38% 0.032 272)",
-          "oklch(49% 0.045 272)",
-          "oklch(61% 0.056 272)",
-          "oklch(72% 0.043 272)",
-          "oklch(84% 0.030 272)",
-          "oklch(95% 0.017 272)"
+          "oklch(15% 0.047 270)",
+          "oklch(26% 0.060 270)",
+          "oklch(38% 0.075 270)",
+          "oklch(49% 0.076 270)",
+          "oklch(61% 0.076 270)",
+          "oklch(72% 0.075 270)",
+          "oklch(84% 0.060 270)",
+          "oklch(95% 0.047 270)"
         ]
       },
-      "on-stage": {
+      "royal": {
+        "role": "primary",
+        "displayName": "Royal",
+        "canonical": "#1d3fae",
+        "tonalRamp": [
+          "oklch(15% 0.085 266)",
+          "oklch(26% 0.117 266)",
+          "oklch(38% 0.152 266)",
+          "oklch(49% 0.181 266)",
+          "oklch(61% 0.181 266)",
+          "oklch(72% 0.152 266)",
+          "oklch(84% 0.117 266)",
+          "oklch(95% 0.085 266)"
+        ]
+      },
+      "royal-2": {
+        "role": "primary",
+        "displayName": "Royal 2",
+        "canonical": "#2952d9",
+        "tonalRamp": [
+          "oklch(15% 0.096 266)",
+          "oklch(26% 0.133 266)",
+          "oklch(38% 0.174 266)",
+          "oklch(49% 0.211 266)",
+          "oklch(61% 0.211 266)",
+          "oklch(72% 0.174 266)",
+          "oklch(84% 0.133 266)",
+          "oklch(95% 0.096 266)"
+        ]
+      },
+      "royal-deep": {
+        "role": "primary",
+        "displayName": "Royal Deep",
+        "canonical": "#16318c",
+        "tonalRamp": [
+          "oklch(15% 0.076 266)",
+          "oklch(26% 0.103 266)",
+          "oklch(38% 0.132 266)",
+          "oklch(49% 0.154 266)",
+          "oklch(61% 0.154 266)",
+          "oklch(72% 0.132 266)",
+          "oklch(84% 0.103 266)",
+          "oklch(95% 0.076 266)"
+        ]
+      },
+      "on-royal": {
+        "role": "primary",
+        "displayName": "On Royal",
+        "canonical": "#e6ecff",
+        "tonalRamp": [
+          "oklch(15% 0.026 272)",
+          "oklch(26% 0.026 272)",
+          "oklch(38% 0.026 272)",
+          "oklch(49% 0.026 272)",
+          "oklch(61% 0.026 272)",
+          "oklch(72% 0.026 272)",
+          "oklch(84% 0.026 272)",
+          "oklch(95% 0.026 272)"
+        ]
+      },
+      "sun": {
+        "role": "secondary",
+        "displayName": "Sun",
+        "canonical": "#ffc93c",
+        "tonalRamp": [
+          "oklch(15% 0.077 86)",
+          "oklch(26% 0.105 86)",
+          "oklch(38% 0.136 86)",
+          "oklch(49% 0.159 86)",
+          "oklch(61% 0.159 86)",
+          "oklch(72% 0.136 86)",
+          "oklch(84% 0.105 86)",
+          "oklch(95% 0.077 86)"
+        ]
+      },
+      "sun-2": {
+        "role": "secondary",
+        "displayName": "Sun Highlighter",
+        "canonical": "#ffe08a",
+        "tonalRamp": [
+          "oklch(15% 0.060 90)",
+          "oklch(26% 0.079 90)",
+          "oklch(38% 0.101 90)",
+          "oklch(49% 0.111 90)",
+          "oklch(61% 0.111 90)",
+          "oklch(72% 0.101 90)",
+          "oklch(84% 0.079 90)",
+          "oklch(95% 0.060 90)"
+        ]
+      },
+      "ribbon-sky": {
+        "role": "secondary",
+        "displayName": "Ribbon Sky",
+        "canonical": "#8fb4ff",
+        "tonalRamp": [
+          "oklch(15% 0.062 264)",
+          "oklch(26% 0.082 264)",
+          "oklch(38% 0.104 264)",
+          "oklch(49% 0.115 264)",
+          "oklch(61% 0.115 264)",
+          "oklch(72% 0.104 264)",
+          "oklch(84% 0.082 264)",
+          "oklch(95% 0.062 264)"
+        ]
+      },
+      "sky": {
         "role": "neutral",
-        "displayName": "On Stage",
-        "canonical": "#e9ecf5",
+        "displayName": "Sky",
+        "canonical": "#eef5ff",
         "tonalRamp": [
-          "oklch(15% 0.013 271)",
-          "oklch(26% 0.013 271)",
-          "oklch(38% 0.013 271)",
-          "oklch(49% 0.013 271)",
-          "oklch(61% 0.013 271)",
-          "oklch(72% 0.013 271)",
-          "oklch(84% 0.013 271)",
-          "oklch(95% 0.013 271)"
+          "oklch(15% 0.015 257)",
+          "oklch(26% 0.015 257)",
+          "oklch(38% 0.015 257)",
+          "oklch(49% 0.015 257)",
+          "oklch(61% 0.015 257)",
+          "oklch(72% 0.015 257)",
+          "oklch(84% 0.015 257)",
+          "oklch(95% 0.015 257)"
         ]
       },
-      "on-stage-muted": {
+      "sky-mist": {
         "role": "neutral",
-        "displayName": "On Stage Muted",
-        "canonical": "#aab3cf",
+        "displayName": "Sky Mist",
+        "canonical": "#f7fbff",
         "tonalRamp": [
-          "oklch(15% 0.006 271)",
-          "oklch(26% 0.014 271)",
-          "oklch(38% 0.023 271)",
-          "oklch(49% 0.032 271)",
-          "oklch(61% 0.041 271)",
-          "oklch(72% 0.031 271)",
-          "oklch(84% 0.022 271)",
-          "oklch(95% 0.012 271)"
-        ]
-      },
-      "stage-gold": {
-        "role": "secondary",
-        "displayName": "Stage Gold",
-        "canonical": "#e9a60f",
-        "tonalRamp": [
-          "oklch(15% 0.024 79)",
-          "oklch(26% 0.052 79)",
-          "oklch(38% 0.088 79)",
-          "oklch(49% 0.124 79)",
-          "oklch(61% 0.155 79)",
-          "oklch(72% 0.119 79)",
-          "oklch(84% 0.083 79)",
-          "oklch(95% 0.047 79)"
-        ]
-      },
-      "gold-hi": {
-        "role": "secondary",
-        "displayName": "Gold Highlight",
-        "canonical": "#f6c445",
-        "tonalRamp": [
-          "oklch(15% 0.022 87)",
-          "oklch(26% 0.049 87)",
-          "oklch(38% 0.083 87)",
-          "oklch(49% 0.117 87)",
-          "oklch(61% 0.147 87)",
-          "oklch(72% 0.113 87)",
-          "oklch(84% 0.079 87)",
-          "oklch(95% 0.045 87)"
-        ]
-      },
-      "gold-deep": {
-        "role": "secondary",
-        "displayName": "Gold Deep",
-        "canonical": "#b87d00",
-        "tonalRamp": [
-          "oklch(15% 0.020 76)",
-          "oklch(26% 0.044 76)",
-          "oklch(38% 0.074 76)",
-          "oklch(49% 0.105 76)",
-          "oklch(61% 0.131 76)",
-          "oklch(72% 0.101 76)",
-          "oklch(84% 0.070 76)",
-          "oklch(95% 0.040 76)"
-        ]
-      },
-      "gold-text": {
-        "role": "secondary",
-        "displayName": "Gold Text",
-        "canonical": "#8a5c00",
-        "tonalRamp": [
-          "oklch(15% 0.016 75)",
-          "oklch(26% 0.035 75)",
-          "oklch(38% 0.060 75)",
-          "oklch(49% 0.085 75)",
-          "oklch(61% 0.106 75)",
-          "oklch(72% 0.082 75)",
-          "oklch(84% 0.057 75)",
-          "oklch(95% 0.032 75)"
-        ]
-      },
-      "paper": {
-        "role": "neutral",
-        "displayName": "Paper",
-        "canonical": "#f7f5ef",
-        "tonalRamp": [
-          "oklch(15% 0.008 91)",
-          "oklch(26% 0.008 91)",
-          "oklch(38% 0.008 91)",
-          "oklch(49% 0.008 91)",
-          "oklch(61% 0.008 91)",
-          "oklch(72% 0.008 91)",
-          "oklch(84% 0.008 91)",
-          "oklch(95% 0.008 91)"
+          "oklch(15% 0.007 248)",
+          "oklch(26% 0.007 248)",
+          "oklch(38% 0.007 248)",
+          "oklch(49% 0.007 248)",
+          "oklch(61% 0.007 248)",
+          "oklch(72% 0.007 248)",
+          "oklch(84% 0.007 248)",
+          "oklch(95% 0.007 248)"
         ]
       },
       "white": {
@@ -214,49 +184,169 @@
           "oklch(95% 0.000 90)"
         ]
       },
-      "table-linen": {
+      "header-line": {
         "role": "neutral",
-        "displayName": "Table Linen",
-        "canonical": "#ece8dc",
+        "displayName": "Header Line",
+        "canonical": "#e3ecfb",
         "tonalRamp": [
-          "oklch(15% 0.017 92)",
-          "oklch(26% 0.017 92)",
-          "oklch(38% 0.017 92)",
-          "oklch(49% 0.017 92)",
-          "oklch(61% 0.017 92)",
-          "oklch(72% 0.017 92)",
-          "oklch(84% 0.017 92)",
-          "oklch(95% 0.017 92)"
+          "oklch(15% 0.022 261)",
+          "oklch(26% 0.022 261)",
+          "oklch(38% 0.022 261)",
+          "oklch(49% 0.022 261)",
+          "oklch(61% 0.022 261)",
+          "oklch(72% 0.022 261)",
+          "oklch(84% 0.022 261)",
+          "oklch(95% 0.022 261)"
         ]
       },
-      "line": {
+      "pale-line": {
         "role": "neutral",
-        "displayName": "Line",
-        "canonical": "#e1ddd0",
+        "displayName": "Pale Line",
+        "canonical": "#c9d6f5",
         "tonalRamp": [
-          "oklch(15% 0.018 93)",
-          "oklch(26% 0.018 93)",
-          "oklch(38% 0.018 93)",
-          "oklch(49% 0.018 93)",
-          "oklch(61% 0.018 93)",
-          "oklch(72% 0.018 93)",
-          "oklch(84% 0.018 93)",
-          "oklch(95% 0.018 93)"
+          "oklch(15% 0.036 267)",
+          "oklch(26% 0.044 267)",
+          "oklch(38% 0.045 267)",
+          "oklch(49% 0.045 267)",
+          "oklch(61% 0.045 267)",
+          "oklch(72% 0.045 267)",
+          "oklch(84% 0.044 267)",
+          "oklch(95% 0.036 267)"
         ]
       },
-      "line-soft": {
+      "control-edge": {
         "role": "neutral",
-        "displayName": "Line Soft",
-        "canonical": "#ebe8de",
+        "displayName": "Control Edge",
+        "canonical": "#7c859f",
         "tonalRamp": [
-          "oklch(15% 0.014 93)",
-          "oklch(26% 0.014 93)",
-          "oklch(38% 0.014 93)",
-          "oklch(49% 0.014 93)",
-          "oklch(61% 0.014 93)",
-          "oklch(72% 0.014 93)",
-          "oklch(84% 0.014 93)",
-          "oklch(95% 0.014 93)"
+          "oklch(15% 0.035 270)",
+          "oklch(26% 0.041 270)",
+          "oklch(38% 0.041 270)",
+          "oklch(49% 0.041 270)",
+          "oklch(61% 0.041 270)",
+          "oklch(72% 0.041 270)",
+          "oklch(84% 0.041 270)",
+          "oklch(95% 0.035 270)"
+        ]
+      },
+      "accent-blue": {
+        "role": "tertiary",
+        "displayName": "Accent Blue",
+        "canonical": "#2563eb",
+        "tonalRamp": [
+          "oklch(15% 0.097 263)",
+          "oklch(26% 0.135 263)",
+          "oklch(38% 0.177 263)",
+          "oklch(49% 0.215 263)",
+          "oklch(61% 0.215 263)",
+          "oklch(72% 0.177 263)",
+          "oklch(84% 0.135 263)",
+          "oklch(95% 0.097 263)"
+        ]
+      },
+      "accent-green": {
+        "role": "tertiary",
+        "displayName": "Accent Green",
+        "canonical": "#0b7a3a",
+        "tonalRamp": [
+          "oklch(15% 0.068 151)",
+          "oklch(26% 0.092 151)",
+          "oklch(38% 0.118 151)",
+          "oklch(49% 0.134 151)",
+          "oklch(61% 0.134 151)",
+          "oklch(72% 0.118 151)",
+          "oklch(84% 0.092 151)",
+          "oklch(95% 0.068 151)"
+        ]
+      },
+      "accent-violet": {
+        "role": "tertiary",
+        "displayName": "Accent Violet",
+        "canonical": "#7c3aed",
+        "tonalRamp": [
+          "oklch(15% 0.109 293)",
+          "oklch(26% 0.152 293)",
+          "oklch(38% 0.200 293)",
+          "oklch(49% 0.243 293)",
+          "oklch(61% 0.243 293)",
+          "oklch(72% 0.200 293)",
+          "oklch(84% 0.152 293)",
+          "oklch(95% 0.109 293)"
+        ]
+      },
+      "accent-pink": {
+        "role": "tertiary",
+        "displayName": "Accent Pink",
+        "canonical": "#d12a6f",
+        "tonalRamp": [
+          "oklch(15% 0.094 2)",
+          "oklch(26% 0.130 2)",
+          "oklch(38% 0.170 2)",
+          "oklch(49% 0.206 2)",
+          "oklch(61% 0.206 2)",
+          "oklch(72% 0.170 2)",
+          "oklch(84% 0.130 2)",
+          "oklch(95% 0.094 2)"
+        ]
+      },
+      "jea-red": {
+        "role": "tertiary",
+        "displayName": "Ask!Jea Red",
+        "canonical": "#b30d22",
+        "tonalRamp": [
+          "oklch(15% 0.089 24)",
+          "oklch(26% 0.123 24)",
+          "oklch(38% 0.159 24)",
+          "oklch(49% 0.191 24)",
+          "oklch(61% 0.191 24)",
+          "oklch(72% 0.159 24)",
+          "oklch(84% 0.123 24)",
+          "oklch(95% 0.089 24)"
+        ]
+      },
+      "jea-flame": {
+        "role": "tertiary",
+        "displayName": "Ask!Jea Flame",
+        "canonical": "#c92a14",
+        "tonalRamp": [
+          "oklch(15% 0.091 31)",
+          "oklch(26% 0.126 31)",
+          "oklch(38% 0.164 31)",
+          "oklch(49% 0.197 31)",
+          "oklch(61% 0.197 31)",
+          "oklch(72% 0.164 31)",
+          "oklch(84% 0.126 31)",
+          "oklch(95% 0.091 31)"
+        ]
+      },
+      "jea-orange": {
+        "role": "tertiary",
+        "displayName": "Ask!Jea Orange (home)",
+        "canonical": "#d93a10",
+        "tonalRamp": [
+          "oklch(15% 0.092 34)",
+          "oklch(26% 0.128 34)",
+          "oklch(38% 0.167 34)",
+          "oklch(49% 0.201 34)",
+          "oklch(61% 0.201 34)",
+          "oklch(72% 0.167 34)",
+          "oklch(84% 0.128 34)",
+          "oklch(95% 0.092 34)"
+        ]
+      },
+      "jea-amber": {
+        "role": "tertiary",
+        "displayName": "Ask!Jea Amber (home)",
+        "canonical": "#f39c12",
+        "tonalRamp": [
+          "oklch(15% 0.079 69)",
+          "oklch(26% 0.107 69)",
+          "oklch(38% 0.138 69)",
+          "oklch(49% 0.163 69)",
+          "oklch(61% 0.163 69)",
+          "oklch(72% 0.138 69)",
+          "oklch(84% 0.107 69)",
+          "oklch(95% 0.079 69)"
         ]
       },
       "whatsapp-green": {
@@ -264,14 +354,14 @@
         "displayName": "WhatsApp Green",
         "canonical": "#15803d",
         "tonalRamp": [
-          "oklch(15% 0.021 150)",
-          "oklch(26% 0.045 150)",
-          "oklch(38% 0.076 150)",
-          "oklch(49% 0.108 150)",
-          "oklch(61% 0.135 150)",
-          "oklch(72% 0.104 150)",
-          "oklch(84% 0.072 150)",
-          "oklch(95% 0.041 150)"
+          "oklch(15% 0.069 150)",
+          "oklch(26% 0.093 150)",
+          "oklch(38% 0.120 150)",
+          "oklch(49% 0.137 150)",
+          "oklch(61% 0.137 150)",
+          "oklch(72% 0.120 150)",
+          "oklch(84% 0.093 150)",
+          "oklch(95% 0.069 150)"
         ]
       },
       "whatsapp-deep": {
@@ -279,14 +369,14 @@
         "displayName": "WhatsApp Deep",
         "canonical": "#166534",
         "tonalRamp": [
-          "oklch(15% 0.016 151)",
-          "oklch(26% 0.036 151)",
-          "oklch(38% 0.060 151)",
-          "oklch(49% 0.085 151)",
-          "oklch(61% 0.107 151)",
-          "oklch(72% 0.082 151)",
-          "oklch(84% 0.057 151)",
-          "oklch(95% 0.032 151)"
+          "oklch(15% 0.059 151)",
+          "oklch(26% 0.078 151)",
+          "oklch(38% 0.099 151)",
+          "oklch(49% 0.108 151)",
+          "oklch(61% 0.108 151)",
+          "oklch(72% 0.099 151)",
+          "oklch(84% 0.078 151)",
+          "oklch(95% 0.059 151)"
         ]
       },
       "crisis-rust": {
@@ -294,113 +384,176 @@
         "displayName": "Crisis Rust",
         "canonical": "#7a2a12",
         "tonalRamp": [
-          "oklch(15% 0.018 37)",
-          "oklch(26% 0.038 37)",
-          "oklch(38% 0.065 37)",
-          "oklch(49% 0.092 37)",
-          "oklch(61% 0.115 37)",
-          "oklch(72% 0.089 37)",
-          "oklch(84% 0.062 37)",
-          "oklch(95% 0.035 37)"
+          "oklch(15% 0.062 37)",
+          "oklch(26% 0.083 37)",
+          "oklch(38% 0.105 37)",
+          "oklch(49% 0.117 37)",
+          "oklch(61% 0.117 37)",
+          "oklch(72% 0.105 37)",
+          "oklch(84% 0.083 37)",
+          "oklch(95% 0.062 37)"
+        ]
+      },
+      "error-red": {
+        "role": "tertiary",
+        "displayName": "Error Red",
+        "canonical": "#b42318",
+        "tonalRamp": [
+          "oklch(15% 0.086 30)",
+          "oklch(26% 0.118 30)",
+          "oklch(38% 0.153 30)",
+          "oklch(49% 0.182 30)",
+          "oklch(61% 0.182 30)",
+          "oklch(72% 0.153 30)",
+          "oklch(84% 0.118 30)",
+          "oklch(95% 0.086 30)"
+        ]
+      },
+      "footer-gold": {
+        "role": "neutral",
+        "displayName": "Footer Gold",
+        "canonical": "#f6c445",
+        "tonalRamp": [
+          "oklch(15% 0.074 87)",
+          "oklch(26% 0.100 87)",
+          "oklch(38% 0.129 87)",
+          "oklch(49% 0.149 87)",
+          "oklch(61% 0.149 87)",
+          "oklch(72% 0.129 87)",
+          "oklch(84% 0.100 87)",
+          "oklch(95% 0.074 87)"
+        ]
+      },
+      "on-footer": {
+        "role": "neutral",
+        "displayName": "On Footer",
+        "canonical": "#e9ecf5",
+        "tonalRamp": [
+          "oklch(15% 0.013 271)",
+          "oklch(26% 0.013 271)",
+          "oklch(38% 0.013 271)",
+          "oklch(49% 0.013 271)",
+          "oklch(61% 0.013 271)",
+          "oklch(72% 0.013 271)",
+          "oklch(84% 0.013 271)",
+          "oklch(95% 0.013 271)"
+        ]
+      },
+      "on-footer-muted": {
+        "role": "neutral",
+        "displayName": "On Footer Muted",
+        "canonical": "#aab3cf",
+        "tonalRamp": [
+          "oklch(15% 0.035 271)",
+          "oklch(26% 0.041 271)",
+          "oklch(38% 0.041 271)",
+          "oklch(49% 0.041 271)",
+          "oklch(61% 0.041 271)",
+          "oklch(72% 0.041 271)",
+          "oklch(84% 0.041 271)",
+          "oklch(95% 0.035 271)"
         ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Home H1 only, white on the stage; closing clause in Gold Highlight."
+        "purpose": "Tentang stage H1; home hero uses its own hello line and skewed royal title ribbon."
+      },
+      "page-title": {
+        "displayName": "Page Title",
+        "purpose": "Inner-page stage H1 and error H1, navy, followed by the royal-and-sun bar."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Section titles on home; finale uses clamp(2rem, 4vw, 3.2rem)."
+        "purpose": "Section titles (.h2); finale clamp(2rem, 4vw, 3.2rem)."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Room, agenda step and kit names (1rem to 1.3rem)."
+        "purpose": "Room, step, session, plan and offer names (1.15rem to 1.3rem)."
       },
       "quote": {
         "displayName": "Quote",
-        "purpose": "Speaker pull quote under an 800 gold quote mark."
+        "purpose": "Tentang pull quote under a royal quote mark."
       },
       "numeral": {
         "displayName": "Numeral",
-        "purpose": "Live participant count on the badge; room numbers at 1.6rem."
+        "purpose": "Badge count and trainer initials; prices 3.2rem, error codes up to 7rem."
       },
       "button": {
         "displayName": "Button",
-        "purpose": "All buttons; 1rem on home."
+        "purpose": "All pill buttons."
+      },
+      "printed-label": {
+        "displayName": "Printed Label",
+        "purpose": "Uppercase tracked text printed on objects only (badge head, placard, board)."
       },
       "lead": {
         "displayName": "Lead",
-        "purpose": "Stage lead under the H1, max 46ch."
+        "purpose": "Stage leads, max 46ch; 1rem on phones."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Home body; base pages use 16px rising to 17px at 1100px, line height 1.5."
+        "purpose": "1.0625rem/1.6 inside .pentas, 1rem/1.6 on home."
       }
     },
     "shadows": [
       {
+        "name": "panel",
+        "value": "0 18px 40px -22px rgba(13,26,74,.45)",
+        "purpose": "White panels on white or sky; room and card hover."
+      },
+      {
         "name": "badge",
-        "value": "0 24px 50px -12px rgba(0,0,0,.65), 0 2px 0 #fff inset",
-        "purpose": "The hanging participant badge."
+        "value": "0 24px 44px -18px rgba(13,26,74,.5)",
+        "purpose": "Hanging participant and trainer badges."
       },
       {
-        "name": "plate",
-        "value": "0 18px 30px -16px rgba(0,0,0,.65)",
-        "purpose": "Speaker name plate over the photo."
+        "name": "cover",
+        "value": "0 16px 24px -14px rgba(13,26,74,.55)",
+        "purpose": "Product covers."
       },
       {
-        "name": "kit-cover",
-        "value": "0 16px 22px -14px rgba(11,20,49,.67), 0 1px 0 #fff inset",
-        "purpose": "Seminar-kit covers on the linen table."
+        "name": "demo-chat",
+        "value": "0 30px 60px -28px rgba(13,26,74,.55)",
+        "purpose": "Home demo chat window."
       },
       {
-        "name": "room-hover",
-        "value": "0 14px 28px -18px rgba(11,20,49,.5)",
-        "purpose": "Room row lift on hover."
+        "name": "sun-button",
+        "value": "0 8px 18px -8px rgba(180,120,0,.7)",
+        "purpose": "Under sun primary buttons; 0 12px 22px -8px rgba(180,120,0,.75) on hover."
       },
       {
-        "name": "shadow-gold",
-        "value": "0 6px 14px -6px rgba(11,20,49,.4)",
-        "purpose": "Under primary and WhatsApp buttons (--shadow-gold)."
+        "name": "jea-button",
+        "value": "0 10px 20px -10px rgba(140,10,20,.7)",
+        "purpose": "Under Ask!Jea subscribe buttons."
       },
       {
-        "name": "menu-panel",
-        "value": "0 18px 30px -12px rgba(0,0,0,.5)",
-        "purpose": "Mobile menu panel; desktop submenus use .6 alpha."
-      },
-      {
-        "name": "crest",
-        "value": "drop-shadow(0 8px 10px rgba(0,0,0,.45))",
-        "purpose": "Crest on the stage (filter)."
-      },
-      {
-        "name": "focus-ring",
-        "value": "outline: 3px solid; outline-offset: 2px",
-        "purpose": "Navy on light grounds, Gold Highlight in header, footer and .on-stage sections, navy inside the badge."
+        "name": "menu",
+        "value": "0 18px 30px -12px rgba(13,26,74,.3)",
+        "purpose": "Mobile menu panel; .35 for desktop submenus."
       }
     ],
     "motion": [
       {
         "name": "swing",
         "value": "2.4s cubic-bezier(.2,.7,.2,1) .15s both; rotate 9deg, -5deg, 2.6deg, -1deg, 0",
-        "purpose": "Lanyard badge swings once on load, pivot 50% -40px. Off under reduced motion."
+        "purpose": "Lanyard badge swings once on load. Off under reduced motion."
       },
       {
         "name": "bump",
         "value": ".35s cubic-bezier(.2,.8,.2,1); translateY(-4px) at 40%",
-        "purpose": "Participant count bumps on change. Off under reduced motion."
+        "purpose": "Changed count nudges up. Off under reduced motion."
       },
       {
-        "name": "state",
-        "value": ".15s ease",
-        "purpose": "Button lift (-1px), fills and borders."
+        "name": "button-lift",
+        "value": ".15s ease (base), .2s cubic-bezier(.2,.8,.2,1) (home)",
+        "purpose": "Primary button lifts 2px on hover."
       },
       {
-        "name": "row-hover",
+        "name": "card-hover",
         "value": ".2s",
-        "purpose": "Room row border and shadow; link arrow slides 4px."
+        "purpose": "Room and card border and shadow; arrow links slide 4px."
       }
     ],
     "breakpoints": [
@@ -409,16 +562,20 @@
         "value": "374px (max)"
       },
       {
-        "name": "pill-collapse",
-        "value": "519px (max)"
+        "name": "pill-icon",
+        "value": "359px (max)"
       },
       {
         "name": "tablet",
         "value": "640px"
       },
       {
-        "name": "home-stack",
-        "value": "960px (max, home-only)"
+        "name": "panel",
+        "value": "760px"
+      },
+      {
+        "name": "restack",
+        "value": "960px"
       },
       {
         "name": "desktop",
@@ -435,95 +592,109 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Gold quote-request action; the one primary action per view.",
-      "html": "<button class=\"ds-btn-primary\">Mohon Sebut Harga <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>",
-      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:10px 24px;border:2px solid transparent;border-radius:10px;font:700 15px/1.2 var(--font-head);cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease;background:var(--gold);color:var(--navy);box-shadow:var(--shadow-gold);} .ds-btn-primary:hover{background:var(--gold-hi);transform:translateY(-1px);} .ds-btn-primary:focus-visible{outline:3px solid var(--navy);outline-offset:2px;}"
+      "description": "Sun pill for the one main action per view.",
+      "html": "<button class=\"ds-btn-primary\">Mohon Sebut Harga <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 1.4rem;border:0;border-radius:999px;font:700 1rem/1.2 \"Poppins\", \"Montserrat\", system-ui, sans-serif;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease;background:#ffc93c;color:#0d1a4a;box-shadow:0 8px 18px -8px rgba(180,120,0,.7)}.ds-btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 22px -8px rgba(180,120,0,.75)}.ds-btn-primary:focus-visible{outline:3px solid #2952d9;outline-offset:3px}"
     },
     {
-      "name": "WhatsApp Button",
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "White pill with a royal edge; fills royal on hover.",
+      "html": "<button class=\"ds-btn-line\">WhatsApp 012-394 7200</button>",
+      "css": ".ds-btn-line{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 1.4rem;border:0;border-radius:999px;font:700 1rem/1.2 \"Poppins\", \"Montserrat\", system-ui, sans-serif;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease;background:#fff;color:#1d3fae;border:2px solid #1d3fae}.ds-btn-line:hover{background:#1d3fae;color:#fff}.ds-btn-line:focus-visible{outline:3px solid #2952d9;outline-offset:3px}"
+    },
+    {
+      "name": "Ask!Jea Button",
+      "kind": "button",
+      "refersTo": "button-jea",
+      "description": "Warm gradient pill; Ask!Jea subscribe actions only.",
+      "html": "<button class=\"ds-btn-jea\">Langgan</button>",
+      "css": ".ds-btn-jea{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 1.4rem;border:0;border-radius:999px;font:700 1rem/1.2 \"Poppins\", \"Montserrat\", system-ui, sans-serif;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease;background:linear-gradient(100deg,#b30d22,#c92a14);color:#fff;box-shadow:0 10px 20px -10px rgba(140,10,20,.7)}.ds-btn-jea:hover{filter:brightness(1.08);transform:translateY(-1px)}"
+    },
+    {
+      "name": "WhatsApp Pill",
       "kind": "button",
       "refersTo": "button-whatsapp",
-      "description": "Green WhatsApp action on light grounds.",
-      "html": "<a class=\"ds-btn-wa\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z\"/></svg>WhatsApp 012-394 7200</a>",
-      "css": ".ds-btn-wa{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:10px 24px;border:2px solid transparent;border-radius:10px;font:700 15px/1.2 var(--font-head);cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease;background:var(--wa);color:var(--white);text-decoration:none;box-shadow:var(--shadow-gold);} .ds-btn-wa:hover{background:var(--wa-deep);transform:translateY(-1px);} .ds-btn-wa:focus-visible{outline:3px solid var(--navy);outline-offset:2px;}"
-    },
-    {
-      "name": "Line Button on Stage",
-      "kind": "button",
-      "refersTo": "button-line",
-      "description": "Secondary action on navy grounds (home-only today).",
-      "html": "<div class=\"ds-stage\"><a class=\"ds-btn-line\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z\"/></svg>WhatsApp 012-394 7200</a></div>",
-      "css": ".ds-stage{background:var(--navy);padding:24px;} .ds-btn-line{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:10px 24px;border:2px solid transparent;border-radius:10px;font:700 15px/1.2 var(--font-head);cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease;min-height:52px;padding:0 1.4rem;font-size:1rem;background:transparent;color:var(--white);text-decoration:none;border:1px solid rgba(255,255,255,.25);} .ds-btn-line:hover{background:rgba(255,255,255,.08);transform:translateY(-1px);} .ds-btn-line:focus-visible{outline:3px solid var(--gold-hi);outline-offset:2px;}"
-    },
-    {
-      "name": "Training Area Chips",
-      "kind": "chip",
-      "refersTo": "chip-area",
-      "description": "Radio pills for picking a training area on the badge.",
-      "html": "<div class=\"ds-pick\"><input type=\"radio\" name=\"ds-a\" id=\"ds-a0\" checked><label for=\"ds-a0\">Kepimpinan &amp; Pengurusan</label><input type=\"radio\" name=\"ds-a\" id=\"ds-a1\"><label for=\"ds-a1\">Pembangunan Pasukan</label></div>",
-      "css": ".ds-pick{display:flex;flex-wrap:wrap;gap:.4rem;font-family:var(--font-body);} .ds-pick input{position:absolute;opacity:0;pointer-events:none;} .ds-pick label{display:inline-flex;align-items:center;min-height:44px;padding:.35rem .8rem;border:1px solid #7c859f;border-radius:999px;font-size:.86rem;color:var(--navy);background:var(--white);cursor:pointer;transition:background-color .15s,border-color .15s;} .ds-pick label:hover{border-color:var(--navy);} .ds-pick input:checked+label{background:var(--navy);border-color:var(--navy);color:var(--white);} .ds-pick input:focus-visible+label{outline:3px solid var(--navy);outline-offset:2px;}"
-    },
-    {
-      "name": "Participants Stepper",
-      "kind": "input",
-      "refersTo": null,
-      "description": "Minus, tabular number field, plus; clamps 5 to 500.",
-      "html": "<div class=\"ds-stepper\"><button type=\"button\" aria-label=\"Kurangkan 5 peserta\">&minus;</button><input type=\"number\" value=\"25\" min=\"5\" max=\"500\" aria-label=\"Bilangan peserta\"><button type=\"button\" aria-label=\"Tambah 5 peserta\">+</button></div>",
-      "css": ".ds-stepper{display:flex;align-items:center;border:1px solid #7c859f;border-radius:10px;overflow:hidden;width:max-content;} .ds-stepper button{display:grid;place-items:center;width:48px;height:48px;border:0;background:#f1f2f6;font:600 1.3rem/1 var(--font-head);color:var(--navy);cursor:pointer;} .ds-stepper button:hover{background:#e3e6ef;} .ds-stepper button:focus-visible,.ds-stepper input:focus-visible{outline:3px solid var(--navy);outline-offset:-3px;} .ds-stepper input{width:72px;height:48px;border:0;text-align:center;font:700 1.1rem var(--font-head);font-variant-numeric:tabular-nums;color:var(--navy);background:var(--white);appearance:textfield;-moz-appearance:textfield;}"
+      "description": "Green pill in the header; WhatsApp only.",
+      "html": "<a class=\"ds-wa\" href=\"#\">WhatsApp 012-394 7200</a>",
+      "css": ".ds-wa{display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;border-radius:999px;background:#15803d;color:#fff;font:600 .9rem/1 \"Poppins\", \"Montserrat\", system-ui, sans-serif;text-decoration:none}.ds-wa:hover{background:#166534}"
     },
     {
       "name": "Header Bar",
       "kind": "nav",
       "refersTo": "header-bar",
-      "description": "Sticky navy stage bar: crest, name, nav, WhatsApp pill.",
-      "html": "<header class=\"ds-header\"><a class=\"ds-brand\" href=\"#\"><span class=\"ds-crest\" aria-hidden=\"true\"></span>The Cave Academy</a><nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Utama</a><a href=\"#\">Program</a><a href=\"#\">Ask!Jea</a><a href=\"#\">Produk Digital</a></nav><a class=\"ds-wa-pill\" href=\"#\">012-394 7200</a></header>",
-      "css": ".ds-header{display:flex;align-items:center;gap:14px;min-height:72px;padding:0 24px;background:var(--navy);color:var(--on-stage);border-bottom:1px solid rgba(255,255,255,.08);} .ds-brand{display:flex;align-items:center;gap:10px;font:700 16px/1.1 var(--font-head);color:var(--white);text-decoration:none;letter-spacing:.02em;} .ds-crest{width:30px;height:36px;border:2px solid var(--gold);border-radius:4px 4px 14px 14px;} .ds-nav{display:flex;gap:14px;margin-left:auto;} .ds-nav a{position:relative;padding:10px 0;font:600 14px var(--font-head);color:var(--on-stage-2);text-decoration:none;} .ds-nav a:hover,.ds-nav a[aria-current=page]{color:var(--white);} .ds-nav a[aria-current=page]::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:2px;background:var(--gold);} .ds-nav a:focus-visible,.ds-wa-pill:focus-visible{outline:3px solid var(--gold-hi);outline-offset:2px;} .ds-wa-pill{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.3);border-radius:999px;font:600 14px/1 var(--font-body);color:var(--white);text-decoration:none;} .ds-wa-pill:hover{border-color:var(--gold);color:var(--gold-hi);}"
+      "description": "Sticky white bar: crest, navy brand name, nav with a sun current underline, green WhatsApp pill.",
+      "html": "<header class=\"ds-head\"><span class=\"ds-head__brand\">The Cave Academy</span><nav><a href=\"#\" aria-current=\"page\">Utama</a><a href=\"#\">Latihan Korporat</a><a href=\"#\">Ask!Jea</a></nav><a class=\"ds-head__wa\" href=\"#\">WhatsApp</a></header>",
+      "css": ".ds-head{display:flex;align-items:center;gap:18px;min-height:72px;padding:0 24px;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid #e3ecfb}.ds-head__brand{font:700 1.02rem/1.1 \"Poppins\", \"Montserrat\", system-ui, sans-serif;color:#0d1a4a}.ds-head nav{display:flex;gap:14px;margin-left:auto}.ds-head nav a{position:relative;padding:10px 0;font:600 14px \"Poppins\", \"Montserrat\", system-ui, sans-serif;color:#33406b;text-decoration:none}.ds-head nav a:hover,.ds-head nav a[aria-current=page]{color:#1d3fae}.ds-head nav a[aria-current=page]::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:2px;background:#ffc93c}.ds-head__wa{display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;border-radius:999px;background:#15803d;color:#fff;font:600 .9rem/1 \"Poppins\", \"Montserrat\", system-ui, sans-serif;text-decoration:none}"
+    },
+    {
+      "name": "Page Stage",
+      "kind": "custom",
+      "refersTo": "page-stage",
+      "description": "Inner-page hero: sky gradient, ribbon curves, navy H1 with the royal-and-sun bar.",
+      "html": "<section class=\"ds-stage\"><h1>Latihan korporat <em>yang praktikal.</em></h1><p>Satu atau dua ayat tentang halaman ini.</p></section>",
+      "css": ".ds-stage{position:relative;overflow:hidden;padding:1.5rem 1.5rem 4rem;color:#33406b;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Cpath d='M-20 120C80 40 200 30 420 -10V40C230 70 110 110 -20 200Z' fill='%232952d9'/%3E%3Cpath d='M-20 210C110 120 240 80 420 50V78C250 104 120 150 -20 240Z' fill='%23ffc93c'/%3E%3Cpath d='M-20 250C120 170 260 120 420 98V108C270 132 130 185 -20 262Z' fill='%238fb4ff'/%3E%3C/svg%3E\") no-repeat right -150px bottom -60px/300px auto,linear-gradient(180deg,#eef5ff 0%,#f7fbff 75%,#fff 100%)}.ds-stage h1{margin:0;max-width:20ch;font:800 clamp(2rem,4.6vw,3.2rem)/1.1 \"Poppins\", \"Montserrat\", system-ui, sans-serif;letter-spacing:-.02em;color:#0d1a4a;text-wrap:balance}.ds-stage h1::after{content:'';display:block;width:4.5rem;height:8px;margin-top:1rem;border-radius:999px;background:linear-gradient(90deg,#1d3fae 0 55%,#ffc93c 55%)}.ds-stage h1 em{font-style:normal;background:linear-gradient(transparent 58%,#ffe08a 58%);padding:0 .1em}.ds-stage p{margin:1rem 0 0;max-width:46ch;font:400 1.15rem/1.6 'Noto Sans',system-ui,sans-serif}"
     },
     {
       "name": "Participant Badge",
       "kind": "custom",
       "refersTo": "badge",
-      "description": "Signature: lanyard badge holding the live RFQ start (home-only).",
-      "html": "<div class=\"ds-lanyard\"><span class=\"ds-strap\" aria-hidden=\"true\"></span><div class=\"ds-badge\"><div class=\"ds-badge-head\"><p>PESERTA PROGRAM</p><div class=\"ds-count\">25<small>Kepimpinan &amp; Pengurusan</small></div></div><div class=\"ds-badge-body\"><button class=\"ds-badge-btn\">Mohon Sebut Harga</button></div></div></div>",
-      "css": ".ds-lanyard{width:300px;padding:0 0 24px;background:var(--navy);} .ds-strap{display:block;margin-inline:auto;width:34px;height:60px;background:repeating-linear-gradient(180deg,var(--gold) 0 30px,var(--gold-hi) 30px 31px),var(--gold);} .ds-badge{position:relative;margin:14px 16px 0;background:var(--white);color:var(--navy);border-radius:14px;box-shadow:0 24px 50px -12px rgba(0,0,0,.65),0 2px 0 var(--white) inset;overflow:hidden;} .ds-badge::before{content:'';position:absolute;top:12px;left:50%;width:56px;height:9px;translate:-50% 0;border-radius:6px;background:var(--navy);} .ds-badge-head{background:var(--stage-2);color:var(--white);padding:2.1rem 1.5rem 1.1rem;text-align:center;} .ds-badge-head p{margin:0;font:700 .78rem/1 var(--font-head);letter-spacing:.18em;color:var(--gold-hi);} .ds-count{font:800 3.4rem/1 var(--font-head);margin-top:.5rem;font-variant-numeric:tabular-nums;letter-spacing:-.03em;} .ds-count small{display:block;font:600 .8rem/1.2 var(--font-body);color:var(--on-stage-2);margin-top:.35rem;letter-spacing:.02em;} .ds-badge-body{padding:1.25rem 1.4rem 1.5rem;} .ds-badge-btn{width:100%;min-height:52px;border:0;border-radius:10px;background:var(--gold);color:var(--navy);font:700 1rem var(--font-head);cursor:pointer;} .ds-badge-btn:hover{background:var(--gold-hi);} .ds-badge-btn:focus-visible{outline:3px solid var(--navy);outline-offset:2px;}"
+      "description": "White badge on a royal strap with sun edges; royal head with printed label and count.",
+      "html": "<div class=\"ds-lanyard\"><span class=\"ds-strap\"></span><div class=\"ds-badge\"><div class=\"ds-badge__head\"><p>PESERTA PROGRAM</p><div class=\"ds-badge__count\">25<small>peserta</small></div></div><div class=\"ds-badge__body\">Borang di sini</div></div></div>",
+      "css": ".ds-lanyard{width:min(360px,100%)}.ds-strap{display:block;margin:0 auto;width:34px;height:80px;background:linear-gradient(90deg,#ffc93c 0 5px,#1d3fae 5px calc(100% - 5px),#ffc93c calc(100% - 5px))}.ds-badge{position:relative;margin-top:14px;background:#fff;color:#0d1a4a;border-radius:20px;overflow:hidden;box-shadow:0 24px 44px -18px rgba(13,26,74,.5)}.ds-badge::before{content:'';position:absolute;top:12px;left:50%;width:56px;height:9px;transform:translateX(-50%);border-radius:6px;background:#0d1a4a;box-shadow:inset 0 2px 3px rgba(0,0,0,.65)}.ds-badge__head{background:#1d3fae;color:#fff;padding:2.1rem 1.5rem 1.1rem;text-align:center}.ds-badge__head p{margin:0;font:700 .78rem/1 \"Poppins\", \"Montserrat\", system-ui, sans-serif;letter-spacing:.18em;color:#ffc93c}.ds-badge__count{font:800 3.4rem/1 \"Poppins\", \"Montserrat\", system-ui, sans-serif;margin-top:.5rem;font-variant-numeric:tabular-nums;letter-spacing:-.03em}.ds-badge__count small{display:block;font:600 .8rem/1.2 'Noto Sans',sans-serif;color:#e6ecff;margin-top:.35rem}.ds-badge__body{padding:1.25rem 1.4rem 1.5rem;font:400 1rem/1.6 'Noto Sans',sans-serif;color:#33406b}"
     },
     {
       "name": "Breakout Room",
       "kind": "card",
       "refersTo": "room",
-      "description": "One Ask!Jea bot as a numbered room; the whole row is the link (home-only).",
-      "html": "<div class=\"ds-room\"><span class=\"ds-room-no\"><span><small>BILIK</small><br>4</span></span><h3><a href=\"#\">Pengurusan Stres</a><span>Untuk sesiapa</span></h3><p class=\"ds-room-notice\">Bot ini bukan ahli terapi. Jika anda dalam krisis, hubungi 999 atau Befrienders KL 03-7627 2929 (24 jam).</p></div>",
-      "css": ".ds-room{position:relative;display:grid;grid-template-columns:4.5rem 1fr;gap:.4rem 1.5rem;align-items:center;padding:1.4rem 1.6rem;background:var(--white);border:1px solid #e3e1d8;border-radius:6px;font-family:var(--font-body);transition:border-color .2s,box-shadow .2s;} .ds-room:hover{border-color:var(--navy);box-shadow:0 14px 28px -18px rgba(11,20,49,.5);} .ds-room:has(a:focus-visible){outline:3px solid var(--navy);outline-offset:3px;} .ds-room h3{margin:0;font:700 1.15rem/1.1 var(--font-head);color:var(--navy);} .ds-room h3 a{color:inherit;text-decoration:none;} .ds-room h3 a:focus-visible{outline:none;} .ds-room h3 a::after{content:'';position:absolute;inset:0;} .ds-room h3 span{display:block;font:600 .8rem/1.4 var(--font-body);color:var(--navy-soft);} .ds-room-no{display:grid;place-items:center;width:4.5rem;height:4.5rem;border-radius:4px;background:var(--navy);color:var(--gold-hi);font:800 1.6rem/1 var(--font-head);text-align:center;} .ds-room-no small{font:600 .7rem/1 var(--font-body);letter-spacing:.14em;color:var(--on-stage-2);} .ds-room-notice{position:relative;z-index:1;grid-column:2/-1;margin:0;font-size:.88rem;color:#7a2a12;}"
+      "description": "One Ask!Jea bot per card, accent placard, whole card is the link.",
+      "html": "<a class=\"ds-room\" href=\"#\"><span class=\"ds-room__no\"><span><small>BILIK</small><br>1</span></span><span class=\"ds-room__name\">Pengurusan Stres<small>Untuk staf</small></span><span class=\"ds-room__go\">Masuk <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></span></a>",
+      "css": ".ds-room{--c:#2563eb;display:grid;grid-template-columns:4.5rem 1fr auto;gap:1.5rem;align-items:center;padding:1.4rem 1.6rem;background:#fff;border:2px solid #e3ecfb;border-radius:20px;color:#0d1a4a;text-decoration:none;transition:border-color .2s,box-shadow .2s}.ds-room:hover{border-color:var(--c);box-shadow:0 18px 40px -22px rgba(13,26,74,.45)}.ds-room:focus-visible{outline:3px solid #2952d9;outline-offset:3px}.ds-room__no{display:grid;place-items:center;width:4.5rem;height:4.5rem;border-radius:14px;background:var(--c);color:#fff;font:800 1.6rem/1 \"Poppins\", \"Montserrat\", system-ui, sans-serif;text-align:center}.ds-room__no small{font:600 .7rem/1 'Noto Sans',sans-serif;letter-spacing:.14em}.ds-room__name{font:700 1.15rem/1.1 \"Poppins\", \"Montserrat\", system-ui, sans-serif}.ds-room__name small{display:block;font:600 .8rem/1.4 'Noto Sans',sans-serif;color:#33406b}.ds-room__go{display:inline-flex;gap:.4rem;align-items:center;font-weight:600;color:var(--c)}"
     },
     {
-      "name": "Speaker Name Plate",
+      "name": "Step Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Numbered running-order card; accent by position.",
+      "html": "<div class=\"ds-step\"><span>Langkah 1</span><h3>Bincang keperluan</h3><p>Kami dengar dulu.</p></div>",
+      "css": ".ds-step{--c:#0b7a3a;position:relative;counter-increment:s;padding:1.2rem 1.2rem 1.2rem 4.4rem;border:2px solid color-mix(in srgb,var(--c) 22%,#fff);border-radius:20px;background:#fff;color:#33406b;font:400 .95rem/1.6 'Noto Sans',sans-serif}.ds-step::before{content:'1';position:absolute;left:1.1rem;top:1.1rem;width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font:800 1.1rem \"Poppins\", \"Montserrat\", system-ui, sans-serif}.ds-step span{display:block;margin-bottom:.3rem;font:700 .8rem/1 \"Poppins\", \"Montserrat\", system-ui, sans-serif;letter-spacing:.04em;color:var(--c)}.ds-step h3{margin:0 0 .25rem;font:800 1.25rem/1.1 \"Poppins\", \"Montserrat\", system-ui, sans-serif;color:#0d1a4a;letter-spacing:-.02em}.ds-step p{margin:0}"
+    },
+    {
+      "name": "Royal Panel",
       "kind": "custom",
-      "refersTo": "speaker-plate",
-      "description": "Navy plate with a gold top edge overlapping the speaker photo (home-only).",
-      "html": "<div class=\"ds-plate\"><b>Coach Adam Daniel</b><span>Pengasas &amp; Ketua Perunding, The Cave Consult</span></div>",
-      "css": ".ds-plate{max-width:340px;background:var(--navy);color:var(--white);border-top:3px solid var(--gold);padding:.9rem 1.1rem;box-shadow:0 18px 30px -16px rgba(0,0,0,.65);font-family:var(--font-body);} .ds-plate b{display:block;font:700 1.15rem/1.2 var(--font-head);} .ds-plate span{font-size:.85rem;color:var(--on-stage-2);}"
+      "refersTo": "royal-panel",
+      "description": "Closing finale and quote desk: royal gradient, ribbon, white heading.",
+      "html": "<div class=\"ds-royal\"><h2>Sedia untuk mula?</h2><p>Hantar permintaan sebut harga hari ini.</p></div>",
+      "css": ".ds-royal{position:relative;overflow:hidden;padding:3rem;border-radius:28px;color:#e6ecff;text-align:center;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Cpath d='M-20 120C80 40 200 30 420 -10V40C230 70 110 110 -20 200Z' fill='%232952d9'/%3E%3Cpath d='M-20 210C110 120 240 80 420 50V78C250 104 120 150 -20 240Z' fill='%23ffc93c'/%3E%3Cpath d='M-20 250C120 170 260 120 420 98V108C270 132 130 185 -20 262Z' fill='%238fb4ff'/%3E%3C/svg%3E\") no-repeat right -120px bottom -80px/360px auto,linear-gradient(135deg,#1d3fae 0%,#16318c 100%)}.ds-royal h2{margin:0 auto;max-width:18ch;font:800 clamp(2rem,4vw,3.2rem)/1.1 \"Poppins\", \"Montserrat\", system-ui, sans-serif;letter-spacing:-.02em;color:#fff}.ds-royal p{margin:1.25rem auto 0;max-width:48ch;font:400 1.0625rem/1.6 'Noto Sans',sans-serif}"
     }
   ],
   "narrative": {
-    "northStar": "The Seminar Stage",
-    "overview": "**Creative North Star: \"The Seminar Stage\"**\n\nThe site is a Malaysian seminar hall, not a landing-page template. A navy stage with a fine fabric weave and one spotlight from the top-left carries the speaker's headline. A gold stage edge marks where the stage ends. A white participant badge hangs from the header on a gold lanyard and holds the working quote request. Below the stage come the things you find in a real hall: a white sponsor strip of registration logos, the speaker with a name plate, the printed programme agenda, numbered breakout rooms for the four Ask!Jea bots, and a table of seminar kits. The system is built from these objects, not from generic cards and icon rows.\n\nDensity is calm and generous. Sections alternate between navy stage grounds and quiet paper or linen grounds. Gold is rare and functional: the stage edge, the lanyard, primary buttons, emphasis words and step numbers. Proof comes from real things: the crest, Coach Adam's real photo, registration logos and the working bots. Never invented testimonials or stock imagery.\n\nThe world explicitly rejects the 2026-11 look, which the client found generic and AI-made: AI stock photos; the hero, icon strip, equal card grid and yellow banner sequence; a navy panel with a big gold icon in it.\n\nScope today: only the home page, the header and the footer are built in this world. Corporate, Ask!Jea, products, about, contact, trainer, plans, auth and admin pages still use the older base.css layouts, now drawing on the new tokens. Later phases move them onto the components below. Shared parts live in `static/css/base.css`. Home-only parts live in `static/css/home.css` and should be promoted into base.css when a second page needs them, not copied.",
+    "northStar": "The Bright Seminar Hall",
+    "overview": "**Creative North Star: \"The Bright Seminar Hall\"**\n\nThe site is still a Malaysian seminar hall, but the hall is lit. Every page opens on a sky stage: a pale blue ground that fades to white, with three ribbon curves (royal blue, sun yellow, light blue, `static/img/ribbon.svg`) sweeping up from the bottom right. Headings are heavy navy Poppins; the page H1 carries a short royal-and-sun bar under it, the ribbon in miniature. Below the stage, the hall's objects keep their shape: a participant badge on a lanyard that holds a working form, numbered breakout rooms for the four Ask!Jea bots, step cards for the running order, product covers, and a royal rounded panel for the quote desk and the closing call. The home page (`home.css`) and every inner page (`base.css` \"Pentas\" blocks) share this one world.\n\nDensity is calm and friendly. Sections alternate white and sky. Royal is the structural colour (panels, badge heads, links, focus); sun is the action and highlight colour (primary buttons, highlighter marks, ribbon, lanyard edges). Sets of cards take one of four accent colours in a fixed rotation (blue, green, violet, pink). The warm Ask!Jea red-to-flame gradient is reserved for Ask!Jea things. Proof comes from real things: the crest, Coach Adam's real photo, registration logos and the working bots. Never invented testimonials or stock imagery.\n\nThe world rejects two earlier looks. The 2026-11 look, which the client found generic and AI-made: AI stock photos; the hero, icon strip, equal card grid and yellow banner sequence; a navy panel with a big gold icon. And the 2026-12 navy \"Pentas\" stage (navy weave hero, gold stage edge, paper ground, gold lanyard), which was replaced by this colour direction; its tokens survive only in the footer and admin pages.\n\nScope: every public page uses this world. Shared building blocks live in `static/css/base.css` (the Pentas section) under generic names, scoped by a `.pentas` wrapper that maps `--navy` to `--navy-brand` and `--navy-soft` to `--ink`. Home-only parts live under `.home` in `static/css/home.css`. A page's own CSS file holds only layout that belongs to that page. Rebuilt pages never edit base.css: if a block is missing, it is added to base.css in its own change first. Admin pages and the chat use the global tokens only.",
     "keyCharacteristics": [
-      "Navy stage grounds with a weave and a top-left spotlight; paper and linen for quiet sections.",
-      "Gold as an edge and an accent, never as a large fill area.",
-      "Real objects as components: lanyard badge, name plate, agenda, room placards, kit covers.",
-      "Poppins 800 display with tight tracking over Noto Sans body.",
-      "Deep shadows only under objects that stand on or hang over the stage; everything else stays flat.",
+      "Sky stage heroes with ribbon curves; white and sky section grounds; white header, navy footer.",
+      "Royal for structure, sun for action and highlight, four rotating accents for card sets.",
+      "Warm Ask!Jea gradient only on Ask!Jea things.",
+      "Generously rounded panels (20px and 28px) and pill buttons.",
+      "Real objects as components: lanyard badge, breakout rooms, step cards, product covers, quote desk.",
+      "Poppins 800 navy headings with tight tracking over Noto Sans body in ink.",
       "Malay public copy, server-rendered, works without JavaScript."
     ],
     "rules": [
       {
-        "name": "The Two Golds Rule",
-        "body": "Stage Gold and Gold Highlight are for fills and for text on navy only. Gold text on white or paper always uses Gold Text. Gold Deep is only for icons and large type.",
+        "name": "The Royal Structure, Sun Action Rule",
+        "body": "Royal carries structure and links; sun carries the one primary action and highlights. Sun is never text on white; text on sun is Navy Brand.",
         "section": "colors"
       },
       {
-        "name": "The Edge, Not Field Rule",
-        "body": "Gold marks edges and small accents: a 2-3px border, a strap, a button, a word. It never fills a section or a panel.",
+        "name": "The Ask!Jea Warmth Rule",
+        "body": "The warm red gradient appears only on Ask!Jea things: the home Ask!Jea section and demo chat bar, Pelan plan heads and subscribe buttons, the bots landing finale. A non-Ask!Jea panel is royal. The \"soon\" plan, which is not yet an Ask!Jea product, uses the royal gradient.",
+        "section": "colors"
+      },
+      {
+        "name": "The Accent Rotation Rule",
+        "body": "Accent colours come in sets of four by position, never picked per card for meaning, and appear as borders, bands, numbers and placards on white. They never fill a section.",
         "section": "colors"
       },
       {
@@ -533,39 +704,43 @@
       },
       {
         "name": "The Tight Display Rule",
-        "body": "Poppins headings on home run at 1.1 line height and -0.02em tracking with `text-wrap: balance`. Body text uses `text-wrap: pretty`.",
+        "body": "Poppins headings run at 1.1 line height (1.12 on home) and -0.02em tracking with `text-wrap: balance`. Body text uses `text-wrap: pretty`.",
         "section": "typography"
       },
       {
         "name": "The Printed Label Rule",
-        "body": "Small tracked uppercase text exists only as text printed on an object: the badge head label (700, .78rem, .18em tracking) and the \"BILIK\" line on room placards (600, .7rem, .14em). It is never a section label above a heading.",
+        "body": "Small tracked uppercase text exists only as text printed on an object: a badge head, a placard (\"BILIK\"), an information board. It is never a section label above a section heading.",
         "section": "typography"
       },
       {
-        "name": "The Stage Lighting Rule",
-        "body": "Shadows are cast by objects, never by sections. A white surface on paper stays flat unless it is an object (badge, plate, cover) or is being hovered.",
+        "name": "The Soft Lift Rule",
+        "body": "Shadows are long, soft and tinted navy (or amber and red under sun and Jea buttons). Sections never cast shadows.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do use Stage Navy grounds for the stage, agenda and finale, and paper or linen for quiet sections; alternate them.",
-      "Do keep gold to edges and accents: the 2px stage edge, the lanyard, primary buttons, emphasis words, step and room numbers.",
-      "Do use Gold Text for any gold text on white or paper; Stage Gold and Gold Highlight only on navy or as fills.",
-      "Do show the crest in its own colours (`crest.png`). On navy grounds it sits on a white plate (`.crest-plate`); never recolour it.",
-      "Do build sections from real seminar objects (badge, plate, agenda, placards, kit covers) and real proof (Coach Adam's photo, registration logos, working bots).",
-      "Do keep every tap target at least 44px, and give every control a visible 3px focus ring that contrasts with its ground.",
-      "Do honour `prefers-reduced-motion`: no swing, no bump, no hover lift, no smooth scroll.",
+      "Do open every page on the sky stage with the ribbon; alternate white and sky sections below it.",
+      "Do keep one sun primary button per view; pair it with the white-and-royal secondary.",
+      "Do colour card sets by position with the four accents, as borders, bands, numbers and placards on white.",
+      "Do keep the Ask!Jea warm gradient to Ask!Jea things; everything else that needs a dark panel is royal.",
+      "Do use Royal 2 for the 3px focus ring on light grounds and white on royal or Jea grounds.",
+      "Do show the crest in its own colours (`crest.png`); on navy it sits on a white plate (`.crest-plate`). Never recolour it.",
+      "Do build sections from real objects (badge, rooms, step cards, covers, quote desk) and real proof (Coach Adam's photo, registration logos, working bots).",
+      "Do keep every tap target at least 44px.",
+      "Do honour `prefers-reduced-motion`: no swing, no bump, no hover lift, no smooth scroll, no typing dots.",
       "Do keep everything working without JavaScript and within the strict CSP: no inline script or style, fonts self-hosted, no third-party scripts or font CDNs.",
       "Do write public copy in Malay; product and bot names may stay English.",
       "Do keep the stress bot's crisis notice visible in full wherever the bot appears."
     ],
     "donts": [
+      "Don't bring back the navy stage: no navy weave hero, gold stage edge, paper ground or gold lanyard on public pages.",
       "Don't use AI stock photos or invented testimonials, client names or numbers.",
       "Don't compose pages as hero, icon strip, equal card grid, then yellow banner.",
-      "Don't put a big gold icon on a navy panel.",
-      "Don't set small tracked uppercase labels above section headings; tracked caps exist only as printed text on the badge and placards.",
-      "Don't fill sections or panels with gold.",
-      "Don't add shadows to flat sections; only objects and hover states cast them.",
+      "Don't put a big gold or yellow icon on a navy panel.",
+      "Don't put the Ask!Jea gradient on training, trainer or contact content.",
+      "Don't set small tracked uppercase labels above section headings; tracked caps exist only as printed text on objects.",
+      "Don't use sun as text on white, or fill whole sections with sun or an accent.",
+      "Don't add hard offset shadows; the home title ribbon and the Tentang name plate carry one, which is not a pattern to copy.",
       "Don't load fonts or scripts from a third-party host."
     ]
   }

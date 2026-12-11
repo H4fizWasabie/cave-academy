@@ -1,9 +1,5 @@
 /* Tentang Kami, Hubungi Kami and Trainer Panel in the Pentas world, plus the form fields shared with the
    trainer editor (trainer.css). The blocks (stage, badge, strip, finale) come from base.css; this file only lays them out. */
-
-/* These pages end on paper or on the stage, so the footer sits flush. */
-main:has(.pentas) + .site-footer { margin-top: 0; }
-
 /* ---------- Shared: forms ---------- */
 .pentas .form { display: grid; gap: 1.25rem; }
 .form__grid { display: grid; gap: 1.25rem; align-items: end; }
@@ -12,46 +8,45 @@ main:has(.pentas) + .site-footer { margin-top: 0; }
 .field { display: grid; gap: .4rem; min-width: 0; }
 .field label { font: 600 .95rem/1.3 var(--font-body); color: var(--navy); }
 .field__opt { font-weight: 400; color: var(--navy-soft); }
-.field input, .field textarea { width: 100%; min-height: 48px; padding: .7rem .9rem; font: inherit; color: var(--navy); background: var(--white); border: 1px solid #7c859f; border-radius: 10px; }
+.field input, .field textarea { width: 100%; min-height: 48px; padding: .7rem .9rem; font: inherit; color: var(--navy); background: var(--white); border: 1px solid #7c859f; border-radius: 14px; }
 .field textarea { min-height: 9rem; resize: vertical; }
-.field input:hover, .field textarea:hover { border-color: var(--navy); }
-.field input:focus-visible, .field textarea:focus-visible { border-color: var(--navy); }
+.field input:hover, .field textarea:hover { border-color: var(--royal); }
+.field input:focus-visible, .field textarea:focus-visible { border-color: var(--royal); }
 .field--error input, .field--error textarea { border: 2px solid #b42318; }
 .field__error { font-size: .9rem; font-weight: 600; color: #b42318; }
 .pentas .form .btn { justify-self: start; }
-.form-thanks { display: flex; gap: .75rem; align-items: flex-start; margin-top: 2rem; padding: 1.1rem 1.25rem; background: #f0f9f3; border: 1px solid rgba(21, 128, 61, .45); border-radius: 6px; color: var(--navy); font-weight: 600; }
+.form-thanks { display: flex; gap: .75rem; align-items: flex-start; margin-top: 2rem; padding: 1.1rem 1.25rem; background: #f0f9f3; border: 1px solid rgba(21, 128, 61, .45); border-radius: 14px; color: var(--navy); font-weight: 600; }
 .form-thanks .icon { width: 24px; height: 24px; margin-top: .1rem; color: var(--wa); stroke-width: 2.4; }
 @media (min-width: 640px) { .form__grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 519px) { .pentas .form .btn { justify-self: stretch; } }
 
-/* ---------- Tentang: the speaker on the stage ---------- */
+/* ---------- Tentang: the speaker on the sky stage ---------- */
 .about-stage { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 3rem; align-items: center; padding-block: 2.5rem 3.5rem; }
-.about-stage .breadcrumb { padding-top: 0; color: var(--on-stage-2); }
-.about-stage .breadcrumb strong, .about-stage .breadcrumb a:hover { color: var(--white); }
-.about-stage h1 { margin: .75rem 0 0; max-width: 14ch; font: 800 clamp(2.4rem, 5.2vw, 4.4rem)/1.1 var(--font-head); letter-spacing: -.02em; color: var(--white); }
-.about-stage__lead { margin-top: 1.5rem; max-width: 46ch; font-size: 1.15rem; color: var(--on-stage-2); }
+.about-stage .breadcrumb { padding-top: 0; }
+.about-stage h1 { margin: .75rem 0 0; max-width: 14ch; font: 800 clamp(2.4rem, 5.2vw, 4.4rem)/1.1 var(--font-head); letter-spacing: -.02em; color: var(--navy); }
+.about-stage__lead { margin-top: 1.5rem; max-width: 46ch; font-size: 1.15rem; color: var(--ink); }
 .about-stage__photo { position: relative; width: min(100%, 26rem); justify-self: center; }
-.about-stage__photo img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; filter: saturate(.9) contrast(1.05); }
-.plate { position: absolute; left: 1.25rem; right: 1.25rem; bottom: -1.6rem; background: var(--navy); color: var(--white); border-top: 3px solid var(--gold); padding: .9rem 1.1rem; box-shadow: 0 18px 30px -16px rgba(0, 0, 0, .65); }
+.about-stage__photo img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-lg); box-shadow: var(--shadow); }
+.plate { position: absolute; left: 1.25rem; right: 1.25rem; bottom: -1.6rem; background: var(--royal); color: var(--white); border-radius: 14px; padding: .9rem 1.1rem; box-shadow: 10px 10px 0 -2px var(--sun), var(--shadow); }
 .plate b { display: block; font: 700 1.15rem/1.2 var(--font-head); }
-.plate span { font-size: .85rem; color: var(--on-stage-2); }
+.plate span { font-size: .85rem; color: #e6ecff; }
 
 .about-who { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 4rem; align-items: start; }
 .about-who__text { display: grid; gap: 1rem; max-width: 60ch; }
 
 .about-founder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; align-items: start; }
-.about-founder__role { margin-top: 1.5rem; font-weight: 600; color: var(--white); }
-.about-founder__bio { margin-top: .75rem; max-width: 52ch; color: var(--on-stage-2); }
-.creds { display: grid; border-top: 1px solid rgba(255, 255, 255, .15); }
-.creds li { display: grid; grid-template-columns: 22px 1fr; gap: .75rem; align-items: start; padding: 1.1rem 0; border-bottom: 1px solid rgba(255, 255, 255, .15); }
-.creds .icon { width: 22px; height: 22px; margin-top: .15rem; color: var(--gold-hi); stroke-width: 2.4; }
+.about-founder__role { margin-top: 1.5rem; font-weight: 600; color: var(--navy); }
+.about-founder__bio { margin-top: .75rem; max-width: 52ch; color: var(--ink); }
+.creds { display: grid; border-top: 1px solid #c9d6f5; }
+.creds li { display: grid; grid-template-columns: 22px 1fr; gap: .75rem; align-items: start; padding: 1.1rem 0; border-bottom: 1px solid #c9d6f5; }
+.creds .icon { width: 22px; height: 22px; margin-top: .15rem; color: var(--c-green); stroke-width: 2.4; }
 .quote { margin: 2.5rem 0 0; padding: 0; }
-.quote::before { content: "\201C"; display: block; font: 800 3.5rem/.6 var(--font-head); color: var(--gold); margin-bottom: .5rem; }
-.quote p { font: 600 1.3rem/1.45 var(--font-head); letter-spacing: -.01em; color: var(--white); max-width: 34ch; }
-.quote cite { display: block; margin-top: 1rem; font-style: normal; font-size: .9rem; color: var(--on-stage-2); }
+.quote::before { content: "\201C"; display: block; font: 800 3.5rem/.6 var(--font-head); color: var(--royal); margin-bottom: .5rem; }
+.quote p { font: 600 1.3rem/1.45 var(--font-head); letter-spacing: -.01em; color: var(--navy); max-width: 34ch; }
+.quote cite { display: block; margin-top: 1rem; font-style: normal; font-size: .9rem; color: var(--ink); }
 
-.offers { margin: 3rem 0 0; border-top: 1px solid var(--line); }
-.offers li { display: grid; grid-template-columns: minmax(0, 16rem) minmax(0, 1fr) auto; gap: 2rem; align-items: center; padding: 1.4rem 0; border-bottom: 1px solid var(--line); }
+.offers { margin: 3rem 0 0; border-top: 1px solid #c9d6f5; }
+.offers li { display: grid; grid-template-columns: minmax(0, 16rem) minmax(0, 1fr) auto; gap: 2rem; align-items: center; padding: 1.4rem 0; border-bottom: 1px solid #c9d6f5; }
 .offers h3 { font-size: 1.3rem; }
 .offers p { color: var(--navy-soft); }
 .offers .more { margin-top: 0; }
@@ -59,30 +54,29 @@ main:has(.pentas) + .site-footer { margin-top: 0; }
 /* ---------- Hubungi: the information desk ---------- */
 .sec.desk { padding-block: 3.5rem 6rem; }
 .desk__grid { display: grid; gap: 3rem; }
-.board { background: var(--white); border: 1px solid #e3e1d8; border-radius: 6px; overflow: hidden; }
-.board__head { padding: 1rem 1.4rem; background: var(--stage-2); border-bottom: 3px solid var(--gold); }
-.pentas .board__head h2 { margin: 0; font: 700 .78rem/1 var(--font-head); letter-spacing: .18em; text-transform: uppercase; color: var(--gold-hi); }
+.board { background: var(--white); border: 2px solid var(--header-line); border-radius: var(--r-md); overflow: hidden; box-shadow: var(--shadow); }
+.board__head { padding: 1rem 1.4rem; background: var(--royal); border-bottom: 4px solid var(--sun); }
+.pentas .board__head h2 { margin: 0; font: 700 .78rem/1 var(--font-head); letter-spacing: .18em; text-transform: uppercase; color: var(--white); }
 .board__rows { margin: 0; }
-.board__rows > div { padding: 1.15rem 1.4rem; border-top: 1px solid var(--line-soft); }
+.board__rows > div { padding: 1.15rem 1.4rem; border-top: 1px solid var(--header-line); }
 .board__rows > div:first-child { border-top: 0; }
 .board dt { font: 700 .72rem/1.2 var(--font-head); letter-spacing: .16em; text-transform: uppercase; color: var(--navy-soft); }
 .board dd { margin: .35rem 0 0; font: 700 clamp(1.25rem, 2.4vw, 1.5rem)/1.25 var(--font-head); letter-spacing: -.01em; overflow-wrap: anywhere; }
-.board dd a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-.board dd a:hover { text-decoration-color: var(--navy); }
+.board dd a { display: inline-flex; align-items: center; min-height: 44px; color: var(--royal); text-decoration: underline; text-decoration-color: var(--sun); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.board dd a:hover { text-decoration-color: var(--royal); }
 .board address { font: 600 1.05rem/1.5 var(--font-body); letter-spacing: 0; font-style: normal; }
-.board__foot { padding: 1.2rem 1.4rem 1.4rem; border-top: 1px solid var(--line-soft); }
+.board__foot { padding: 1.2rem 1.4rem 1.4rem; border-top: 1px solid var(--header-line); }
 .board__foot .btn { width: 100%; }
 .desk__form .form, .desk__form .form-thanks { margin-top: 2rem; }
 
 /* ---------- Trainer Panel: the application badge on its own stage ---------- */
-.sec.apply, .stage.apply { padding-block: 0; }
+.sec.apply, .stage.apply { padding-block: 0 3.5rem; }
 .apply .wrap { display: grid; justify-items: center; }
 .apply__lanyard { --lanyard-w: 40rem; }
 .apply__lanyard .strap { height: 40px; }
 .pentas .apply .badge__head h2 { margin: 0; font: 800 clamp(1.4rem, 3vw, 1.8rem)/1.1 var(--font-head); letter-spacing: -.02em; color: var(--white); }
 .apply .form { padding: 1.5rem 1.4rem 1.75rem; }
 .apply .form-thanks { margin: 1.5rem 1.4rem 1.75rem; padding: 0; background: none; border: 0; border-radius: 0; }
-.stage.apply .floor { margin-top: 3.5rem; }
 @media (min-width: 640px) { .apply .form { padding: 2rem 2.25rem 2.25rem; } .apply .form-thanks { margin: 2rem 2.25rem 2.25rem; } .apply__lanyard .strap { height: 5.5rem; } }
 
 @media (min-width: 960px) {

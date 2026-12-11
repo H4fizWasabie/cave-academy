@@ -79,9 +79,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); color: var(--navy); line-height:
 p { margin: 0; text-wrap: pretty; }
 ul { margin: 0; padding: 0; list-style: none; }
 :focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
-.site-footer :focus-visible, .btn--navy:focus-visible,
-.on-stage :focus-visible { outline-color: var(--gold-hi); }
-.on-stage .badge :focus-visible { outline-color: var(--navy); }
+.site-footer :focus-visible, .btn--navy:focus-visible { outline-color: var(--gold-hi); }
 ::placeholder { color: #5d6788; opacity: 1; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip-link {
@@ -180,83 +178,91 @@ body.nav-locked { overflow: hidden; }
 .nav .icon--chevron { display: none; } /* mobile menu always shows sub-links, so a chevron would promise a toggle that isn't there */
 
 /* ======================================================================
-   Pentas: the seminar-stage building blocks shared by every page.
-   Pages compose these; page CSS only adds layout that is truly its own.
+   Pentas: the building blocks shared by every inner page, in the home page's colours
+   (sky ground, royal and sun, ribbon curves). Pages compose these; page CSS only adds
+   layout that is truly its own.
    ====================================================================== */
 
-/* Page scope: put class "pentas" on a page's wrapper div for the paper ground,
-   the 1.0625rem/1.6 body, tight headings and 52px buttons. */
-.pentas { font-size: 1.0625rem; line-height: 1.6; color: var(--navy); background: var(--paper); }
+/* Page scope: put class "pentas" on a page's wrapper div. It maps the stage tokens to the home page's
+   ink (--navy is the heading navy, --navy-soft the body ink) and sets the 1.0625rem/1.6 body and 52px pill buttons.
+   The global tokens stay as they are for the admin pages and the chat. */
+.pentas {
+  --sky: #eef5ff; --sky-2: #dcebff; --sun-2: #ffe08a;
+  --c-blue: #2563eb; --c-green: #0b7a3a; --c-violet: #7c3aed; --c-pink: #d12a6f;
+  --jea-dark: linear-gradient(100deg, #b30d22, #c92a14); /* Ask!Jea things only; white text on it */
+  --r-lg: 28px; --r-md: 20px;
+  --shadow: 0 18px 40px -22px rgba(13, 26, 74, .45);
+  --navy: var(--navy-brand); --navy-soft: var(--ink);
+  font-size: 1.0625rem; line-height: 1.6; color: var(--ink); background: var(--white);
+}
 .pentas h1, .pentas h2, .pentas h3 { line-height: 1.1; text-wrap: balance; letter-spacing: -.02em; }
-.pentas .btn { min-height: 52px; padding: 0 1.4rem; font-size: 1rem; }
+.pentas :focus-visible { outline: 3px solid var(--royal-2); outline-offset: 3px; }
+
+/* Buttons: sun pill for the main action, white pill with a royal edge for the second */
+.pentas .btn { min-height: 52px; padding: 0 1.4rem; border: 0; border-radius: var(--r-pill); font-size: 1rem; }
 .pentas .btn .icon { width: 18px; height: 18px; }
+.pentas .btn--primary { background: var(--sun); color: var(--navy); box-shadow: 0 8px 18px -8px rgba(180, 120, 0, .7); }
+.pentas .btn--primary:hover { background: var(--sun); transform: translateY(-2px); box-shadow: 0 12px 22px -8px rgba(180, 120, 0, .75); }
+.pentas .btn--line, .pentas .btn--outline { background: var(--white); color: var(--royal); border: 2px solid var(--royal); box-shadow: none; }
+.pentas .btn--line:hover, .pentas .btn--outline:hover { background: var(--royal); color: var(--white); transform: none; }
 
 /* Page wrap, section rhythm, section heading and intro */
-.wrap { width: min(1200px, 100% - 2.5rem); margin-inline: auto; }
-.sec { padding-block: 6rem; }
-.h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; max-width: 20ch; }
+.wrap { width: min(1180px, 100% - 32px); margin-inline: auto; }
+.sec { padding-block: 4.5rem; }
+.h2 { font-size: clamp(1.8rem, 4.4vw, 2.7rem); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; max-width: 20ch; }
 .h2:not(:first-child) { margin-top: 4.5rem; } /* more room above a heading than below it */
 .intro { color: var(--navy-soft); max-width: 58ch; margin: 1rem 0 0; }
 
-/* Navy section ground, and the colours of text on it */
-.on-stage { background: var(--navy); color: var(--on-stage); }
-.on-stage .h2 { color: var(--white); }
-.on-stage .intro { color: var(--on-stage-2); }
+/* Sky section ground (the class name is from the navy stage it replaced) */
+.on-stage { background: var(--sky); color: var(--ink); }
 
-/* The stage: navy ground with a fabric weave and a top-left spotlight, closed by the gold stage edge.
-   .stage is the ground for a custom hero; .page-stage is the short inner-page hero; .floor is the edge. */
+/* The stage: sky ground fading to white, with the home page's ribbon curves at the bottom right.
+   .stage is the ground for a custom hero; .page-stage is the short inner-page hero.
+   On phones the ribbon sits lower, so its rising right end stays under the full-width lead text. */
 .stage, .page-stage {
-  position: relative; overflow: hidden; color: var(--on-stage);
+  position: relative; overflow: hidden; color: var(--ink);
   background:
-    radial-gradient(60% 70% at 30% 0%, #2a3a78 0%, transparent 70%),
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, .02) 0 1px, transparent 1px 7px),
-    repeating-linear-gradient(0deg, rgba(0, 0, 0, .08) 0 1px, transparent 1px 5px),
-    var(--navy);
+    url("../img/ribbon.svg") no-repeat right -150px bottom -120px / 300px auto,
+    linear-gradient(180deg, var(--sky) 0%, #f7fbff 75%, var(--white) 100%);
 }
-.floor, .page-stage::after { height: 22px; background: linear-gradient(#1d2a5a, #0a1128); border-top: 2px solid var(--gold); }
-.floor { position: relative; }
-.page-stage::after { content: ""; display: block; }
+@media (min-width: 640px) { .stage, .page-stage { background-position: right -150px bottom -60px, 0 0; } }
+@media (min-width: 1100px) { .stage, .page-stage { background-size: 620px auto, auto; background-position: right -120px bottom -110px, 0 0; } }
 
-/* Inner-page stage hero. No crest: the header has it.
+/* Inner-page hero. No crest: the header has it.
    <section class="page-stage on-stage" aria-labelledby="t">
      <div class="wrap">
-       <h1 id="t">Title <em>gold clause.</em></h1>
+       <h1 id="t">Title <em>highlighted clause.</em></h1>
        <p class="page-stage__lead">One or two sentences.</p>
        <div class="page-stage__actions"><a class="btn btn--primary" href="...">Action</a></div>   (optional)
      </div>
-   </section>
-   The gold edge draws itself. */
-.page-stage { display: flex; flex-direction: column; padding-top: 1.75rem; }
-.page-stage::after { margin-top: auto; }
-.page-stage .wrap { padding-bottom: 1.75rem; }
-.page-stage h1 { margin: 0; max-width: 22ch; font: 800 clamp(2rem, 4.6vw, 3.2rem)/1.1 var(--font-head); letter-spacing: -.02em; text-wrap: balance; color: var(--white); }
-.page-stage h1 em { font-style: normal; color: var(--gold-hi); }
-.page-stage__lead { margin-top: 1rem; max-width: 56ch; font-size: 1rem; line-height: 1.6; color: var(--on-stage-2); }
+   </section> */
+.page-stage { padding: 1rem 0 4.5rem; }
+.page-stage .wrap { position: relative; }
+.page-stage h1 { margin: .8rem 0 0; max-width: 20ch; font: 800 clamp(2rem, 4.6vw, 3.2rem)/1.1 var(--font-head); letter-spacing: -.02em; text-wrap: balance; color: var(--navy); }
+/* A short royal-and-sun tab under the heading, the home ribbon in miniature */
+.page-stage h1::after { content: ""; display: block; width: 4.5rem; height: 8px; margin-top: 1rem; border-radius: var(--r-pill); background: linear-gradient(90deg, var(--royal) 0 55%, var(--sun) 55%); }
+.page-stage h1 em { font-style: normal; color: inherit; background: linear-gradient(transparent 58%, var(--sun-2) 58%); padding: 0 .1em; }
+.page-stage__lead { margin-top: 1rem; max-width: 46ch; font-size: 1rem; line-height: 1.6; color: var(--ink); }
 .page-stage__actions { display: flex; flex-wrap: wrap; gap: .75rem 1rem; margin-top: 1.5rem; }
-@media (min-width: 640px) { .page-stage { min-height: 16rem; padding-top: 2.5rem; } .page-stage .wrap { padding-bottom: 2.25rem; } .page-stage__lead { font-size: 1.15rem; } }
+@media (min-width: 640px) { .page-stage { padding: 1.25rem 0 4rem; } .page-stage__lead { font-size: 1.15rem; } }
 
-/* Ghost button on navy */
-.btn--line { background: transparent; color: var(--white); box-shadow: none; border: 1px solid rgba(255, 255, 255, .25); }
-.btn--line:hover { background: rgba(255, 255, 255, .08); }
-
-/* Participant badge on a gold lanyard: a working form on a stage object.
+/* Participant badge on a lanyard: a working form on a stage object.
    <div class="lanyard [lanyard--swing]"><span class="strap" aria-hidden="true"></span><div class="badge">...</div></div>
-   Width is min(var(--lanyard-w, 360px), 100%): set --lanyard-w in page CSS or size the container.
-   Position it in page CSS (the home stage pulls it up under the header). */
+   Width is min(var(--lanyard-w, 360px), 100%): set --lanyard-w in page CSS or size the container. */
 .lanyard { position: relative; width: min(var(--lanyard-w, 360px), 100%); transform-origin: 50% -40px; }
 .strap {
   display: block; margin-inline: auto; width: 34px; height: 112px; position: relative;
-  background: repeating-linear-gradient(180deg, var(--gold) 0 30px, var(--gold-hi) 30px 31px), var(--gold);
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .13);
+  background: linear-gradient(90deg, var(--sun) 0 5px, var(--royal) 5px calc(100% - 5px), var(--sun) calc(100% - 5px));
 }
-.strap::after { content: ""; position: absolute; left: 50%; bottom: -18px; width: 20px; height: 24px; translate: -50% 0; border: 3px solid #c9ced9; border-radius: 10px 10px 4px 4px; }
-.badge { position: relative; margin-top: 14px; background: var(--white); color: var(--navy); border-radius: 14px; box-shadow: 0 24px 50px -12px rgba(0, 0, 0, .65), 0 2px 0 var(--white) inset; overflow: hidden; }
+.strap::after { content: ""; position: absolute; left: 50%; bottom: -18px; width: 20px; height: 24px; translate: -50% 0; border: 3px solid #a9b6d6; border-radius: 10px 10px 4px 4px; }
+.badge { position: relative; margin-top: 14px; background: var(--white); color: var(--navy); border-radius: var(--r-md); box-shadow: 0 24px 44px -18px rgba(13, 26, 74, .5); overflow: hidden; }
 .badge::before { content: ""; position: absolute; top: 12px; left: 50%; width: 56px; height: 9px; translate: -50% 0; border-radius: 6px; background: var(--navy); box-shadow: inset 0 2px 3px rgba(0, 0, 0, .65); }
-.badge__head { background: var(--stage-2); color: var(--white); padding: 2.1rem 1.5rem 1.1rem; text-align: center; }
-.badge__head p { font: 700 .78rem/1 var(--font-head); letter-spacing: .18em; color: var(--gold-hi); }
+.badge__head { background: var(--royal); color: var(--white); padding: 2.1rem 1.5rem 1.1rem; text-align: center; }
+.badge__head :focus-visible { outline-color: var(--white); }
+.badge__head p { font: 700 .78rem/1 var(--font-head); letter-spacing: .18em; color: var(--sun); }
 .badge__count { font: 800 3.4rem/1 var(--font-head); margin-top: .5rem; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
 .badge__count b { display: inline-block; font-weight: 800; }
-.badge__count small { display: block; font: 600 .8rem/1.2 var(--font-body); letter-spacing: .02em; color: var(--on-stage-2); margin-top: .35rem; }
+.badge__count small { display: block; font: 600 .8rem/1.2 var(--font-body); letter-spacing: .02em; color: #e6ecff; margin-top: .35rem; }
 .badge form { padding: 1.25rem 1.4rem 1.5rem; display: grid; gap: 1.1rem; }
 .badge legend, .badge label.lbl { display: block; font: 600 .9rem/1.3 var(--font-body); margin-bottom: .5rem; padding: 0; }
 .badge fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
@@ -278,66 +284,88 @@ body.nav-locked { overflow: hidden; }
 .stepper input { width: 72px; height: 48px; border: 0; text-align: center; font: 700 1.1rem var(--font-head); font-variant-numeric: tabular-nums; color: var(--navy); background: var(--white); -moz-appearance: textfield; appearance: textfield; }
 .stepper input::-webkit-inner-spin-button, .stepper input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 
-/* Registration strip: white sponsor-backdrop band of logos with captions.
+/* Registration strip: a rounded white panel of logos with captions, lifted over the bottom of the hero.
    <section class="reg-strip"><div class="wrap"><p>Label</p><ul><li><img ...><span>Caption</span></li></ul></div></section> */
-.reg-strip { background: var(--white); color: var(--navy); }
-.reg-strip .wrap { display: flex; align-items: center; gap: 2.5rem; flex-wrap: wrap; padding-block: 1.4rem; }
-.reg-strip p { font: 600 .9rem/1.3 var(--font-body); color: var(--navy-soft); max-width: 16ch; }
+.reg-strip { padding-block: 0 1rem; color: var(--navy); }
+.reg-strip .wrap {
+  position: relative; display: flex; align-items: center; gap: 2.5rem; flex-wrap: wrap; margin-top: -1.5rem; padding: 1.3rem 1.4rem;
+  background: var(--white); border: 1px solid var(--header-line); border-radius: var(--r-lg); box-shadow: var(--shadow);
+}
+.reg-strip p { font: 700 .9rem/1.3 var(--font-head); color: var(--navy); max-width: 16ch; }
 .reg-strip ul { display: flex; gap: 2.5rem; align-items: center; flex-wrap: wrap; }
-.reg-strip li { display: flex; align-items: center; gap: .75rem; font-size: .85rem; color: var(--navy-soft); line-height: 1.35; }
+.reg-strip li { display: flex; align-items: center; gap: .75rem; font-size: .85rem; font-weight: 600; color: var(--navy); line-height: 1.35; }
 .reg-strip li span { max-width: 18ch; }
 .reg-strip img { height: 44px; width: auto; flex: none; }
 
-/* Agenda: printed running order on a navy (.on-stage) section.
+/* Agenda: numbered step cards, one colour each, on a sky (.on-stage) section.
    <ol class="agenda-rows"><li><span class="agenda-rows__no">Langkah 1</span><h3>Title</h3><p>Text</p></li></ol> */
-.agenda-rows { margin: 3rem 0 0; padding: 0; list-style: none; border-top: 1px solid rgba(255, 255, 255, .15); }
-.agenda-rows li { display: grid; grid-template-columns: 9rem minmax(0, 18rem) minmax(0, 1fr); gap: 2rem; padding: 1.6rem 0; border-bottom: 1px solid rgba(255, 255, 255, .15); align-items: baseline; }
-.agenda-rows__no { font: 700 .95rem/1 var(--font-head); color: var(--gold-hi); font-variant-numeric: tabular-nums; }
-.agenda-rows h3 { font-size: 1.3rem; color: var(--white); }
-.agenda-rows p { color: var(--on-stage-2); }
+.agenda-rows { display: grid; gap: 1rem; margin: 3rem 0 0; padding: 0; list-style: none; counter-reset: s; }
+.agenda-rows li { counter-increment: s; position: relative; padding: 1.2rem 1.2rem 1.2rem 4.4rem; border: 2px solid color-mix(in srgb, var(--c) 22%, #fff); border-radius: var(--r-md); background: var(--white); }
+.agenda-rows li::before { content: counter(s); position: absolute; left: 1.1rem; top: 1.1rem; width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: var(--white); font: 800 1.1rem var(--font-head); }
+.agenda-rows li:nth-child(4n+1) { --c: var(--c-blue); }
+.agenda-rows li:nth-child(4n+2) { --c: var(--c-green); }
+.agenda-rows li:nth-child(4n+3) { --c: var(--c-violet); }
+.agenda-rows li:nth-child(4n+4) { --c: var(--c-pink); }
+.agenda-rows__no { display: block; margin-bottom: .3rem; font: 700 .8rem/1 var(--font-head); letter-spacing: .04em; color: var(--c); font-variant-numeric: tabular-nums; }
+.agenda-rows h3 { font-size: 1.25rem; margin-bottom: .25rem; }
+.agenda-rows p { color: var(--ink); margin: 0; font-size: .95rem; }
+@media (min-width: 640px) { .agenda-rows { grid-template-columns: repeat(2, 1fr); } }
 
-/* Rooms: one row per item, with a navy placard. The whole row is the link (stretched link on the h3 link).
+/* Rooms: one card per item, with a coloured placard. The whole card is the link (stretched link on the h3 link).
    <ul class="rooms"><li class="room"><span class="room__no" aria-hidden="true"><span><small>BILIK</small><br>1</span></span>
      <h3><a href="...">Name</a><span>Audience</span></h3><q>Example</q><span class="room__go" aria-hidden="true">Masuk</span>
      <p class="room__notice">optional</p></li></ul> */
 .rooms { margin: 3rem 0 0; display: grid; gap: 1rem; }
 .room {
   position: relative; display: grid; grid-template-columns: 4.5rem minmax(0, 15rem) minmax(0, 1fr) auto; gap: 1.75rem; align-items: center;
-  padding: 1.4rem 1.6rem; background: var(--white); border: 1px solid #e3e1d8; border-radius: 6px; transition: border-color .2s, box-shadow .2s;
+  padding: 1.4rem 1.6rem; background: var(--white); border: 2px solid var(--header-line); border-radius: var(--r-md); transition: border-color .2s, box-shadow .2s;
 }
-.room:hover { border-color: var(--navy); box-shadow: 0 14px 28px -18px rgba(11, 20, 49, .5); }
-.room:has(a:focus-visible) { outline: 3px solid var(--navy); outline-offset: 3px; }
+.room:nth-child(4n+1) { --c: var(--c-blue); }
+.room:nth-child(4n+2) { --c: var(--c-green); }
+.room:nth-child(4n+3) { --c: var(--c-violet); }
+.room:nth-child(4n+4) { --c: var(--c-pink); }
+.room:hover { border-color: var(--c, var(--royal)); box-shadow: var(--shadow); }
+.room:has(a:focus-visible) { outline: 3px solid var(--royal-2); outline-offset: 3px; }
 .room h3 a { text-decoration: none; }
 .room h3 a:focus-visible { outline: none; }
 .room h3 a::after { content: ""; position: absolute; inset: 0; }
-.room__no { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; border-radius: 4px; background: var(--navy); color: var(--gold-hi); font: 800 1.6rem/1 var(--font-head); text-align: center; }
-.room__no small { font: 600 .7rem/1 var(--font-body); letter-spacing: .14em; color: var(--on-stage-2); }
+.room__no { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; border-radius: 14px; background: var(--c, var(--royal)); color: var(--white); font: 800 1.6rem/1 var(--font-head); text-align: center; }
+.room__no small { font: 600 .7rem/1 var(--font-body); letter-spacing: .14em; color: var(--white); }
 .room h3 { font-size: 1.15rem; }
 .room h3 span { display: block; font: 600 .8rem/1.4 var(--font-body); color: var(--navy-soft); letter-spacing: 0; }
 .room q { font-style: normal; color: var(--navy-soft); quotes: "\201C" "\201D"; }
-.room__go { font-weight: 600; white-space: nowrap; display: inline-flex; gap: .4rem; align-items: center; }
+.room__go { font-weight: 600; white-space: nowrap; display: inline-flex; gap: .4rem; align-items: center; color: var(--c, var(--royal)); }
 .room__go .icon { width: 18px; height: 18px; }
 .room__notice { position: relative; z-index: 1; grid-column: 2 / -1; margin: -.4rem 0 0; font-size: .88rem; color: #7a2a12; }
 
-/* Covers shelf: product covers on a linen ground, five across (a scroll-snap row on phones).
+/* Covers shelf: product covers on a sky ground, five across (a scroll-snap row on phones).
    <section class="sec shelf">...<ul class="covers"><li><img ...><h3>Name</h3><p>Text</p></li></ul> */
-.shelf { background: #ece8dc; }
+.shelf { background: var(--sky); }
 .covers { margin: 3rem 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; align-items: start; }
-.covers img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 3px; box-shadow: 0 16px 22px -14px rgba(11, 20, 49, .67), 0 1px 0 var(--white) inset; }
+.covers img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; box-shadow: 0 16px 24px -14px rgba(13, 26, 74, .55); }
 .covers li:nth-child(odd) img { rotate: -1.5deg; }
 .covers li:nth-child(even) img { rotate: 1.2deg; }
 .covers h3 { font-size: 1rem; margin-top: 1rem; }
 .covers p { margin: .25rem 0 0; font-size: .85rem; color: var(--navy-soft); line-height: 1.4; }
 
-/* Finale: closing navy section; the footer follows it directly.
+/* Finale: the closing call to action, a royal rounded panel with the ribbon on a white section.
    <section class="finale on-stage"><div class="wrap"><img ...><h2>Headline</h2><p>Text</p><div class="finale__acts">buttons</div></div></section> */
-.finale { color: var(--white); text-align: center; padding-block: 6rem 4rem; }
+.finale { background: var(--white); text-align: center; padding-block: 1rem 0; }
+.finale > .wrap {
+  position: relative; overflow: hidden; padding: 3rem 1.3rem; border-radius: var(--r-lg); color: #e6ecff;
+  background: url("../img/ribbon.svg") no-repeat right -120px bottom -80px / 360px auto, linear-gradient(135deg, var(--royal) 0%, #16318c 100%);
+}
+.finale :focus-visible { outline-color: var(--white); }
 .finale img { width: 150px; height: auto; margin: 0 auto 2rem; }
 .finale h2 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; max-width: 18ch; margin-inline: auto; color: var(--white); }
-.finale p { color: var(--on-stage-2); max-width: 48ch; margin: 1.25rem auto 2rem; }
+.finale p { color: #e6ecff; max-width: 48ch; margin: 1.25rem auto 2rem; }
 .finale__acts { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-/* Rebuilt pages end on their own ground: no white band above the footer. */
-main:has(.pentas) + .site-footer { margin-top: 0; }
+/* On the panel the white pill turns into a white outline on hover, not a royal fill that would vanish into it. */
+.finale .btn--line:hover { background: transparent; color: var(--white); border-color: var(--white); }
+@media (min-width: 760px) { .finale > .wrap { padding: 4rem 3rem; } }
+
+/* Every inner page ends on its own section; the footer keeps the same gap below all of them. */
+main:has(.pentas) + .site-footer { margin-top: 4.5rem; }
 
 /* Motion: .lanyard--swing swings once on load and settles; .bump nudges a changed number. Both off under reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
@@ -348,14 +376,12 @@ main:has(.pentas) + .site-footer { margin-top: 0; }
 @keyframes bump { 40% { transform: translateY(-4px); } }
 
 @media (max-width: 960px) {
-  .sec { padding-block: 4.5rem; }
-  .agenda-rows li { grid-template-columns: 1fr; gap: .4rem; }
   .room { grid-template-columns: 3.5rem minmax(0, 1fr); gap: .4rem 1rem; padding: 1.1rem; }
   .room__no { width: 3.5rem; height: 3.5rem; font-size: 1.3rem; grid-row: span 2; }
   .room q { grid-column: 1 / -1; margin-top: .5rem; }
   .room__go { grid-column: 1 / -1; }
   .room__notice { grid-column: 1 / -1; margin: 0; }
-  .covers { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 0 1rem; margin-inline: -1.25rem; padding-inline: 1.25rem; scroll-padding-inline: 1.25rem; }
+  .covers { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 0 1rem; margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px; }
   .covers li { scroll-snap-align: start; }
   .reg-strip ul { width: 100%; flex-wrap: nowrap; gap: 1rem; align-items: flex-start; }
   .reg-strip li { flex: 1 1 0; min-width: 0; flex-direction: column; align-items: flex-start; gap: .5rem; font-size: .78rem; }
@@ -367,8 +393,9 @@ main:has(.pentas) + .site-footer { margin-top: 0; }
 .breadcrumb a { display: inline-flex; align-items: center; gap: 6px; }
 .breadcrumb .icon { width: 16px; height: 16px; }
 .breadcrumb strong { font-weight: 700; }
-.page-stage .breadcrumb { color: var(--on-stage-2); }
-.page-stage .breadcrumb strong, .page-stage .breadcrumb a:hover { color: var(--white); }
+.stage .breadcrumb, .page-stage .breadcrumb { color: var(--ink); }
+.stage .breadcrumb a, .page-stage .breadcrumb a { color: var(--royal); }
+.stage .breadcrumb strong, .page-stage .breadcrumb strong { color: var(--navy); }
 
 /* ---------- Footer ---------- */
 .site-footer { margin-top: var(--space-section); background: var(--navy-brand); color: var(--on-stage); }
