@@ -26,7 +26,7 @@
   .nav__list > li > a { white-space: nowrap; }
 }
 
-/* Auth pages: the registration counter. A stage that fills most of the viewport, a badge on a lanyard holding the form.
+/* Auth pages: the registration counter. A sky stage that fills most of the viewport, a badge on a lanyard holding the form.
    The badge, strap and stage ground come from base.css; the switch link sits on the stage under the badge. */
 .auth { --lanyard-w: 25rem; display: flex; flex-direction: column; min-height: min(calc(100svh - var(--header-h)), 60rem); }
 .auth__wrap { flex: 1; display: grid; justify-items: center; align-content: start; gap: 1.25rem; padding-bottom: 3.5rem; }
@@ -36,7 +36,7 @@
 .auth__body .badge__note, .auth__body form { margin: 0; padding: 0; }
 .auth__lead { color: var(--navy-soft); }
 .auth__error {
-  padding: 10px 14px; border-radius: 6px; background: #fdecec; border: 1px solid #c4524f; color: #8a1c1c; font-size: .9rem; font-weight: 600;
+  padding: 10px 14px; border-radius: 14px; background: #fdecec; border: 1px solid #c4524f; color: #8a1c1c; font-size: .9rem; font-weight: 600;
 }
 .auth__form { display: grid; gap: 1.1rem; }
 .auth__field { display: block; font: 600 .95rem/1.3 var(--font-head); color: var(--navy); }
@@ -45,33 +45,32 @@
   width: 100%; min-height: 48px; padding: 10px 14px; border: 1.5px solid #6b7490; border-radius: 10px;
   font: 400 1rem var(--font-body); color: var(--navy); background: var(--white);
 }
-.auth__field input:focus-visible { border-color: var(--navy); }
+.auth__field input:focus-visible { border-color: var(--royal); }
 .auth__field .req { color: #b42318; margin-left: 2px; }
 .auth__field small { font: 400 .875rem var(--font-body); color: var(--navy-soft); }
 /* Bot picker on /daftar: one radio card per bot, the whole card is the tap target */
 .auth__bots { display: grid; gap: .5rem; margin: 0; padding: 0; border: 0; min-width: 0; }
 .auth__bots legend { padding: 0; margin-bottom: .5rem; font: 600 .95rem/1.3 var(--font-head); color: var(--navy); }
 .auth__bot { display: flex; align-items: center; gap: .75rem; min-height: 48px; padding: .6rem .9rem; border: 1.5px solid #6b7490; border-radius: 10px; background: var(--white); color: var(--navy); cursor: pointer; }
-.auth__bot input { flex: none; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--navy); }
+.auth__bot input { flex: none; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--royal); }
 .auth__bot span { display: grid; gap: .1rem; }
 .auth__bot strong { font: 600 .95rem/1.3 var(--font-head); }
 .auth__bot small { font: 400 .875rem/1.3 var(--font-body); color: var(--navy-soft); }
-.auth__bot:has(input:checked) { border-color: var(--navy); background: var(--paper); box-shadow: inset 0 0 0 1px var(--navy); }
-.auth__bot:has(input:focus-visible) { outline: 3px solid var(--navy); outline-offset: 2px; }
+.auth__bot:has(input:checked) { border-color: var(--royal); background: var(--sky); box-shadow: inset 0 0 0 1px var(--royal); }
+.auth__bot:has(input:focus-visible) { outline: 3px solid var(--royal-2); outline-offset: 2px; }
 .auth__bots-note { margin: .25rem 0 0; font: 400 .875rem/1.4 var(--font-body); color: var(--navy-soft); }
 .auth__submit { width: 100%; }
 .auth__forgot { margin: -.3rem 0 0; }
-.auth__forgot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--navy); font-weight: 600; text-decoration: underline; text-decoration-color: var(--gold-deep); text-underline-offset: 3px; }
-.auth__switch { text-align: center; color: var(--on-stage-2); }
-.auth__switch a { display: inline-flex; align-items: center; min-height: 44px; color: var(--white); font-weight: 700; text-decoration: underline; text-decoration-color: var(--gold-hi); text-underline-offset: 3px; }
+.auth__forgot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--royal); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.auth__switch { text-align: center; color: var(--ink); }
+.auth__switch a { display: inline-flex; align-items: center; min-height: 44px; color: var(--royal); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 960px) {
   .auth .strap { height: 40px; }
   .auth__wrap { padding-bottom: 2.5rem; }
 }
 
-/* The stage runs straight into the footer. */
-main:has(.auth) + .site-footer { margin-top: 0; }
+/* The stage fills the space above the footer. */
 main:has(.auth) { display: flex; flex-direction: column; }
 main:has(.auth) > .pentas { flex: 1; display: flex; flex-direction: column; }
 .auth { flex: 1; }

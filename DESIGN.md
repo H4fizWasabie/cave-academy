@@ -1,27 +1,37 @@
 ---
 name: The Cave Academy
-description: Corporate training by Coach Adam Daniel, staged as a Malaysian seminar hall, with Ask!Jea AI NLP bots to try before you buy.
+description: Corporate training by Coach Adam Daniel, staged as a bright Malaysian seminar hall in royal blue and sun yellow, with Ask!Jea AI NLP bots to try before you buy.
 colors:
-  stage-navy: "#0b1431"
-  stage-raised: "#111c40"
-  stage-hover: "#1a2754"
-  stage-deep: "#070d22"
-  spotlight: "#2a3a78"
-  ink-soft: "#3c4566"
-  on-stage: "#e9ecf5"
-  on-stage-muted: "#aab3cf"
-  stage-gold: "#e9a60f"
-  gold-hi: "#f6c445"
-  gold-deep: "#b87d00"
-  gold-text: "#8a5c00"
-  paper: "#f7f5ef"
+  navy-brand: "#0d1a4a"
+  ink: "#33406b"
+  royal: "#1d3fae"
+  royal-2: "#2952d9"
+  royal-deep: "#16318c"
+  on-royal: "#e6ecff"
+  sun: "#ffc93c"
+  sun-2: "#ffe08a"
+  ribbon-sky: "#8fb4ff"
+  sky: "#eef5ff"
+  sky-mist: "#f7fbff"
   white: "#ffffff"
-  table-linen: "#ece8dc"
-  line: "#e1ddd0"
-  line-soft: "#ebe8de"
+  header-line: "#e3ecfb"
+  pale-line: "#c9d6f5"
+  control-edge: "#7c859f"
+  accent-blue: "#2563eb"
+  accent-green: "#0b7a3a"
+  accent-violet: "#7c3aed"
+  accent-pink: "#d12a6f"
+  jea-red: "#b30d22"
+  jea-flame: "#c92a14"
+  jea-orange: "#d93a10"
+  jea-amber: "#f39c12"
   whatsapp-green: "#15803d"
   whatsapp-deep: "#166534"
   crisis-rust: "#7a2a12"
+  error-red: "#b42318"
+  footer-gold: "#f6c445"
+  on-footer: "#e9ecf5"
+  on-footer-muted: "#aab3cf"
 typography:
   display:
     fontFamily: "Poppins, Montserrat, system-ui, sans-serif"
@@ -29,22 +39,22 @@ typography:
     fontWeight: 800
     lineHeight: 1.1
     letterSpacing: "-0.02em"
+  page-title:
+    fontFamily: "Poppins, Montserrat, system-ui, sans-serif"
+    fontSize: "clamp(2rem, 4.6vw, 3.2rem)"
+    fontWeight: 800
+    lineHeight: 1.1
+    letterSpacing: "-0.02em"
   headline:
     fontFamily: "Poppins, Montserrat, system-ui, sans-serif"
-    fontSize: "clamp(1.9rem, 3.6vw, 2.9rem)"
+    fontSize: "clamp(1.8rem, 4.4vw, 2.7rem)"
     fontWeight: 800
     lineHeight: 1.1
     letterSpacing: "-0.02em"
   title:
     fontFamily: "Poppins, Montserrat, system-ui, sans-serif"
-    fontSize: "1.15rem"
+    fontSize: "1.3rem"
     fontWeight: 700
-    lineHeight: 1.1
-    letterSpacing: "-0.02em"
-  page-title:
-    fontFamily: "Poppins, Montserrat, system-ui, sans-serif"
-    fontSize: "clamp(2rem, 4.6vw, 3.2rem)"
-    fontWeight: 800
     lineHeight: 1.1
     letterSpacing: "-0.02em"
   quote:
@@ -62,9 +72,15 @@ typography:
     fontFeature: "tnum"
   button:
     fontFamily: "Poppins, Montserrat, system-ui, sans-serif"
-    fontSize: "15px"
+    fontSize: "1rem"
     fontWeight: 700
     lineHeight: 1.2
+  printed-label:
+    fontFamily: "Poppins, Montserrat, system-ui, sans-serif"
+    fontSize: "0.78rem"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "0.18em"
   lead:
     fontFamily: "Noto Sans, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif"
     fontSize: "1.15rem"
@@ -76,152 +92,177 @@ typography:
     fontWeight: 400
     lineHeight: 1.6
 rounded:
-  cover: "3px"
-  placard: "4px"
-  panel: "6px"
-  control: "10px"
-  badge: "14px"
+  cover: "10px"
+  control: "14px"
+  panel: "20px"
+  panel-lg: "28px"
   pill: "999px"
 spacing:
   tap: "44px"
-  tap-home: "52px"
-  gutter-mobile: "16px"
-  gutter-tablet: "24px"
-  section: "6rem"
-  section-compact: "4.5rem"
+  tap-pill: "52px"
+  field: "48px"
+  gutter: "16px"
+  section: "4.5rem"
+  wrap: "1180px"
   container: "1280px"
-  wrap: "1200px"
   header: "68px"
   header-wide: "72px"
 components:
   button-primary:
-    backgroundColor: "{colors.stage-gold}"
-    textColor: "{colors.stage-navy}"
+    backgroundColor: "{colors.sun}"
+    textColor: "{colors.navy-brand}"
     typography: "{typography.button}"
-    rounded: "{rounded.control}"
-    padding: "10px 24px"
-    height: "{spacing.tap}"
-  button-primary-hover:
-    backgroundColor: "{colors.gold-hi}"
+    rounded: "{rounded.pill}"
+    padding: "0 1.4rem"
+    height: "{spacing.tap-pill}"
+  button-secondary:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.royal}"
+    typography: "{typography.button}"
+    rounded: "{rounded.pill}"
+    padding: "0 1.4rem"
+    height: "{spacing.tap-pill}"
+  button-secondary-hover:
+    backgroundColor: "{colors.royal}"
+    textColor: "{colors.white}"
+  button-jea:
+    backgroundColor: "{colors.jea-red}"
+    textColor: "{colors.white}"
+    typography: "{typography.button}"
+    rounded: "{rounded.pill}"
+    height: "{spacing.tap-pill}"
   button-whatsapp:
     backgroundColor: "{colors.whatsapp-green}"
     textColor: "{colors.white}"
-    rounded: "{rounded.control}"
-    padding: "10px 24px"
+    rounded: "{rounded.pill}"
     height: "{spacing.tap}"
   button-whatsapp-hover:
     backgroundColor: "{colors.whatsapp-deep}"
-  button-line:
-    backgroundColor: "transparent"
+  header-bar:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.navy-brand}"
+    height: "{spacing.header}"
+  page-stage:
+    backgroundColor: "{colors.sky}"
+    textColor: "{colors.navy-brand}"
+    typography: "{typography.page-title}"
+  section-sky:
+    backgroundColor: "{colors.sky}"
+    textColor: "{colors.ink}"
+  card:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.panel}"
+    padding: "1.2rem 1.4rem"
+  room:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.navy-brand}"
+    rounded: "{rounded.panel}"
+    padding: "1.4rem 1.6rem"
+  room-placard:
+    backgroundColor: "{colors.accent-blue}"
     textColor: "{colors.white}"
     rounded: "{rounded.control}"
-    padding: "0 1.4rem"
-    height: "{spacing.tap-home}"
-  page-stage:
-    backgroundColor: "{colors.stage-navy}"
-    textColor: "{colors.on-stage-muted}"
-    typography: "{typography.page-title}"
-  header-bar:
-    backgroundColor: "{colors.stage-navy}"
-    textColor: "{colors.on-stage}"
-    height: "{spacing.header}"
-  whatsapp-pill:
-    textColor: "{colors.white}"
-    rounded: "{rounded.pill}"
-    padding: "0 16px"
-    height: "{spacing.tap}"
-  footer:
-    backgroundColor: "{colors.stage-deep}"
-    textColor: "{colors.on-stage}"
+    size: "4.5rem"
+  royal-panel:
+    backgroundColor: "{colors.royal}"
+    textColor: "{colors.on-royal}"
+    rounded: "{rounded.panel-lg}"
+    padding: "3rem"
   badge:
     backgroundColor: "{colors.white}"
-    textColor: "{colors.stage-navy}"
-    rounded: "{rounded.badge}"
+    textColor: "{colors.navy-brand}"
+    rounded: "{rounded.panel}"
     width: "360px"
   badge-head:
-    backgroundColor: "{colors.stage-raised}"
+    backgroundColor: "{colors.royal}"
     textColor: "{colors.white}"
     typography: "{typography.numeral}"
+  plan-head:
+    backgroundColor: "{colors.jea-red}"
+    textColor: "{colors.white}"
+    padding: "1.6rem 1.6rem 1.3rem"
   chip-area:
     backgroundColor: "{colors.white}"
-    textColor: "{colors.stage-navy}"
+    textColor: "{colors.navy-brand}"
     rounded: "{rounded.pill}"
     padding: ".35rem .8rem"
     height: "{spacing.tap}"
   chip-area-selected:
-    backgroundColor: "{colors.stage-navy}"
+    backgroundColor: "{colors.navy-brand}"
     textColor: "{colors.white}"
-  room-placard:
-    backgroundColor: "{colors.stage-navy}"
-    textColor: "{colors.gold-hi}"
-    rounded: "{rounded.placard}"
-    size: "4.5rem"
-  room:
+  field:
     backgroundColor: "{colors.white}"
-    textColor: "{colors.stage-navy}"
-    rounded: "{rounded.panel}"
-    padding: "1.4rem 1.6rem"
-  speaker-plate:
-    backgroundColor: "{colors.stage-navy}"
-    textColor: "{colors.white}"
-    padding: ".9rem 1.1rem"
+    textColor: "{colors.navy-brand}"
+    rounded: "{rounded.control}"
+    padding: ".7rem .9rem"
+    height: "{spacing.field}"
+  footer:
+    backgroundColor: "{colors.navy-brand}"
+    textColor: "{colors.on-footer}"
 ---
 
 # Design System: The Cave Academy
 
 ## Overview
 
-**Creative North Star: "The Seminar Stage"**
+**Creative North Star: "The Bright Seminar Hall"**
 
-The site is a Malaysian seminar hall, not a landing-page template. A navy stage with a fine fabric weave and one spotlight from the top-left carries the speaker's headline. A gold stage edge marks where the stage ends. A white participant badge hangs from the header on a gold lanyard and holds the working quote request. Below the stage come the things you find in a real hall: a white sponsor strip of registration logos, the speaker with a name plate, the printed programme agenda, numbered breakout rooms for the four Ask!Jea bots, and a table of seminar kits. The system is built from these objects, not from generic cards and icon rows.
+The site is still a Malaysian seminar hall, but the hall is lit. Every page opens on a sky stage: a pale blue ground that fades to white, with three ribbon curves (royal blue, sun yellow, light blue, `static/img/ribbon.svg`) sweeping up from the bottom right. Headings are heavy navy Poppins; the page H1 carries a short royal-and-sun bar under it, the ribbon in miniature. Below the stage, the hall's objects keep their shape: a participant badge on a lanyard that holds a working form, numbered breakout rooms for the four Ask!Jea bots, step cards for the running order, product covers, and a royal rounded panel for the quote desk and the closing call. The home page (`home.css`) and every inner page (`base.css` "Pentas" blocks) share this one world.
 
-Density is calm and generous. Sections alternate between navy stage grounds and quiet paper or linen grounds. Gold is rare and functional: the stage edge, the lanyard, primary buttons, emphasis words and step numbers. Proof comes from real things: the crest, Coach Adam's real photo, registration logos and the working bots. Never invented testimonials or stock imagery.
+Density is calm and friendly. Sections alternate white and sky. Royal is the structural colour (panels, badge heads, links, focus); sun is the action and highlight colour (primary buttons, highlighter marks, ribbon, lanyard edges). Sets of cards take one of four accent colours in a fixed rotation (blue, green, violet, pink). The warm Ask!Jea red-to-flame gradient is reserved for Ask!Jea things. Proof comes from real things: the crest, Coach Adam's real photo, registration logos and the working bots. Never invented testimonials or stock imagery.
 
-The world explicitly rejects the 2026-11 look, which the client found generic and AI-made: AI stock photos; the hero, icon strip, equal card grid and yellow banner sequence; a navy panel with a big gold icon in it.
+The world rejects two earlier looks. The 2026-11 look, which the client found generic and AI-made: AI stock photos; the hero, icon strip, equal card grid and yellow banner sequence; a navy panel with a big gold icon. And the 2026-12 navy "Pentas" stage (navy weave hero, gold stage edge, paper ground, gold lanyard), which was replaced by this colour direction; its tokens survive only in the footer and admin pages.
 
-Scope: every public page is built in this world (#110-#114); the 2026-11 components (`.page-hero`, `.hero`, `.features`, `.cards`, `.cta-banner`, `.section-title`) are deleted. Admin pages use the tokens only. Every Pentas building block lives in `static/css/base.css` under generic names; a page's own CSS file holds only layout that belongs to that page. Rebuilt pages never edit base.css: if a block is missing, it is added to base.css in its own change first. Home-only parts (hero grid, speaker section) stay in `static/css/home.css`.
+Scope: every public page uses this world. Shared building blocks live in `static/css/base.css` (the Pentas section) under generic names, scoped by a `.pentas` wrapper that maps `--navy` to `--navy-brand` and `--navy-soft` to `--ink`. Home-only parts live under `.home` in `static/css/home.css`. A page's own CSS file holds only layout that belongs to that page. Rebuilt pages never edit base.css: if a block is missing, it is added to base.css in its own change first. Admin pages and the chat use the global tokens only.
 
 **Key Characteristics:**
-- Navy stage grounds with a weave and a top-left spotlight; paper and linen for quiet sections.
-- Gold as an edge and an accent, never as a large fill area.
-- Real objects as components: lanyard badge, name plate, agenda, room placards, kit covers.
-- Poppins 800 display with tight tracking over Noto Sans body.
-- Deep shadows only under objects that stand on or hang over the stage; everything else stays flat.
+- Sky stage heroes with ribbon curves; white and sky section grounds; white header, navy footer.
+- Royal for structure, sun for action and highlight, four rotating accents for card sets.
+- Warm Ask!Jea gradient only on Ask!Jea things.
+- Generously rounded panels (20px and 28px) and pill buttons.
+- Real objects as components: lanyard badge, breakout rooms, step cards, product covers, quote desk.
+- Poppins 800 navy headings with tight tracking over Noto Sans body in ink.
 - Malay public copy, server-rendered, works without JavaScript.
 
 ## Colors
 
-A two-pole palette: deep stage navy and warm stage gold, set on warm paper neutrals.
+A bright two-pole palette, royal blue and sun yellow, on white and sky, with navy for headings and a separate warm gradient for the AI product.
 
 ### Primary
-- **Stage Navy** (stage-navy): the stage ground, the header, the agenda and finale sections, room placards, the speaker plate. It is also the ink colour for all text on light grounds and the default focus ring.
-- **Stage Raised** (stage-raised): one step up from the stage. Used for the badge head and the mobile menu panel.
-- **Stage Hover** (stage-hover): desktop submenu item hover.
-- **Stage Deep** (stage-deep): the footer, below the stage.
-- **Spotlight** (spotlight): the centre of the top-left radial spotlight on every stage ground. A literal in base.css, not a custom property.
+- **Navy Brand** (navy-brand): every heading, the brand name in the header, label text, the chip selected fill, the footer ground. Inside `.pentas` it is what `--navy` resolves to.
+- **Royal** (royal): the structural blue. Badge heads, the quote desk and finale panels (gradient to Royal Deep), room and trainer card hover borders, links, the secondary button's edge and hover fill, the current nav item, the 404 code, list markers.
+- **Royal 2** (royal-2): the focus ring on light grounds (3px, 3px offset), the lighter end of the home title ribbon, the top ribbon curve.
+- **Royal Deep** (royal-deep): the dark end of the royal panel gradient (`linear-gradient(135deg, royal, royal-deep)`).
+- **On Royal** (on-royal): body text on royal panels and the badge head's small text.
 
 ### Secondary
-- **Stage Gold** (stage-gold): the stage edge (2px top border on the floor), the lanyard strap, primary button fills, the speaker plate's top edge, the quote mark, the active nav underline, text selection.
-- **Gold Highlight** (gold-hi): gold text on navy grounds: emphasised words in the H1, step numbers, room numbers, badge-head label, footer headings, nav and footer hover, focus ring on navy grounds. Also the primary button hover fill.
-- **Gold Deep** (gold-deep): gold parts of icons and large type on light grounds (3.4:1, large or non-text only).
-- **Gold Text** (gold-text): any gold text or check icon on white or paper. Passes AA.
+- **Sun** (sun): primary button fill, the yellow ribbon curve, the sun half of the H1 bar, the lanyard's edge stripes, the desktop current-nav underline, the badge-head printed label, the board head's bottom edge, the home highlight strip and trainer join card.
+- **Sun 2** (sun-2): the highlighter mark behind an `em` in a page title and a `mark` in a home section heading (`linear-gradient(transparent 58%, sun-2 58%)`).
+- **Ribbon Sky** (ribbon-sky): the third, thinnest ribbon curve. Only inside `ribbon.svg`.
 
 ### Tertiary
-- **WhatsApp Green** (whatsapp-green) and **WhatsApp Deep** (whatsapp-deep): only for the WhatsApp button fill and its hover. White text passes AA.
-- **Crisis Rust** (crisis-rust): the stress-bot crisis notice text on the room row. A literal in base.css.
+- **Accents** (accent-blue, accent-green, accent-violet, accent-pink): one per card in a set, assigned by `:nth-child(4n+1..4)` through a local `--c`: step numbers and borders, training-area colour bands, room placards and "Masuk" links, Ask!Jea door titles on home, trainer initials. Accent Green also marks success and check icons.
+- **Ask!Jea warm** (jea-red to jea-flame): `--jea-dark`, `linear-gradient(100deg, #b30d22, #c92a14)`, on inner pages. Home uses a longer three-stop version (`--jea`, jea-red, jea-orange at 70%, jea-amber) for the Ask!Jea section and the demo chat bar. White text only.
+- **WhatsApp Green** (whatsapp-green) and **WhatsApp Deep** (whatsapp-deep): only the WhatsApp pill and button fill and hover.
+- **Crisis Rust** (crisis-rust): the stress bot's not-a-therapist notice.
+- **Error Red** (error-red): required markers, field error borders and messages.
 
 ### Neutral
-- **Paper** (paper): the ground of `.pentas` pages and the quiet sections.
-- **White** (white): the badge, the registration strip, room rows, buttons on light grounds, and the body ground of older pages.
-- **Table Linen** (table-linen): the ground of the seminar-kits section, one shade darker than paper. A literal in base.css.
-- **Ink Soft** (ink-soft): secondary text on light grounds (intros, room audiences, captions, strip labels).
-- **On Stage** (on-stage) and **On Stage Muted** (on-stage-muted): primary and secondary text on navy grounds.
-- **Line** (line) and **Line Soft** (line-soft): hairlines and dividers on light grounds. On navy grounds, dividers are `rgba(255,255,255,.15)`.
+- **White** (white): the page ground, cards, rooms, badges, the header bar.
+- **Sky** (sky) and **Sky Mist** (sky-mist): sky sections (`.on-stage`, `.shelf`), the stage gradient (sky to sky-mist at 75% to white), selected choice cards, quote boxes, the desk card head.
+- **Ink** (ink): body text everywhere on light grounds.
+- **Header Line** (header-line): hairlines and 2px card borders, the header's bottom border.
+- **Pale Line** (pale-line): dividers in lists (credentials, offers, kit groups), dashed empty states.
+- **Control Edge** (control-edge): 1px borders of chips, the stepper and form fields.
+- **Footer** (footer-gold, on-footer, on-footer-muted): the navy footer's headings and link hover (Footer Gold), text and muted text. Legacy stage tokens kept for the footer, the header's account item and admin pages only.
 
 ### Named Rules
-**The Two Golds Rule.** Stage Gold and Gold Highlight are for fills and for text on navy only. Gold text on white or paper always uses Gold Text. Gold Deep is only for icons and large type.
+**The Royal Structure, Sun Action Rule.** Royal carries structure and links; sun carries the one primary action and highlights. Sun is never text on white; text on sun is Navy Brand.
 
-**The Edge, Not Field Rule.** Gold marks edges and small accents: a 2-3px border, a strap, a button, a word. It never fills a section or a panel.
+**The Ask!Jea Warmth Rule.** The warm red gradient appears only on Ask!Jea things: the home Ask!Jea section and demo chat bar, Pelan plan heads and subscribe buttons, the bots landing finale. A non-Ask!Jea panel is royal. The "soon" plan, which is not yet an Ask!Jea product, uses the royal gradient.
+
+**The Accent Rotation Rule.** Accent colours come in sets of four by position, never picked per card for meaning, and appear as borders, bands, numbers and placards on white. They never fill a section.
 
 **The Crisis Notice Rule.** Wherever the stress bot (Pengurusan Stres) is listed, its not-a-therapist notice and crisis numbers render in full, in Crisis Rust, and are never collapsed, truncated or hidden behind an interaction.
 
@@ -230,142 +271,133 @@ A two-pole palette: deep stage navy and warm stage gold, set on warm paper neutr
 **Display Font:** Poppins 600/700/800 (with Montserrat, system-ui fallback)
 **Body Font:** Noto Sans 400/600 (with system-ui fallback)
 
-**Character:** A heavy, geometric Poppins 800 headline does the speaking, like a stage banner. Noto Sans is plain and very legible in Malay for everything a visitor actually reads. Both are self-hosted woff2 latin subsets. The 700 Poppins and 400 Noto files are preloaded.
+**Character:** Heavy geometric Poppins 800 in navy does the speaking; Noto Sans in ink is plain and very legible in Malay. Both are self-hosted woff2 latin subsets. No italic face ships: emphasis is weight, colour or the sun highlighter, never italic.
 
 ### Hierarchy
-- **Display** (800, clamp 2.4rem to 4.4rem, 1.1): the home H1 only, max 13ch, white on the stage. The closing clause is wrapped in `em` and turns Gold Highlight, not italic.
-- **Page title** (800, clamp 2rem to 3.2rem, 1.1): the H1 of `.page-stage` (and of the old `.page-hero`), white, max 22ch, balanced; an optional `em` clause turns Gold Highlight.
-- **Headline** (800, clamp 1.9rem to 2.9rem, 1.1): section titles (`.h2`), max 20ch, balanced. The finale headline uses clamp 2rem to 3.2rem, max 18ch.
-- **Title** (700, 1.15rem to 1.3rem, 1.1): room names, agenda step names, kit names (1rem).
-- **Quote** (600 Poppins, 1.3rem, 1.45): the speaker's pull quote, max 34ch, under an 800 gold opening quote mark.
-- **Numeral** (800, 3.4rem, 1, tabular): the live participant count on the badge. Room numbers use the same face at 1.6rem.
-- **Lead** (400, 1.15rem, 1.6): the stage lead, max 46ch, Coach Adam's name in 600.
-- **Body** (400, 1.0625rem on home, 16px base rising to 17px at 1100px; 1.6 on home, 1.5 elsewhere): intros max 58ch.
-- **Button** (700 Poppins, 15px; 1rem on home): all buttons.
+- **Display** (800, clamp 2.4rem to 4.4rem, 1.1): the Tentang stage H1, max 14ch. The home hero uses its own pair: "hello" line (800, clamp 1.7rem to 3rem, 1.05) and the skewed royal title ribbon (clamp 1.6rem to 3.4rem).
+- **Page title** (800, clamp 2rem to 3.2rem, 1.1): the `.page-stage` H1 and error page H1, Navy Brand, max 20ch, balanced, followed by the 4.5rem x 8px royal-and-sun bar. An optional `em` clause is upright with the Sun 2 highlighter.
+- **Headline** (800, clamp 1.8rem to 2.7rem, 1.1): section titles (`.h2`), max 20ch inner, full width on home. The finale headline uses clamp 2rem to 3.2rem, max 18ch.
+- **Title** (700, 1.15rem to 1.3rem): room names, step and session names, plan names, offer names.
+- **Quote** (600 Poppins, 1.3rem, 1.45): the Tentang pull quote, max 34ch, under an 800 royal opening quote mark. Home's quote box is 1.15rem/1.5 on sky.
+- **Numeral** (800, 3.4rem, 1, tabular): badge count and trainer initials. Plan prices 3.2rem, error codes clamp 4rem to 7rem in royal.
+- **Lead** (400, 1.15rem from 640px, 1rem on phones, 1.6): stage leads, max 46ch.
+- **Body** (400, 1.0625rem/1.6 inside `.pentas`, 1rem/1.6 on home, 16px rising to 17px at 1100px elsewhere): intros max 58ch; reading pages 68ch at 1.7.
+- **Button** (700 Poppins, 1rem): all pill buttons.
+- **Printed label** (700, .78rem, .18em tracking, uppercase): only on objects (badge head, trainer badge, information board head; board and fact `dt` at .72rem/.16em).
 
 ### Named Rules
-**The Tight Display Rule.** Poppins headings in `.pentas` pages run at 1.1 line height and -0.02em tracking with `text-wrap: balance`. Body text uses `text-wrap: pretty`.
+**The Tight Display Rule.** Poppins headings run at 1.1 line height (1.12 on home) and -0.02em tracking with `text-wrap: balance`. Body text uses `text-wrap: pretty`.
 
-**The Printed Label Rule.** Small tracked uppercase text exists only as text printed on an object: the badge head label (700, .78rem, .18em tracking) and the "BILIK" line on room placards (600, .7rem, .14em). It is never a section label above a heading.
+**The Printed Label Rule.** Small tracked uppercase text exists only as text printed on an object: a badge head, a placard ("BILIK"), an information board. It is never a section label above a section heading.
 
 ## Layout
 
-Mobile first. Shared shell: a sticky 68px header (72px from 1280px) and a container of 1280px max with 16px gutters (24px from 640px). The home page uses its own wrap of `min(1200px, 100% - 2.5rem)`. This differs from the shell container and is not yet reconciled.
+Mobile first. Shared shell: a sticky white 68px header (72px from 1280px) on a 1280px container with 16px gutters (24px from 640px). Page content uses `.wrap`, `min(1180px, 100% - 32px)`, on home and inner pages alike.
 
-`.pentas` pages use the shared `.wrap` (`min(1200px, 100% - 2.5rem)`) and `.sec` sections that pad 6rem vertically, 4.5rem at 960px and below; a heading that is not first in its block gets 4.5rem above it, an intro sits 1rem below its heading and the list after it 3rem below. The stage and registration strip have no section padding; the home stage's grid pads 4.5rem at the top and ends on the gold floor. Older pages use a 40px section gap (56px from 640px).
+Sections (`.sec`) pad 4.5rem vertically; a heading that is not first in its block gets 4.5rem above it, an intro sits 1rem below its heading and the list after it 3rem below. Pages with a single reading or form block use 3.5rem top and 6rem bottom. The `.page-stage` hero pads 1rem top and 4.5rem bottom (1.25rem and 4rem from 640px). Every inner page ends on its own section and the footer keeps a 4.5rem gap below it (4rem on home). Short pages (auth, error) let the stage grow to fill the viewport above the footer.
 
-Shared breakpoints: 375px (narrow-phone header tightening), 520px (WhatsApp pill collapses to its icon), 640px (tablet), 960px (Pentas blocks: sections tighten, agenda and room rows restack, the kit covers become a horizontal scroll-snap row at 62% per cover), 1100px (desktop body size and footer columns), 1280px (full desktop nav replaces the burger). Home also uses 960px to collapse its stage and speaker grids to one column.
+Shared breakpoints: 359/374/400px (header tightening, WhatsApp pill to icon), 640px (tablet: two-column card sets, larger lead), 760px (royal panel padding, two-column RFQ form), 960px (rooms, covers and multi-column page grids restack; covers become a scroll-snap row at 62%), 1100px (body 17px, footer three columns, the stage ribbon at 620px), 1280px (inline desktop nav replaces the burger).
 
-Desktop compositions: the home stage is a 1.25fr / 0.9fr grid with the badge in the right column, pulled up 4.5rem so its strap hangs from under the header. The home speaker section is 0.85fr photo / 1fr text. Agenda rows are a 9rem / 18rem / 1fr grid. Room rows are a 4.5rem / 15rem / 1fr / auto grid. Kits are five equal columns.
-
-On mobile the stage reads crest, H1, lead, a primary button that jumps to the badge, then the badge itself on a short 40px strap.
+Card sets: step cards and training sessions are one column, two from 640px (home steps four from 960px). Rooms are a 4.5rem / 15rem / 1fr / auto row on desktop. Covers are five across. The home hero is a 1.05fr / .95fr grid from 960px with the demo chat on the right.
 
 ## Elevation & Depth
 
-Hybrid. Quiet sections are flat. Depth belongs to physical objects that sit on or hang over the stage, and those cast deep, dark, offset-down shadows as if under stage lighting. The stage itself gets depth from layered gradients: a radial spotlight, a vertical weave and a horizontal weave over Stage Navy.
+Soft and lifted. Grounds are flat (white or sky); white panels that sit on them carry one long, soft, navy-tinted shadow. The stage gets depth only from its gradient and ribbon.
 
 ### Shadow Vocabulary
-- **Badge** (`0 24px 50px -12px rgba(0,0,0,.65)` plus a 2px white inset top highlight): the hanging participant badge.
-- **Plate** (`0 18px 30px -16px rgba(0,0,0,.65)`): the speaker name plate overlapping the photo.
-- **Kit cover** (`0 16px 22px -14px rgba(11,20,49,.67)` plus a 1px white inset): seminar-kit covers on the linen table.
-- **Room hover** (`0 14px 28px -18px rgba(11,20,49,.5)`): a room row lifts on hover, with its border turning navy.
-- **Gold button** (`0 6px 14px -6px rgba(11,20,49,.4)`): under primary and WhatsApp buttons.
-- **Menu panel** (`0 18px 30px -12px rgba(0,0,0,.5)`, `.6` for desktop submenus): the navigation panels over content.
-- **Crest** (`drop-shadow(0 8px 10px rgba(0,0,0,.45))`): the crest on the stage.
+- **Panel** (`--shadow`, `0 18px 40px -22px rgba(13,26,74,.45)`): the registration strip, plan passes, desk card, information board, Tentang photo, and the hover state of rooms and trainer cards.
+- **Badge** (`0 24px 44px -18px rgba(13,26,74,.5)`): the hanging participant and trainer badges.
+- **Cover** (`0 16px 24px -14px rgba(13,26,74,.55)`): product covers.
+- **Demo chat** (`0 30px 60px -28px rgba(13,26,74,.55)`): the home chat window.
+- **Sun button** (`0 8px 18px -8px rgba(180,120,0,.7)`, `0 12px 22px -8px rgba(180,120,0,.75)` on hover with a 2px lift).
+- **Jea button** (`0 10px 20px -10px rgba(140,10,20,.7)`).
+- **Menu panel** (`0 18px 30px -12px rgba(13,26,74,.3)`, `.35` for desktop submenus).
 
 ### Named Rules
-**The Stage Lighting Rule.** Shadows are cast by objects, never by sections. A white surface on paper stays flat unless it is an object (badge, plate, cover) or is being hovered.
+**The Soft Lift Rule.** Shadows are long, soft and tinted navy (or amber and red under sun and Jea buttons). Sections never cast shadows.
 
 ## Shapes
 
-Mostly square-edged objects with small radii, like printed and cut materials. Kit covers are nearly square (3px), room placards 4px, photos and room rows 6px, buttons and the stepper 10px, the badge 14px. Pills (999px) are only for training-area chips, the header WhatsApp pill and the skip link. The badge has a punched slot (a 56x9px navy capsule near its top) and the strap ends in a grey clip. Kit covers sit at small alternating rotations (-1.5deg and 1.2deg). Dividers are 1px hairlines; gold edges are 2-3px.
+Generously rounded and friendly. Panels are 20px (cards, rooms, badges, step cards, the desk card, the information board) and 28px (the royal panels, plan passes, the registration strip, home chat and photos). Controls are 14px (fields, notices, room placards, choice cards); covers 10px. Every button and chip is a pill. Step numbers and trainer faces are circles. Dividers are 1px hairlines; card borders 2px; colour bands 6px (training areas) and the H1 bar 8px. The badge keeps its punched slot (a 56x9px navy capsule near the top) and the strap ends in a grey clip outline. Product covers sit at small alternating tilts (-1.5deg and 1.2deg). Pelan passes have a perforated tear line with punched notches.
 
 ## Components
 
 ### Buttons
-Solid, compact, confident.
-- **Shape:** gently rounded (10px), 2px transparent border, 44px minimum height (52px inside `.pentas`).
-- **Primary:** Stage Gold fill, Stage Navy text, gold-button shadow. Label "Mohon Sebut Harga" with a trailing arrow icon. Hover goes to Gold Highlight and lifts 1px.
-- **WhatsApp:** WhatsApp Green fill with white text, darker on hover. Only for WhatsApp.
-- **Line (`.btn--line`):** transparent, white text, 1px `rgba(255,255,255,.25)` border, faint white wash on hover. The secondary action on any navy ground, for example "WhatsApp 012-394 7200" in the finale.
-- **Focus:** 3px solid outline, 2px offset. Navy on light grounds; Gold Highlight in the header, footer and any `.on-stage` section; navy again inside the white badge.
-- **Text links as actions:** underlined, 600 weight, 44px tall, with an arrow that slides 4px on hover ("Kenali Coach Adam").
-
-### Chips (`.chip-pick`)
-- **Style:** white pill, 1px grey border, .86rem text, 44px tall, built from visually hidden radio inputs and their labels.
-- **State:** hover borders navy; checked fills Stage Navy with white text; keyboard focus draws the navy focus ring on the label.
-
-### Inputs / Fields (`.stepper`)
-- **Style:** a 10px-rounded group with a 1px grey border: a 48px minus button, a 72px tabular number input, a 48px plus button. The buttons have a pale grey fill that darkens on hover.
-- **Behaviour:** the minus and plus buttons start `hidden` and a page script reveals them (home.js on home); without JavaScript the number input works alone. Values clamp between 5 and 500.
+- **Shape:** pill, 52px tall inside `.pentas` and on home, no border except the secondary.
+- **Primary (`.btn--primary`, home `.btn--sun`):** Sun fill, Navy Brand text, sun button shadow, lifts 2px on hover. One per view.
+- **Secondary (`.btn--line`, `.btn--outline`, home `.btn--blue`):** white fill, Royal text, 2px Royal edge; hover fills Royal with white text. On a royal panel the hover turns into a white outline instead.
+- **Ask!Jea (`.plan .btn--primary`):** the `--jea-dark` gradient with white text and the Jea shadow; brightens on hover.
+- **WhatsApp:** WhatsApp Green fill, white text, darker on hover. Only for WhatsApp.
+- **Focus:** 3px outline. Royal 2 on light grounds; white on royal and Jea panels and badge heads.
+- **Text links as actions:** underlined, 600 to 700 weight, 44px tall, royal, with an arrow that slides 4px on hover.
 
 ### Navigation
-- **Header:** sticky Stage Navy bar. Reversed crest (38px) plus "The Cave Academy" in Poppins 700. On the right, an outlined WhatsApp pill (Gold Highlight on hover).
-- **Mobile and up to 1279px:** a burger opens a Stage Raised panel listing every link with submenus expanded, separated by white hairlines; the current page is Gold Highlight.
-- **1280px and up:** inline links in Poppins 600 14px, muted, white on hover. The current page gets a 3px Stage Gold underline. Submenus drop as Stage Raised panels (10px radius) on hover or focus-within.
-- **Footer:** Stage Deep ground, larger crest on a white plate (64px), Gold Highlight headings, links turn Gold Highlight on hover and are 44px tall on phones. A hairline separates the copyright row.
-
-### Participant Badge (signature: `.lanyard`, `.strap`, `.badge`)
-The working quote-request start, hung on a lanyard. Width is `min(var(--lanyard-w, 360px), 100%)`: set `--lanyard-w` in page CSS or size the container; page CSS also places it (home pulls it up under the header and shortens the strap to 40px at 960px and below). A 34px gold strap with fine Gold Highlight stitch lines ends in a grey clip. The white badge (max 360px, 14px radius, badge shadow) has a Stage Raised head showing the printed label "PESERTA PROGRAM" in Gold Highlight, the live participant count in the numeral style and the chosen training area beneath. Below are the area chips, the stepper, a full-width primary button and a small centred note on the next step. The form is a plain GET to `/corporate-training#rfq`. The head is `aria-live="polite"`.
-
-**Motion:** the swing is opt-in with `.lanyard--swing`; on load the lanyard swings from its top (9deg, -5deg, 2.6deg, -1deg, settle) over 2.4s with a slow ease-out, once. The count (`.bump`) nudges up 4px over .35s when it changes. Both are disabled under reduced motion.
-
-### Registration Strip (`.reg-strip`)
-White band directly under the stage's gold edge, like a sponsor backdrop: a short label, then the HRD Corp, MOF (ePerolehan) and JPK logos at 44px tall, each with a one-line caption in Ink Soft. On mobile the captions stack under the logos.
-
-### Speaker and Name Plate (home-only, `home.css`)
-Coach Adam's real photo (4:5, 6px radius, slightly desaturated), with a Stage Navy name plate overlapping its bottom edge by 1.6rem, a 3px Stage Gold top edge and the plate shadow. Credentials are a check list with Gold Text check icons.
-
-### Agenda (`.agenda-rows` in an `.on-stage` `.sec`)
-A printed running order on a navy section: hairline-ruled rows (`.agenda-rows__no` holds "Langkah N") with "Langkah N" in Gold Highlight, a white step title and muted description.
-
-### Breakout Rooms (`.rooms`, `.room`, `.room__no`)
-One row per Ask!Jea bot: a navy square placard with the printed "BILIK" line and a Gold Highlight number, the bot name with its audience, a real example question in quotes and "Masuk" with an arrow. The whole row is the link (stretched link). Hover darkens the border and lifts the row; focus outlines the whole row. The stress bot's row carries the crisis notice.
-
-### Seminar Kits (`.shelf`, `.covers`)
-Product covers on a Table Linen ground, five across at slight alternating tilts with the kit cover shadow, each with a name and a one-line description. Below 960px the covers become a horizontal scroll-snap row.
-
-### Finale (`.finale`)
-Closing navy section: the crest on a white plate, headline, a line of text and a row of actions (primary plus `.btn--line`). The footer follows it with no gap.
+- **Header:** sticky white bar at 92% with a 10px backdrop blur and a Header Line bottom border. Crest (40px) plus "The Cave Academy" in Navy Brand Poppins 700. A green WhatsApp pill on the right.
+- **Below 1280px:** a burger opens a white panel listing every link with submenus expanded; the current page is Royal.
+- **1280px and up:** inline links in Poppins 600 14px in Ink, Royal on hover; the current page gets a 3px Sun underline. Submenus drop as white 10px-radius panels; items hover to sky with royal text.
+- **Footer:** Navy Brand ground, crest on a white plate, Footer Gold headings and link hover, 44px links on phones, a hairline above the copyright row.
 
 ### Page Stage (`.page-stage`)
-The short inner-page hero on the navy ground (weave and spotlight): H1 in the page-title style with an optional gold `em` clause, a lead in On Stage Muted (max 56ch), an optional `.page-stage__actions` row, closed by the gold stage edge, which the component draws itself. No crest, because the header has it. About 260 to 340px tall on desktop (16rem minimum from 640px) and shorter on phones. An optional breadcrumb inside it is drawn in On Stage Muted. Markup: `<section class="page-stage on-stage"><div class="wrap"><h1>Title <em>clause.</em></h1><p class="page-stage__lead">Lead</p></div></section>`.
+The short inner-page hero: the stage ground (sky gradient with the ribbon at the bottom right, 300px on phones, 620px from 1100px), an optional breadcrumb (royal links), the H1 in the page-title style with the royal-and-sun bar, a lead in Ink (max 46ch) and an optional `.page-stage__actions` row. No crest, because the header has it. `.stage` is the same ground for a custom hero (Tentang, auth, trainer, error). Markup: `<section class="page-stage on-stage"><div class="wrap"><h1>Title <em>clause.</em></h1><p class="page-stage__lead">Lead</p></div></section>`.
 
-### Shared building blocks in `base.css`
-- `.pentas`: page scope (paper ground, 1.0625rem/1.6 body, tight headings, 52px buttons).
-- `.wrap`: 1200px content width. `.sec`: 6rem section padding (4.5rem at 960px and below).
-- `.h2` and `.intro`: section heading and its intro paragraph.
-- `.on-stage`: navy section ground with on-stage text, heading and intro colours and the gold focus ring.
-- `.stage`: the stage ground (weave and spotlight) for a custom hero; `.floor`: the gold stage edge.
-- `.page-stage`: the inner-page stage hero above.
-- `.btn--line`: ghost button on navy.
-- `.lanyard`, `.lanyard--swing`, `.strap`, `.badge`, `.badge__head`, `.badge__count`, `.badge__note`: the participant badge.
-- `.chip-pick`, `.stepper`: chips and stepper.
-- `.reg-strip`, `.agenda-rows`, `.rooms`/`.room`, `.shelf`/`.covers`, `.finale`: the seminar objects.
+### Participant Badge (`.lanyard`, `.strap`, `.badge`)
+A working form hung on a lanyard. Width `min(var(--lanyard-w, 360px), 100%)`. A 34px Royal strap with 5px Sun edges ends in a grey clip outline. The white badge (20px radius, badge shadow, punched slot) has a Royal head with the printed label in Sun, the numeral count in white and small text in On Royal. Used for the auth and password-reset counter (`.auth`, `lupa`), the trainer application and, as the `.tp` speaker badge, trainer profiles. The quote-request start is no longer a badge: it is the home royal RFQ panel (below). The trainer badge (`.tp`) uses a Navy Brand head; its Moden template is all navy with a sun edge, its Ringkas template is white with a royal top edge and a navy initials placard.
+
+**Motion:** `.lanyard--swing` swings once on load (9deg, -5deg, 2.6deg, -1deg, settle, 2.4s ease-out); `.bump` nudges a changed count up 4px over .35s. Both off under reduced motion.
+
+### Card sets (`.agenda-rows`, `.sessions`, home `.steps`)
+White 20px cards on a sky section, one accent each by position. Step cards: a 2px border tinted 22% of the accent and a 2.4rem accent circle with the step number. Training-area cards: a 6px accent band painted along the top and an accent arrow link; hover draws the border in the accent. The small "Langkah N" and "Sesi N" lines the build prints above these card titles are carried, not part of the system: the circle already gives the number, and new card sets do not add a label above the title.
+
+### Breakout Rooms (`.rooms`, `.room`, `.room__no`)
+One white 20px card per Ask!Jea bot with a 14px accent placard ("BILIK" printed line and number), the bot name with its audience, a real example question and an accent "Masuk" link. The whole card is the link. Hover draws the border in the accent and adds the panel shadow; focus outlines the card. On `/ai-nlp-bots` each room grows into a large placard with its description and every example question (accent-tinted left rules). The stress bot's room carries the crisis notice.
+
+### Royal panel (`.finale`, `.desk`, home `.rfq`)
+A 28px rounded panel in the royal gradient with the ribbon at its bottom right, inside a white section. White headings, On Royal text, white focus ring. The finale closes a page with the crest, a headline, a line and primary plus secondary actions. The quote desk holds a white form card with a sky head. On the bots landing the finale is Ask!Jea warm instead.
+
+### Plan passes (`.plan`, Pelan)
+Event passes: a 28px white card with the panel shadow, a Jea-warm head (name, tabular price, a white quota pill), a perforated tear line, a white body with green check list and the Ask!Jea subscribe button.
+
+### Fields (`.field`, `.rfq__field`, `.auth__field`)
+48px minimum, white, 14px radius (10px in auth), Control Edge or soft royal border turning Royal on hover and focus; errors get a 2px Error Red border and a 600-weight message. Choice cards (`.tp-choice`, `.auth__bot`) select to sky with a royal edge.
+
+### Quote request start (home `.rfq`)
+The royal RFQ panel on home holds a white 20px form card: training-area picks (pills with a 2px Pale Line edge, checked fills Royal), a round pax stepper (48px circle buttons, a 14px tabular input clamped 5 to 500) and a full-width sun button. The form is a plain GET to `/corporate-training#rfq` and works without JavaScript.
+
+### Chips (`.chip-pick`) and Stepper (`.stepper`)
+Still defined in base.css but no template uses them since the RFQ start moved to the home panel. White pills with a 1px Control Edge border, checked fills Navy Brand; a 10px stepper group of 48px buttons around a 72px input.
+
+### Registration Strip (`.reg-strip`, home `.reg`)
+A white 28px panel of the HRD Corp, MOF and JPK logos (44px tall) with captions, pulled up 1.5rem over the bottom of the stage, with the panel shadow.
+
+### Covers (`.shelf`, `.covers`)
+Product covers on a sky section, 10px radius, cover shadow, alternating tilts; five across, a scroll-snap row below 960px (Produk wraps them two across in category groups).
 
 ### Home-only (`home.css`)
-The stage grid (`.stage__grid`, crest, lead, alternative links, the `.stage__cta` jump button), the home H1 size, the badge placement, the speaker photo and name plate, credentials list, pull quote and the free-account note under the rooms.
-The `.more` arrow text link is shared (`base.css`).
+The hero (crest, "hello" line, skewed royal title ribbon, sun highlight strip, demo Ask!Jea chat window with accent chips), the coach photo on a sun block with a caption card, credentials and quote box, the Ask!Jea section with white doors on the warm gradient, the royal RFQ panel with picks and the round pax stepper, and the trainer cards with a sun join card.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** use Stage Navy grounds for the stage, agenda and finale, and paper or linen for quiet sections; alternate them.
-- **Do** keep gold to edges and accents: the 2px stage edge, the lanyard, primary buttons, emphasis words, step and room numbers.
-- **Do** use Gold Text for any gold text on white or paper; Stage Gold and Gold Highlight only on navy or as fills.
-- **Do** show the crest in its own colours (`crest.png`). On navy grounds it sits on a white plate (`.crest-plate`); never recolour it.
-- **Do** build sections from real seminar objects (badge, plate, agenda, placards, kit covers) and real proof (Coach Adam's photo, registration logos, working bots).
-- **Do** keep every tap target at least 44px, and give every control a visible 3px focus ring that contrasts with its ground.
-- **Do** honour `prefers-reduced-motion`: no swing, no bump, no hover lift, no smooth scroll.
+- **Do** open every page on the sky stage with the ribbon; alternate white and sky sections below it.
+- **Do** keep one sun primary button per view; pair it with the white-and-royal secondary.
+- **Do** colour card sets by position with the four accents, as borders, bands, numbers and placards on white.
+- **Do** keep the Ask!Jea warm gradient to Ask!Jea things; everything else that needs a dark panel is royal.
+- **Do** use Royal 2 for the 3px focus ring on light grounds and white on royal or Jea grounds.
+- **Do** show the crest in its own colours (`crest.png`); on navy it sits on a white plate (`.crest-plate`). Never recolour it.
+- **Do** build sections from real objects (badge, rooms, step cards, covers, quote desk) and real proof (Coach Adam's photo, registration logos, working bots).
+- **Do** keep every tap target at least 44px.
+- **Do** honour `prefers-reduced-motion`: no swing, no bump, no hover lift, no smooth scroll, no typing dots.
 - **Do** keep everything working without JavaScript and within the strict CSP: no inline script or style, fonts self-hosted, no third-party scripts or font CDNs.
 - **Do** write public copy in Malay; product and bot names may stay English.
 - **Do** keep the stress bot's crisis notice visible in full wherever the bot appears.
 
 ### Don't:
+- **Don't** bring back the navy stage: no navy weave hero, gold stage edge, paper ground or gold lanyard on public pages.
 - **Don't** use AI stock photos or invented testimonials, client names or numbers.
 - **Don't** compose pages as hero, icon strip, equal card grid, then yellow banner.
-- **Don't** put a big gold icon on a navy panel.
-- **Don't** set small tracked uppercase labels above section headings; tracked caps exist only as printed text on the badge and placards.
-- **Don't** fill sections or panels with gold.
-- **Don't** add shadows to flat sections; only objects and hover states cast them.
+- **Don't** put a big gold or yellow icon on a navy panel.
+- **Don't** put the Ask!Jea gradient on training, trainer or contact content.
+- **Don't** set small tracked uppercase labels above section headings; tracked caps exist only as printed text on objects.
+- **Don't** use sun as text on white, or fill whole sections with sun or an accent.
+- **Don't** add hard offset shadows; the home title ribbon and the Tentang name plate carry one, which is not a pattern to copy.
 - **Don't** load fonts or scripts from a third-party host.

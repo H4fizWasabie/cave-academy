@@ -7,9 +7,9 @@
 .bots-stage { display: grid; gap: 1rem; align-items: center; }
 .bots-stage__mark { order: -1; justify-self: start; }
 .bots-stage__mark { width: 128px; height: auto; }
-.bots-stage__note { margin-top: 1rem; font-size: .9375rem; color: var(--on-stage-2); }
+.bots-stage__note { margin-top: 1rem; font-size: .9375rem; color: var(--ink); }
 
-/* Rooms: the first one starts right under the stage edge */
+/* Rooms: the first one starts right under the stage */
 .bots-rooms { padding-block: 2.5rem 4.5rem; }
 .bots .rooms { margin-top: 0; gap: 1.5rem; }
 .bots .room { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; align-items: start; padding: 1.25rem; }
@@ -23,19 +23,19 @@
 .bots .room__go { margin-top: 1rem; }
 /* "Bot anda" / "Perlu langganan" under a room's name for a free account */
 .room__tag { margin-top: .6rem; font: 700 .875rem/1.3 var(--font-head); color: var(--navy-soft); }
-.room__tag--own { color: var(--gold-text); }
-.room__tag a { display: inline-flex; align-items: center; min-height: 44px; color: var(--navy); text-decoration: underline; text-decoration-color: var(--gold-deep); text-underline-offset: 3px; }
+.room__tag--own { color: var(--c-green); }
+.room__tag a { display: inline-flex; align-items: center; min-height: 44px; color: var(--royal); text-decoration: underline; text-underline-offset: 3px; }
 .room__ask p { margin-bottom: .5rem; font: 600 .9375rem/1.4 var(--font-body); color: var(--navy-soft); }
 .room__ask ul { display: grid; gap: .6rem; }
-.room__ask li { padding-left: .9rem; border-left: 1px solid var(--line); line-height: 1.5; }
+.room__ask li { padding-left: .9rem; border-left: 3px solid color-mix(in srgb, var(--c) 30%, #fff); line-height: 1.5; }
 .room__ask q { color: var(--navy); }
 /* The stress room's not-a-therapist notice: in full, in crisis rust */
-.bots .room__notice { grid-column: auto; margin: 0; padding: .75rem 1rem; border: 1px solid rgba(122, 42, 18, .25); border-radius: 4px; background: #fbf4f1; font-size: 1rem; line-height: 1.5; color: #7a2a12; }
+.bots .room__notice { grid-column: auto; margin: 0; padding: .75rem 1rem; border: 1px solid rgba(122, 42, 18, .25); border-radius: 14px; background: #fbf4f1; font-size: 1rem; line-height: 1.5; color: #7a2a12; }
 
-/* The plans line closing the page */
-.bots .finale { padding-block: 3.5rem; }
+/* The plans line closing the page: an Ask!Jea panel, so the warm gradient instead of royal (white text on it) */
+.bots .finale > .wrap { padding-block: 3.5rem; background: radial-gradient(circle at 100% 0, rgba(255, 255, 255, .08) 0 260px, transparent 261px), var(--jea-dark); }
 .bots .finale h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
-.bots .finale p { margin-block: 1rem 1.5rem; }
+.bots .finale p { margin-block: 1rem 1.5rem; color: var(--white); }
 
 @media (min-width: 960px) {
   .bots-stage { grid-template-columns: minmax(0, 1fr) auto; gap: 3rem; }

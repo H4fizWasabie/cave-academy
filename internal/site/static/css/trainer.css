@@ -2,93 +2,88 @@
    badges, the editor and the admin rows. The profile page hangs the badge on the stage; the editor shows it as a preview.
    Form fields come from pages.css. Mobile first. */
 [hidden] { display: none !important; }
-main:has(.pentas) + .site-footer { margin-top: 0; }
 
-.tp-link { display: inline-block; padding-block: 12px; margin-block: -12px; color: var(--white); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
-.tp-notice { margin: 1rem 0; padding: .9rem 1.1rem; background: #fdf6e3; border: 1px solid rgba(233, 166, 15, .55); border-radius: 6px; color: var(--navy); font-weight: 600; }
+.tp-link { display: inline-block; padding-block: 12px; margin-block: -12px; color: var(--royal); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+.tp-notice { margin: 1rem 0; padding: .9rem 1.1rem; background: #fff6d6; border: 1px solid var(--sun); border-radius: 14px; color: var(--navy); font-weight: 600; }
 
 /* ---------- The speaker badge ---------- */
-.tp { position: relative; overflow: hidden; background: var(--white); color: var(--navy); border-radius: 14px; box-shadow: 0 24px 50px -12px rgba(0, 0, 0, .65), 0 2px 0 var(--white) inset; }
+.tp { position: relative; overflow: hidden; background: var(--white); color: var(--navy); border-radius: var(--r-md); box-shadow: 0 24px 44px -18px rgba(13, 26, 74, .5); }
 .tp::before { content: ""; position: absolute; top: 12px; left: 50%; z-index: 1; width: 56px; height: 9px; translate: -50% 0; border-radius: 6px; background: var(--navy); box-shadow: inset 0 2px 3px rgba(0, 0, 0, .65); }
-.tp__head { display: grid; justify-items: center; gap: .3rem; padding: 2.1rem 1.5rem 1.5rem; background: var(--stage-2); color: var(--white); text-align: center; }
-.tp__badge { margin: 0; font: 700 .78rem/1 var(--font-head); letter-spacing: .18em; text-transform: uppercase; color: var(--gold-hi); }
+.tp__head { display: grid; justify-items: center; gap: .3rem; padding: 2.1rem 1.5rem 1.5rem; background: var(--navy); color: var(--white); text-align: center; }
+.tp__badge { margin: 0; font: 700 .78rem/1 var(--font-head); letter-spacing: .18em; text-transform: uppercase; color: var(--sun); }
 .tp__avatar { margin-top: .4rem; font: 800 3.4rem/1 var(--font-head); letter-spacing: -.03em; color: var(--white); }
 .tp__id { min-width: 0; max-width: 100%; }
 .tp__name { font: 800 clamp(1.7rem, 3.4vw, 2.4rem)/1.1 var(--font-head); letter-spacing: -.02em; color: var(--white); overflow-wrap: anywhere; text-wrap: balance; }
-.tp__headline { margin-top: .5rem; color: var(--on-stage-2); overflow-wrap: anywhere; }
+.tp__headline { margin-top: .5rem; color: #c9d6f5; overflow-wrap: anywhere; }
 .tp__body { display: grid; gap: 1.6rem; padding: 1.6rem 1.5rem 1.9rem; }
 .tp__h { margin-bottom: .6rem; font: 700 1.05rem/1.2 var(--font-head); color: var(--navy); }
 .tp__bio { white-space: pre-line; overflow-wrap: anywhere; }
 .tp__tags { display: flex; flex-wrap: wrap; gap: .4rem; }
 .tp__tags li { padding: .3rem .8rem; border: 1px solid #7c859f; border-radius: 999px; font-size: .9rem; font-weight: 600; overflow-wrap: anywhere; }
-.tp__facts { display: grid; gap: 1rem 2rem; margin: 0; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+.tp__facts { display: grid; gap: 1rem 2rem; margin: 0; padding-top: 1.4rem; border-top: 1px solid #c9d6f5; }
 .tp__facts dt { font: 700 .72rem/1.2 var(--font-head); letter-spacing: .16em; text-transform: uppercase; color: var(--navy-soft); }
 .tp__facts dd { margin: .2rem 0 0; font-weight: 600; overflow-wrap: anywhere; }
-.tp__facts a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-.on-stage .tp :focus-visible { outline-color: var(--navy); }
+.tp__facts a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: var(--royal); text-decoration-thickness: 2px; text-underline-offset: .2em; }
 
-/* Moden: a navy badge with a gold edge under the head */
-.tp--moden { background: var(--stage-2); color: var(--on-stage); border: 1px solid rgba(255, 255, 255, .18); }
-.tp--moden .tp__head { background: var(--navy); border-bottom: 3px solid var(--gold); }
+/* Moden: a navy badge with a sun-gold edge under the head */
+.tp--moden { background: var(--navy); color: #e6ecff; border: 1px solid rgba(255, 255, 255, .18); }
+.tp--moden .tp__head { border-bottom: 3px solid var(--sun); }
 .tp--moden .tp__h { color: var(--white); }
-.tp--moden .tp__tags li { border-color: var(--gold-hi); color: var(--gold-hi); }
+.tp--moden .tp__tags li { border-color: var(--sun); color: var(--sun); }
 .tp--moden .tp__facts { border-color: rgba(255, 255, 255, .15); }
-.tp--moden .tp__facts dt { color: var(--on-stage-2); }
-.tp--moden .tp__facts a { text-decoration-color: var(--gold-hi); }
-.tp--moden :focus-visible, .on-stage .tp--moden :focus-visible { outline-color: var(--gold-hi); }
+.tp--moden .tp__facts dt { color: #c9d6f5; }
+.tp--moden .tp__facts a { text-decoration-color: var(--sun); }
+.tp--moden :focus-visible { outline-color: var(--sun); }
 
 /* Ringkas: a plain white badge led by text, with a navy placard for the initials */
-.tp--ringkas .tp__head { grid-template-columns: auto minmax(0, 1fr); justify-items: start; align-items: center; column-gap: 1.1rem; background: var(--white); border-top: 3px solid var(--gold); border-bottom: 1px solid var(--line); color: var(--navy); text-align: left; padding-top: 2.1rem; }
-.tp--ringkas .tp__badge { grid-column: 1 / -1; color: var(--gold-text); }
-.tp--ringkas .tp__avatar { display: grid; place-items: center; width: 4rem; height: 4rem; margin: 0; border-radius: 4px; background: var(--navy); font-size: 1.4rem; letter-spacing: 0; color: var(--gold-hi); }
+.tp--ringkas .tp__head { grid-template-columns: auto minmax(0, 1fr); justify-items: start; align-items: center; column-gap: 1.1rem; background: var(--white); border-top: 3px solid var(--royal); border-bottom: 1px solid var(--header-line); color: var(--navy); text-align: left; padding-top: 2.1rem; }
+.tp--ringkas .tp__badge { grid-column: 1 / -1; color: var(--royal); }
+.tp--ringkas .tp__avatar { display: grid; place-items: center; width: 4rem; height: 4rem; margin: 0; border-radius: 14px; background: var(--navy); font-size: 1.4rem; letter-spacing: 0; color: var(--sun); }
 .tp--ringkas .tp__name { color: var(--navy); }
 .tp--ringkas .tp__headline { color: var(--navy-soft); }
 
-/* ---------- Profile page: the badge on a lanyard, on the stage ---------- */
+/* ---------- Profile page: the badge on a lanyard, on the sky stage ---------- */
+.tp-stage { padding-bottom: 3.5rem; }
 .tp-stage .wrap { position: relative; }
-.tp-stage .breadcrumb { position: absolute; top: 0; left: 0; z-index: 1; color: var(--on-stage-2); }
-.tp-stage .breadcrumb strong, .tp-stage .breadcrumb a:hover { color: var(--white); }
+.tp-stage .breadcrumb { position: absolute; top: 0; left: 0; z-index: 1; }
 .tp-lanyard { --lanyard-w: 44rem; margin-inline: auto; }
 .tp-lanyard .strap { height: 40px; }
 .tp-lanyard .tp { margin-top: 14px; }
 .tp-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem 1rem; margin-top: 2.5rem; }
-.tp-stage .floor { margin-top: 3.5rem; }
 
 /* ---------- Directory: badges in a grid ---------- */
 .sec.tp-dir { padding-block: 3.5rem 6rem; }
 .tp-grid { display: grid; gap: 1.5rem; }
-.tp-card { position: relative; display: grid; grid-template-rows: auto 1fr; height: 100%; overflow: hidden; background: var(--white); border: 1px solid #e3e1d8; border-radius: 14px; transition: border-color .2s, box-shadow .2s; }
+.tp-card { position: relative; display: grid; grid-template-rows: auto 1fr; height: 100%; overflow: hidden; background: var(--white); border: 2px solid var(--header-line); border-radius: var(--r-md); transition: border-color .2s, box-shadow .2s; }
 .tp-card::before { content: ""; position: absolute; top: 12px; left: 50%; z-index: 1; width: 56px; height: 9px; translate: -50% 0; border-radius: 6px; background: var(--navy); box-shadow: inset 0 2px 3px rgba(0, 0, 0, .65); }
-.tp-card:hover { border-color: var(--navy); box-shadow: 0 14px 28px -18px rgba(11, 20, 49, .5); }
-.tp-card:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
-.tp-card__head { display: grid; justify-items: center; gap: .4rem; padding: 2.1rem 1.25rem 1.1rem; background: var(--stage-2); color: var(--white); text-align: center; }
+.tp-card:hover { border-color: var(--royal); box-shadow: var(--shadow); }
+.tp-card__head { display: grid; justify-items: center; gap: .4rem; padding: 2.1rem 1.25rem 1.1rem; background: var(--royal); color: var(--white); text-align: center; }
 .tp-card__initials { font: 800 2.6rem/1 var(--font-head); letter-spacing: -.03em; }
 .tp-card__body { display: grid; align-content: start; gap: .35rem; padding: 1.25rem 1.4rem 1.5rem; }
 .tp-card__name { font: 700 1.35rem/1.15 var(--font-head); letter-spacing: -.02em; overflow-wrap: anywhere; }
 .tp-card__headline { color: var(--navy-soft); font-size: .95rem; overflow-wrap: anywhere; }
 .tp-card__tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .6rem; }
 .tp-card__tags span { padding: .2rem .65rem; border: 1px solid #7c859f; border-radius: 999px; font-size: .82rem; font-weight: 600; overflow-wrap: anywhere; }
-.tp-empty { max-width: 36rem; padding: 2rem; background: var(--white); border: 1px dashed #7c859f; border-radius: 14px; }
+.tp-empty { max-width: 36rem; padding: 2rem; background: var(--white); border: 2px dashed #c9d6f5; border-radius: var(--r-md); }
 .tp-empty .more { margin-top: 1rem; }
 
 /* ---------- Editor ---------- */
-.page-stage.page-stage--tight { min-height: 0; } /* base.css candidate: let .page-stage end on its gold edge when it has little content */
 .sec.tpe { padding-block: 3rem 6rem; }
 .tpe .form-thanks { margin-top: 0; margin-bottom: 1.5rem; }
 .tp-status { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; margin-bottom: 1.5rem; }
 .tp-pill { display: inline-block; padding: .1rem .8rem; border: 1px solid #7c859f; border-radius: 999px; background: var(--white); font: 600 .85rem/1.6 var(--font-head); }
-.tp-pill--cave { background: var(--navy); border-color: var(--navy); color: var(--gold-hi); }
+.tp-pill--cave { background: var(--royal); border-color: var(--royal); color: var(--white); }
 .tp-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 .tp-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
 .tp-edit { display: grid; gap: 2.5rem; align-items: start; }
-.tp-form { padding: 1.5rem; background: var(--white); border: 1px solid #e3e1d8; border-radius: 6px; }
+.tp-form { padding: 1.5rem; background: var(--white); border: 2px solid var(--header-line); border-radius: var(--r-md); }
 .tp-templates { display: grid; gap: .5rem; margin: 0; padding: 0; border: 0; min-width: 0; }
 .tp-templates legend { margin-bottom: .5rem; padding: 0; font: 600 .95rem/1.3 var(--font-body); color: var(--navy); }
-.tp-choice { display: flex; gap: .75rem; align-items: flex-start; min-height: 44px; padding: .7rem .9rem; border: 1px solid #7c859f; border-radius: 10px; cursor: pointer; font-size: .95rem; }
-.tp-choice:hover { border-color: var(--navy); }
-.tp-choice:has(input:checked) { border-color: var(--navy); background: var(--paper); box-shadow: inset 0 0 0 1px var(--navy); }
-.tp-choice:has(:focus-visible) { outline: 3px solid var(--navy); outline-offset: 2px; }
-.tp-choice input { flex: none; width: 1.1rem; height: 1.1rem; margin: .2rem 0 0; accent-color: var(--navy); }
+.tp-choice { display: flex; gap: .75rem; align-items: flex-start; min-height: 44px; padding: .7rem .9rem; border: 1px solid #7c859f; border-radius: 14px; cursor: pointer; font-size: .95rem; }
+.tp-choice:hover { border-color: var(--royal); }
+.tp-choice:has(input:checked) { border-color: var(--royal); background: var(--sky); box-shadow: inset 0 0 0 1px var(--royal); }
+.tp-choice:has(:focus-visible) { outline: 3px solid var(--royal-2); outline-offset: 2px; }
+.tp-choice input { flex: none; width: 1.1rem; height: 1.1rem; margin: .2rem 0 0; accent-color: var(--royal); }
 .tp-choice strong { font-family: var(--font-head); }
 .tp-preview__title { margin-bottom: 1rem; font: 700 1.15rem/1.1 var(--font-head); color: var(--navy); }
 .tp-preview .tp { box-shadow: 0 18px 36px -18px rgba(11, 20, 49, .55); }

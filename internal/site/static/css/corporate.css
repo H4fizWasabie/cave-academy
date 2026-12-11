@@ -1,42 +1,55 @@
 /* Corporate Training & RFQ page only. Built from the Pentas blocks in base.css (page-stage, reg-strip,
-   sec/h2/intro, agenda-rows, on-stage). This file holds the training-area session rows and the RFQ desk. */
+   sec/h2/intro, agenda-rows, on-stage). This file holds the training-area cards and the RFQ desk. */
 
 #bidang, #atur-cara, #rfq { scroll-margin-top: var(--header-h); }
 
-/* ---------- Training areas: the printed programme on paper (light twin of .agenda-rows) ---------- */
-.sessions { counter-reset: sesi; margin: 3rem 0 0; padding: 0; list-style: none; border-top: 1px solid #cfcab9; }
+/* ---------- Training areas: coloured cards, the colour band painted along the top ---------- */
+.sessions { counter-reset: sesi; display: grid; gap: 1rem; margin: 3rem 0 0; padding: 0; list-style: none; }
 .sessions li {
-  counter-increment: sesi; display: grid; grid-template-columns: 9rem minmax(0, 18rem) minmax(0, 1fr) auto; gap: 2rem;
-  padding: 1.6rem 0; border-bottom: 1px solid #cfcab9; align-items: baseline;
+  counter-increment: sesi; display: flex; flex-direction: column; gap: .4rem; padding: 1.3rem 1.4rem 1.1rem; border-radius: var(--r-md);
+  background: linear-gradient(var(--c), var(--c)) top / 100% 6px no-repeat, var(--white); box-shadow: inset 0 0 0 2px var(--header-line);
 }
-.sessions li::before { content: "Sesi " counter(sesi); font: 700 .95rem/1 var(--font-head); color: var(--gold-text); font-variant-numeric: tabular-nums; }
+.sessions li:nth-child(4n+1) { --c: var(--c-blue); }
+.sessions li:nth-child(4n+2) { --c: var(--c-green); }
+.sessions li:nth-child(4n+3) { --c: var(--c-violet); }
+.sessions li:nth-child(4n+4) { --c: var(--c-pink); }
+.sessions li:hover { box-shadow: inset 0 0 0 2px var(--c); }
+.sessions li::before { content: "Sesi " counter(sesi); font: 700 .8rem/1 var(--font-head); letter-spacing: .04em; color: var(--c); font-variant-numeric: tabular-nums; }
 .sessions h3 { font-size: 1.3rem; }
-.sessions p { color: var(--navy-soft); }
-.sessions__go { display: inline-flex; align-items: center; gap: .45rem; min-height: var(--tap); font-weight: 600; white-space: nowrap; text-decoration: underline; text-underline-offset: .2em; }
+.sessions p { color: var(--ink); }
+.sessions__go { display: inline-flex; align-items: center; gap: .45rem; min-height: var(--tap); margin-top: auto; font: 700 1rem var(--font-head); color: var(--c); white-space: nowrap; text-decoration: none; }
 .sessions__go .icon { width: 18px; height: 18px; transition: translate .2s; }
 .sessions__go:hover .icon { translate: 4px 0; }
+@media (min-width: 640px) { .sessions { grid-template-columns: repeat(2, 1fr); } }
 
-/* ---------- The registration desk: a wide white form card on the stage ---------- */
-.desk { border-top: 2px solid var(--gold); }
-.desk__wa { margin-top: .5rem; }
-.desk__card { margin-top: 2.5rem; background: var(--white); color: var(--navy); border-radius: 14px; overflow: hidden; box-shadow: 0 24px 50px -12px rgba(0, 0, 0, .65), 0 2px 0 var(--white) inset; }
-.desk__card :focus-visible { outline-color: var(--navy); }
-.desk__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35rem 1.5rem; padding: 1.1rem 2rem; background: var(--stage-2); color: var(--white); }
-.desk__head small { font: 600 .85rem/1.2 var(--font-body); color: var(--on-stage-2); }
+/* ---------- The quote desk: the home page's royal rounded panel, with the form card on it ---------- */
+.desk { padding-top: 0; }
+.desk > .wrap {
+  position: relative; overflow: hidden; padding: 2.4rem 1.3rem; border-radius: var(--r-lg); color: #e6ecff;
+  background: url("../img/ribbon.svg") no-repeat right -120px bottom -80px / 360px auto, linear-gradient(135deg, var(--royal) 0%, #16318c 100%);
+}
+.desk .h2 { color: var(--white); }
+.desk .intro { color: #e6ecff; }
+.desk :focus-visible { outline-color: var(--white); }
+.desk__wa { margin-top: .5rem; color: var(--white); font-family: var(--font-head); font-weight: 700; }
+.desk__card { position: relative; margin-top: 2.5rem; background: var(--white); color: var(--navy); border-radius: var(--r-md); overflow: hidden; box-shadow: var(--shadow); }
+.desk__card :focus-visible { outline-color: var(--royal-2); }
+.desk__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35rem 1.5rem; padding: 1.1rem 2rem; background: var(--sky); color: var(--navy); }
+.desk__head small { font: 600 .85rem/1.2 var(--font-body); color: var(--ink); }
 .desk__body { padding: 1.75rem 2rem 2.25rem; }
 
-.rfq__summary { margin: 0 0 1.25rem; padding: .7rem 1rem; border: 1px solid rgba(192, 57, 43, .35); border-radius: 6px; background: #fdecea; color: #8a1f14; font-size: .95rem; font-weight: 600; }
+.rfq__summary { margin: 0 0 1.25rem; padding: .7rem 1rem; border: 1px solid rgba(192, 57, 43, .35); border-radius: 14px; background: #fdecea; color: #8a1f14; font-size: .95rem; font-weight: 600; }
 .rfq__form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem 1.5rem; }
 .rfq__field { display: flex; flex-direction: column; min-width: 0; }
 .rfq__field label { margin-bottom: .4rem; font: 600 .95rem/1.3 var(--font-head); color: var(--navy); }
 .req { color: #b42318; margin-left: 2px; }
 .rfq__field input, .rfq__field select, .rfq__field textarea {
   width: 100%; min-height: 48px; padding: .7rem .9rem; font: inherit; font-size: 1rem; color: var(--navy);
-  background: var(--white); border: 1px solid #7c859f; border-radius: 10px;
+  background: var(--white); border: 2px solid #6f84bf; border-radius: 14px;
 }
 .rfq__field textarea { resize: vertical; min-height: 7rem; }
 .rfq__field input:hover, .rfq__field select:hover, .rfq__field textarea:hover,
-.rfq__field input:focus, .rfq__field select:focus, .rfq__field textarea:focus { border-color: var(--navy); }
+.rfq__field input:focus, .rfq__field select:focus, .rfq__field textarea:focus { border-color: var(--royal); }
 .rfq__field [aria-invalid="true"] { border: 2px solid #b3261e; }
 .rfq__error { margin-top: .4rem; font-size: .9rem; font-weight: 600; color: #b3261e; }
 .rfq__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
@@ -45,23 +58,19 @@
 
 /* Success state, inside the card */
 .rfq__thanks { display: grid; justify-items: start; gap: .75rem; padding: .5rem 0 .25rem; }
-.rfq__thanks > .icon { width: 44px; height: 44px; padding: 10px; border: 2px solid var(--navy); border-radius: 50%; stroke-width: 2.6; }
+.rfq__thanks > .icon { width: 44px; height: 44px; padding: 10px; border: 2px solid var(--c-green); border-radius: 50%; color: var(--c-green); stroke-width: 2.6; }
 .rfq__thanks h3 { font-size: 1.6rem; }
-.rfq__thanks p { max-width: 52ch; color: var(--navy-soft); }
+.rfq__thanks p { max-width: 52ch; color: var(--ink); }
 .rfq__thanks .btn { margin-top: .5rem; }
 
 @media (min-width: 760px) {
+  .desk > .wrap { padding: 3rem; }
   .rfq__form { grid-template-columns: 1fr 1fr; }
   .rfq__field--wide, .rfq__submit { grid-column: 1 / -1; }
   .rfq__submit .btn { width: auto; min-width: 16rem; }
 }
 
 @media (max-width: 960px) {
-  .sessions li { grid-template-columns: minmax(0, 1fr); gap: .4rem; }
-  .sessions__go { margin-top: .25rem; }
   .desk__head { padding: 1rem 1.25rem; }
   .desk__body { padding: 1.25rem 1.25rem 1.75rem; }
 }
-
-/* The page ends on the desk: the footer sits directly under it */
-.site-footer { margin-top: 0; }
