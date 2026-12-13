@@ -781,7 +781,7 @@ func TestEnglishSessionsAndPlanDates(t *testing.T) {
 		}
 	}
 	p := Plan{MonthlyQuestions: 1000, Days: 365}
-	if p.QuotaEN() != "1000 questions a month" || p.DurationEN() != "365 days" || (Plan{Days: 1}).DurationEN() != "1 day" || (Plan{}).QuotaEN() != "Unlimited questions every month" {
+	if p.QuotaEN() != "1,000 questions a month" || p.DurationEN() != "365 days" || (Plan{Days: 1}).DurationEN() != "1 day" || (Plan{}).QuotaEN() != "Unlimited questions every month" {
 		t.Error("English plan quota or duration wrong")
 	}
 }
@@ -794,7 +794,7 @@ func TestEnglishPelanAndPlansPopup(t *testing.T) {
 	}
 	g.plan("Ask!Jea Pro", 9900, 1000, 365, proLink)
 	_, body = get(t, g.s, "/en/pelan")
-	for _, want := range []string{"Ask!Jea Pro", "RM99", "365 days", "1000 questions a month", "Valid for 365 days", "All Ask!Jea bots", `href="/en/daftar?next=/en/pelan"`, `href="/en/log-masuk?next=/en/pelan"`, "Subscribe", "the same email as your account"} {
+	for _, want := range []string{"Ask!Jea Pro", "RM99", "365 days", "1,000 questions a month", "Valid for 365 days", "All Ask!Jea bots", `href="/en/daftar?next=/en/pelan"`, `href="/en/log-masuk?next=/en/pelan"`, "Subscribe", "the same email as your account"} {
 		if !strings.Contains(body, want) {
 			t.Errorf("English pelan lacks %q", want)
 		}
@@ -922,5 +922,30 @@ func TestSystemMessageTellsTheModelAboutTheEnglishSite(t *testing.T) {
 	msgs = g.or.last()["messages"].([]any)
 	if sys := msgs[0].(map[string]any)["content"].(string); strings.Contains(sys, englishSiteNote) {
 		t.Error("the Malay page tells the model about the English site")
+	}
+}
+
+func TestEnglishCopyReview(t *testing.T) {
+	for n, want := range map[int]string{0: "0", 999: "999", 1000: "1,000", 1234567: "1,234,567"} {
+		if got := thousands(n); got != want {
+			t.Errorf("thousands(%d) = %q, want %q", n, got, want)
+		}
+	}
+	s := newTestServer(t)
+	for _, p := range []string{"/en/log-masuk", "/en/daftar", "/en/lupa-kata-laluan", "/en/no-such-page"} {
+		_, body := get(t, s, p)
+		if !strings.Contains(body, defaultDescriptionEN) || strings.Contains(body, defaultDescription) {
+			t.Errorf("%s: meta description is not the English default", p)
+		}
+	}
+	_, body := get(t, s, "/en")
+	for _, want := range []string{">Programmes ", "Programme &amp; Training Highlights", "Remove 5 participants"} {
+		if !strings.Contains(body, want) {
+			t.Errorf("/en missing %q", want)
+		}
+	}
+	_, ms := get(t, s, "/")
+	if !strings.Contains(ms, "Highlight Program &amp; Training") {
+		t.Error("Malay home lost its programme heading")
 	}
 }

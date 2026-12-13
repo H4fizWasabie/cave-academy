@@ -54,7 +54,16 @@ func (p Plan) QuotaEN() string {
 	if p.MonthlyQuestions == 0 {
 		return "Unlimited questions every month"
 	}
-	return fmt.Sprintf("%d questions a month", p.MonthlyQuestions)
+	return thousands(p.MonthlyQuestions) + " questions a month"
+}
+
+// thousands writes n with comma separators, as English readers expect ("1,000").
+func thousands(n int) string {
+	s := strconv.Itoa(n)
+	for i := len(s) - 3; i > 0 && s[i-1] != '-'; i -= 3 {
+		s = s[:i] + "," + s[i:]
+	}
+	return s
 }
 
 func (p Plan) DurationEN() string {

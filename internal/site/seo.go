@@ -8,8 +8,9 @@ import (
 )
 
 const (
-	defaultBaseURL     = "https://thecaveacademy.com"
-	defaultDescription = "The Cave Academy: pembangunan kompetensi berasaskan AI, NLP dan pengalaman praktikal untuk individu, pasukan dan organisasi."
+	defaultBaseURL       = "https://thecaveacademy.com"
+	defaultDescription   = "The Cave Academy: pembangunan kompetensi berasaskan AI, NLP dan pengalaman praktikal untuk individu, pasukan dan organisasi."
+	defaultDescriptionEN = "The Cave Academy: competency development built on AI, NLP and practical experience for individuals, teams and organisations."
 )
 
 // seoMeta is what the layout needs for the canonical link and the Open Graph
@@ -37,6 +38,9 @@ func (s *Server) fillSEO(p *Page, r *http.Request, status int) {
 	p.SEO.Description = p.Description
 	if p.SEO.Description == "" {
 		p.SEO.Description = defaultDescription
+		if p.Lang == "en" {
+			p.SEO.Description = defaultDescriptionEN
+		}
 	}
 	p.SEO.Image = s.baseURL() + "/static/img/og-image.jpg"
 	p.SEO.Locale = map[string]string{"ms": "ms_MY", "en": "en_MY"}[p.Lang]
