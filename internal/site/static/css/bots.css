@@ -6,7 +6,10 @@
 /* Stage: text left, the Ask!Jea mark right (above the text on phones) */
 .bots-stage { display: grid; gap: 1rem; align-items: center; }
 .bots-stage__mark { order: -1; justify-self: start; }
-.bots-stage__mark { width: 128px; height: auto; }
+.bots-stage__mark { width: 150px; height: auto; }
+/* The mark sits on a white speech-bubble plate, as on the home page, so the
+   stage's ribbon curves never run behind its red lettering. */
+.bots-stage__mark { position: relative; z-index: 1; box-sizing: border-box; background: var(--white); border-radius: 24px 24px 24px 8px; padding: .6rem .8rem; box-shadow: 0 18px 32px -20px rgba(60, 0, 0, .55); transform: rotate(-2deg); }
 .bots-stage__note { margin-top: 1rem; font-size: .9375rem; color: var(--ink); }
 
 /* Rooms: the first one starts right under the stage */
@@ -40,7 +43,7 @@
 @media (min-width: 960px) {
   .bots-stage { grid-template-columns: minmax(0, 1fr) auto; gap: 3rem; }
   .bots-stage__mark { order: 0; }
-  .bots-stage__mark { width: 300px; }
+  .bots-stage__mark { width: 320px; padding: 1.1rem 1.4rem; border-radius: 32px 32px 32px 10px; }
   .bots-rooms { padding-top: 4rem; }
   .bots .room { grid-template-columns: 6rem minmax(0, 1fr); gap: 2rem; padding: 2rem; }
   .bots .room__no { width: 6rem; height: 6rem; padding: 0; font-size: 2.4rem; }
@@ -50,5 +53,5 @@
   .bots .room__notice { grid-column: 1 / -1; }
 }
 @media (max-width: 959px) and (min-width: 640px) {
-  .bots-stage__mark { width: 160px; }
+  .bots-stage__mark { width: 190px; }
 }
