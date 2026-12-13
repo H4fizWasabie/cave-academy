@@ -13,25 +13,44 @@ func TestHomeContent(t *testing.T) {
 		t.Fatalf("GET / = %d, want 200", code)
 	}
 	for _, want := range []string{
-		"Selamat datang ke", "The Cave Academy</span></span></h1>", "Faham lebih baik", "Fikir lebih jelas", "Buat keputusan dengan yakin",
-		`href="#mula"`, `href="#bilik"`, `id="chat"`, `aria-pressed="true"`, `aria-live="polite"`,
+		"Transforming People. Empowering Organisations.", "Coach Adam Yusuf", "Founder, The Cave Consult (TCC)",
+		`href="#mula"`, `href="#bilik"`, `id="bilik"`, `id="mula"`,
 		"Berdaftar dan diiktiraf", "Penyedia Latihan Berdaftar HRD Corp", "Jurulatih Bertauliah JPK",
-		">Educators</a>", ">Pengurusan Stres</a>", `href="/ai-nlp-bots/hr"`,
-		"Coach Adam Daniel", `href="/tentang-kami"`, "Kenali Coach Adam",
-		`action="/corporate-training#rfq"`, `method="get"`, `name="training_area"`, `name="participants"`,
-		`value="AI, NLP &amp; Komunikasi Berimpak"`,
+		"About <em>The Cave Consult (TCC)</em>", "home-pdrm-bukit-aman.jpg", "Kenali PICO", "Different Needs. Specialised AI.",
+		"AI-NLP for <span>Educators &amp; Parents</span>", "AI-NLP for <span>Sales &amp; Marketing</span>",
+		"AI-NLP for <span>Management</span>", "AI-NLP for <span>Self-Development</span>",
+		"Membantu pendidik dan ibu bapa memahami tingkah laku", "Membantu pemimpin mengurus pasukan",
+		"Mula Berbual", `href="/ai-nlp-bots/educators"`, `href="/ai-nlp-bots/sales-marketing"`, `href="/ai-nlp-bots/hr"`, `href="/ai-nlp-bots/stres"`,
+		"bot c-blue", "bot c-green", "bot c-sun", "bot c-violet",
 		"Bot ini bukan ahli terapi", "Befrienders KL 03-7627 2929",
 		"Akaun percuma: pilih satu bot, 5 soalan sehari. Langgan untuk guna keempat-empat bot.", `href="/daftar?next=/ai-nlp-bots"`,
-		`href="/trainer-panel"`,
+		"Highlight Program &amp; Training", `class="car__track"`, "Tonton Video",
+		`href="https://youtube.com/shorts/noOGvXARZPA"`, `href="https://youtube.com/shorts/WrWGMAlpk6s"`, `href="https://youtube.com/shorts/IbU1CeYByAQ"`,
+		`rel="noopener"`, `aria-label="Tonton video testimoni 1 di YouTube"`,
+		`action="/corporate-training#rfq"`, `method="get"`, `name="training_area"`, `name="participants"`,
+		`value="AI, NLP &amp; Komunikasi Berimpak"`,
+		`href="/trainer-panel"`, "/static/js/home.js",
 	} {
 		if !strings.Contains(body, want) {
 			t.Errorf("home missing %q", want)
 		}
 	}
-	for _, bad := range []string{"Digital Products", "Pratonton", "contoh", "style=", "<style", "onsubmit"} {
+	for _, bad := range []string{
+		"Digital Products", "Pratonton", "contoh", "style=", "<style", "onsubmit", "onclick", "<iframe", "Coach Adam Daniel",
+		"Selamat datang ke", `id="chat"`, "Begini kita bekerjasama", "HR &amp; People", "Pengurusan Stres", "https://i.ytimg.com", "youtube-nocookie",
+	} {
 		if strings.Contains(body, bad) {
 			t.Errorf("home should not contain %q", bad)
 		}
+	}
+	// Section order: hero, registrations, about, meet, bot cards, carousel, videos, quote form, trainer band.
+	last := -1
+	for _, id := range []string{`id="hello"`, `id="reg-title"`, `id="about-h"`, `id="meet-h"`, `id="bilik"`, `id="prog-h"`, `id="vid-h"`, `id="mula"`, `id="tr-title"`} {
+		i := strings.Index(body, id)
+		if i < last {
+			t.Errorf("home section %s is out of order", id)
+		}
+		last = i
 	}
 	if strings.Contains(body, "Lihat Pengenalan") {
 		t.Error("intro video link shown without INTRO_VIDEO_URL")

@@ -1,33 +1,42 @@
-// Home page: the Ask!Jea demo chat (the chips swap a sample question and reply) and the
-// participants stepper. The quote form is a plain GET and works without this script.
+// Home page: the highlight carousel's buttons and dots, and the participants stepper.
+// The carousel is a swipeable scroll-snap strip and the quote form a plain GET, so both work without this script.
 (function () {
-  // Sample exchanges, one per bot chip (same order as the doors).
-  var demo = [
-    ['Macam mana nak pastikan murid fokus dalam kelas?', 'Soalan yang baik. Boleh kongsi, murid tahun berapa dan bila mereka paling cepat hilang fokus? Dari situ kita pilih satu teknik kecil untuk dicuba esok.'],
-    ['Pelanggan kata harga mahal. Bagaimana nak jawab?', 'Sebelum menjawab harga, cuba faham dahulu: "mahal" itu dibandingkan dengan apa? Mari kita latih satu soalan susulan yang tenang dan tidak mendesak.'],
-    ['Dua orang pekerja saya selalu berkonflik. Bagaimana nak tangani?', 'Boleh saya tahu dahulu, konflik ini lebih kepada cara bekerja atau hubungan peribadi? Jawapan anda membantu saya cadangkan langkah pertama yang sesuai.'],
-    ['Bila rasa terlalu banyak benda nak buat, macam mana nak mula?', 'Terima kasih kerana berkongsi. Jom tarik nafas perlahan dahulu. Kemudian tulis tiga perkara di fikiran anda sekarang, dan kita pilih satu yang paling kecil.']
-  ];
-
-  var chat = document.getElementById('chat');
-  if (chat) {
-    var q = chat.querySelector('[data-q]');
-    var r = chat.querySelector('[data-reply]');
-    var chips = chat.querySelectorAll('.chip');
-    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var timer;
-    chips.forEach(function (chip) {
-      chip.addEventListener('click', function () {
-        chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip); });
-        var pair = demo[chip.dataset.i];
-        q.textContent = pair[0];
-        r.textContent = pair[1];
-        clearTimeout(timer);
-        if (still) return;
-        chat.classList.add('is-typing');
-        timer = setTimeout(function () { chat.classList.remove('is-typing'); }, 700);
-      });
-    });
+  var car = document.querySelector('.car');
+  if (car) {
+    var track = car.querySelector('.car__track');
+    var slides = track.children;
+    var dots = car.querySelector('.car__dots');
+    var prev = car.querySelector('.car__prev');
+    var next = car.querySelector('.car__next');
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var step = function () { return slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth; };
+    var pages = function () { return Math.max(1, Math.round((track.scrollWidth - track.clientWidth) / step()) + 1); };
+    var index = function () { return Math.min(pages() - 1, Math.round(track.scrollLeft / step())); };
+    var go = function (i) { track.scrollTo({ left: i * step(), behavior: still.matches ? 'auto' : 'smooth' }); };
+    var sync = function () {
+      var now = index();
+      Array.prototype.forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === now); });
+      prev.disabled = track.scrollLeft < 4;
+      next.disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 4;
+    };
+    var build = function () {
+      dots.textContent = '';
+      for (var i = 0; i < pages(); i++) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', 'Slaid ' + (i + 1));
+        b.addEventListener('click', go.bind(null, i));
+        dots.appendChild(b);
+      }
+      sync();
+    };
+    prev.hidden = next.hidden = false;
+    prev.addEventListener('click', function () { go(Math.max(0, index() - 1)); });
+    next.addEventListener('click', function () { go(Math.min(pages() - 1, index() + 1)); });
+    track.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', build);
+    window.addEventListener('load', build);
+    build();
   }
 
   var pax = document.getElementById('participants');

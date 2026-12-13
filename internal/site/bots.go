@@ -8,7 +8,7 @@ import (
 )
 
 // Bot is one of the NLP chatbots. Slug is the URL segment, Name the
-// short name ("Educators"); the full title is "Ask!Jea " + Name. Desc, Icon
+// short name ("Educators & Parents"); the full title is "Ask!Jea " + Name. Desc, Icon
 // (symbol id in partials.html) and CTA are the landing page copy (the Pentas
 // pages draw rooms, so Icon and CTA are currently unused by the templates).
 // Examples are the three starter questions on the bot's page. Notice, when set,
@@ -27,38 +27,38 @@ type Bot struct {
 }
 
 var bots = []Bot{
-	{Slug: "educators", Name: "Educators",
-		Desc: "Sokongan AI untuk guru dalam komunikasi, pengurusan kelas, motivasi dan kesejahteraan diri.",
-		Icon: "i-mortarboard", CTA: "Terokai Educators Bot", Short: "ED", Hue: "c-blue",
+	{Slug: "educators", Name: "Educators & Parents",
+		Desc: "Membantu pendidik dan ibu bapa memahami tingkah laku, meningkatkan komunikasi dan membimbing perkembangan anak.",
+		Icon: "i-mortarboard", CTA: "Terokai Educators & Parents Bot", Short: "EP", Hue: "c-blue",
 		Examples: []string{
 			"Macam mana nak pastikan murid fokus dalam kelas?",
-			"Bagaimana nak berkomunikasi dengan ibu bapa yang sukar?",
+			"Anak saya cepat marah bila disuruh buat kerja sekolah. Bagaimana nak bercakap dengannya?",
 			"Saya rasa letih dan hilang semangat mengajar. Apa saya boleh buat?",
 		}},
 	{Slug: "sales-marketing", Name: "Sales & Marketing",
-		Desc: "Bantu tingkatkan kemahiran komunikasi, pengaruh, rundingan dan pencapaian jualan.",
+		Desc: "Memahami psikologi pelanggan, memperkukuh strategi pemasaran dan meningkatkan keberkesanan jualan.",
 		Icon: "i-target", CTA: "Terokai Sales & Marketing Bot", Short: "SM", Hue: "c-green",
 		Examples: []string{
 			"Macam mana nak bina rapport dengan pelanggan baharu dalam 5 minit pertama?",
 			"Pelanggan kata harga mahal. Bagaimana nak jawab?",
 			"Bagaimana nak tutup jualan tanpa nampak terlalu mendesak?",
 		}},
-	{Slug: "hr", Name: "HR & People Management",
-		Desc: "Sokongan untuk pengurusan manusia, motivasi, prestasi, konflik dan pembangunan pasukan.",
-		Icon: "i-users", CTA: "Terokai HR Bot", Short: "HR", Hue: "c-violet",
+	{Slug: "hr", Name: "Management",
+		Desc: "Membantu pemimpin mengurus pasukan, menangani konflik dan membuat keputusan strategik dengan lebih yakin.",
+		Icon: "i-users", CTA: "Terokai Management Bot", Short: "MG", Hue: "c-violet",
 		Examples: []string{
 			"Dua orang pekerja saya selalu berkonflik. Bagaimana nak tangani?",
 			"Macam mana nak beri maklum balas prestasi yang sukar tanpa mematahkan semangat?",
 			"Apa cara untuk membina semangat berpasukan dalam pasukan baharu?",
 		}},
-	{Slug: "stres", Name: "Pengurusan Stres",
-		Desc: "Teman AI untuk mengurus stres harian: tenangkan fikiran, ubah cara anda melihat tekanan dan ambil langkah kecil yang seterusnya.",
-		Icon: "i-shield", CTA: "Terokai Bot Pengurusan Stres", Short: "PS", Hue: "c-pink",
+	{Slug: "stres", Name: "Self-Development",
+		Desc: "Membantu anda memahami diri, mengurus emosi, membina keyakinan dan mengembangkan potensi diri.",
+		Icon: "i-shield", CTA: "Terokai Self-Development Bot", Short: "SD", Hue: "c-pink",
 		Notice: "Bot ini bukan ahli terapi, kaunselor atau perkhidmatan perubatan. Jika anda dalam krisis, hubungi 999 atau Befrienders KL 03-7627 2929 (24 jam).",
 		Examples: []string{
 			"Saya rasa tertekan dengan beban kerja yang tak habis-habis. Apa saya boleh buat?",
-			"Bila rasa terlalu banyak benda nak buat, macam mana nak tenangkan diri dan mula dari mana?",
-			"Saya susah tidur sebab asyik risau fikir pasal esok. Ada cara untuk tenangkan fikiran?",
+			"Saya kurang yakin bila perlu bercakap di depan orang ramai. Bagaimana nak membina keyakinan?",
+			"Saya ada beberapa matlamat tetapi tak tahu nak mula dari mana. Bagaimana nak kenal pasti potensi saya?",
 		}},
 }
 
@@ -93,14 +93,14 @@ func (s *Server) botsLanding(w http.ResponseWriter, r *http.Request) {
 			data["Own"] = u.FreeBot
 		}
 	}
-	s.render(w, "bots", Page{Title: "Ask!Jea", Description: "Rakan AI berasaskan NLP untuk guru, pasukan jualan, pengurus HR dan pengurusan stres harian. Daftar percuma, pilih satu bot dan tanya 5 soalan sehari.", Nav: "bots", Crumb: "Ask!Jea", CSS: []string{"bots"}, Data: data})
+	s.render(w, "bots", Page{Title: "Ask!Jea", Description: "Rakan AI berasaskan NLP untuk pendidik dan ibu bapa, pasukan jualan, pemimpin dan pembangunan diri. Daftar percuma, pilih satu bot dan tanya 5 soalan sehari.", Nav: "bots", Crumb: "Ask!Jea", CSS: []string{"bots"}, Data: data})
 }
 
 // botView is Page.Data for bot.html. Logged-out visitors only get Bot and Next.
 type botView struct {
 	Bot       Bot
 	No        int    // the bot's room number (its place in bots, from 1)
-	Audience  string // "Untuk guru"
+	Audience  string // "Untuk pendidik dan ibu bapa"
 	LoggedIn  bool
 	Next      string // this page, for the daftar / log-masuk links
 	Messages  []chatMsg
