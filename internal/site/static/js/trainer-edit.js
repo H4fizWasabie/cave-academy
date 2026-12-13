@@ -14,7 +14,7 @@
     var name = val('display_name');
     var initials = name.split(' ').filter(Boolean).slice(0, 2).map(function (w) { return Array.from(w)[0]; }).join('').toUpperCase();
     f('initials').textContent = initials;
-    f('name').textContent = name || 'Nama anda';
+    f('name').textContent = name || form.dataset.namePh;
 
     var headline = val('headline');
     f('headline').textContent = headline;
@@ -34,7 +34,8 @@
       tags.appendChild(li);
     });
 
-    f('years').textContent = (parseInt(val('years'), 10) || 0) + ' tahun';
+    var years = parseInt(val('years'), 10) || 0;
+    f('years').textContent = years + ' ' + (years === 1 ? form.dataset.yearOne : form.dataset.yearMany);
 
     var location = val('location');
     f('location').textContent = location;

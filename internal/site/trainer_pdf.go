@@ -26,9 +26,9 @@ func (s *Server) trainerPDF(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var buf bytes.Buffer
-	if err := s.renderProfilePDF(&buf, p); err != nil {
+	if err := s.renderProfilePDF(&buf, p, langOf(r)); err != nil {
 		log.Printf("trainer pdf %s: %v", p.Slug, err)
-		http.Error(w, "Ralat dalaman", http.StatusInternalServerError)
+		http.Error(w, tr(r, "Ralat dalaman", "Internal error"), http.StatusInternalServerError)
 		return
 	}
 	if !p.Live() {
@@ -42,8 +42,15 @@ func (s *Server) trainerPDF(w http.ResponseWriter, r *http.Request) {
 
 // renderProfilePDF draws the profile with fpdf's built-in Helvetica. Core fonts
 // are cp1252, so every string goes through the translator: Latin text (Malay
-// included) is kept and other characters become "?".
-func (s *Server) renderProfilePDF(out *bytes.Buffer, p trainerProfile) error {
+// included) is kept and other characters become "?". The fixed labels follow
+// lang ("ms" or "en"); the trainer's own text is drawn as written.
+func (s *Server) renderProfilePDF(out *bytes.Buffer, p trainerProfile, lang string) error {
+	l := func(ms, en string) string { // the label in lang
+		if lang == "en" {
+			return en
+		}
+		return ms
+	}
 	pdf := fpdf.New("P", "mm", "A4", "")
 	tr := pdf.UnicodeTranslatorFromDescriptor("")
 	pdf.SetAutoPageBreak(false, 0) // one page only: the bio is trimmed to fit instead
@@ -107,28 +114,32 @@ func (s *Server) renderProfilePDF(out *bytes.Buffer, p trainerProfile) error {
 		pdf.MultiCell(width, 5.5, tr(t), "", "L", false)
 		y = pdf.GetY() + 1
 	}
-	heading("KEPAKARAN")
+	heading(l("KEPAKARAN", "EXPERTISE"))
 	line(strings.Join(p.Tags(), ", "))
 	y += 4
-	heading("PENGALAMAN")
-	line(strconv.Itoa(p.Years) + " tahun")
+	heading(l("PENGALAMAN", "EXPERIENCE"))
+	years := strconv.Itoa(p.Years) + " " + l("tahun", "years")
+	if lang == "en" && p.Years == 1 {
+		years = "1 year"
+	}
+	line(years)
 	y += 4
 
 	var contact []string
 	if p.Phone != "" {
-		contact = append(contact, "Telefon: "+p.Phone)
+		contact = append(contact, l("Telefon: ", "Phone: ")+p.Phone)
 	}
 	if p.Location != "" {
-		contact = append(contact, "Lokasi: "+p.Location)
+		contact = append(contact, l("Lokasi: ", "Location: ")+p.Location)
 	}
 	if p.LinkedIn != "" {
 		contact = append(contact, "LinkedIn: "+p.LinkedIn)
 	}
 	if p.Live() {
-		contact = append(contact, "Profil: "+s.baseURL()+"/trainer/"+p.Slug)
+		contact = append(contact, l("Profil: ", "Profile: ")+s.baseURL()+langPath(lang, "/trainer/"+p.Slug))
 	}
 	if len(contact) > 0 {
-		heading("HUBUNGI")
+		heading(l("HUBUNGI", "CONTACT"))
 		for _, c := range contact {
 			line(c)
 		}
@@ -136,7 +147,7 @@ func (s *Server) renderProfilePDF(out *bytes.Buffer, p trainerProfile) error {
 	}
 
 	if p.Bio != "" {
-		heading("TENTANG")
+		heading(l("TENTANG", "ABOUT"))
 		pdf.SetFont("Helvetica", "", 10.5)
 		lines := pdf.SplitText(tr(p.Bio), width)
 		if max := int((278 - y) / 5.5); len(lines) > max && max > 0 {

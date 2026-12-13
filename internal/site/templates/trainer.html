@@ -3,11 +3,11 @@
 <section class="page-stage on-stage" aria-labelledby="panel-title">
   <div class="wrap">
     {{template "breadcrumb" .}}
-    <h1 id="panel-title">Berminat Menjadi Trainer Panel The Cave Academy?</h1>
-    <p class="page-stage__lead">Kongsikan kepakaran anda dalam kepimpinan, komunikasi, pengurusan atau AI, dan sampaikan latihan kepada individu, pasukan dan organisasi melalui rangkaian trainer profesional kami.</p>
+    <h1 id="panel-title">{{L .Lang "Berminat Menjadi Trainer Panel The Cave Academy?" "Interested in Becoming a Trainer Panel Member at The Cave Academy?"}}</h1>
+    <p class="page-stage__lead">{{if .EN}}Share your expertise in leadership, communication, management or AI, and deliver training to individuals, teams and organisations through our network of professional trainers.{{else}}Kongsikan kepakaran anda dalam kepimpinan, komunikasi, pengurusan atau AI, dan sampaikan latihan kepada individu, pasukan dan organisasi melalui rangkaian trainer profesional kami.{{end}}</p>
     <div class="page-stage__actions">
-      <a class="btn btn--primary" href="#daftar">Daftar Sekarang {{template "arrow"}}</a>
-      <a class="btn btn--line" href="/trainer/profil">{{if .User}}Urus Profil Trainer Saya{{else}}Log Masuk &amp; Cipta Profil{{end}}</a>
+      <a class="btn btn--primary" href="#daftar">{{L .Lang "Daftar Sekarang" "Apply Now"}} {{template "arrow"}}</a>
+      <a class="btn btn--line" href="{{P .Lang "/trainer/profil"}}">{{if .User}}{{L .Lang "Urus Profil Trainer Saya" "Manage My Trainer Profile"}}{{else}}{{L .Lang "Log Masuk & Cipta Profil" "Log In & Create a Profile"}}{{end}}</a>
     </div>
   </div>
 </section>
@@ -18,48 +18,48 @@
       <span class="strap" aria-hidden="true"></span>
       <div class="badge">
       <div class="badge__head">
-        <h2 id="daftar-title">Daftar sebagai Trainer Panel</h2>
+        <h2 id="daftar-title">{{L .Lang "Daftar sebagai Trainer Panel" "Apply as a Trainer Panel Member"}}</h2>
       </div>
       {{if .Data.Thanks}}
-      <p class="form-thanks" role="status"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Terima kasih! Permohonan anda telah diterima. Pasukan kami akan menghubungi anda selepas menyemak maklumat anda.</p>
+      <p class="form-thanks" role="status"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>{{L .Lang "Terima kasih! Permohonan anda telah diterima. Pasukan kami akan menghubungi anda selepas menyemak maklumat anda." "Thank you! We have received your application. Our team will be in touch once we have reviewed your details."}}</p>
       {{else}}
-      <form class="form" method="post" action="/trainer-panel#daftar" novalidate>
-        <p class="form__note"><span class="req" aria-hidden="true">*</span> Wajib diisi</p>
-        <div class="form__trap" aria-hidden="true"><label>Laman web <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <form class="form" method="post" action="{{P .Lang "/trainer-panel"}}#daftar" novalidate>
+        <p class="form__note"><span class="req" aria-hidden="true">*</span> {{L .Lang "Wajib diisi" "Required"}}</p>
+        <div class="form__trap" aria-hidden="true"><label>{{L .Lang "Laman web" "Website"}} <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         <input type="hidden" name="ts" value="{{.TS}}">
         <div class="form__grid">
           <div class="field{{if .Data.Err.name}} field--error{{end}}">
-            <label for="name">Nama <span class="req" aria-hidden="true">*</span></label>
+            <label for="name">{{L .Lang "Nama" "Name"}} <span class="req" aria-hidden="true">*</span></label>
             <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required value="{{.Data.V.name}}"{{if .Data.Err.name}} aria-invalid="true" aria-describedby="name-err"{{end}}>
             {{with .Data.Err.name}}<p class="field__error" role="alert" id="name-err">{{.}}</p>{{end}}
           </div>
           <div class="field{{if .Data.Err.email}} field--error{{end}}">
-            <label for="email">E-mel <span class="req" aria-hidden="true">*</span></label>
+            <label for="email">{{L .Lang "E-mel" "Email"}} <span class="req" aria-hidden="true">*</span></label>
             <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required value="{{.Data.V.email}}"{{if .Data.Err.email}} aria-invalid="true" aria-describedby="email-err"{{end}}>
             {{with .Data.Err.email}}<p class="field__error" role="alert" id="email-err">{{.}}</p>{{end}}
           </div>
           <div class="field{{if .Data.Err.phone}} field--error{{end}}">
-            <label for="phone">Telefon <span class="req" aria-hidden="true">*</span></label>
+            <label for="phone">{{L .Lang "Telefon" "Phone"}} <span class="req" aria-hidden="true">*</span></label>
             <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required value="{{.Data.V.phone}}"{{if .Data.Err.phone}} aria-invalid="true" aria-describedby="phone-err"{{end}}>
             {{with .Data.Err.phone}}<p class="field__error" role="alert" id="phone-err">{{.}}</p>{{end}}
           </div>
           <div class="field{{if .Data.Err.years_experience}} field--error{{end}}">
-            <label for="years_experience">Tahun pengalaman melatih <span class="req" aria-hidden="true">*</span></label>
+            <label for="years_experience">{{L .Lang "Tahun pengalaman melatih" "Years of training experience"}} <span class="req" aria-hidden="true">*</span></label>
             <input id="years_experience" name="years_experience" type="number" inputmode="numeric" min="0" max="60" required value="{{.Data.V.years_experience}}"{{if .Data.Err.years_experience}} aria-invalid="true" aria-describedby="years_experience-err"{{end}}>
             {{with .Data.Err.years_experience}}<p class="field__error" role="alert" id="years_experience-err">{{.}}</p>{{end}}
           </div>
         </div>
         <div class="field{{if .Data.Err.expertise}} field--error{{end}}">
-          <label for="expertise">Bidang kepakaran <span class="req" aria-hidden="true">*</span></label>
-          <input id="expertise" name="expertise" type="text" maxlength="200" placeholder="Contoh: kepimpinan, jualan" required value="{{.Data.V.expertise}}"{{if .Data.Err.expertise}} aria-invalid="true" aria-describedby="expertise-err"{{end}}>
+          <label for="expertise">{{L .Lang "Bidang kepakaran" "Areas of expertise"}} <span class="req" aria-hidden="true">*</span></label>
+          <input id="expertise" name="expertise" type="text" maxlength="200" placeholder="{{L .Lang "Contoh: kepimpinan, jualan" "For example: leadership, sales"}}" required value="{{.Data.V.expertise}}"{{if .Data.Err.expertise}} aria-invalid="true" aria-describedby="expertise-err"{{end}}>
           {{with .Data.Err.expertise}}<p class="field__error" role="alert" id="expertise-err">{{.}}</p>{{end}}
         </div>
         <div class="field{{if .Data.Err.bio}} field--error{{end}}">
-          <label for="bio">Bio ringkas <span class="field__opt">(pilihan)</span></label>
+          <label for="bio">{{L .Lang "Bio ringkas" "Short bio"}} <span class="field__opt">{{L .Lang "(pilihan)" "(optional)"}}</span></label>
           <textarea id="bio" name="bio" rows="5" maxlength="2000"{{if .Data.Err.bio}} aria-invalid="true" aria-describedby="bio-err"{{end}}>{{.Data.V.bio}}</textarea>
           {{with .Data.Err.bio}}<p class="field__error" role="alert" id="bio-err">{{.}}</p>{{end}}
         </div>
-        <button class="btn btn--primary" type="submit">Hantar Permohonan {{template "arrow"}}</button>
+        <button class="btn btn--primary" type="submit">{{L .Lang "Hantar Permohonan" "Submit Application"}} {{template "arrow"}}</button>
       </form>
       {{end}}
       </div>

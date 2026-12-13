@@ -11,7 +11,7 @@ import (
 )
 
 // formView is the template data for a page with a form: the submitted values
-// (kept on error), per-field Malay error messages, and the thank-you flag.
+// (kept on error), per-field error messages in the page language, and the thank-you flag.
 type formView struct {
 	V      map[string]string
 	Err    map[string]string
@@ -23,7 +23,7 @@ type formView struct {
 func readForm(w http.ResponseWriter, r *http.Request, names ...string) (map[string]string, bool) {
 	r.Body = http.MaxBytesReader(w, r.Body, 64<<10)
 	if err := r.ParseForm(); err != nil {
-		http.Error(w, "Borang terlalu besar atau tidak sah.", http.StatusBadRequest)
+		http.Error(w, tr(r, "Borang terlalu besar atau tidak sah.", "The form is too large or invalid."), http.StatusBadRequest)
 		return nil, false
 	}
 	v := map[string]string{"website": strings.TrimSpace(r.PostFormValue("website"))}
@@ -85,7 +85,10 @@ func (s *Server) notifyAdmin(subject string, v map[string]string, fields [][2]st
 }
 
 func (s *Server) hubungi(w http.ResponseWriter, r *http.Request) {
-	page := Page{Title: "Hubungi Kami", Description: "Hubungi The Cave Academy melalui WhatsApp, emel atau borang untuk soalan tentang latihan, Ask!Jea dan produk digital.", Nav: "hubungi", Crumb: "Hubungi Kami", CSS: []string{"pages"}}
+	page := Page{Title: tr(r, "Hubungi Kami", "Contact Us"),
+		Description: tr(r, "Hubungi The Cave Academy melalui WhatsApp, emel atau borang untuk soalan tentang latihan, Ask!Jea dan produk digital.",
+			"Contact The Cave Academy by WhatsApp, email or the form with questions about training, Ask!Jea and digital products."),
+		Nav: "hubungi", Crumb: tr(r, "Hubungi Kami", "Contact Us"), CSS: []string{"pages"}}
 	switch r.Method {
 	case http.MethodGet, http.MethodHead:
 		page.Data = formView{Thanks: r.URL.Query().Get("terima-kasih") == "1"}
@@ -101,11 +104,11 @@ func (s *Server) hubungi(w http.ResponseWriter, r *http.Request) {
 		}
 		if !s.isBot(r) {
 			errs := map[string]string{}
-			require(errs, v, "name", 100, "Sila masukkan nama anda.")
+			require(errs, v, "name", 100, tr(r, "Sila masukkan nama anda.", "Please enter your name."))
 			if !validEmail(v["email"]) {
-				errs["email"] = "Sila masukkan alamat e-mel yang sah."
+				errs["email"] = tr(r, "Sila masukkan alamat e-mel yang sah.", "Please enter a valid email address.")
 			}
-			require(errs, v, "message", 2000, "Sila tulis mesej anda.")
+			require(errs, v, "message", 2000, tr(r, "Sila tulis mesej anda.", "Please write your message."))
 			if len(errs) > 0 {
 				page.Data = formView{V: v, Err: errs}
 				s.renderStatus(w, http.StatusUnprocessableEntity, "hubungi", page)
@@ -113,7 +116,7 @@ func (s *Server) hubungi(w http.ResponseWriter, r *http.Request) {
 			}
 			if _, err := s.db.Exec("INSERT INTO contact_messages (name, email, message) VALUES (?, ?, ?)", v["name"], v["email"], v["message"]); err != nil {
 				log.Printf("save contact message: %v", err)
-				http.Error(w, "Ralat dalaman", http.StatusInternalServerError)
+				http.Error(w, tr(r, "Ralat dalaman", "Internal error"), http.StatusInternalServerError)
 				return
 			}
 			s.formSaved(r)
@@ -121,6 +124,6 @@ func (s *Server) hubungi(w http.ResponseWriter, r *http.Request) {
 		}
 		http.Redirect(w, r, lp(r, "/hubungi-kami?terima-kasih=1"), http.StatusSeeOther)
 	default:
-		http.Error(w, "Kaedah tidak dibenarkan", http.StatusMethodNotAllowed)
+		http.Error(w, tr(r, "Kaedah tidak dibenarkan", "Method not allowed"), http.StatusMethodNotAllowed)
 	}
 }

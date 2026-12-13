@@ -3,7 +3,7 @@
 {{define "content"}}
 {{with .Data}}
 <div class="pentas">
-{{if .Notice}}<div class="wrap"><p class="tp-notice" role="status">Pratonton: profil ini belum diterbitkan, jadi hanya anda dan admin boleh melihatnya.{{if not .P.IsCave}} Admin akan menaik taraf akaun anda kepada Cave Trainer selepas semakan.{{end}}</p></div>{{end}}
+{{if .Notice}}<div class="wrap"><p class="tp-notice" role="status">{{if $.EN}}Preview: this profile has not been published, so only you and the admins can see it.{{if not .P.IsCave}} An admin will upgrade your account to Cave Trainer after review.{{end}}{{else}}Pratonton: profil ini belum diterbitkan, jadi hanya anda dan admin boleh melihatnya.{{if not .P.IsCave}} Admin akan menaik taraf akaun anda kepada Cave Trainer selepas semakan.{{end}}{{end}}</p></div>{{end}}
 <section class="stage on-stage tp-stage">
   <div class="wrap">
     {{template "breadcrumb" $}}
@@ -20,21 +20,21 @@
           </div>
         </header>
         <div class="tp__body">
-          {{if .Bio}}<section class="tp__sec"><h2 class="tp__h">Tentang</h2><p class="tp__bio">{{.Bio}}</p></section>{{end}}
-          <section class="tp__sec"><h2 class="tp__h">Kepakaran</h2><ul class="tp__tags">{{range .Tags}}<li>{{.}}</li>{{end}}</ul></section>
+          {{if .Bio}}<section class="tp__sec"><h2 class="tp__h">{{L $.Lang "Tentang" "About"}}</h2><p class="tp__bio">{{.Bio}}</p></section>{{end}}
+          <section class="tp__sec"><h2 class="tp__h">{{L $.Lang "Kepakaran" "Expertise"}}</h2><ul class="tp__tags">{{range .Tags}}<li>{{.}}</li>{{end}}</ul></section>
           <dl class="tp__facts">
-            <div><dt>Pengalaman</dt><dd>{{.Years}} tahun</dd></div>
-            {{if .Location}}<div><dt>Lokasi</dt><dd>{{.Location}}</dd></div>{{end}}
-            {{if .Phone}}<div><dt>Telefon</dt><dd><a href="{{.PhoneHref}}">{{.Phone}}</a></dd></div>{{end}}
-            {{if .LinkedIn}}<div><dt>LinkedIn</dt><dd><a href="{{.LinkedIn}}" rel="noopener nofollow">Lihat profil</a></dd></div>{{end}}
+            <div><dt>{{L $.Lang "Pengalaman" "Experience"}}</dt><dd>{{.Years}} {{if $.EN}}{{if eq .Years 1}}year{{else}}years{{end}}{{else}}tahun{{end}}</dd></div>
+            {{if .Location}}<div><dt>{{L $.Lang "Lokasi" "Location"}}</dt><dd>{{.Location}}</dd></div>{{end}}
+            {{if .Phone}}<div><dt>{{L $.Lang "Telefon" "Phone"}}</dt><dd><a href="{{.PhoneHref}}">{{.Phone}}</a></dd></div>{{end}}
+            {{if .LinkedIn}}<div><dt>LinkedIn</dt><dd><a href="{{.LinkedIn}}" rel="noopener nofollow">{{L $.Lang "Lihat profil" "View profile"}}</a></dd></div>{{end}}
           </dl>
         </div>
       </article>
     </div>
     <div class="tp-actions">
-      <a class="btn btn--primary" href="/trainer/{{.Slug}}/pdf" download>Muat turun PDF</a>
-      <a class="btn btn--line" href="/trainer">Semua Cave Trainer</a>
-      {{if and $.User (eq $.User.ID .UserID)}}<a class="btn btn--line" href="/trainer/profil">Edit profil</a>{{end}}
+      <a class="btn btn--primary" href="{{P $.Lang (printf "/trainer/%s/pdf" .Slug)}}" download>{{L $.Lang "Muat turun PDF" "Download PDF"}}</a>
+      <a class="btn btn--line" href="{{P $.Lang "/trainer"}}">{{L $.Lang "Semua Cave Trainer" "All Cave Trainers"}}</a>
+      {{if and $.User (eq $.User.ID .UserID)}}<a class="btn btn--line" href="{{P $.Lang "/trainer/profil"}}">{{L $.Lang "Edit profil" "Edit profile"}}</a>{{end}}
     </div>
     {{end}}
   </div>

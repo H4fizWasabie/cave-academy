@@ -4,34 +4,38 @@
   <div class="wrap about-stage">
     <div class="about-stage__text">
       {{template "breadcrumb" .}}
-      <h1 id="about-title">Tentang The Cave Academy</h1>
-      <p class="about-stage__lead">Empower Minds. Shape Leaders. Kami membantu individu, pasukan dan organisasi membina kompetensi melalui AI, NLP dan pengalaman praktikal.</p>
+      <h1 id="about-title">{{L .Lang "Tentang The Cave Academy" "About The Cave Academy"}}</h1>
+      <p class="about-stage__lead">{{if .EN}}Empower Minds. Shape Leaders. We help individuals, teams and organisations build competence through AI, NLP and practical experience.{{else}}Empower Minds. Shape Leaders. Kami membantu individu, pasukan dan organisasi membina kompetensi melalui AI, NLP dan pengalaman praktikal.{{end}}</p>
     </div>
     <div class="about-stage__photo">
-      <img src="/static/img/coach-adam.jpg" alt="Coach Adam Yusuf berucap di podium" width="480" height="600">
-      <div class="plate"><b>Coach Adam Yusuf</b><span>Pengasas &amp; Ketua Perunding, The Cave Consult</span></div>
+      <img src="/static/img/coach-adam.jpg" alt="{{L .Lang "Coach Adam Yusuf berucap di podium" "Coach Adam Yusuf speaking at a podium"}}" width="480" height="600">
+      <div class="plate"><b>Coach Adam Yusuf</b><span>{{L .Lang "Pengasas & Ketua Perunding, The Cave Consult" "Founder & Lead Consultant, The Cave Consult"}}</span></div>
     </div>
   </div>
 </section>
 
 <section class="reg-strip" aria-labelledby="strip-title">
   <div class="wrap">
-    <p id="strip-title">Pengiktirafan</p>
+    <p id="strip-title">{{L .Lang "Pengiktirafan" "Recognition"}}</p>
     <ul>
-      <li><img src="/static/img/hrd-corp-logo.png" alt="Logo HRD Corp" width="153" height="44"><span>Penyedia Latihan Berdaftar HRD Corp</span></li>
-      <li><img src="/static/img/eperolehan-logo.png" alt="Logo ePerolehan Kementerian Kewangan" width="65" height="44"><span>Berdaftar dengan Kementerian Kewangan (MOF)</span></li>
-      <li><img src="/static/img/jpk-logo.png" alt="Logo JPK" width="25" height="44"><span>Jurulatih Bertauliah JPK</span></li>
+      <li><img src="/static/img/hrd-corp-logo.png" alt="{{L .Lang "Logo HRD Corp" "HRD Corp logo"}}" width="153" height="44"><span>{{L .Lang "Penyedia Latihan Berdaftar HRD Corp" "HRD Corp Registered Training Provider"}}</span></li>
+      <li><img src="/static/img/eperolehan-logo.png" alt="{{L .Lang "Logo ePerolehan Kementerian Kewangan" "ePerolehan Ministry of Finance logo"}}" width="65" height="44"><span>{{L .Lang "Berdaftar dengan Kementerian Kewangan (MOF)" "Registered with the Ministry of Finance (MOF)"}}</span></li>
+      <li><img src="/static/img/jpk-logo.png" alt="{{L .Lang "Logo JPK" "JPK logo"}}" width="25" height="44"><span>{{L .Lang "Jurulatih Bertauliah JPK" "JPK-Certified Trainer"}}</span></li>
     </ul>
   </div>
 </section>
 
 <section class="sec" aria-labelledby="siapa-title">
   <div class="wrap about-who">
-    <h2 class="h2" id="siapa-title">Siapa Kami</h2>
+    <h2 class="h2" id="siapa-title">{{L .Lang "Siapa Kami" "Who We Are"}}</h2>
     <div class="about-who__text">
-      <p>The Cave Academy ialah platform pembangunan kompetensi yang menggabungkan teknologi AI, pendekatan NLP dan pengalaman latihan yang praktikal.</p>
+      {{if .EN}}<p>The Cave Academy is a competency development platform that combines AI technology, an NLP approach and practical training experience.</p>
+      <p>The Cave Academy is powered by The Cave Consult (TCC), a training and consulting company registered as an HRD Corp Training Provider and with the Ministry of Finance Malaysia.</p>
+      <p>We offer a training platform, a network of professional trainers and digital products for individuals, teams and organisations who want to grow with more confidence and effect.</p>
+      {{else}}<p>The Cave Academy ialah platform pembangunan kompetensi yang menggabungkan teknologi AI, pendekatan NLP dan pengalaman latihan yang praktikal.</p>
       <p>The Cave Academy dikuasakan oleh The Cave Consult (TCC), syarikat latihan dan perundingan yang berdaftar sebagai Penyedia Latihan HRD Corp dan dengan Kementerian Kewangan Malaysia.</p>
       <p>Kami menyediakan platform latihan, rangkaian trainer profesional dan produk digital untuk individu, pasukan dan organisasi yang mahu berkembang dengan lebih yakin dan berkesan.</p>
+      {{end}}
     </div>
   </div>
 </section>
@@ -39,19 +43,19 @@
 <section class="sec on-stage" aria-labelledby="pengasas-title">
   <div class="wrap about-founder">
     <div>
-      <h2 class="h2" id="pengasas-title">Pengasas &amp; Jurulatih Utama</h2>
-      <p class="about-founder__role">Strategic Intelligence Architect, Pengasas &amp; Ketua Perunding The Cave Consult</p>
-      <p class="about-founder__bio">Jurulatih NLP Bertauliah dan Jurulatih Hipnoterapi Bertauliah dengan lebih 25 tahun pengalaman dalam keusahawanan, pengurusan perniagaan dan kepimpinan.</p>
+      <h2 class="h2" id="pengasas-title">{{L .Lang "Pengasas & Jurulatih Utama" "Founder & Lead Trainer"}}</h2>
+      <p class="about-founder__role">{{L .Lang "Strategic Intelligence Architect, Pengasas & Ketua Perunding The Cave Consult" "Strategic Intelligence Architect, Founder & Lead Consultant of The Cave Consult"}}</p>
+      <p class="about-founder__bio">{{L .Lang "Jurulatih NLP Bertauliah dan Jurulatih Hipnoterapi Bertauliah dengan lebih 25 tahun pengalaman dalam keusahawanan, pengurusan perniagaan dan kepimpinan." "A certified NLP trainer and certified hypnotherapy trainer with over 25 years of experience in entrepreneurship, business management and leadership."}}</p>
       <blockquote class="quote">
-        <p>Kepimpinan sebenar bukan tentang memegang kuasa, tetapi memperkasa orang lain untuk memimpin perubahan melalui ilmu, empati dan teknologi.</p>
+        <p>{{L .Lang "Kepimpinan sebenar bukan tentang memegang kuasa, tetapi memperkasa orang lain untuk memimpin perubahan melalui ilmu, empati dan teknologi." "True leadership is not about holding power, but about empowering others to lead change through knowledge, empathy and technology."}}</p>
         <cite>Coach Adam Yusuf</cite>
       </blockquote>
     </div>
     <ul class="creds">
-      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Executive Master in Business Management (Kepujian), UMPSA</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Ijazah Sarjana Muda Pentadbiran Perniagaan (Kepujian), UKM</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Jurulatih Bertauliah HRD Corp</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Jurulatih Bertauliah JPK, Jabatan Pembangunan Kemahiran</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>{{L .Lang "Executive Master in Business Management (Kepujian), UMPSA" "Executive Master in Business Management (Honours), UMPSA"}}</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>{{L .Lang "Ijazah Sarjana Muda Pentadbiran Perniagaan (Kepujian), UKM" "Bachelor of Business Administration (Honours), UKM"}}</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>{{L .Lang "Jurulatih Bertauliah HRD Corp" "HRD Corp Accredited Trainer"}}</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>{{L .Lang "Jurulatih Bertauliah JPK, Jabatan Pembangunan Kemahiran" "JPK-Certified Trainer, Department of Skills Development"}}</li>
       <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Certified Generative AI (Associates With Distinction), ICTC</li>
       <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Sustainability &amp; ESG Reporting Professional (SERP)</li>
     </ul>
@@ -60,22 +64,22 @@
 
 <section class="sec" aria-labelledby="tawar-title">
   <div class="wrap">
-    <h2 class="h2" id="tawar-title">Apa Yang Kami Tawarkan</h2>
+    <h2 class="h2" id="tawar-title">{{L .Lang "Apa Yang Kami Tawarkan" "What We Offer"}}</h2>
     <ul class="offers">
       <li>
         <h3>Corporate Training</h3>
-        <p>Program latihan untuk organisasi, jabatan dan agensi, dirangka mengikut keperluan anda.</p>
-        <a class="more" href="/corporate-training">Mohon Program / RFQ {{template "arrow"}}</a>
+        <p>{{L .Lang "Program latihan untuk organisasi, jabatan dan agensi, dirangka mengikut keperluan anda." "Training programmes for organisations, departments and agencies, designed around your needs."}}</p>
+        <a class="more" href="{{P .Lang "/corporate-training"}}">{{L .Lang "Mohon Program / RFQ" "Request a Programme / RFQ"}} {{template "arrow"}}</a>
       </li>
       <li>
         <h3>Ask!Jea</h3>
-        <p>Rakan AI berasaskan NLP untuk komunikasi, kepimpinan, pengurusan dan pembuatan keputusan.</p>
-        <a class="more" href="/ai-nlp-bots">Terokai Ask!Jea {{template "arrow"}}</a>
+        <p>{{L .Lang "Rakan AI berasaskan NLP untuk komunikasi, kepimpinan, pengurusan dan pembuatan keputusan." "An NLP-based AI companion for communication, leadership, management and decision-making."}}</p>
+        <a class="more" href="{{P .Lang "/ai-nlp-bots"}}">{{L .Lang "Terokai Ask!Jea" "Explore Ask!Jea"}} {{template "arrow"}}</a>
       </li>
       <li>
-        <h3>Produk Digital</h3>
-        <p>Management game, workbook, eBook dan bahan latihan digital untuk pembelajaran berterusan.</p>
-        <a class="more" href="/produk-digital">Lihat Produk Digital {{template "arrow"}}</a>
+        <h3>{{L .Lang "Produk Digital" "Digital Products"}}</h3>
+        <p>{{L .Lang "Management game, workbook, eBook dan bahan latihan digital untuk pembelajaran berterusan." "Management games, workbooks, eBooks and digital training materials for continuous learning."}}</p>
+        <a class="more" href="{{P .Lang "/produk-digital"}}">{{L .Lang "Lihat Produk Digital" "View Digital Products"}} {{template "arrow"}}</a>
       </li>
     </ul>
   </div>
@@ -84,11 +88,11 @@
 <section class="finale on-stage" aria-labelledby="finale-title">
   <div class="wrap">
     <img class="crest-plate" src="/static/img/crest.png" alt="" width="150" height="173" loading="lazy">
-    <h2 id="finale-title">Ada soalan atau mahu berbincang?</h2>
-    <p>Hantar permohonan sebut harga, atau hubungi kami dan kami akan bantu mencari penyelesaian yang sesuai.</p>
+    <h2 id="finale-title">{{L .Lang "Ada soalan atau mahu berbincang?" "Have a question or want to talk?"}}</h2>
+    <p>{{L .Lang "Hantar permohonan sebut harga, atau hubungi kami dan kami akan bantu mencari penyelesaian yang sesuai." "Send a quotation request, or get in touch and we will help you find the right solution."}}</p>
     <div class="finale__acts">
-      <a class="btn btn--primary" href="/corporate-training#rfq">Mohon Sebut Harga {{template "arrow"}}</a>
-      <a class="btn btn--line" href="/hubungi-kami">Hubungi Kami</a>
+      <a class="btn btn--primary" href="{{P .Lang "/corporate-training"}}#rfq">{{L .Lang "Mohon Sebut Harga" "Request a Quote"}} {{template "arrow"}}</a>
+      <a class="btn btn--line" href="{{P .Lang "/hubungi-kami"}}">{{L .Lang "Hubungi Kami" "Contact Us"}}</a>
     </div>
   </div>
 </section>

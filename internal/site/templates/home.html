@@ -224,7 +224,7 @@
         <fieldset>
           <legend>{{L .Lang "Bidang latihan" "Training area"}}</legend>
           <div class="picks">
-            {{range $i, $a := .Data.Areas}}<input type="radio" name="training_area" id="area-{{$i}}" value="{{$a.Name}}"{{if eq $i 0}} checked{{end}}><label for="area-{{$i}}">{{$a.Name}}</label>
+            {{range $i, $a := .Data.Areas}}<input type="radio" name="training_area" id="area-{{$i}}" value="{{$a.Name}}"{{if eq $i 0}} checked{{end}}><label for="area-{{$i}}">{{$a.Label $.Lang}}</label>
             {{end}}
           </div>
         </fieldset>
