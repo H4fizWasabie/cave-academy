@@ -185,7 +185,7 @@ func TestSesiTime(t *testing.T) {
 		"2026-03-10 10:59:00": "10 Mac 2026, 6:59 ptg",  // KL 18:59
 		"2026-03-10 11:00:00": "10 Mac 2026, 7:00 mlm",  // KL 19:00
 	} {
-		if got := sesiTime(in); got != want {
+		if got := sesiTime("ms", in); got != want {
 			t.Errorf("sesiTime(%q) = %q, want %q", in, got, want)
 		}
 	}

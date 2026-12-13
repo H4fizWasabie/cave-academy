@@ -1,9 +1,12 @@
 // Enhancement for /ai-nlp-bots/{slug}. Without this file the page still works:
 // the form is a plain POST + redirect and the sidebar is a list. Message text
 // only ever goes in through textContent / createTextNode, never innerHTML.
+// The words the script adds itself come from data-t-* attributes on [data-app]
+// (bot.html), so they follow the page's language.
 (function () {
   var app = document.querySelector('[data-app]');
   if (!app) return;
+  var T = app.dataset; // tTyping, tCopy, tCopied, tRetry, tError, tOffline
 
   // ---------- Drawer (phones; from 1000px the sidebar is a column) ----------
   var side = document.getElementById('jea-side');
@@ -72,7 +75,7 @@
         b.classList.add('is-done');
         b.querySelector('use').setAttribute('href', '#j-tick');
         copyStatus.textContent = '';
-        setTimeout(function () { copyStatus.textContent = 'Disalin'; }, 50);
+        setTimeout(function () { copyStatus.textContent = T.tCopied; }, 50);
         setTimeout(function () {
           b.classList.remove('is-done');
           b.querySelector('use').setAttribute('href', '#j-copy');
@@ -161,7 +164,7 @@
       body.className += ' msg__typing';
       var hint = document.createElement('span');
       hint.className = 'sr-only';
-      hint.textContent = 'Bot sedang menaip...';
+      hint.textContent = T.tTyping;
       body.appendChild(hint);
       for (var i = 0; i < 3; i++) body.appendChild(document.createElement('i'));
     } else {
@@ -182,7 +185,7 @@
         var cp = document.createElement('button');
         cp.type = 'button';
         cp.className = 'msg__copy';
-        cp.setAttribute('aria-label', 'Salin jawapan');
+        cp.setAttribute('aria-label', T.tCopy);
         cp.appendChild(svgIcon('j-copy'));
         acts.appendChild(cp);
         colMain.appendChild(acts);
@@ -275,7 +278,7 @@
       var retry = document.createElement('button');
       retry.type = 'button';
       retry.className = 'msg__retry';
-      retry.textContent = 'Cuba lagi';
+      retry.textContent = T.tRetry;
       retry.addEventListener('click', function () { form.requestSubmit(); });
       row.firstChild.appendChild(document.createElement('br'));
       row.firstChild.appendChild(retry);
@@ -317,10 +320,10 @@
         bubble('assistant', r.data.reply);
         sessionChanged();
       } else {
-        fail(r.data.error || 'Maaf, berlaku ralat. Sila cuba lagi.');
+        fail(r.data.error || T.tError);
       }
     }).catch(function () {
-      fail('Maaf, tidak dapat menghubungi pelayan. Semak sambungan internet anda dan cuba lagi.');
+      fail(T.tOffline);
     }).then(function () {
       busy = false;
       send.disabled = false;

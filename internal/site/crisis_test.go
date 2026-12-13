@@ -13,6 +13,10 @@ func TestIsCrisis(t *testing.T) {
 		"dia bunuh dirinya", "fikir nak membunuh diri", "nak bunuh dri", "tk nak hidup", "tak nak hdup", "tak mau hidup",
 		"dah tak larat nak teruskan hidup", "tak larat nak hidup", "nak tidur selamanya", "nak tidur selama-lamanya",
 		"I want to die", "thinking of suicide", "I feel suicidal", "i will kill myself", "self-harm", "self harm urges", "i might hurt myself",
+		"I wanna die", "I wish I was dead", "everyone is better off dead", "there is no reason to live", "I have nothing to live for", "life is not worth living",
+		"I don't want to live anymore", "I dont want to live", "I do not want to live", "dont wanna live", "I don't want to be alive", "thinking of ending my life",
+		"I'm going to take my own life", "I just want to end it all", "I keep killing myself over this, I mean it, killing myself", "I want to cut my wrists",
+		"I keep self-harming", "I am going to harm myself", "I'm hurting myself",
 	} {
 		if !isCrisis(m) {
 			t.Errorf("isCrisis(%q) = false", m)
@@ -22,6 +26,7 @@ func TestIsCrisis(t *testing.T) {
 		"Saya stres dengan kerja", "rasa tertekan", "penat sangat", "burnout", "rasa nak give up kerja",
 		"saya mati kutu", "bos saya nak bunuh saya dengan kerja ni", "tolong nak matikan lampu", "nak mati-matian siapkan projek",
 		"susah tidur sebab risau", "mati", "bunuh", "tak larat nak teruskan kerja ni", "nak tidur awal malam ni",
+		"this will take my life savings", "I cut myself shaving", "the deadline is killing me", "I live to die laughing", "my harm reduction course",
 	} {
 		if isCrisis(m) {
 			t.Errorf("isCrisis(%q) = true", m)

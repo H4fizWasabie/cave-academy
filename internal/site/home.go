@@ -30,6 +30,18 @@ var botAudience = map[string]string{
 	"stres":           "Untuk sesiapa",
 }
 
+var botAudienceEN = map[string]string{
+	"educators":       "For educators and parents",
+	"sales-marketing": "For sales teams",
+	"hr":              "For leaders and managers",
+	"stres":           "For everyone",
+}
+
+// audienceOf is the "who is it for" line of the bot slug in the request's language.
+func audienceOf(r *http.Request, slug string) string {
+	return tr(r, botAudience[slug], botAudienceEN[slug])
+}
+
 // homeCard is a bot card's colour class (home.css) and icon pair, by slug.
 var homeCard = map[string]struct{ color, big, small string }{
 	"educators":       {"c-blue", "cap", "people"},
