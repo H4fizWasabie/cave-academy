@@ -89,7 +89,7 @@ func TestFreeUserIsLockedOutOfOtherBots(t *testing.T) {
 		t.Errorf("form post to a locked bot = %d, want 403", code)
 	}
 	code, out := g.sendJSON("educators", "Soalan", c)
-	if msg, _ := out["error"].(string); code != http.StatusForbidden || !strings.Contains(msg, "langganan") || !strings.Contains(msg, "/pelan") || !strings.Contains(msg, "HR") {
+	if msg, _ := out["error"].(string); code != http.StatusForbidden || !strings.Contains(msg, "langganan") || !strings.Contains(msg, "/pelan") || !strings.Contains(msg, "Management") {
 		t.Errorf("JSON post to a locked bot = %d %q", code, msg)
 	}
 	if g.or.count() != 0 || g.rows(t, "1=1") != 0 {
@@ -105,7 +105,7 @@ func TestFreeUserIsLockedOutOfOtherBots(t *testing.T) {
 	for _, path := range []string{"/ai-nlp-bots/educators", "/ai-nlp-bots/educators?sesi=1"} {
 		rec := request(g.s, path, c)
 		body := rec.Body.String()
-		for _, want := range []string{"perlu langganan", `href="/pelan"`, `href="/ai-nlp-bots/hr"`, "Ask!Jea HR &amp; People Management"} {
+		for _, want := range []string{"perlu langganan", `href="/pelan"`, `href="/ai-nlp-bots/hr"`, "Ask!Jea Management"} {
 			if !strings.Contains(body, want) {
 				t.Errorf("%s missing %q", path, want)
 			}

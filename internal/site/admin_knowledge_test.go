@@ -184,7 +184,7 @@ func TestKnowledgeListsPublishedCore(t *testing.T) {
 	admin := adminCookie(t, s, "admin@example.com")
 	s.db.Exec(`INSERT INTO knowledge_docs (bot, title, content) VALUES ('core:stres', 'Teras NLP (3 komponen)', 'isi'), ('core:bukan-bot', 'Hilang', 'isi')`)
 	page := request(s, knowledgePath, admin).Body.String()
-	if !strings.Contains(page, "Teras NLP: Pengurusan Stres") || !strings.Contains(page, "Teras NLP (3 komponen)") {
+	if !strings.Contains(page, "Teras NLP: Self-Development") || !strings.Contains(page, "Teras NLP (3 komponen)") {
 		t.Errorf("core row not listed:\n%s", page)
 	}
 	if strings.Contains(page, "Hilang") {

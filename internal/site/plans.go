@@ -228,6 +228,6 @@ func (s *Server) pelan(w http.ResponseWriter, r *http.Request) {
 		v.LoggedIn, v.Email = true, u.Email
 		v.Sub = s.entitlementOf(u).note()
 	}
-	s.render(w, "pelan", Page{Title: "Pelan Langganan", Description: "Pelan langganan Ask!Jea The Cave Academy: lebih banyak soalan sebulan untuk guru, pasukan jualan dan pengurus HR.",
+	s.render(w, "pelan", Page{Title: "Pelan Langganan", Description: "Pelan langganan Ask!Jea The Cave Academy: lebih banyak soalan sebulan untuk pendidik dan ibu bapa, pasukan jualan, pemimpin dan pembangunan diri.",
 		Nav: "bots", Crumb: "Pelan Langganan", CSS: []string{"pelan"}, User: u, Data: v})
 }

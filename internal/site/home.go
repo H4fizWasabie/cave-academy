@@ -6,13 +6,15 @@ import (
 )
 
 // homeRoom is one Ask!Jea bot: a numbered "room" (also used by bots.go) with
-// who it is for and its first example question. Color is the home page door colour class.
+// who it is for. Color is the home page card colour class; Big and Small are
+// the card's two icon ids in the home.html sprite (without the "h-" prefix).
 type homeRoom struct {
 	Bot
 	No       int
 	Color    string
+	Big      string
+	Small    string
 	Audience string
-	Question string
 }
 
 // homeTrainer is a live Cave Trainer card with its colour class.
@@ -22,21 +24,21 @@ type homeTrainer struct {
 }
 
 var botAudience = map[string]string{
-	"educators":       "Untuk guru",
+	"educators":       "Untuk pendidik dan ibu bapa",
 	"sales-marketing": "Untuk pasukan jualan",
-	"hr":              "Untuk pengurus",
+	"hr":              "Untuk pemimpin dan pengurus",
 	"stres":           "Untuk sesiapa",
 }
 
-// homeAudience is the longer audience line on the home page doors.
-var homeAudience = map[string]string{
-	"educators":       "Untuk guru dan pendidik",
-	"sales-marketing": "Untuk jurujual dan pemasar",
-	"hr":              "Untuk pengurus dan pengamal HR",
-	"stres":           "Untuk sesiapa yang rasa tertekan",
+// homeCard is a bot card's colour class (home.css) and icon pair, by slug.
+var homeCard = map[string]struct{ color, big, small string }{
+	"educators":       {"c-blue", "cap", "people"},
+	"sales-marketing": {"c-green", "target", "chart"},
+	"hr":              {"c-sun", "case", "people"},
+	"stres":           {"c-violet", "brain", "sprout"},
 }
 
-// brandColors are the four bot colours (home.css); doors and trainer faces cycle through them.
+// brandColors are the colours trainer faces on the home page cycle through (home.css).
 var brandColors = [...]string{"c-blue", "c-green", "c-violet", "c-pink"}
 
 // homeTrainerMax is how many Cave Trainers the home page band shows.
@@ -45,10 +47,8 @@ const homeTrainerMax = 3
 func (s *Server) home(w http.ResponseWriter, r *http.Request) {
 	rooms := make([]homeRoom, len(bots))
 	for i, b := range bots {
-		rooms[i] = homeRoom{Bot: b, No: i + 1, Color: brandColors[i%len(brandColors)], Audience: homeAudience[b.Slug]}
-		if len(b.Examples) > 0 {
-			rooms[i].Question = b.Examples[0]
-		}
+		c := homeCard[b.Slug]
+		rooms[i] = homeRoom{Bot: b, No: i + 1, Color: c.color, Big: c.big, Small: c.small}
 	}
 	live, err := s.liveTrainers(homeTrainerMax)
 	if err != nil {

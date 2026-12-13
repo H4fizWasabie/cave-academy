@@ -17,7 +17,7 @@ func TestBotsLandingHasKeyContent(t *testing.T) {
 	for _, want := range []string{
 		`class="page-stage on-stage"`, "berteraskan NLP", "buka 24 jam",
 		"Daftar Percuma", "Log Masuk", `href="/daftar?next=/ai-nlp-bots"`, `href="/log-masuk?next=/ai-nlp-bots"`,
-		"BILIK", "Ask!Jea Educators", "Ask!Jea Sales &amp; Marketing", "Ask!Jea HR &amp; People Management", "Ask!Jea Pengurusan Stres",
+		"BILIK", "Ask!Jea Educators &amp; Parents", "Ask!Jea Sales &amp; Marketing", "Ask!Jea Management", "Ask!Jea Self-Development",
 		`href="/ai-nlp-bots/educators"`, `href="/ai-nlp-bots/sales-marketing"`, `href="/ai-nlp-bots/hr"`, `href="/ai-nlp-bots/stres"`,
 		"Akaun percuma: 5 soalan sehari untuk satu bot pilihan anda",
 	} {

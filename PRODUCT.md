@@ -18,7 +18,7 @@ The Cave Academy sells corporate training (leadership and management, organisati
 
 ## Positioning
 
-One accredited trainer, Coach Adam Daniel, combining NLP, hypnotherapy and applied AI with more than 25 years of practical business experience (confirmed by Abah, 2026-12-09), and backing his training with AI NLP bots that already work and that clients can try before they buy.
+One accredited trainer, Coach Adam Yusuf, combining NLP, hypnotherapy and applied AI with more than 25 years of practical business experience (confirmed by Abah, 2026-12-09), and backing his training with AI NLP bots that already work and that clients can try before they buy.
 
 ## Operating Context
 
@@ -27,14 +27,14 @@ Visitors arrive mostly on phones, often from WhatsApp links. Buying runs through
 ## Capabilities and Constraints
 
 - Go server-rendered site (`html/template`, plain CSS, no JS framework), self-hosted fonts, strict CSP (`font-src 'self'`, no third-party scripts or font CDNs).
-- Four bots: Educators, Sales & Marketing, HR & People Management, Pengurusan Stres. The stress bot must always show its not-a-therapist notice and crisis numbers.
+- Four bots: Educators & Parents, Sales & Marketing, Management, Self-Development (slug `stres`). The stress bot must always show its not-a-therapist notice and crisis numbers.
 - Products: Leadership 360, NLP for Educators, AI for Educators, DISC at Work, Strategic Management Game. Catalogue only, no checkout.
 - Public copy is Malay; product and bot names may stay English.
 
 ## Brand Commitments
 
 - Logo (binding, client-supplied 2026-12-10, replaces the flat crest of early 2026-12): a glossy navy and gold crest. `docs/client/logo-2026-12-10.jpg` (1098x673 JPEG on light grey) is the master file; `crest.png` is cut from it without the tagline and URL lines; it is never recoloured. A navy shield with an open book (navy panel) and mortarboard (gold panel), the white "CAVE" wordmark with a gold chevron A, a small AI-chip brain, laurel wreath, a gold star, "THE CAVE ACADEMY" above, and in the master the tagline "EMPOWER MINDS . SHAPE LEADERS" and www.thecaveacademy.com below. Navy about #0d1730, gold about #e8a50f.
-- Names: The Cave Academy (TCA), Ask!Jea, Coach Adam Daniel, The Cave Consult.
+- Names: The Cave Academy (TCA), Ask!Jea, Coach Adam Yusuf, The Cave Consult.
 - Anti-reference (client feedback, 2026-11): the 2026-11 revamp read as generic and AI-made. Do not use AI stock photos, the hero / icon strip / card grid / yellow banner template, or a navy panel with a big gold icon.
 
 ## Evidence on Hand

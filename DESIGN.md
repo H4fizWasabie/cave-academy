@@ -1,6 +1,6 @@
 ---
 name: The Cave Academy
-description: Corporate training by Coach Adam Daniel, staged as a bright Malaysian seminar hall in royal blue and sun yellow, with Ask!Jea AI NLP bots to try before you buy.
+description: Corporate training by Coach Adam Yusuf, staged as a bright Malaysian seminar hall in royal blue and sun yellow, with Ask!Jea AI NLP bots to try before you buy.
 colors:
   navy-brand: "#0d1a4a"
   ink: "#33406b"
@@ -264,7 +264,7 @@ A bright two-pole palette, royal blue and sun yellow, on white and sky, with nav
 
 **The Accent Rotation Rule.** Accent colours come in sets of four by position, never picked per card for meaning, and appear as borders, bands, numbers and placards on white. They never fill a section.
 
-**The Crisis Notice Rule.** Wherever the stress bot (Pengurusan Stres) is listed, its not-a-therapist notice and crisis numbers render in full, in Crisis Rust, and are never collapsed, truncated or hidden behind an interaction.
+**The Crisis Notice Rule.** Wherever the stress bot (Self-Development, slug `stres`) is listed, its not-a-therapist notice and crisis numbers render in full, in Crisis Rust, and are never collapsed, truncated or hidden behind an interaction.
 
 ## Typography
 

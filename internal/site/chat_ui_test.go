@@ -49,7 +49,7 @@ func TestLockedPageOpensPopupAndKeepsTheStressNotice(t *testing.T) {
 	body := request(g.s, "/ai-nlp-bots/stres", c).Body.String()
 	for _, want := range []string{
 		"data-auto-popup", "<dialog", `class="notice" role="note"`, "Befrienders KL 03-7627 2929", "bukan ahli terapi, kaunselor atau perkhidmatan perubatan",
-		`href="/ai-nlp-bots/hr"`, `href="/pelan"`, "Ask!Jea HR &amp; People Management",
+		`href="/ai-nlp-bots/hr"`, `href="/pelan"`, "Ask!Jea Management",
 	} {
 		if !strings.Contains(body, want) {
 			t.Errorf("locked stres page lacks %q", want)
