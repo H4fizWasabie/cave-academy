@@ -3,6 +3,7 @@ package site
 import (
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"regexp"
 	"strings"
 	"testing"
@@ -235,6 +236,266 @@ func TestWhatsAppReadyMessage(t *testing.T) {
 		_, body := get(t, s, path)
 		if !strings.Contains(body, want) {
 			t.Errorf("%s missing WhatsApp link %q", path, want)
+		}
+	}
+}
+
+// part2Pages are the marketing and trainer pages that are English under /en.
+var part2Pages = []string{"/corporate-training", "/produk-digital", "/tentang-kami", "/hubungi-kami", "/trainer-panel", "/trainer"}
+
+// malayMarkers must not appear in an English body; englishMarkers not in a Malay one.
+var (
+	malayMarkers   = []string{"Hubungi Kami", "Daftar", "Sila", " anda ", "Log Masuk", "Utama", "Hantar", "Wajib", "Terima kasih", "Mohon", "Maklumat", "Tentang", "Produk Digital", "Pilih"}
+	englishMarkers = []string{"Contact Us", "Sign Up", "Log In", "Request a Quote", "Skip to main content", "Privacy Policy", "About Us", "Digital Products", "Send Message", "Required", "Thank you", "Submit Application"}
+)
+
+// liveTrainer creates a published Cave Trainer profile and returns its slug and the owner's cookie.
+func liveTrainer(t *testing.T, s *Server) (string, *http.Cookie) {
+	t.Helper()
+	c := signUp(t, s, "lang-trainer@example.com")
+	form := tpForm("display_name", "Ahmad Test", "headline", "Leadership coach", "bio", "Twenty years in the field.", "expertise", "leadership, sales", "years", "1")
+	if code := tpSave(t, s, c, form); code != http.StatusSeeOther {
+		t.Fatalf("create profile = %d", code)
+	}
+	slug := tpSlug(t, s, "lang-trainer@example.com")
+	tpSet(t, s, slug, statusCaveTrainer, true)
+	return slug, c
+}
+
+func TestPart2PagesHaveNoLeftoverMalay(t *testing.T) {
+	s := newTestServer(t)
+	slug, c := liveTrainer(t, s)
+	pages := append([]string{}, part2Pages...)
+	pages = append(pages, "/trainer/"+slug, "/trainer/profil")
+	for _, p := range pages {
+		code, ms := get2(s, p, c)
+		if code != http.StatusOK {
+			t.Fatalf("GET %s = %d", p, code)
+		}
+		code, en := get2(s, enPath(p), c)
+		if code != http.StatusOK {
+			t.Fatalf("GET %s = %d", enPath(p), code)
+		}
+		if !strings.Contains(en, `<html lang="en"`) {
+			t.Errorf("%s is not lang=en", enPath(p))
+		}
+		for _, bad := range malayMarkers {
+			if strings.Contains(en, bad) {
+				t.Errorf("%s still has Malay %q", enPath(p), bad)
+			}
+		}
+		for _, bad := range englishMarkers {
+			if strings.Contains(ms, bad) {
+				t.Errorf("%s has English %q", p, bad)
+			}
+		}
+	}
+	// A preview of an unpublished profile and the error states are English too.
+	tpSet(t, s, slug, statusMember, false)
+	_, en := get2(s, enPath("/trainer/"+slug), c)
+	if !strings.Contains(en, "Preview: this profile has not been published") || strings.Contains(en, "Pratonton") {
+		t.Error("English profile preview notice missing")
+	}
+}
+
+func TestPart2EnglishLinksStayUnderEN(t *testing.T) {
+	s := newTestServer(t)
+	slug, c := liveTrainer(t, s)
+	for _, p := range append(append([]string{}, part2Pages...), "/trainer/"+slug, "/trainer/profil") {
+		_, body := get2(s, enPath(p), c)
+		for _, m := range regexp.MustCompile(`(?:href|action)="(/[^"]*)"`).FindAllStringSubmatch(body, -1) {
+			if h := m[1]; h != "/" && h != "/en" && !strings.HasPrefix(h, "/en/") && !strings.HasPrefix(h, "/static/") && !strings.HasPrefix(h, "/admin") &&
+				h != stripEN(p) && !strings.HasPrefix(h, stripEN(p)+"?") { // the BM link of the language switch
+				t.Errorf("%s has a link outside /en: %s", enPath(p), h)
+			}
+		}
+	}
+	_, body := get2(s, enPath("/trainer/"+slug), c)
+	for _, want := range []string{`href="/en/trainer/` + slug + `/pdf"`, `href="/en/trainer"`, `href="/en/trainer/profil"`, "1 year<", "Download PDF"} {
+		if !strings.Contains(body, want) {
+			t.Errorf("English profile missing %q", want)
+		}
+	}
+}
+
+func TestEnglishRFQForm(t *testing.T) {
+	s := newTestServer(t)
+	mail := captureMail(s)
+	_, body := get(t, s, "/en/corporate-training")
+	for _, want := range []string{
+		`action="/en/corporate-training#rfq"`,
+		// Labels are English, values stay the canonical Malay names.
+		`<option value="Pembangunan Pasukan">Team Development</option>`,
+		`<option value="Kepimpinan &amp; Pengurusan">Leadership &amp; Management</option>`,
+		`<option value="Lain-lain">Other</option>`,
+		`href="/en/corporate-training?training_area=Pembangunan%20Pasukan#rfq"`,
+		"Request a Quote (RFQ)", "Training area", "Send Request",
+	} {
+		if !strings.Contains(body, want) {
+			t.Errorf("/en/corporate-training missing %q", want)
+		}
+	}
+	if strings.Contains(body, "Lain-lain</option>") {
+		t.Error("English form still labels the other option in Malay")
+	}
+
+	// Invalid: English errors, 422.
+	bad := validRFQ()
+	bad.Set("organisation", " ")
+	bad.Set("email", "nope")
+	rec := authPost(t, s, "/en/corporate-training", withTS(bad), nil)
+	if rec.Code != http.StatusUnprocessableEntity {
+		t.Fatalf("invalid RFQ = %d, want 422", rec.Code)
+	}
+	for _, want := range []string{"Please enter the organisation name.", "Please enter a valid email address.", "Please check the highlighted fields below."} {
+		if !strings.Contains(rec.Body.String(), want) {
+			t.Errorf("English RFQ errors missing %q", want)
+		}
+	}
+	if strings.Contains(rec.Body.String(), "Sila") {
+		t.Error("English RFQ errors contain Malay")
+	}
+	if rfqCount(t, s) != 0 {
+		t.Error("an invalid RFQ was saved")
+	}
+
+	// Valid: redirect stays under /en, the stored and emailed area is the Malay name.
+	rec = authPost(t, s, "/en/corporate-training", withTS(validRFQ()), nil)
+	if rec.Code != http.StatusSeeOther || rec.Header().Get("Location") != "/en/corporate-training?terima-kasih=1#rfq" {
+		t.Fatalf("valid RFQ = %d -> %q", rec.Code, rec.Header().Get("Location"))
+	}
+	var area string
+	if err := s.db.QueryRow(`SELECT training_area FROM rfq_requests`).Scan(&area); err != nil || area != "Pembangunan Pasukan" {
+		t.Errorf("stored area = %q (%v), want the Malay name", area, err)
+	}
+	if m := mail.String(); !strings.Contains(m, "Bidang latihan: Pembangunan Pasukan") || strings.Contains(m, "Team Development") {
+		t.Errorf("admin email is not the Malay original:\n%s", m)
+	}
+	_, body = get(t, s, "/en/corporate-training?terima-kasih=1")
+	if !strings.Contains(body, "We have received your request") {
+		t.Error("English thank-you missing")
+	}
+	// An English label is not a valid value: only the canonical name is accepted.
+	enName := validRFQ()
+	enName.Set("training_area", "Team Development")
+	if rec := authPost(t, s, "/en/corporate-training", withTS(enName), nil); rec.Code != http.StatusUnprocessableEntity || !strings.Contains(rec.Body.String(), "Please choose a training area.") {
+		t.Errorf("English area name as value = %d", rec.Code)
+	}
+}
+
+func TestEnglishHubungiForm(t *testing.T) {
+	s := newTestServer(t)
+	mail := captureMail(s)
+	rec := authPost(t, s, "/en/hubungi-kami", withTS(url.Values{"name": {""}, "email": {"x"}, "message": {""}}), nil)
+	if rec.Code != http.StatusUnprocessableEntity {
+		t.Fatalf("invalid contact = %d", rec.Code)
+	}
+	for _, want := range []string{"Please enter your name.", "Please enter a valid email address.", "Please write your message.", `action="/en/hubungi-kami"`} {
+		if !strings.Contains(rec.Body.String(), want) {
+			t.Errorf("English contact errors missing %q", want)
+		}
+	}
+	rec = authPost(t, s, "/en/hubungi-kami", withTS(contactForm), nil)
+	if rec.Code != http.StatusSeeOther || rec.Header().Get("Location") != "/en/hubungi-kami?terima-kasih=1" {
+		t.Fatalf("valid contact = %d -> %q", rec.Code, rec.Header().Get("Location"))
+	}
+	if !strings.Contains(mail.String(), "Mesej baharu dari borang Hubungi Kami") {
+		t.Errorf("admin email is not the Malay original:\n%s", mail)
+	}
+	_, body := get(t, s, "/en/hubungi-kami?terima-kasih=1")
+	if !strings.Contains(body, "Thank you! Your message has been sent.") {
+		t.Error("English thank-you missing")
+	}
+}
+
+func TestEnglishTrainerForms(t *testing.T) {
+	s := newTestServer(t)
+	captureMail(s)
+	// Trainer Panel application.
+	rec := authPost(t, s, "/en/trainer-panel", withTS(with(trainerForm, "phone", "1")), nil)
+	if rec.Code != http.StatusUnprocessableEntity || !strings.Contains(rec.Body.String(), "Please enter a valid phone number.") {
+		t.Errorf("invalid application = %d", rec.Code)
+	}
+	rec = authPost(t, s, "/en/trainer-panel", withTS(trainerForm), nil)
+	if rec.Code != http.StatusSeeOther || rec.Header().Get("Location") != "/en/trainer-panel?terima-kasih=1" {
+		t.Errorf("valid application = %d -> %q", rec.Code, rec.Header().Get("Location"))
+	}
+	// Profile self-service.
+	c := signUp(t, s, "edit@example.com")
+	rec = authPost(t, s, "/en/trainer/profil", tpForm("display_name", "", "years", "99"), []*http.Cookie{c})
+	if rec.Code != http.StatusUnprocessableEntity {
+		t.Fatalf("invalid profile = %d", rec.Code)
+	}
+	for _, want := range []string{"Please enter your name (maximum 100 characters).", "Please enter your years of experience (0 to 60).", `action="/en/trainer/profil"`, `data-year-many="years"`} {
+		if !strings.Contains(rec.Body.String(), want) {
+			t.Errorf("English profile errors missing %q", want)
+		}
+	}
+	rec = authPost(t, s, "/en/trainer/profil", tpForm(), []*http.Cookie{c})
+	if rec.Code != http.StatusSeeOther || rec.Header().Get("Location") != "/en/trainer/profil?disimpan=1" {
+		t.Errorf("valid profile = %d -> %q", rec.Code, rec.Header().Get("Location"))
+	}
+	if body := request(s, "/en/trainer/profil?disimpan=1", c).Body.String(); !strings.Contains(body, "Profile saved.") || !strings.Contains(body, "Classic") {
+		t.Error("English saved notice or template labels missing")
+	}
+	// A logged-out visitor is sent to the English login.
+	if rec := request(s, "/en/trainer/profil"); !strings.HasPrefix(rec.Header().Get("Location"), "/en/log-masuk?next=") {
+		t.Errorf("logged-out edit -> %q", rec.Header().Get("Location"))
+	}
+	// The English PDF still renders.
+	slug := tpSlug(t, s, "edit@example.com")
+	if rec := request(s, "/en/trainer/"+slug+"/pdf", c); rec.Code != http.StatusOK || rec.Header().Get("Content-Type") != "application/pdf" {
+		t.Errorf("English PDF = %d %q", rec.Code, rec.Header().Get("Content-Type"))
+	}
+}
+
+func TestEnglishHomeQuoteFormLabels(t *testing.T) {
+	s := newTestServer(t)
+	_, en := get(t, s, "/en")
+	for _, want := range []string{
+		`value="Kepimpinan &amp; Pengurusan" checked><label for="area-0">Leadership &amp; Management</label>`,
+		`value="Pembangunan Pasukan"><label for="area-2">Team Development</label>`,
+	} {
+		if !strings.Contains(en, want) {
+			t.Errorf("/en quote form missing %q", want)
+		}
+	}
+	_, ms := get(t, s, "/")
+	if !strings.Contains(ms, `<label for="area-2">Pembangunan Pasukan</label>`) || strings.Contains(ms, "Team Development") {
+		t.Error("Malay quote form changed")
+	}
+}
+
+func TestEnglishProductWhatsApp(t *testing.T) {
+	s := newTestServer(t)
+	_, en := get(t, s, "/en/produk-digital")
+	for _, want := range []string{
+		"?text=Hello%2C%20I%20am%20interested%20in%20the%20digital%20product%20NLP%20for%20Educators.",
+		"?text=Hello%2C%20I%20would%20like%20to%20know%20about%20The%20Cave%20Academy%20digital%20products.",
+		"NLP for Educators", "Using AI Practically, Safely and Effectively", "Workbooks &amp; Modules",
+	} {
+		if !strings.Contains(en, want) {
+			t.Errorf("/en/produk-digital missing %q", want)
+		}
+	}
+	_, ms := get(t, s, "/produk-digital")
+	if !strings.Contains(ms, "?text=Salam%2C%20saya%20berminat") || strings.Contains(ms, "Hello") {
+		t.Error("Malay product page changed")
+	}
+}
+
+func TestEnglishTitlesAndDescriptions(t *testing.T) {
+	s := newTestServer(t)
+	for path, want := range map[string]string{
+		"/en/corporate-training": "Request a corporate training programme",
+		"/en/produk-digital":     "<title>Digital Products | The Cave Academy</title>",
+		"/en/tentang-kami":       "<title>About Us | The Cave Academy</title>",
+		"/en/hubungi-kami":       "<title>Contact Us | The Cave Academy</title>",
+		"/en/trainer-panel":      "Join The Cave Academy",
+		"/en/trainer":            "Meet The Cave Academy",
+	} {
+		if _, body := get(t, s, path); !strings.Contains(body, want) {
+			t.Errorf("%s missing %q", path, want)
 		}
 	}
 }

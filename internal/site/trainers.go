@@ -22,10 +22,12 @@ const (
 )
 
 // profileTemplates are the layout choices; each is a CSS variation (trainer.css).
-var profileTemplates = []struct{ Key, Label, Note string }{
-	{"klasik", "Klasik", "Pengepala navy, rasmi dan kemas"},
-	{"moden", "Moden", "Latar navy dengan aksen emas"},
-	{"ringkas", "Ringkas", "Putih bersih, tumpuan pada teks"},
+type profileTemplate struct{ Key, Label, Note, LabelEN, NoteEN string }
+
+var profileTemplates = []profileTemplate{
+	{"klasik", "Klasik", "Pengepala navy, rasmi dan kemas", "Classic", "Navy header, formal and neat"},
+	{"moden", "Moden", "Latar navy dengan aksen emas", "Modern", "Navy background with gold accents"},
+	{"ringkas", "Ringkas", "Putih bersih, tumpuan pada teks", "Simple", "Clean white, focused on the text"},
 }
 
 // reservedSlugs cannot be handed out: they collide with fixed /trainer/* routes.
@@ -155,7 +157,7 @@ func validLinkedIn(raw string) bool {
 
 // parseProfileForm validates the submitted fields. On errors the returned
 // profile still holds the input so the form can be shown again.
-func parseProfileForm(v map[string]string) (trainerProfile, map[string]string) {
+func parseProfileForm(r *http.Request, v map[string]string) (trainerProfile, map[string]string) {
 	errs := map[string]string{}
 	for _, k := range []string{"display_name", "headline", "expertise", "phone", "location"} {
 		v[k] = oneLine(v[k])
@@ -164,46 +166,57 @@ func parseProfileForm(v map[string]string) (trainerProfile, map[string]string) {
 	p := trainerProfile{DisplayName: v["display_name"], Headline: v["headline"], Bio: v["bio"], Expertise: v["expertise"],
 		Phone: v["phone"], Location: v["location"], LinkedIn: v["linkedin_url"], Template: v["template"]}
 
-	require(errs, v, "display_name", 100, "Sila masukkan nama anda (maksimum 100 aksara).")
+	require(errs, v, "display_name", 100, tr(r, "Sila masukkan nama anda (maksimum 100 aksara).",
+		"Please enter your name (maximum 100 characters)."))
 	if utf8.RuneCountInString(v["headline"]) > 120 {
-		errs["headline"] = "Tajuk terlalu panjang (maksimum 120 aksara)."
+		errs["headline"] = tr(r, "Tajuk terlalu panjang (maksimum 120 aksara).",
+			"The headline is too long (maximum 120 characters).")
 	}
 	if utf8.RuneCountInString(v["bio"]) > 2000 {
-		errs["bio"] = "Bio terlalu panjang (maksimum 2000 aksara)."
+		errs["bio"] = tr(r, "Bio terlalu panjang (maksimum 2000 aksara).",
+			"The bio is too long (maximum 2000 characters).")
 	}
-	require(errs, v, "expertise", 200, "Sila nyatakan bidang kepakaran (maksimum 200 aksara).")
+	require(errs, v, "expertise", 200, tr(r, "Sila nyatakan bidang kepakaran (maksimum 200 aksara).",
+		"Please tell us your areas of expertise (maximum 200 characters)."))
 	if _, bad := errs["expertise"]; !bad {
 		tags := p.Tags()
 		if len(tags) > 12 {
-			errs["expertise"] = "Maksimum 12 bidang kepakaran."
+			errs["expertise"] = tr(r, "Maksimum 12 bidang kepakaran.",
+				"A maximum of 12 areas of expertise.")
 		}
 		for _, t := range tags {
 			if utf8.RuneCountInString(t) > 40 {
-				errs["expertise"] = "Setiap bidang kepakaran maksimum 40 aksara."
+				errs["expertise"] = tr(r, "Setiap bidang kepakaran maksimum 40 aksara.",
+					"Each area of expertise can be at most 40 characters.")
 			}
 		}
 		p.Expertise = strings.Join(tags, ", ")
 	}
 	years, err := strconv.Atoi(v["years"])
 	if err != nil || years < 0 || years > 60 {
-		errs["years"] = "Sila masukkan tahun pengalaman (0 hingga 60)."
+		errs["years"] = tr(r, "Sila masukkan tahun pengalaman (0 hingga 60).",
+			"Please enter your years of experience (0 to 60).")
 	}
 	p.Years = years
 	if v["phone"] != "" && !validPhone(v["phone"]) {
-		errs["phone"] = "Sila masukkan nombor telefon yang sah."
+		errs["phone"] = tr(r, "Sila masukkan nombor telefon yang sah.",
+			"Please enter a valid phone number.")
 	}
 	if utf8.RuneCountInString(v["location"]) > 100 {
-		errs["location"] = "Lokasi terlalu panjang (maksimum 100 aksara)."
+		errs["location"] = tr(r, "Lokasi terlalu panjang (maksimum 100 aksara).",
+			"The location is too long (maximum 100 characters).")
 	}
 	if v["linkedin_url"] != "" && !validLinkedIn(v["linkedin_url"]) {
-		errs["linkedin_url"] = "Sila masukkan pautan LinkedIn yang sah (https://www.linkedin.com/...)."
+		errs["linkedin_url"] = tr(r, "Sila masukkan pautan LinkedIn yang sah (https://www.linkedin.com/...).",
+			"Please enter a valid LinkedIn link (https://www.linkedin.com/...).")
 	}
 	known := false
 	for _, t := range profileTemplates {
 		known = known || t.Key == v["template"]
 	}
 	if !known {
-		errs["template"] = "Sila pilih satu templat."
+		errs["template"] = tr(r, "Sila pilih satu templat.",
+			"Please choose a template.")
 		p.Template = profileTemplates[0].Key
 	}
 	return p, errs
@@ -245,7 +258,7 @@ type trainerEditView struct {
 	Err       map[string]string
 	Exists    bool
 	Saved     bool
-	Templates []struct{ Key, Label, Note string }
+	Templates []profileTemplate
 }
 
 // trainerEdit is /trainer/profil: create or edit the logged-in user's profile.
@@ -255,7 +268,7 @@ func (s *Server) trainerEdit(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	w.Header().Set("Cache-Control", "no-store")
-	page := Page{Title: "Profil Trainer Saya", Nav: "program", Crumb: "Profil Trainer", CSS: []string{"pages", "trainer"}, User: u}
+	page := Page{Title: tr(r, "Profil Trainer Saya", "My Trainer Profile"), Nav: "program", Crumb: tr(r, "Profil Trainer", "Trainer Profile"), CSS: []string{"pages", "trainer"}, User: u}
 	existing, exists := s.profileByUser(u.ID)
 	view := trainerEditView{P: existing, Exists: exists, Templates: profileTemplates}
 	switch r.Method {
@@ -266,14 +279,14 @@ func (s *Server) trainerEdit(w http.ResponseWriter, r *http.Request) {
 		view.Saved = r.URL.Query().Get("disimpan") == "1"
 	case http.MethodPost:
 		if !sameOrigin(r) {
-			http.Error(w, "Permintaan ditolak", http.StatusForbidden)
+			http.Error(w, tr(r, "Permintaan ditolak", "Request rejected"), http.StatusForbidden)
 			return
 		}
 		v, ok := readForm(w, r, "display_name", "headline", "bio", "expertise", "years", "phone", "location", "linkedin_url", "template")
 		if !ok {
 			return
 		}
-		p, errs := parseProfileForm(v)
+		p, errs := parseProfileForm(r, v)
 		if len(errs) > 0 {
 			p.Slug, p.Status = existing.Slug, existing.Status
 			if !exists {
@@ -286,13 +299,13 @@ func (s *Server) trainerEdit(w http.ResponseWriter, r *http.Request) {
 		}
 		if err := s.saveProfile(u.ID, p); err != nil {
 			log.Printf("save trainer profile: %v", err)
-			http.Error(w, "Ralat dalaman", http.StatusInternalServerError)
+			http.Error(w, tr(r, "Ralat dalaman", "Internal error"), http.StatusInternalServerError)
 			return
 		}
 		http.Redirect(w, r, lp(r, "/trainer/profil?disimpan=1"), http.StatusSeeOther)
 		return
 	default:
-		http.Error(w, "Kaedah tidak dibenarkan", http.StatusMethodNotAllowed)
+		http.Error(w, tr(r, "Kaedah tidak dibenarkan", "Method not allowed"), http.StatusMethodNotAllowed)
 		return
 	}
 	page.Data = view
@@ -318,7 +331,7 @@ func (s *Server) trainerShow(w http.ResponseWriter, r *http.Request) {
 	}
 	desc := p.Headline
 	if desc == "" {
-		desc = "Profil trainer " + p.DisplayName + " di The Cave Academy."
+		desc = tr(r, "Profil trainer "+p.DisplayName+" di The Cave Academy.", "Trainer profile of "+p.DisplayName+" at The Cave Academy.")
 	}
 	s.render(w, "trainer-profile", Page{Title: p.DisplayName, Description: desc, Nav: "program", Crumb: "Trainer", CSS: []string{"trainer"}, User: u,
 		Data: trainerView{P: p, Notice: !p.Live()}})
@@ -347,9 +360,10 @@ func (s *Server) trainerList(w http.ResponseWriter, r *http.Request) {
 	list, err := s.liveTrainers(-1)
 	if err != nil {
 		log.Printf("trainer list: %v", err)
-		http.Error(w, "Ralat dalaman", http.StatusInternalServerError)
+		http.Error(w, tr(r, "Ralat dalaman", "Internal error"), http.StatusInternalServerError)
 		return
 	}
-	s.render(w, "trainers", Page{Title: "Cave Trainer", Description: "Kenali trainer The Cave Academy: kepakaran, pengalaman dan cara menghubungi mereka.",
+	s.render(w, "trainers", Page{Title: "Cave Trainer", Description: tr(r, "Kenali trainer The Cave Academy: kepakaran, pengalaman dan cara menghubungi mereka.",
+		"Meet The Cave Academy's trainers: their expertise, experience and how to contact them."),
 		Nav: "program", Crumb: "Cave Trainer", CSS: []string{"pages", "trainer"}, Data: list})
 }

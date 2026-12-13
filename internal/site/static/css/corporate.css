@@ -15,6 +15,7 @@
 .sessions li:nth-child(4n+4) { --c: var(--c-pink); }
 .sessions li:hover { box-shadow: inset 0 0 0 2px var(--c); }
 .sessions li::before { content: "Sesi " counter(sesi); font: 700 .8rem/1 var(--font-head); letter-spacing: .04em; color: var(--c); font-variant-numeric: tabular-nums; }
+.sessions li:lang(en)::before { content: "Session " counter(sesi); }
 .sessions h3 { font-size: 1.3rem; }
 .sessions p { color: var(--ink); }
 .sessions__go { display: inline-flex; align-items: center; gap: .45rem; min-height: var(--tap); margin-top: auto; font: 700 1rem var(--font-head); color: var(--c); white-space: nowrap; text-decoration: none; }
