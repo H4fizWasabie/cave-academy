@@ -60,7 +60,7 @@ func (s *Server) requireUser(w http.ResponseWriter, r *http.Request) (*User, boo
 	if u := s.currentUser(r); u != nil {
 		return u, true
 	}
-	http.Redirect(w, r, "/log-masuk?next="+url.QueryEscape(r.URL.RequestURI()), http.StatusSeeOther)
+	http.Redirect(w, r, lp(r, "/log-masuk")+"?next="+url.QueryEscape(lp(r, r.URL.RequestURI())), http.StatusSeeOther)
 	return nil, false
 }
 
@@ -131,13 +131,13 @@ func (s *Server) authPage(w http.ResponseWriter, status int, title string, d aut
 	s.renderStatus(w, status, "auth", Page{Title: title, Crumb: title, Data: d})
 }
 
-// botFromNext is the bot slug when next is a bot page ("/ai-nlp-bots/hr"), else "".
+// botFromNext is the bot slug when next is a bot page ("/ai-nlp-bots/hr", or the same under /en), else "".
 func botFromNext(next string) string {
 	u, err := url.Parse(next)
 	if err != nil {
 		return ""
 	}
-	slug, _ := strings.CutPrefix(u.Path, "/ai-nlp-bots/")
+	slug, _ := strings.CutPrefix(stripEN(u.Path), "/ai-nlp-bots/")
 	if _, ok := findBot(slug); ok {
 		return slug
 	}
@@ -148,7 +148,7 @@ func (s *Server) daftar(w http.ResponseWriter, r *http.Request) {
 	next := safeNext(r.FormValue("next"))
 	if isGet(r) {
 		if s.currentUser(r) != nil {
-			http.Redirect(w, r, orDefault(next), http.StatusSeeOther)
+			http.Redirect(w, r, orDefault(r, next), http.StatusSeeOther)
 			return
 		}
 		s.authPage(w, http.StatusOK, "Daftar", authData{Mode: "daftar", Next: next, Bot: botFromNext(next)})
@@ -209,7 +209,7 @@ func (s *Server) logMasuk(w http.ResponseWriter, r *http.Request) {
 	next := safeNext(r.FormValue("next"))
 	if isGet(r) {
 		if s.currentUser(r) != nil {
-			http.Redirect(w, r, orDefault(next), http.StatusSeeOther)
+			http.Redirect(w, r, orDefault(r, next), http.StatusSeeOther)
 			return
 		}
 		s.authPage(w, http.StatusOK, "Log Masuk", authData{Mode: "masuk", Next: next})
@@ -261,7 +261,7 @@ func (s *Server) logKeluar(w http.ResponseWriter, r *http.Request) {
 		s.db.Exec(`DELETE FROM sessions WHERE token = ?`, c.Value)
 	}
 	http.SetCookie(w, &http.Cookie{Name: sessionCookie, Path: "/", MaxAge: -1, HttpOnly: true, SameSite: http.SameSiteLaxMode, Secure: isHTTPS(r)})
-	http.Redirect(w, r, "/", http.StatusSeeOther)
+	http.Redirect(w, r, lp(r, "/"), http.StatusSeeOther)
 }
 
 // startSession stores a new session for the user, sets the cookie and
@@ -278,7 +278,7 @@ func (s *Server) startSession(w http.ResponseWriter, r *http.Request, userID int
 	}
 	http.SetCookie(w, &http.Cookie{Name: sessionCookie, Value: token, Path: "/", MaxAge: int(sessionTTL.Seconds()),
 		HttpOnly: true, SameSite: http.SameSiteLaxMode, Secure: isHTTPS(r)})
-	http.Redirect(w, r, orDefault(next), http.StatusSeeOther)
+	http.Redirect(w, r, orDefault(r, next), http.StatusSeeOther)
 }
 
 func isHTTPS(r *http.Request) bool {
@@ -286,9 +286,9 @@ func isHTTPS(r *http.Request) bool {
 	return r.TLS != nil || (fromLoopback(r) && r.Header.Get("X-Forwarded-Proto") == "https")
 }
 
-func orDefault(next string) string {
+func orDefault(r *http.Request, next string) string {
 	if next == "" {
-		return defaultNext
+		return lp(r, defaultNext)
 	}
 	return next
 }

@@ -18,43 +18,50 @@ type Bot struct {
 	Slug     string
 	Name     string
 	Desc     string
+	DescEN   string // English Desc (the home cards; the rest of the bot copy follows in the accounts part of #127)
 	Icon     string
 	CTA      string
 	Examples []string
 	Notice   string
+	NoticeEN string
 	Short    string // two letters on the bot's avatar
 	Hue      string // colour class (chat.css) of the avatar and the pills
 }
 
 var bots = []Bot{
 	{Slug: "educators", Name: "Educators & Parents",
-		Desc: "Membantu pendidik dan ibu bapa memahami tingkah laku, meningkatkan komunikasi dan membimbing perkembangan anak.",
-		Icon: "i-mortarboard", CTA: "Terokai Educators & Parents Bot", Short: "EP", Hue: "c-blue",
+		Desc:   "Membantu pendidik dan ibu bapa memahami tingkah laku, meningkatkan komunikasi dan membimbing perkembangan anak.",
+		DescEN: "Helps educators and parents understand behaviour, communicate better and guide a child's development.",
+		Icon:   "i-mortarboard", CTA: "Terokai Educators & Parents Bot", Short: "EP", Hue: "c-blue",
 		Examples: []string{
 			"Macam mana nak pastikan murid fokus dalam kelas?",
 			"Anak saya cepat marah bila disuruh buat kerja sekolah. Bagaimana nak bercakap dengannya?",
 			"Saya rasa letih dan hilang semangat mengajar. Apa saya boleh buat?",
 		}},
 	{Slug: "sales-marketing", Name: "Sales & Marketing",
-		Desc: "Memahami psikologi pelanggan, memperkukuh strategi pemasaran dan meningkatkan keberkesanan jualan.",
-		Icon: "i-target", CTA: "Terokai Sales & Marketing Bot", Short: "SM", Hue: "c-green",
+		Desc:   "Memahami psikologi pelanggan, memperkukuh strategi pemasaran dan meningkatkan keberkesanan jualan.",
+		DescEN: "Understand customer psychology, strengthen your marketing strategy and sell more effectively.",
+		Icon:   "i-target", CTA: "Terokai Sales & Marketing Bot", Short: "SM", Hue: "c-green",
 		Examples: []string{
 			"Macam mana nak bina rapport dengan pelanggan baharu dalam 5 minit pertama?",
 			"Pelanggan kata harga mahal. Bagaimana nak jawab?",
 			"Bagaimana nak tutup jualan tanpa nampak terlalu mendesak?",
 		}},
 	{Slug: "hr", Name: "Management",
-		Desc: "Membantu pemimpin mengurus pasukan, menangani konflik dan membuat keputusan strategik dengan lebih yakin.",
-		Icon: "i-users", CTA: "Terokai Management Bot", Short: "MG", Hue: "c-violet",
+		Desc:   "Membantu pemimpin mengurus pasukan, menangani konflik dan membuat keputusan strategik dengan lebih yakin.",
+		DescEN: "Helps leaders manage their teams, handle conflict and make strategic decisions with more confidence.",
+		Icon:   "i-users", CTA: "Terokai Management Bot", Short: "MG", Hue: "c-violet",
 		Examples: []string{
 			"Dua orang pekerja saya selalu berkonflik. Bagaimana nak tangani?",
 			"Macam mana nak beri maklum balas prestasi yang sukar tanpa mematahkan semangat?",
 			"Apa cara untuk membina semangat berpasukan dalam pasukan baharu?",
 		}},
 	{Slug: "stres", Name: "Self-Development",
-		Desc: "Membantu anda memahami diri, mengurus emosi, membina keyakinan dan mengembangkan potensi diri.",
-		Icon: "i-shield", CTA: "Terokai Self-Development Bot", Short: "SD", Hue: "c-pink",
-		Notice: "Bot ini bukan ahli terapi, kaunselor atau perkhidmatan perubatan. Jika anda dalam krisis, hubungi 999 atau Befrienders KL 03-7627 2929 (24 jam).",
+		Desc:   "Membantu anda memahami diri, mengurus emosi, membina keyakinan dan mengembangkan potensi diri.",
+		DescEN: "Helps you understand yourself, manage your emotions, build confidence and grow your potential.",
+		Icon:   "i-shield", CTA: "Terokai Self-Development Bot", Short: "SD", Hue: "c-pink",
+		Notice:   "Bot ini bukan ahli terapi, kaunselor atau perkhidmatan perubatan. Jika anda dalam krisis, hubungi 999 atau Befrienders KL 03-7627 2929 (24 jam).",
+		NoticeEN: "This bot is not a therapist, counsellor or medical service. If you are in crisis, call 999 or Befrienders KL on 03-7627 2929 (24 hours).",
 		Examples: []string{
 			"Saya rasa tertekan dengan beban kerja yang tak habis-habis. Apa saya boleh buat?",
 			"Saya kurang yakin bila perlu bercakap di depan orang ramai. Bagaimana nak membina keyakinan?",
@@ -166,7 +173,7 @@ func (s *Server) botPage(w http.ResponseWriter, r *http.Request) {
 // the current session's id, for the current one); another user's or bot's
 // session is a 404.
 func (s *Server) renderBot(w http.ResponseWriter, r *http.Request, status int, bot Bot, u *User, errMsg, draft string, sid int64) {
-	v := botView{Bot: bot, Audience: botAudience[bot.Slug], Next: r.URL.Path, Limit: freeDaily, Draft: draft}
+	v := botView{Bot: bot, Audience: botAudience[bot.Slug], Next: lp(r, r.URL.Path), Limit: freeDaily, Draft: draft}
 	for i, b := range bots {
 		if b.Slug == bot.Slug {
 			v.No = i + 1

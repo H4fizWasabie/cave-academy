@@ -341,7 +341,7 @@ func (s *Server) chatPost(w http.ResponseWriter, r *http.Request, bot Bot) {
 	u := s.currentUser(r)
 	if u == nil {
 		if wantJSON {
-			writeJSON(w, http.StatusUnauthorized, map[string]any{"error": "Sila log masuk untuk bertanya.", "login": "/log-masuk?next=" + r.URL.Path})
+			writeJSON(w, http.StatusUnauthorized, map[string]any{"error": "Sila log masuk untuk bertanya.", "login": lp(r, "/log-masuk") + "?next=" + lp(r, r.URL.Path)})
 			return
 		}
 		s.requireUser(w, r)
@@ -369,7 +369,7 @@ func (s *Server) chatPost(w http.ResponseWriter, r *http.Request, bot Bot) {
 	case res.Err != "":
 		s.renderBot(w, r, res.Status, bot, u, res.Err, msg, 0)
 	default:
-		http.Redirect(w, r, r.URL.Path+"#terkini", http.StatusSeeOther)
+		http.Redirect(w, r, lp(r, r.URL.Path)+"#terkini", http.StatusSeeOther)
 	}
 }
 

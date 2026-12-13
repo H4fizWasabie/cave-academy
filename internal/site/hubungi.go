@@ -119,7 +119,7 @@ func (s *Server) hubungi(w http.ResponseWriter, r *http.Request) {
 			s.formSaved(r)
 			s.notifyAdmin("Mesej baharu dari borang Hubungi Kami", v, fields)
 		}
-		http.Redirect(w, r, "/hubungi-kami?terima-kasih=1", http.StatusSeeOther)
+		http.Redirect(w, r, lp(r, "/hubungi-kami?terima-kasih=1"), http.StatusSeeOther)
 	default:
 		http.Error(w, "Kaedah tidak dibenarkan", http.StatusMethodNotAllowed)
 	}

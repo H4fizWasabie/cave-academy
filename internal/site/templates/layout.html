@@ -5,7 +5,7 @@
     Page{Title: "...", Nav: "home|program|bots|produk|tentang|hubungi", CSS: []string{"<page>"}, Crumb: "..."}
 */}}
 {{define "layout"}}<!doctype html>
-<html lang="ms">
+<html lang="{{.Lang}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,10 +14,13 @@
 <meta name="description" content="{{.SEO.Description}}">
 {{with .SEO.Canonical}}<link rel="canonical" href="{{.}}">
 <meta property="og:url" content="{{.}}">
+{{end}}{{with .SEO.AltMS}}<link rel="alternate" hreflang="ms" href="{{.}}">
+<link rel="alternate" hreflang="en" href="{{$.SEO.AltEN}}">
+<link rel="alternate" hreflang="x-default" href="{{.}}">
 {{end}}<meta name="theme-color" content="#0b1431">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Cave Academy">
-<meta property="og:locale" content="ms_MY">
+<meta property="og:locale" content="{{.SEO.Locale}}">
 <meta property="og:title" content="{{$title}}">
 <meta property="og:description" content="{{.SEO.Description}}">
 <meta property="og:image" content="{{.SEO.Image}}">
@@ -40,48 +43,50 @@
 <script src="/static/js/site.js" defer></script>
 </head>
 <body>
-<a class="skip-link" href="#utama">Langkau ke kandungan utama</a>
+<a class="skip-link" href="#utama">{{L .Lang "Langkau ke kandungan utama" "Skip to main content"}}</a>
 {{template "icons"}}
 <header class="site-header{{if .User}} has-user{{end}}" id="site-header">
   <div class="container header__bar">
-    <a class="brand" href="/">
+    <a class="brand" href="{{P .Lang "/"}}">
       <img class="brand__logo" src="/static/img/crest.png" alt="" width="40" height="46">
       <span class="brand__name">The Cave Academy</span>
     </a>
 
-    <nav class="nav" id="site-nav" aria-label="Menu utama">
+    <nav class="nav" id="site-nav" aria-label="{{L .Lang "Menu utama" "Main menu"}}">
       <ul class="nav__list">
-        <li><a href="/"{{if eq .Nav "home"}} aria-current="page"{{end}}>Utama</a></li>
+        {{template "langswitch-mobile" .}}
+        <li><a href="{{P .Lang "/"}}"{{if eq .Nav "home"}} aria-current="page"{{end}}>{{L .Lang "Utama" "Home"}}</a></li>
         <li class="has-sub">
-          <a href="/corporate-training"{{if eq .Nav "program"}} aria-current="page"{{end}}>Program {{template "chevron"}}</a>
+          <a href="{{P .Lang "/corporate-training"}}"{{if eq .Nav "program"}} aria-current="page"{{end}}>{{L .Lang "Program" "Programs"}} {{template "chevron"}}</a>
           <ul class="nav__sub">
-            <li><a href="/corporate-training">Corporate Training &amp; RFQ</a></li>
-            <li><a href="/trainer-panel">Trainer Panel</a></li>
-            {{if .HasTrainers}}<li><a href="/trainer">Cave Trainer</a></li>{{end}}
+            <li><a href="{{P .Lang "/corporate-training"}}">Corporate Training &amp; RFQ</a></li>
+            <li><a href="{{P .Lang "/trainer-panel"}}">Trainer Panel</a></li>
+            {{if .HasTrainers}}<li><a href="{{P .Lang "/trainer"}}">Cave Trainer</a></li>{{end}}
           </ul>
         </li>
         <li class="has-sub">
-          <a href="/ai-nlp-bots"{{if eq .Nav "bots"}} aria-current="page"{{end}}>Ask!Jea {{template "chevron"}}</a>
+          <a href="{{P .Lang "/ai-nlp-bots"}}"{{if eq .Nav "bots"}} aria-current="page"{{end}}>Ask!Jea {{template "chevron"}}</a>
           <ul class="nav__sub">
-            <li><a href="/ai-nlp-bots/educators">Educators &amp; Parents</a></li>
-            <li><a href="/ai-nlp-bots/sales-marketing">Sales &amp; Marketing</a></li>
-            <li><a href="/ai-nlp-bots/hr">Management</a></li>
-            <li><a href="/ai-nlp-bots/stres">Self-Development</a></li>
+            <li><a href="{{P .Lang "/ai-nlp-bots/educators"}}">Educators &amp; Parents</a></li>
+            <li><a href="{{P .Lang "/ai-nlp-bots/sales-marketing"}}">Sales &amp; Marketing</a></li>
+            <li><a href="{{P .Lang "/ai-nlp-bots/hr"}}">Management</a></li>
+            <li><a href="{{P .Lang "/ai-nlp-bots/stres"}}">Self-Development</a></li>
           </ul>
         </li>
-        <li><a href="/produk-digital"{{if eq .Nav "produk"}} aria-current="page"{{end}}>Produk Digital</a></li>
-        <li><a href="/tentang-kami"{{if eq .Nav "tentang"}} aria-current="page"{{end}}>Tentang Kami</a></li>
-        <li><a href="/hubungi-kami"{{if eq .Nav "hubungi"}} aria-current="page"{{end}}>Hubungi Kami</a></li>
+        <li><a href="{{P .Lang "/produk-digital"}}"{{if eq .Nav "produk"}} aria-current="page"{{end}}>{{L .Lang "Produk Digital" "Digital Products"}}</a></li>
+        <li><a href="{{P .Lang "/tentang-kami"}}"{{if eq .Nav "tentang"}} aria-current="page"{{end}}>{{L .Lang "Tentang Kami" "About Us"}}</a></li>
+        <li><a href="{{P .Lang "/hubungi-kami"}}"{{if eq .Nav "hubungi"}} aria-current="page"{{end}}>{{L .Lang "Hubungi Kami" "Contact Us"}}</a></li>
         {{if and .User .User.IsAdmin}}<li><a href="/admin">Admin</a></li>{{end}}
-        {{if .User}}<li class="nav__user"><span>{{.User.FirstName}}</span><form method="post" action="/log-keluar"><button class="nav__logout" type="submit">Log Keluar</button></form></li>
-        {{else}}<li><a class="nav__login" href="/log-masuk">Log Masuk</a></li>
-        <li class="nav__signup"><a href="/daftar">Daftar</a></li>{{end}}
+        {{if .User}}<li class="nav__user"><span>{{.User.FirstName}}</span><form method="post" action="{{P .Lang "/log-keluar"}}"><button class="nav__logout" type="submit">{{L .Lang "Log Keluar" "Log Out"}}</button></form></li>
+        {{else}}<li><a class="nav__login" href="{{P .Lang "/log-masuk"}}">{{L .Lang "Log Masuk" "Log In"}}</a></li>
+        <li class="nav__signup"><a href="{{P .Lang "/daftar"}}">{{L .Lang "Daftar" "Sign Up"}}</a></li>{{end}}
       </ul>
     </nav>
 
     <div class="header__actions">
-      <a class="wa-pill" href="https://wa.me/60123947200" target="_blank" rel="noopener" aria-label="WhatsApp 012-394 7200"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg><span class="wa-num">012-394 7200</span><span class="wa-short">WhatsApp</span></a>
-      <button class="burger" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+      {{template "langswitch" .}}
+      <a class="wa-pill" href="{{WA .Lang}}" target="_blank" rel="noopener" aria-label="WhatsApp 012-394 7200"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg><span class="wa-num">012-394 7200</span><span class="wa-short">WhatsApp</span></a>
+      <button class="burger" type="button" aria-label="{{L .Lang "Buka menu" "Open menu"}}" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
         <svg class="icon icon--menu" aria-hidden="true"><use href="#i-menu"/></svg>
         <svg class="icon icon--close" aria-hidden="true"><use href="#i-close"/></svg>
       </button>
@@ -96,39 +101,39 @@
 <footer class="site-footer">
   <div class="container footer__grid">
     <div class="footer__brand">
-      <a class="brand brand--light" href="/">
+      <a class="brand brand--light" href="{{P .Lang "/"}}">
         <img class="brand__logo crest-plate" src="/static/img/crest.png" alt="" width="64" height="74">
         <span class="brand__name">The Cave Academy</span>
       </a>
-      <p class="footer__thanks">Terima kasih kerana singgah. Jumpa anda di sesi latihan!</p>
+      <p class="footer__thanks">{{L .Lang "Terima kasih kerana singgah. Jumpa anda di sesi latihan!" "Thank you for stopping by. See you at a training session!"}}</p>
     </div>
     <div>
-      <h2 class="footer__title">Hubungi Kami</h2>
+      <h2 class="footer__title">{{L .Lang "Hubungi Kami" "Contact Us"}}</h2>
       <ul class="footer__list">
-        <li><a href="https://wa.me/60123947200" target="_blank" rel="noopener">012-394 7200</a></li>
+        <li><a href="{{WA .Lang}}" target="_blank" rel="noopener">012-394 7200</a></li>
         <li><a href="mailto:adam.caveconsult@gmail.com">adam.caveconsult@gmail.com</a></li>
         <li><a href="https://www.facebook.com/share/1CKDRGWmXg/" target="_blank" rel="noopener">Facebook</a></li>
       </ul>
       <address class="footer__address">Lot 11B Bazar Enggang Keramat, Lorong Enggang 4, Taman Keramat, 54200 Kuala Lumpur</address>
     </div>
     <div>
-      <h2 class="footer__title">Halaman</h2>
+      <h2 class="footer__title">{{L .Lang "Halaman" "Pages"}}</h2>
       <ul class="footer__list footer__list--cols">
-        <li><a href="/">Utama</a></li>
-        <li><a href="/corporate-training">Corporate Training &amp; RFQ</a></li>
-        <li><a href="/ai-nlp-bots">Ask!Jea</a></li>
-        <li><a href="/produk-digital">Produk Digital</a></li>
-        <li><a href="/trainer-panel">Trainer Panel</a></li>
-        <li><a href="/tentang-kami">Tentang Kami</a></li>
-        <li><a href="/hubungi-kami">Hubungi Kami</a></li>
-        {{if not .User}}<li><a href="/log-masuk">Log Masuk</a></li>{{end}}
+        <li><a href="{{P .Lang "/"}}">{{L .Lang "Utama" "Home"}}</a></li>
+        <li><a href="{{P .Lang "/corporate-training"}}">Corporate Training &amp; RFQ</a></li>
+        <li><a href="{{P .Lang "/ai-nlp-bots"}}">Ask!Jea</a></li>
+        <li><a href="{{P .Lang "/produk-digital"}}">{{L .Lang "Produk Digital" "Digital Products"}}</a></li>
+        <li><a href="{{P .Lang "/trainer-panel"}}">Trainer Panel</a></li>
+        <li><a href="{{P .Lang "/tentang-kami"}}">{{L .Lang "Tentang Kami" "About Us"}}</a></li>
+        <li><a href="{{P .Lang "/hubungi-kami"}}">{{L .Lang "Hubungi Kami" "Contact Us"}}</a></li>
+        {{if not .User}}<li><a href="{{P .Lang "/log-masuk"}}">{{L .Lang "Log Masuk" "Log In"}}</a></li>{{end}}
       </ul>
     </div>
   </div>
   <div class="footer__copy">
     <div class="container footer__copy-row">
-      <span>&copy; 2026 The Cave Academy. Hak cipta terpelihara. Dikuasakan oleh The Cave Consult.</span>
-      <span class="footer__legal"><a href="/dasar-privasi">Dasar Privasi</a><a href="/terma">Terma Penggunaan</a></span>
+      <span>&copy; 2026 The Cave Academy. {{L .Lang "Hak cipta terpelihara. Dikuasakan oleh The Cave Consult." "All rights reserved. Powered by The Cave Consult."}}</span>
+      <span class="footer__legal"><a href="{{P .Lang "/dasar-privasi"}}">{{L .Lang "Dasar Privasi" "Privacy Policy"}}</a><a href="{{P .Lang "/terma"}}">{{L .Lang "Terma Penggunaan" "Terms of Use"}}</a></span>
     </div>
   </div>
 </footer>

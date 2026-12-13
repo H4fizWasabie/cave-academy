@@ -97,7 +97,7 @@ func (s *Server) submitRFQ(w http.ResponseWriter, r *http.Request) {
 	}
 	if s.isBot(r) {
 		// Honeypot or timing trap: only bots trip it. Look like a success, save and send nothing.
-		http.Redirect(w, r, "/corporate-training?terima-kasih=1#rfq", http.StatusSeeOther)
+		http.Redirect(w, r, lp(r, "/corporate-training?terima-kasih=1#rfq"), http.StatusSeeOther)
 		return
 	}
 	errs, participants := f.validate(s.now().In(klZone).Format("2006-01-02"))
@@ -120,7 +120,7 @@ func (s *Server) submitRFQ(w http.ResponseWriter, r *http.Request) {
 	if err := s.mailer.SendReplyTo(s.config.AdminEmail, f.Email, "RFQ baharu: "+oneLine(f.Organisation), body); err != nil {
 		log.Printf("rfq: email: %v", err) // the request is saved; do not fail the visitor
 	}
-	http.Redirect(w, r, "/corporate-training?terima-kasih=1#rfq", http.StatusSeeOther)
+	http.Redirect(w, r, lp(r, "/corporate-training?terima-kasih=1#rfq"), http.StatusSeeOther)
 }
 
 // oneLine collapses whitespace (including newlines) so user input is safe in a subject.
