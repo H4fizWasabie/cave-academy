@@ -3,6 +3,7 @@ package site
 import (
 	"net/http"
 	"net/url"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -221,5 +222,29 @@ func TestAdminUsersListShowsTheSubscription(t *testing.T) {
 	want := "Pro hingga " + time.Now().UTC().AddDate(0, 0, 39).Format("2006-01-02")
 	if body := request(g.s, "/admin/pengguna", c).Body.String(); !strings.Contains(body, want) {
 		t.Errorf("users list does not show the stacked end %q", want)
+	}
+}
+
+func TestAdminUsersListShowsTheBestPlan(t *testing.T) {
+	g := newBCLRig(t)
+	c := adminCookie(t, g.s, "admin@example.com")
+	signUp(t, g.s, "siti@example.com")
+	small := g.plan("Kecil", 900, 10, 30, "https://m.bcl.my/form/kecil")
+	big := g.plan("Besar", 2900, 50, 30, "https://m.bcl.my/form/besar")
+	add := func(pid int64, endDays int, order string) {
+		g.s.db.Exec(`INSERT INTO subscriptions (user_id, plan_id, starts_at, ends_at, bcl_order)
+			SELECT id, ?, datetime('now', '-1 day'), datetime('now', ? || ' days'), ? FROM users WHERE email = 'siti@example.com'`, pid, "+"+strconv.Itoa(endDays), order)
+	}
+	// The smaller plan ends later; the list must still show the bigger one, as the quota does.
+	add(big, 10, "A")
+	add(small, 60, "B")
+	body := request(g.s, "/admin/pengguna", c).Body.String()
+	if !strings.Contains(body, "Besar hingga") || strings.Contains(body, "Kecil hingga") {
+		t.Error("users list does not show the best running plan")
+	}
+	all := g.plan("Tanpa Had", 9900, 0, 30, "https://m.bcl.my/form/tanpa-had")
+	add(all, 5, "C") // unlimited outranks any number, even ending soonest
+	if body := request(g.s, "/admin/pengguna", c).Body.String(); !strings.Contains(body, "Tanpa Had hingga") {
+		t.Error("users list does not rank an unlimited plan first")
 	}
 }
