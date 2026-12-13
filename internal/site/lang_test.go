@@ -906,10 +906,10 @@ func TestSystemMessageTellsTheModelAboutTheEnglishSite(t *testing.T) {
 	bot, _ := findBot("hr")
 	en, _ := withLang(httptest.NewRequest(http.MethodPost, "/en/ai-nlp-bots/hr", nil))
 	ms := httptest.NewRequest(http.MethodPost, "/ai-nlp-bots/hr", nil)
-	if sys := g.s.systemMessage(en, u, bot, "Hai", ""); !strings.Contains(sys, englishSiteNote) || !strings.HasSuffix(sys, firstReplyNote) {
-		t.Error("English system message lacks the English-site line, or the first-reply note is no longer last")
+	if sys := g.s.systemMessage(en, u, bot, "Hai", ""); !strings.HasSuffix(sys, englishSiteNote) {
+		t.Error("English system message lacks the English-site line at the end")
 	}
-	if sys := g.s.systemMessage(ms, u, bot, "Hai", ""); strings.Contains(sys, englishSiteNote) || sys != systemPrompt(bot, u.Name)+g.s.coreContext(bot)+g.s.knowledgeContext(bot, "Hai ")+firstReplyNote {
+	if sys := g.s.systemMessage(ms, u, bot, "Hai", ""); strings.Contains(sys, englishSiteNote) || sys != systemPrompt(bot, u.Name)+g.s.coreContext(bot)+g.s.knowledgeContext(bot, "Hai ") {
 		t.Error("Malay system message changed")
 	}
 	// End to end: what the model actually receives.
