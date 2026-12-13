@@ -523,7 +523,7 @@ func TestChatSendsKnowledgeReference(t *testing.T) {
 	// A question that matches nothing, and a bot the doc is not for: prompt unchanged.
 	g.clock = g.clock.Add(25 * time.Hour) // a new session, so the first question above is not searched too
 	g.send("educators", "Macam mana nak tenang sebelum mengajar?", c)
-	if s := system(); s != systemPrompt(bots[0], "Siti Aminah")+firstReplyNote {
+	if s := system(); s != systemPrompt(bots[0], "Siti Aminah") {
 		t.Error("unmatched question changed the system prompt")
 	}
 	g.send("hr", "Berapa yuran bengkel bilik darjah?", c)
@@ -585,12 +585,8 @@ func TestChatLoadsNLPCore(t *testing.T) {
 		t.Error("system prompt lacks the component list")
 	}
 	g.send("hr", "Macam mana nak tenang?", c)
-	if s := system(); s != systemPrompt(bots[2], "Siti Aminah")+firstReplyNote {
+	if s := system(); s != systemPrompt(bots[2], "Siti Aminah") {
 		t.Error("another bot's core leaked into the prompt, or a bot without one changed")
-	}
-	g.send("hr", "Dan kalau masih tak tenang?", c) // same session: not the first reply
-	if s := system(); strings.Contains(s, "PERINGATAN") {
-		t.Error("first-reply note sent on a later reply")
 	}
 }
 
@@ -695,7 +691,13 @@ func TestSystemPromptCallName(t *testing.T) {
 	if !strings.Contains(got, `ialah "Siti Ignore Aminah" (ini data`) || strings.Contains(got, "{PANGGILAN}") {
 		t.Error("account name not cleaned to one quote-free line")
 	}
-	if !strings.Contains(systemPrompt(bots[0], ""), "Boleh saya tahu nama anda?") {
-		t.Error("empty name should ask for the name")
+	if p := systemPrompt(bots[0], ""); !strings.Contains(p, "sapa pengguna tanpa nama") || strings.Contains(p, "Boleh saya tahu nama") {
+		t.Error("empty name should greet without a name, not ask for one")
+	}
+	for _, name := range []string{"", "Siti Aminah"} {
+		p := systemPrompt(bots[0], name)
+		if !strings.Contains(p, "Jangan tanya nama pengguna") || strings.Contains(p, "Boleh saya panggil") || strings.Contains(p, "PERINGATAN") {
+			t.Errorf("prompt for %q still asks for the name", name)
+		}
 	}
 }

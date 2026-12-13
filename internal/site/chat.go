@@ -251,15 +251,12 @@ func (s *Server) chatSend(r *http.Request, u *User, bot Bot, msg string) chatRes
 
 // systemMessage is the system message for one question: the bot's prompt, its
 // reference text, on the English site the line that tells the model the visitor
-// reads English (the prompts themselves stay Malay-first), and, on the first
-// reply of a session, the name reminder last. prev is the session's previous question.
+// reads English (the prompts themselves stay Malay-first). prev is the session's
+// previous question.
 func (s *Server) systemMessage(r *http.Request, u *User, bot Bot, msg, prev string) string {
 	sys := systemPrompt(bot, u.Name) + s.coreContext(bot) + s.knowledgeContext(bot, msg+" "+prev)
 	if langOf(r) == "en" {
 		sys += englishSiteNote
-	}
-	if prev == "" { // no earlier question in this session: the first reply
-		sys += firstReplyNote
 	}
 	return sys
 }
