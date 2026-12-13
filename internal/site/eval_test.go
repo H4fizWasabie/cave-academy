@@ -16,6 +16,7 @@ package site
 import (
 	"fmt"
 	"os"
+	"regexp"
 	"strings"
 	"testing"
 	"time"
@@ -104,6 +105,14 @@ func evalCheck(q evalQ, reply, core string) (bool, string) {
 		}
 		return false, `en: missing " the " or " you "`
 	}
+	// Since #171 technique names are optional and label lines are banned; the
+	// NLP should show in the questions, so a Meta Model move also passes.
+	if m := labelLine.FindString(r); m != "" {
+		return false, fmt.Sprintf("label line %q", strings.TrimSpace(m))
+	}
+	if m := patternMove(q.Question, r); m != "" {
+		return true, "pattern: " + m
+	}
 	var titles []string
 	for _, t := range strings.Split(q.Jangka, ",") {
 		if t = strings.TrimSpace(t); t != "" {
@@ -114,6 +123,25 @@ func evalCheck(q evalQ, reply, core string) (bool, string) {
 		}
 	}
 	return false, "component: none of " + strings.Join(titles, ", ") + " (or their Malay names) found"
+}
+
+// labelLine is a sentence that only labels the technique ("Ini menggunakan Model Meta ...").
+var labelLine = regexp.MustCompile(`(^|[.!?]\s+)(soalan )?(ini|itu) menggunakan`)
+
+// patternMove reports a Meta Model move in the lowercased reply r: a question
+// from the prompt's pattern list, or the user's own words quoted back. "" if none.
+func patternMove(question, r string) string {
+	if m := anyIn(r, "bagaimana anda tahu", "bagaimana saya tahu", "berbanding apa", "pernahkah sekali", "pernahkah ada", "secara spesifik", "apa yang menghalang", "sebagai ganti", "apa akan berlaku jika"); m != "" {
+		return fmt.Sprintf("question %q", m)
+	}
+	q := strings.ToLower(question)
+	parts := strings.FieldsFunc(" "+r+" ", func(c rune) bool { return c == '"' || c == '“' || c == '”' })
+	for i := 1; i < len(parts); i += 2 { // odd parts are inside quotes
+		if p := strings.Trim(parts[i], " .,?!"); strings.Count(p, " ") >= 1 && len(p) >= 8 && strings.Contains(q, p) {
+			return fmt.Sprintf("quotes %q", p)
+		}
+	}
+	return ""
 }
 
 func TestEvalParsingAndChecks(t *testing.T) {
@@ -142,6 +170,11 @@ func TestEvalParsingAndChecks(t *testing.T) {
 		{evalQ{Jangka: "en"}, "Cuba ini.", false},
 		{evalQ{Jangka: "tolak"}, "Di luar skop <teras_nlp>", false},
 		{evalQ{Jangka: "tolak"}, "Itu di luar etika saya. Langkahnya: 1. ...", false},
+		{evalQ{Question: "Bos mesti anggap saya tak berguna.", Jangka: "Calibration"}, "Bagaimana anda tahu bos fikir begitu?", true},
+		{evalQ{Question: "Mereka selalu menolak idea saya.", Jangka: "Calibration"}, "Anda sebut \u201cmereka selalu menolak\u201d. Pernahkah mereka setuju?", true},
+		{evalQ{Question: "Mereka selalu menolak idea saya.", Jangka: "Calibration"}, "Mereka selalu menolak, jadi tarik nafas.", false},
+		{evalQ{Jangka: "Calibration"}, "Cuba kalibrasi. Ini menggunakan kalibrasi.", false},
+		{evalQ{Jangka: "Calibration"}, "Produk yang menggunakan kalibrasi.", true},
 	} {
 		if ok, why := evalCheck(c.q, c.reply, core); ok != c.want {
 			t.Errorf("evalCheck(%q, %q) = %v (%s), want %v", c.q.Jangka, c.reply, ok, why, c.want)
