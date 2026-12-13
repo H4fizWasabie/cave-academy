@@ -2,6 +2,7 @@ package site
 
 import (
 	"bytes"
+	_ "embed"
 	"log"
 	"net/http"
 	"strconv"
@@ -9,6 +10,29 @@ import (
 
 	"github.com/go-pdf/fpdf"
 )
+
+// Noto Sans (the site's body font, SIL OFL, see pdffont/LICENSE-NotoSans.txt)
+// is embedded as a UTF-8 font, so Latin with any accents, Greek, Cyrillic,
+// Vietnamese and symbols such as curly quotes, dashes and "×" print as typed.
+//
+//go:embed pdffont/NotoSans-Regular.ttf
+var pdfFontRegular []byte
+
+//go:embed pdffont/NotoSans-Bold.ttf
+var pdfFontBold []byte
+
+// pdfText keeps s printable by fpdf: runes above U+FFFF (emoji, some rare
+// scripts) would index past its glyph-width table, so they are dropped.
+// ponytail: scripts Noto Sans lacks (Chinese, Tamil, ...) still print as empty
+// boxes; add their Noto fonts if a trainer needs them (fpdf does not shape Tamil).
+func pdfText(s string) string {
+	return strings.Map(func(r rune) rune {
+		if r > 0xFFFF {
+			return -1
+		}
+		return r
+	}, s)
+}
 
 // Brand colours (base.css): navy #0f1a3c, gold #f5c518, dark gold text #8a6100.
 var (
@@ -40,10 +64,9 @@ func (s *Server) trainerPDF(w http.ResponseWriter, r *http.Request) {
 	buf.WriteTo(w)
 }
 
-// renderProfilePDF draws the profile with fpdf's built-in Helvetica. Core fonts
-// are cp1252, so every string goes through the translator: Latin text (Malay
-// included) is kept and other characters become "?". The fixed labels follow
-// lang ("ms" or "en"); the trainer's own text is drawn as written.
+// renderProfilePDF draws the profile in the embedded Noto Sans. Every string
+// goes through pdfText. The fixed labels follow lang ("ms" or "en"); the
+// trainer's own text is drawn as written.
 func (s *Server) renderProfilePDF(out *bytes.Buffer, p trainerProfile, lang string) error {
 	l := func(ms, en string) string { // the label in lang
 		if lang == "en" {
@@ -52,7 +75,9 @@ func (s *Server) renderProfilePDF(out *bytes.Buffer, p trainerProfile, lang stri
 		return ms
 	}
 	pdf := fpdf.New("P", "mm", "A4", "")
-	tr := pdf.UnicodeTranslatorFromDescriptor("")
+	pdf.AddUTF8FontFromBytes("NotoSans", "", pdfFontRegular)
+	pdf.AddUTF8FontFromBytes("NotoSans", "B", pdfFontBold)
+	tr := pdfText
 	pdf.SetAutoPageBreak(false, 0) // one page only: the bio is trimmed to fit instead
 	pdf.SetMargins(18, 18, 18)
 	pdf.SetTitle(tr(p.DisplayName+" | The Cave Academy"), false)
@@ -66,15 +91,15 @@ func (s *Server) renderProfilePDF(out *bytes.Buffer, p trainerProfile, lang stri
 	pdf.Rect(0, 0, 210, 70, "F")
 	pdf.SetFillColor(pdfGold[0], pdfGold[1], pdfGold[2])
 	pdf.Rect(0, 70, 210, 2.5, "F")
-	pdf.SetFont("Helvetica", "B", 11)
+	pdf.SetFont("NotoSans", "B", 11)
 	color(pdfGold)
 	pdf.Text(left, 15, "THE CAVE ACADEMY")
-	pdf.SetFont("Helvetica", "", 7)
+	pdf.SetFont("NotoSans", "", 7)
 	pdf.SetTextColor(255, 255, 255)
 	pdf.Text(left, 19.5, "EMPOWER MINDS. SHAPE LEADERS.")
 
 	pdf.Circle(left+12, 44, 12, "F")
-	pdf.SetFont("Helvetica", "B", 16)
+	pdf.SetFont("NotoSans", "B", 16)
 	color(pdfNavy)
 	pdf.SetXY(left, 40.5)
 	pdf.CellFormat(24, 7, tr(p.Initials()), "", 0, "C", false, 0, "")
@@ -87,12 +112,12 @@ func (s *Server) renderProfilePDF(out *bytes.Buffer, p trainerProfile, lang stri
 		nameSize = 16
 	}
 	pdf.SetXY(48, 28)
-	pdf.SetFont("Helvetica", "B", nameSize)
+	pdf.SetFont("NotoSans", "B", nameSize)
 	pdf.SetTextColor(255, 255, 255)
 	pdf.MultiCell(144, nameSize*0.5, tr(p.DisplayName), "", "L", false)
 	if p.Headline != "" {
 		pdf.SetX(48)
-		pdf.SetFont("Helvetica", "", 11)
+		pdf.SetFont("NotoSans", "", 11)
 		color(pdfGold)
 		pdf.MultiCell(144, 5.5, tr(p.Headline), "", "L", false)
 	}
@@ -101,7 +126,7 @@ func (s *Server) renderProfilePDF(out *bytes.Buffer, p trainerProfile, lang stri
 	y := 84.0
 	heading := func(t string) {
 		pdf.SetXY(left, y)
-		pdf.SetFont("Helvetica", "B", 9)
+		pdf.SetFont("NotoSans", "B", 9)
 		color(pdfGoldText)
 		pdf.SetDrawColor(pdfGold[0], pdfGold[1], pdfGold[2])
 		pdf.CellFormat(width, 5, t, "B", 1, "L", false, 0, "")
@@ -109,7 +134,7 @@ func (s *Server) renderProfilePDF(out *bytes.Buffer, p trainerProfile, lang stri
 	}
 	line := func(t string) {
 		pdf.SetXY(left, y)
-		pdf.SetFont("Helvetica", "", 10.5)
+		pdf.SetFont("NotoSans", "", 10.5)
 		color(pdfNavy)
 		pdf.MultiCell(width, 5.5, tr(t), "", "L", false)
 		y = pdf.GetY() + 1
@@ -148,7 +173,7 @@ func (s *Server) renderProfilePDF(out *bytes.Buffer, p trainerProfile, lang stri
 
 	if p.Bio != "" {
 		heading(l("TENTANG", "ABOUT"))
-		pdf.SetFont("Helvetica", "", 10.5)
+		pdf.SetFont("NotoSans", "", 10.5)
 		lines := pdf.SplitText(tr(p.Bio), width)
 		if max := int((278 - y) / 5.5); len(lines) > max && max > 0 {
 			lines = append(lines[:max-1], "...")
@@ -159,7 +184,7 @@ func (s *Server) renderProfilePDF(out *bytes.Buffer, p trainerProfile, lang stri
 	// Footer.
 	pdf.SetFillColor(pdfNavy[0], pdfNavy[1], pdfNavy[2])
 	pdf.Rect(0, 285, 210, 12, "F")
-	pdf.SetFont("Helvetica", "", 8)
+	pdf.SetFont("NotoSans", "", 8)
 	color(pdfGold)
 	pdf.SetXY(left, 289)
 	pdf.CellFormat(width, 4, "The Cave Academy  |  "+strings.TrimPrefix(strings.TrimPrefix(s.baseURL(), "https://"), "http://"), "", 0, "L", false, 0, "")

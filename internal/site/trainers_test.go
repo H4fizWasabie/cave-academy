@@ -1,6 +1,7 @@
 package site
 
 import (
+	"bytes"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -383,5 +384,26 @@ func TestTrainerPDFStaysOnOnePageWithHugeBio(t *testing.T) {
 	rec := request(s, "/trainer/siti-aminah/pdf", c)
 	if rec.Code != http.StatusOK || strings.Count(rec.Body.String(), "/Type /Page\n") != 1 {
 		t.Errorf("pdf = %d, pages %d", rec.Code, strings.Count(rec.Body.String(), "/Type /Page\n"))
+	}
+}
+
+func TestTrainerPDFUnicode(t *testing.T) {
+	s := newTestServer(t)
+	p := trainerProfile{
+		Slug: "renee", DisplayName: "Renée Đặng “Coach” Øster", Headline: "NLP × AI — kepimpinan",
+		Expertise: "Ηγεσία, Лидерство, Kepimpinan", Bio: "Sesi “praktikal” — 3×2 jam 🎯😀 李小龙", Years: 12, Template: "klasik",
+	}
+	for _, lang := range []string{"ms", "en"} {
+		var out bytes.Buffer
+		if err := s.renderProfilePDF(&out, p, lang); err != nil { // emoji used to risk a panic in fpdf's width table
+			t.Fatalf("%s: %v", lang, err)
+		}
+		pdf := out.String()
+		if !strings.HasPrefix(pdf, "%PDF") || !strings.Contains(pdf, "/BaseFont /utf8notosans") || !strings.Contains(pdf, "/FontFile2") || strings.Contains(pdf, "Helvetica") {
+			t.Errorf("%s: PDF does not embed Noto Sans", lang)
+		}
+	}
+	if got := pdfText("a🎯b—c"); got != "ab—c" {
+		t.Errorf("pdfText = %q", got)
 	}
 }
