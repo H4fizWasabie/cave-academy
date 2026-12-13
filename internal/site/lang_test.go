@@ -949,3 +949,65 @@ func TestEnglishCopyReview(t *testing.T) {
 		t.Error("Malay home lost its programme heading")
 	}
 }
+
+// ---- Part 4: Privacy Policy and Terms of Use ----
+
+var (
+	part4Malay = []string{"Dasar Privasi", "Terma Penggunaan", "Kemas kini", " anda ", "Sila ", " kami ", "Kuki", "Akaun", "Hubungi", "bersetuju", "laman web",
+		"Tempoh simpanan", "Keselamatan", "Hak anda", "soalan", "dikendalikan", "Pelan", "Pihak ketiga", "Perubahan", "Kanak-kanak", "Jawapan AI", "Undang-undang"}
+	part4English = []string{"Last updated", "Privacy Policy", "Terms of Use", "Personal Data Protection Act", "This English version", "Cookies", "Your rights",
+		"Retention period", "Children", "Contact us", "Contact Us", "Third-party", "Governing law", "Permitted use"}
+	part4Fact = regexp.MustCompile(`[\w.+-]+@[\w-]+\.[\w.]+|\bRM\s?[\d,.]+|[A-Z]*\d[\d-]*[A-Za-z]?\b`)
+	part4Tags = regexp.MustCompile(`<[^>]*>`)
+)
+
+func TestLegalPagesEnglish(t *testing.T) {
+	s := newTestServer(t)
+	for _, tc := range []struct{ ms, title, updated, other string }{
+		{"/dasar-privasi", "<title>Privacy Policy | The Cave Academy</title>", "Last updated: 11 December 2026", "/en/terma"},
+		{"/terma", "<title>Terms of Use | The Cave Academy</title>", "Last updated: 11 December 2026", "/en/dasar-privasi"},
+	} {
+		code, ms := get(t, s, tc.ms)
+		_, en := get(t, s, enPath(tc.ms))
+		if code != http.StatusOK || !strings.Contains(en, `<html lang="en"`) {
+			t.Errorf("%s: status %d or not lang=en", tc.ms, code)
+			continue
+		}
+		for _, want := range []string{tc.title, tc.updated, `<a href="` + tc.ms + `">Malay version</a>, the Malay version prevails.`, `href="` + tc.other + `"`} {
+			if !strings.Contains(en, want) {
+				t.Errorf("%s missing %q", enPath(tc.ms), want)
+			}
+		}
+		if strings.Contains(ms, "This English version") || strings.Contains(ms, "Malay version") {
+			t.Errorf("%s has the English prevailing-language line", tc.ms)
+		}
+		for _, bad := range part4Malay {
+			if strings.Contains(en, bad) {
+				t.Errorf("%s still has Malay %q", enPath(tc.ms), bad)
+			}
+		}
+		for _, bad := range part4English {
+			if strings.Contains(ms, bad) {
+				t.Errorf("%s has English %q", tc.ms, bad)
+			}
+		}
+		// Every email address, phone number, amount and number in the Malay page must survive the translation.
+		// Only the text from the legal body to the end of its section, so the layout's own numbers cannot hide a drop.
+		plain := func(b string) string {
+			_, b, _ = strings.Cut(b, `<div class="legal__body">`)
+			b, _, _ = strings.Cut(b, "</section>")
+			return strings.ReplaceAll(html.UnescapeString(part4Tags.ReplaceAllString(b, " ")), "\u00a0", " ")
+		}
+		enText := plain(en)
+		for _, f := range part4Fact.FindAllString(plain(ms), -1) {
+			if !regexp.MustCompile(`(?:^|[^\w.-])` + regexp.QuoteMeta(f) + `(?:$|[^\w-])`).MatchString(enText) {
+				t.Errorf("%s dropped %q from the Malay page", enPath(tc.ms), f)
+			}
+		}
+		for _, m := range regexp.MustCompile(`href="(/[^"]*)"`).FindAllStringSubmatch(en, -1) {
+			if h := m[1]; h != tc.ms && h != "/" && !strings.HasPrefix(h, "/en") && !strings.HasPrefix(h, "/static/") {
+				t.Errorf("%s has a link outside /en: %s", enPath(tc.ms), h)
+			}
+		}
+	}
+}
