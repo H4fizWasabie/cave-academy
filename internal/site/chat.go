@@ -63,8 +63,8 @@ type chatMsg struct {
 	Body template.HTML
 }
 
-// chatResult is the outcome of one send. Err is a user-facing Malay message
-// with the HTTP status to answer with; Remaining is -1 on the paid plan.
+// chatResult is the outcome of one send. Err is a user-facing message (in the
+// request's language) with the HTTP status to answer with; Remaining is -1 on the paid plan.
 type chatResult struct {
 	Reply     string
 	Err       string
@@ -169,52 +169,62 @@ func (s *Server) pageHistory(u *User, bot Bot, sid int64) []chatMsg {
 // chatSend validates the question, enforces the question limit, asks the model
 // and stores the exchange. Nothing is stored unless the model answered, so a
 // failed call never costs the user a question.
-func (s *Server) chatSend(u *User, bot Bot, msg string) chatResult {
+func (s *Server) chatSend(r *http.Request, u *User, bot Bot, msg string) chatResult {
 	res := func(status int, e string) chatResult {
 		return chatResult{Err: e, Status: status, Remaining: s.remaining(u)}
 	}
 	switch n := utf8.RuneCountInString(msg); {
 	case n == 0:
-		return res(http.StatusBadRequest, "Sila taip soalan anda.")
+		return res(http.StatusBadRequest, tr(r, "Sila taip soalan anda.", "Please type your question."))
 	case n > maxMsgRunes:
-		return res(http.StatusBadRequest, fmt.Sprintf("Soalan terlalu panjang (maksimum %d aksara).", maxMsgRunes))
+		return res(http.StatusBadRequest, fmt.Sprintf(tr(r, "Soalan terlalu panjang (maksimum %d aksara).", "Your question is too long (maximum %d characters)."), maxMsgRunes))
 	}
 	allowed := s.canUseBot(u, bot.Slug)
 	// A flagged message gets the fixed help-line reply, whatever the key, limit,
 	// cap or bot lock say, and the model is never called. It is stored (and counts
 	// as one question) so the no-JS redirect shows it; a failed store still returns
 	// it. On a locked bot nothing is stored: the user has no session there.
+	// The check ignores the page's language; only the reply follows it.
 	if isCrisis(msg) {
+		reply := crisisFor(r)
 		if !allowed {
-			return chatResult{Reply: crisisReply, Remaining: s.remaining(u)}
+			return chatResult{Reply: reply, Remaining: s.remaining(u)}
 		}
-		if err := s.storeExchange(u, bot, s.currentSession(u, bot), msg, crisisReply); err != nil {
+		if err := s.storeExchange(u, bot, s.currentSession(u, bot), msg, reply); err != nil {
 			log.Printf("chat store: %v", err)
 		}
-		return chatResult{Reply: crisisReply, Remaining: s.remaining(u)}
+		return chatResult{Reply: reply, Remaining: s.remaining(u)}
 	}
 	if !allowed { // before anything is stored or sent to the model
-		return res(http.StatusForbidden, lockedMsg(u, s.baseURL()))
+		return res(http.StatusForbidden, lockedMsg(r, u, s.baseURL()))
 	}
 	if s.config.OpenRouterKey == "" {
-		return res(http.StatusServiceUnavailable, "Maaf, chatbot belum dikonfigurasi. Sila cuba lagi kemudian atau hubungi kami di WhatsApp: "+waURL)
+		return res(http.StatusServiceUnavailable, tr(r, "Maaf, chatbot belum dikonfigurasi. Sila cuba lagi kemudian atau hubungi kami di WhatsApp: ",
+			"Sorry, the chatbot has not been set up yet. Please try again later or contact us on WhatsApp: ")+waURL)
 	}
 	// One question at a time per user, so parallel requests cannot slip past the limit.
 	if _, busy := s.chat.busy.LoadOrStore(u.ID, true); busy {
-		return res(http.StatusTooManyRequests, "Sila tunggu jawapan kepada soalan sebelumnya.")
+		return res(http.StatusTooManyRequests, tr(r, "Sila tunggu jawapan kepada soalan sebelumnya.", "Please wait for the answer to your previous question."))
 	}
 	defer s.chat.busy.Delete(u.ID)
 	if s.remaining(u) == 0 {
 		e := s.entitlementOf(u)
 		if e.Monthly {
-			return res(http.StatusTooManyRequests, fmt.Sprintf("Anda sudah menggunakan had soalan bulan ini (%d soalan sebulan). Soalan baharu dibuka pada 1 haribulan depan, atau lihat pelan langganan di %s/pelan atau hubungi kami di WhatsApp: %s", e.Limit, s.baseURL(), waURL))
+			return res(http.StatusTooManyRequests, fmt.Sprintf(tr(r,
+				"Anda sudah menggunakan had soalan bulan ini (%d soalan sebulan). Soalan baharu dibuka pada 1 haribulan depan, atau lihat pelan langganan di %s atau hubungi kami di WhatsApp: %s",
+				"You have used this month's question limit (%d questions a month). New questions open on the 1st of next month, or see the subscription plans at %s or contact us on WhatsApp: %s"),
+				e.Limit, s.baseURL()+lp(r, "/pelan"), waURL))
 		}
-		return res(http.StatusTooManyRequests, fmt.Sprintf("Anda sudah menggunakan had soalan hari ini (%d soalan sehari). Cuba lagi esok, atau lihat pelan langganan di %s/pelan atau hubungi kami di WhatsApp: %s", e.Limit, s.baseURL(), waURL))
+		return res(http.StatusTooManyRequests, fmt.Sprintf(tr(r,
+			"Anda sudah menggunakan had soalan hari ini (%d soalan sehari). Cuba lagi esok, atau lihat pelan langganan di %s atau hubungi kami di WhatsApp: %s",
+			"You have used today's question limit (%d questions a day). Try again tomorrow, or see the subscription plans at %s or contact us on WhatsApp: %s"),
+			e.Limit, s.baseURL()+lp(r, "/pelan"), waURL))
 	}
 
 	if s.chatCapReached() {
 		log.Printf("chat: daily cap of %d reached, not calling OpenRouter", s.chatCap())
-		return res(http.StatusServiceUnavailable, "Chatbot sedang sibuk. Sila cuba lagi kemudian. Soalan anda tidak dikira dalam baki soalan anda.")
+		return res(http.StatusServiceUnavailable, tr(r, "Chatbot sedang sibuk. Sila cuba lagi kemudian. Soalan anda tidak dikira dalam baki soalan anda.",
+			"The chatbot is busy right now. Please try again later. Your question has not been counted against your remaining questions."))
 	}
 
 	// The knowledge search also reads the session's previous question, so a
@@ -223,22 +233,35 @@ func (s *Server) chatSend(u *User, bot Bot, msg string) chatResult {
 	var prev string
 	s.db.QueryRow(`SELECT content FROM chat_messages WHERE user_id = ? AND bot = ? AND session_id = ? AND role = 'user' ORDER BY id DESC LIMIT 1`,
 		u.ID, bot.Slug, sid).Scan(&prev)
-	sys := systemPrompt(bot, u.Name) + s.coreContext(bot) + s.knowledgeContext(bot, msg+" "+prev)
-	if prev == "" { // no earlier question in this session: the first reply
-		sys += firstReplyNote
-	}
+	sys := s.systemMessage(r, u, bot, msg, prev)
 	turns := append([]orMessage{{"system", sys}}, s.chatHistory(u, bot, sid, historyTurns)...)
 	turns = append(turns, orMessage{"user", msg})
 	reply, err := s.askModel(bot.Slug, turns)
 	if err != nil {
 		log.Printf("chat: %v", err) // never includes the key
-		return res(http.StatusBadGateway, "Maaf, bot tidak dapat menjawab sekarang. Soalan anda tidak dikira dalam baki soalan anda. Sila cuba lagi sebentar lagi.")
+		return res(http.StatusBadGateway, tr(r, "Maaf, bot tidak dapat menjawab sekarang. Soalan anda tidak dikira dalam baki soalan anda. Sila cuba lagi sebentar lagi.",
+			"Sorry, the bot cannot answer right now. Your question has not been counted against your remaining questions. Please try again shortly."))
 	}
 	if err := s.storeExchange(u, bot, sid, msg, reply); err != nil {
 		log.Printf("chat store: %v", err)
-		return res(http.StatusInternalServerError, "Maaf, berlaku ralat dalaman. Sila cuba lagi.")
+		return res(http.StatusInternalServerError, tr(r, "Maaf, berlaku ralat dalaman. Sila cuba lagi.", "Sorry, something went wrong on our side. Please try again."))
 	}
 	return chatResult{Reply: reply, Remaining: s.remaining(u)}
+}
+
+// systemMessage is the system message for one question: the bot's prompt, its
+// reference text, on the English site the line that tells the model the visitor
+// reads English (the prompts themselves stay Malay-first), and, on the first
+// reply of a session, the name reminder last. prev is the session's previous question.
+func (s *Server) systemMessage(r *http.Request, u *User, bot Bot, msg, prev string) string {
+	sys := systemPrompt(bot, u.Name) + s.coreContext(bot) + s.knowledgeContext(bot, msg+" "+prev)
+	if langOf(r) == "en" {
+		sys += englishSiteNote
+	}
+	if prev == "" { // no earlier question in this session: the first reply
+		sys += firstReplyNote
+	}
+	return sys
 }
 
 // storeExchange stores one question and its answer in session sid, opening a
@@ -334,14 +357,14 @@ func (s *Server) askModel(bot string, messages []orMessage) (string, error) {
 // draft; chat.js asks for JSON with Accept: application/json.
 func (s *Server) chatPost(w http.ResponseWriter, r *http.Request, bot Bot) {
 	if !sameOrigin(r) {
-		http.Error(w, "Permintaan ditolak", http.StatusForbidden)
+		http.Error(w, tr(r, "Permintaan ditolak", "Request rejected"), http.StatusForbidden)
 		return
 	}
 	wantJSON := strings.Contains(r.Header.Get("Accept"), "application/json")
 	u := s.currentUser(r)
 	if u == nil {
 		if wantJSON {
-			writeJSON(w, http.StatusUnauthorized, map[string]any{"error": "Sila log masuk untuk bertanya.", "login": lp(r, "/log-masuk") + "?next=" + lp(r, r.URL.Path)})
+			writeJSON(w, http.StatusUnauthorized, map[string]any{"error": tr(r, "Sila log masuk untuk bertanya.", "Please log in to ask a question."), "login": lp(r, "/log-masuk") + "?next=" + lp(r, r.URL.Path)})
 			return
 		}
 		s.requireUser(w, r)
@@ -349,17 +372,17 @@ func (s *Server) chatPost(w http.ResponseWriter, r *http.Request, bot Bot) {
 	}
 	r.Body = http.MaxBytesReader(w, r.Body, 32<<10)
 	if r.ParseForm() != nil {
-		http.Error(w, "Permintaan ditolak", http.StatusBadRequest)
+		http.Error(w, tr(r, "Permintaan ditolak", "Request rejected"), http.StatusBadRequest)
 		return
 	}
 	msg := strings.TrimSpace(r.PostFormValue("message"))
 	var res chatResult
 	if ip := clientIP(r); s.abuse.chatIP.over(ip) {
 		log.Printf("chat: per-IP limit hit, ip=%s", ip)
-		res = chatResult{Err: tooManyAttempts, Status: http.StatusTooManyRequests, Remaining: s.remaining(u)}
+		res = chatResult{Err: tooMany(r), Status: http.StatusTooManyRequests, Remaining: s.remaining(u)}
 	} else {
 		s.abuse.chatIP.add(ip)
-		res = s.chatSend(u, bot, msg)
+		res = s.chatSend(r, u, bot, msg)
 	}
 	switch {
 	case wantJSON && res.Err != "":

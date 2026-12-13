@@ -110,22 +110,31 @@ func sameOrigin(r *http.Request) bool {
 // check, CSRF, form parsing. It returns false when it has already responded.
 func authForm(w http.ResponseWriter, r *http.Request) bool {
 	if r.Method != http.MethodPost {
-		http.Error(w, "Kaedah tidak dibenarkan", http.StatusMethodNotAllowed)
+		http.Error(w, tr(r, "Kaedah tidak dibenarkan", "Method not allowed"), http.StatusMethodNotAllowed)
 		return false
 	}
 	if !sameOrigin(r) || r.ParseForm() != nil {
-		http.Error(w, "Permintaan ditolak", http.StatusForbidden)
+		http.Error(w, tr(r, "Permintaan ditolak", "Request rejected"), http.StatusForbidden)
 		return false
 	}
 	return true
 }
 
+// passwordShort and passwordLong are the password length errors (sign up and reset).
+func passwordShort(r *http.Request) string {
+	return tr(r, "Kata laluan mesti sekurang-kurangnya 8 aksara.", "Your password must be at least 8 characters.")
+}
+
+func passwordLong(r *http.Request) string {
+	return tr(r, "Kata laluan terlalu panjang (maksimum 72 aksara).", "Your password is too long (maximum 72 characters).")
+}
+
 func isGet(r *http.Request) bool { return r.Method == http.MethodGet || r.Method == http.MethodHead }
 
-func (s *Server) authPage(w http.ResponseWriter, status int, title string, d authData) {
+func (s *Server) authPage(w http.ResponseWriter, r *http.Request, status int, title string, d authData) {
 	if d.Mode == "daftar" {
 		for i, b := range bots {
-			d.Bots = append(d.Bots, homeRoom{Bot: b, No: i + 1, Audience: botAudience[b.Slug]})
+			d.Bots = append(d.Bots, homeRoom{Bot: b, No: i + 1, Audience: audienceOf(r, b.Slug)})
 		}
 	}
 	s.renderStatus(w, status, "auth", Page{Title: title, Crumb: title, Data: d})
@@ -151,7 +160,7 @@ func (s *Server) daftar(w http.ResponseWriter, r *http.Request) {
 			http.Redirect(w, r, orDefault(r, next), http.StatusSeeOther)
 			return
 		}
-		s.authPage(w, http.StatusOK, "Daftar", authData{Mode: "daftar", Next: next, Bot: botFromNext(next)})
+		s.authPage(w, r, http.StatusOK, tr(r, "Daftar", "Sign Up"), authData{Mode: "daftar", Next: next, Bot: botFromNext(next)})
 		return
 	}
 	if !authForm(w, r) {
@@ -159,8 +168,8 @@ func (s *Server) daftar(w http.ResponseWriter, r *http.Request) {
 	}
 	ip := clientIP(r)
 	if s.limits.signupIP.over(ip) {
-		s.authPage(w, http.StatusTooManyRequests, "Daftar", authData{Mode: "daftar", Name: strings.TrimSpace(r.PostFormValue("name")),
-			Email: normalizeEmail(r.PostFormValue("email")), Next: next, Bot: r.PostFormValue("bot"), Error: tooManyAttempts})
+		s.authPage(w, r, http.StatusTooManyRequests, tr(r, "Daftar", "Sign Up"), authData{Mode: "daftar", Name: strings.TrimSpace(r.PostFormValue("name")),
+			Email: normalizeEmail(r.PostFormValue("email")), Next: next, Bot: r.PostFormValue("bot"), Error: tooMany(r)})
 		return
 	}
 	name := strings.TrimSpace(r.PostFormValue("name"))
@@ -171,33 +180,33 @@ func (s *Server) daftar(w http.ResponseWriter, r *http.Request) {
 	_, botOK := findBot(bot)
 	switch {
 	case name == "":
-		d.Error = "Sila masukkan nama anda."
+		d.Error = tr(r, "Sila masukkan nama anda.", "Please enter your name.")
 	case !validEmail(email):
-		d.Error = "Sila masukkan emel yang sah."
+		d.Error = tr(r, "Sila masukkan emel yang sah.", "Please enter a valid email address.")
 	case len(password) < minPassword:
-		d.Error = "Kata laluan mesti sekurang-kurangnya 8 aksara."
+		d.Error = passwordShort(r)
 	case len(password) > maxPassword:
-		d.Error = "Kata laluan terlalu panjang (maksimum 72 aksara)."
+		d.Error = passwordLong(r)
 	case !botOK:
-		d.Error = "Sila pilih satu bot Ask!Jea."
+		d.Error = tr(r, "Sila pilih satu bot Ask!Jea.", "Please choose one Ask!Jea bot.")
 	}
 	if d.Error != "" {
-		s.authPage(w, http.StatusUnprocessableEntity, "Daftar", d)
+		s.authPage(w, r, http.StatusUnprocessableEntity, tr(r, "Daftar", "Sign Up"), d)
 		return
 	}
 	hash, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.DefaultCost)
 	if err != nil {
-		http.Error(w, "Ralat dalaman", http.StatusInternalServerError)
+		http.Error(w, tr(r, "Ralat dalaman", "Internal error"), http.StatusInternalServerError)
 		return
 	}
 	res, err := s.db.Exec(`INSERT INTO users (name, email, password_hash, free_bot) VALUES (?, ?, ?, ?)`, name, email, string(hash), bot)
 	if err != nil {
 		if strings.Contains(err.Error(), "UNIQUE") {
-			d.Error = "Emel ini sudah berdaftar. Sila log masuk."
-			s.authPage(w, http.StatusUnprocessableEntity, "Daftar", d)
+			d.Error = tr(r, "Emel ini sudah berdaftar. Sila log masuk.", "This email is already registered. Please log in.")
+			s.authPage(w, r, http.StatusUnprocessableEntity, tr(r, "Daftar", "Sign Up"), d)
 			return
 		}
-		http.Error(w, "Ralat dalaman", http.StatusInternalServerError)
+		http.Error(w, tr(r, "Ralat dalaman", "Internal error"), http.StatusInternalServerError)
 		return
 	}
 	s.limits.signupIP.add(ip)
@@ -212,7 +221,7 @@ func (s *Server) logMasuk(w http.ResponseWriter, r *http.Request) {
 			http.Redirect(w, r, orDefault(r, next), http.StatusSeeOther)
 			return
 		}
-		s.authPage(w, http.StatusOK, "Log Masuk", authData{Mode: "masuk", Next: next})
+		s.authPage(w, r, http.StatusOK, tr(r, "Log Masuk", "Log In"), authData{Mode: "masuk", Next: next})
 		return
 	}
 	if !authForm(w, r) {
@@ -221,8 +230,8 @@ func (s *Server) logMasuk(w http.ResponseWriter, r *http.Request) {
 	email := normalizeEmail(r.PostFormValue("email"))
 	ip := clientIP(r)
 	if s.limits.loginEmail.over(email) || s.limits.loginIP.over(ip) { // refuse before touching the password
-		s.authPage(w, http.StatusTooManyRequests, "Log Masuk",
-			authData{Mode: "masuk", Email: email, Next: next, Error: tooManyAttempts})
+		s.authPage(w, r, http.StatusTooManyRequests, tr(r, "Log Masuk", "Log In"),
+			authData{Mode: "masuk", Email: email, Next: next, Error: tooMany(r)})
 		return
 	}
 	var id int64
@@ -231,7 +240,7 @@ func (s *Server) logMasuk(w http.ResponseWriter, r *http.Request) {
 	if err == nil {
 		err = bcrypt.CompareHashAndPassword([]byte(hash), []byte(r.PostFormValue("password")))
 	} else if err != sql.ErrNoRows {
-		http.Error(w, "Ralat dalaman", http.StatusInternalServerError)
+		http.Error(w, tr(r, "Ralat dalaman", "Internal error"), http.StatusInternalServerError)
 		return
 	}
 	if err != nil {
@@ -239,8 +248,8 @@ func (s *Server) logMasuk(w http.ResponseWriter, r *http.Request) {
 			s.limits.loginEmail.add(email)
 		}
 		s.limits.loginIP.add(ip)
-		s.authPage(w, http.StatusUnauthorized, "Log Masuk",
-			authData{Mode: "masuk", Email: email, Next: next, Error: "Emel atau kata laluan tidak betul."})
+		s.authPage(w, r, http.StatusUnauthorized, tr(r, "Log Masuk", "Log In"),
+			authData{Mode: "masuk", Email: email, Next: next, Error: tr(r, "Emel atau kata laluan tidak betul.", "Incorrect email or password.")})
 		return
 	}
 	s.limits.loginEmail.reset(email)
@@ -251,7 +260,7 @@ func (s *Server) logMasuk(w http.ResponseWriter, r *http.Request) {
 // needs a POST so another site cannot do it with an image tag.
 func (s *Server) logKeluar(w http.ResponseWriter, r *http.Request) {
 	if isGet(r) {
-		s.authPage(w, http.StatusOK, "Log Keluar", authData{Mode: "keluar"})
+		s.authPage(w, r, http.StatusOK, tr(r, "Log Keluar", "Log Out"), authData{Mode: "keluar"})
 		return
 	}
 	if !authForm(w, r) {
@@ -273,7 +282,7 @@ func (s *Server) startSession(w http.ResponseWriter, r *http.Request, userID int
 	s.db.Exec(`DELETE FROM sessions WHERE expires_at <= datetime('now')`) // housekeeping
 	exp := time.Now().UTC().Add(sessionTTL).Format("2006-01-02 15:04:05")
 	if _, err := s.db.Exec(`INSERT INTO sessions (token, user_id, expires_at) VALUES (?, ?, ?)`, token, userID, exp); err != nil {
-		http.Error(w, "Ralat dalaman", http.StatusInternalServerError)
+		http.Error(w, tr(r, "Ralat dalaman", "Internal error"), http.StatusInternalServerError)
 		return
 	}
 	http.SetCookie(w, &http.Cookie{Name: sessionCookie, Value: token, Path: "/", MaxAge: int(sessionTTL.Seconds()),

@@ -8,38 +8,38 @@
       <span class="strap" aria-hidden="true"></span>
       <div class="badge">
         <div class="badge__head">
-          <h1 id="auth-title" class="auth__said">{{if eq .Mode "dihantar"}}Semak e-mel anda{{else if eq .Mode "tidak-sah"}}Pautan ini tidak sah{{else if eq .Mode "baru"}}Pilih kata laluan baharu{{else}}Lupa kata laluan anda?{{end}}</h1>
+          <h1 id="auth-title" class="auth__said">{{if eq .Mode "dihantar"}}{{L $.Lang "Semak e-mel anda" "Check your email"}}{{else if eq .Mode "tidak-sah"}}{{L $.Lang "Pautan ini tidak sah" "This link is not valid"}}{{else if eq .Mode "baru"}}{{L $.Lang "Pilih kata laluan baharu" "Choose a new password"}}{{else}}{{L $.Lang "Lupa kata laluan anda?" "Forgot your password?"}}{{end}}</h1>
         </div>
         <div class="auth__body">
           {{if eq .Mode "dihantar"}}
-          <p class="auth__lead" role="status">Jika e-mel itu berdaftar, kami telah menghantar pautan untuk menetapkan semula kata laluan. Pautan sah selama 1 jam.</p>
+          <p class="auth__lead" role="status">{{L $.Lang "Jika e-mel itu berdaftar, kami telah menghantar pautan untuk menetapkan semula kata laluan. Pautan sah selama 1 jam." "If that email is registered, we have sent you a link to reset your password. The link is valid for 1 hour."}}</p>
           {{else if eq .Mode "tidak-sah"}}
-          <p class="auth__lead">Pautan ini tidak sah, sudah digunakan atau telah tamat tempoh.</p>
-          <a class="btn btn--primary auth__submit" href="/lupa-kata-laluan">Minta pautan baharu</a>
+          <p class="auth__lead">{{L $.Lang "Pautan ini tidak sah, sudah digunakan atau telah tamat tempoh." "This link is invalid, has already been used or has expired."}}</p>
+          <a class="btn btn--primary auth__submit" href="{{P $.Lang "/lupa-kata-laluan"}}">{{L $.Lang "Minta pautan baharu" "Request a new link"}}</a>
           {{else if eq .Mode "baru"}}
-          <p class="auth__lead">Pilih kata laluan baharu untuk akaun anda.</p>
+          <p class="auth__lead">{{L $.Lang "Pilih kata laluan baharu untuk akaun anda." "Choose a new password for your account."}}</p>
           {{if .Error}}<p class="auth__error" role="alert">{{.Error}}</p>{{end}}
-          <form method="post" action="/reset-kata-laluan" class="auth__form">
+          <form method="post" action="{{P $.Lang "/reset-kata-laluan"}}" class="auth__form">
             <input type="hidden" name="token" value="{{.Token}}">
-            <label class="auth__field">Kata laluan baharu
+            <label class="auth__field">{{L $.Lang "Kata laluan baharu" "New password"}}
               <input type="password" name="password" autocomplete="new-password" minlength="8" required>
-              <small>Sekurang-kurangnya 8 aksara.</small>
+              <small>{{L $.Lang "Sekurang-kurangnya 8 aksara." "At least 8 characters."}}</small>
             </label>
-            <button class="btn btn--primary auth__submit" type="submit">Simpan Kata Laluan</button>
+            <button class="btn btn--primary auth__submit" type="submit">{{L $.Lang "Simpan Kata Laluan" "Save Password"}}</button>
           </form>
           {{else}}
-          <p class="auth__lead">Masukkan emel akaun anda dan kami akan menghantar pautan untuk menetapkan semula kata laluan.</p>
-          <form method="post" action="/lupa-kata-laluan" class="auth__form">
-            <label class="auth__field">Emel
+          <p class="auth__lead">{{L $.Lang "Masukkan emel akaun anda dan kami akan menghantar pautan untuk menetapkan semula kata laluan." "Enter your account email and we will send you a link to reset your password."}}</p>
+          <form method="post" action="{{P $.Lang "/lupa-kata-laluan"}}" class="auth__form">
+            <label class="auth__field">{{L $.Lang "Emel" "Email"}}
               <input type="email" name="email" autocomplete="email" required>
             </label>
-            <button class="btn btn--primary auth__submit" type="submit">Hantar Pautan</button>
+            <button class="btn btn--primary auth__submit" type="submit">{{L $.Lang "Hantar Pautan" "Send Link"}}</button>
           </form>
           {{end}}
         </div>
       </div>
     </div>
-    {{if or (eq .Mode "dihantar") (eq .Mode "minta")}}<p class="auth__switch"><a href="/log-masuk">Kembali ke Log Masuk</a></p>{{end}}
+    {{if or (eq .Mode "dihantar") (eq .Mode "minta")}}<p class="auth__switch"><a href="{{P $.Lang "/log-masuk"}}">{{L $.Lang "Kembali ke Log Masuk" "Back to Log In"}}</a></p>{{end}}
     {{end}}
   </div>
 </section>

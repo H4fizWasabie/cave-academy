@@ -88,6 +88,11 @@ func newRateLimits() *rateLimits {
 
 const tooManyAttempts = "Terlalu banyak cubaan. Sila cuba lagi dalam beberapa minit."
 
+// tooMany is that message in the request's language.
+func tooMany(r *http.Request) string {
+	return tr(r, tooManyAttempts, "Too many attempts. Please try again in a few minutes.")
+}
+
 // clientIP is the peer's IP. X-Forwarded-For is only believed when the peer is
 // loopback (a reverse proxy on this box), and then its last entry is used,
 // the one the proxy appended. IPv6 addresses are cut to their /64, since one

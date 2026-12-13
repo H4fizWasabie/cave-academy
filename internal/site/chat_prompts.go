@@ -121,6 +121,11 @@ Ingat bahawa anda tidak mewakili undang-undang pekerjaan atau polisi syarikat: u
 // time; a reminder at the very end is followed.
 const firstReplyNote = "\n\nPERINGATAN: Ini jawapan pertama dalam perbualan ini. Ayat terakhir jawapan anda mesti soalan nama, seperti dalam NAMA PENGGUNA."
 
+// englishSiteNote goes on the system message on the English site (/en), before
+// firstReplyNote. The prompts are Malay-first ("default to Malay when unclear");
+// this tells the model the visitor chose the English site.
+const englishSiteNote = "\n\nNOTE: This visitor is on the English version of the website. Answer in English unless they write to you in Malay."
+
 // callName is the account name as one short quoted line for the prompt: it is
 // user-supplied, so newlines, tabs and double quotes must not get through.
 func callName(name string) string {

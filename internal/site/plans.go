@@ -49,6 +49,21 @@ func (p Plan) Quota() string {
 // Duration is the length of one purchase.
 func (p Plan) Duration() string { return fmt.Sprintf("%d hari", p.Days) }
 
+// QuotaEN and DurationEN are Quota and Duration on the English site.
+func (p Plan) QuotaEN() string {
+	if p.MonthlyQuestions == 0 {
+		return "Unlimited questions every month"
+	}
+	return fmt.Sprintf("%d questions a month", p.MonthlyQuestions)
+}
+
+func (p Plan) DurationEN() string {
+	if p.Days == 1 {
+		return "1 day"
+	}
+	return fmt.Sprintf("%d days", p.Days)
+}
+
 func formatRM(sen int) string {
 	if sen%100 == 0 {
 		return fmt.Sprintf("RM%d", sen/100)
@@ -189,18 +204,23 @@ func (s *Server) unlockedAll(u *User) bool {
 }
 
 // lockedMsg is the refusal for a bot outside the user's free choice.
-func lockedMsg(u *User, baseURL string) string {
+func lockedMsg(r *http.Request, u *User, baseURL string) string {
 	own, _ := findBot(u.FreeBot)
-	return "Bot ini memerlukan langganan. Akaun percuma anda hanya boleh menggunakan Ask!Jea " + own.Name + ". Lihat pelan langganan di " + baseURL + "/pelan"
+	return tr(r, "Bot ini memerlukan langganan. Akaun percuma anda hanya boleh menggunakan Ask!Jea "+own.Name+". Lihat pelan langganan di ",
+		"This bot requires a subscription. Your free account can only use Ask!Jea "+own.Name+". See the subscription plans at ") + baseURL + lp(r, "/pelan")
 }
 
 // questionLimit is the user's questions per period (see entitlement), -1 for unlimited.
 func (s *Server) questionLimit(u *User) int { return s.entitlementOf(u).Limit }
 
-// note is the bot page's "Pelan Pro hingga 12/12/2026" line, "" without a subscription.
-func (e entitlement) note() string {
+// note is the bot page's "Pelan Pro hingga 12/12/2026" line ("Pro plan until 12 Dec 2026"
+// in English), "" without a subscription.
+func (e entitlement) note(lang string) string {
 	if e.Plan == "" {
 		return ""
+	}
+	if lang == "en" {
+		return e.Plan + " plan until " + e.Ends.In(klZone).Format("2 Jan 2006")
 	}
 	return "Pelan " + e.Plan + " hingga " + e.Ends.In(klZone).Format("02/01/2006")
 }
@@ -226,8 +246,10 @@ func (s *Server) pelan(w http.ResponseWriter, r *http.Request) {
 	u := s.currentUser(r)
 	if u != nil {
 		v.LoggedIn, v.Email = true, u.Email
-		v.Sub = s.entitlementOf(u).note()
+		v.Sub = s.entitlementOf(u).note(langOf(r))
 	}
-	s.render(w, "pelan", Page{Title: "Pelan Langganan", Description: "Pelan langganan Ask!Jea The Cave Academy: lebih banyak soalan sebulan untuk pendidik dan ibu bapa, pasukan jualan, pemimpin dan pembangunan diri.",
-		Nav: "bots", Crumb: "Pelan Langganan", CSS: []string{"pelan"}, User: u, Data: v})
+	title := tr(r, "Pelan Langganan", "Subscription Plans")
+	s.render(w, "pelan", Page{Title: title, Description: tr(r, "Pelan langganan Ask!Jea The Cave Academy: lebih banyak soalan sebulan untuk pendidik dan ibu bapa, pasukan jualan, pemimpin dan pembangunan diri.",
+		"Ask!Jea subscription plans from The Cave Academy: more questions a month for educators and parents, sales teams, leaders and self-development."),
+		Nav: "bots", Crumb: title, CSS: []string{"pelan"}, User: u, Data: v})
 }
