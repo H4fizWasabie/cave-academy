@@ -52,7 +52,7 @@ func (s *Server) trainerPanel(w http.ResponseWriter, r *http.Request) {
 			s.formSaved(r)
 			s.notifyAdmin("Permohonan baharu Trainer Panel", v, fields)
 		}
-		http.Redirect(w, r, "/trainer-panel?terima-kasih=1", http.StatusSeeOther)
+		http.Redirect(w, r, lp(r, "/trainer-panel?terima-kasih=1"), http.StatusSeeOther)
 	default:
 		http.Error(w, "Kaedah tidak dibenarkan", http.StatusMethodNotAllowed)
 	}

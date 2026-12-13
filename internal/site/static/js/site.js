@@ -10,7 +10,8 @@
     header.classList.toggle('is-open', open);
     document.body.classList.toggle('nav-locked', open);
     btn.setAttribute('aria-expanded', open);
-    btn.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+    var en = document.documentElement.lang === 'en';
+    btn.setAttribute('aria-label', open ? (en ? 'Close menu' : 'Tutup menu') : (en ? 'Open menu' : 'Buka menu'));
     if (!open && restoreFocus) btn.focus();
   }
 

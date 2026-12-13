@@ -58,6 +58,8 @@ func (s *Server) home(w http.ResponseWriter, r *http.Request) {
 	for i, p := range live {
 		trainers[i] = homeTrainer{trainerProfile: p, Color: brandColors[i%len(brandColors)]}
 	}
-	s.render(w, "home", Page{Title: "Utama", Description: "Platform latihan, rangkaian trainer profesional, Ask!Jea dan produk digital untuk membangunkan kompetensi individu, pasukan dan organisasi.", Nav: "home", CSS: []string{"home"},
+	s.render(w, "home", Page{Title: tr(r, "Utama", "Home"),
+		Description: tr(r, "Platform latihan, rangkaian trainer profesional, Ask!Jea dan produk digital untuk membangunkan kompetensi individu, pasukan dan organisasi.",
+			"A training platform, a network of professional trainers, Ask!Jea and digital products to build the competence of individuals, teams and organisations."), Nav: "home", CSS: []string{"home"},
 		Data: map[string]any{"Rooms": rooms, "Areas": trainingAreas, "Trainers": trainers}})
 }

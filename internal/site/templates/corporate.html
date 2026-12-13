@@ -10,7 +10,7 @@
     <p class="page-stage__lead">Program latihan berimpak tinggi untuk organisasi, jabatan dan agensi.</p>
     <div class="page-stage__actions">
       <a class="btn btn--primary" href="#rfq">Mohon Sebut Harga {{template "arrow"}}</a>
-      <a class="btn btn--line" href="https://wa.me/60123947200" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp 012-394 7200<span class="sr-only"> (tab baharu)</span></a>
+      <a class="btn btn--line" href="{{WA .Lang}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp 012-394 7200<span class="sr-only"> (tab baharu)</span></a>
       {{if .IntroVideo}}<a class="btn btn--line" href="{{.IntroVideo}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Lihat Video Pengenalan (2 Minit)</a>{{end}}
     </div>
   </div>
@@ -59,7 +59,7 @@
   <div class="wrap">
     <h2 class="h2" id="rfq-title">Mohon Sebut Harga (RFQ)</h2>
     {{if not .Data.Sent}}<p class="intro">Isi butiran di bawah dan kami akan menghubungi anda dengan cadangan program dan sebut harga.</p>{{end}}
-    <a class="more desk__wa" href="https://wa.me/60123947200" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Lebih suka WhatsApp? 012-394 7200<span class="sr-only"> (tab baharu)</span></a>
+    <a class="more desk__wa" href="{{WA .Lang}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Lebih suka WhatsApp? 012-394 7200<span class="sr-only"> (tab baharu)</span></a>
     <div class="desk__card">
       <div class="desk__head">
         {{if not .Data.Sent}}<small><span aria-hidden="true">*</span> Wajib diisi</small>{{end}}

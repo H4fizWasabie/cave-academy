@@ -146,6 +146,15 @@ body.nav-locked { overflow: hidden; }
 .wa-num { display: none; }
 @media (min-width: 640px) { .wa-num { display: inline; } .wa-short { display: none; } }
 
+/* BM | EN switch: a pill in the header actions on desktop, the first row of the mobile menu below that. */
+.lang { display: inline-flex; border: 1.5px solid #c9d6f5; border-radius: var(--r-pill); padding: 2px; background: var(--white); font: 700 13px var(--font-head); }
+.lang a { display: inline-flex; align-items: center; justify-content: center; min-width: 38px; min-height: 32px; padding: 0 10px; border-radius: var(--r-pill); color: var(--navy-brand); text-decoration: none; letter-spacing: .04em; }
+.lang a[aria-current] { background: var(--navy-brand); color: var(--white); }
+.lang a:not([aria-current]):hover { background: #eef5ff; }
+.lang a:focus-visible { outline: 2px solid var(--royal); outline-offset: 2px; }
+.nav__lang { display: flex; gap: .75rem; align-items: center; padding: 14px 0; font: 600 14px var(--font-head); color: #33406b; }
+@media (max-width: 1279px) { .header__actions .lang { display: none; } }
+
 .burger {
   display: inline-grid; place-items: center; width: var(--tap); height: var(--tap); padding: 0;
   background: none; border: 0; color: var(--navy-brand); cursor: pointer;
@@ -443,6 +452,7 @@ main:has(.pentas) + .site-footer { margin-top: 4.5rem; }
 
   .site-header .nav__logout { text-decoration-color: var(--royal); }
   .site-header .nav__logout:hover { background: none; }
+  .nav__lang { display: none; }
   .burger, .nav__signup { display: none; } /* desktop header has room for Log Masuk only; Daftar is a mobile-menu shortcut */
   .header__actions { margin-left: 0; gap: 10px; }
   .header__bar { gap: 10px; }
@@ -468,6 +478,14 @@ main:has(.pentas) + .site-footer { margin-top: 4.5rem; }
   .nav__sub a:hover { background: #eef5ff; color: var(--royal); }
 }
 @media (min-width: 1280px) and (max-width: 1319px) { .nav__list { gap: 10px; } }
+/* With the BM | EN switch the logged-in admin header (Admin, first name, Log Keluar) is the tightest, and the container stops at 1280px, so trim spacing at every desktop width, never the switch. */
+@media (min-width: 1280px) {
+  .site-header .container { padding-inline: 16px; }
+  .header__bar, .header__actions { gap: 6px; }
+  .nav__list { gap: 8px; }
+  .lang a { min-width: 32px; padding: 0 8px; }
+  .wa-pill { padding: 0 .8rem; }
+}
 
 /* Phones up to 400px: a slightly smaller brand so the WhatsApp pill and menu button fit. */
 @media (max-width: 400px) {

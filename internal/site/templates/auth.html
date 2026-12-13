@@ -12,7 +12,7 @@
           <h1 id="auth-title" class="auth__said">Anda pasti mahu log keluar?</h1>
         </div>
         <div class="auth__body">
-          <form method="post" action="/log-keluar">
+          <form method="post" action="{{P $.Lang "/log-keluar"}}">
             <button class="btn btn--primary auth__submit" type="submit">Log Keluar</button>
           </form>
         </div>
@@ -22,7 +22,7 @@
         </div>
         <div class="auth__body">
           {{if .Error}}<p class="auth__error" id="auth-error" role="alert">{{.Error}}</p>{{end}}
-          <form method="post" action="/{{if eq .Mode "daftar"}}daftar{{else}}log-masuk{{end}}" class="auth__form">
+          <form method="post" action="{{if eq .Mode "daftar"}}{{P $.Lang "/daftar"}}{{else}}{{P $.Lang "/log-masuk"}}{{end}}" class="auth__form">
             {{if .Next}}<input type="hidden" name="next" value="{{.Next}}">{{end}}
             {{if eq .Mode "daftar"}}
             <label class="auth__field">Nama <span class="req" aria-hidden="true">*</span>
@@ -57,8 +57,8 @@
     </div>
     {{if ne .Mode "keluar"}}
     <p class="auth__switch">
-      {{if eq .Mode "daftar"}}Sudah ada akaun? <a href="/log-masuk{{if .Next}}?next={{.Next}}{{end}}">Log masuk</a>
-      {{else}}Belum ada akaun? <a href="/daftar{{if .Next}}?next={{.Next}}{{end}}">Daftar</a>{{end}}
+      {{if eq .Mode "daftar"}}Sudah ada akaun? <a href="{{P $.Lang "/log-masuk"}}{{if .Next}}?next={{.Next}}{{end}}">Log masuk</a>
+      {{else}}Belum ada akaun? <a href="{{P $.Lang "/daftar"}}{{if .Next}}?next={{.Next}}{{end}}">Daftar</a>{{end}}
     </p>
     {{end}}
     {{end}}

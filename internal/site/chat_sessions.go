@@ -108,5 +108,5 @@ func (s *Server) sesiBaharu(w http.ResponseWriter, r *http.Request) {
 			log.Printf("new session: %v", err)
 		}
 	}
-	http.Redirect(w, r, "/ai-nlp-bots/"+bot.Slug, http.StatusSeeOther)
+	http.Redirect(w, r, lp(r, "/ai-nlp-bots/"+bot.Slug), http.StatusSeeOther)
 }

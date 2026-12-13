@@ -1,6 +1,14 @@
 # The Cave Academy website: v1 spec
 
-Client: The Cave Academy (thecaveacademy.com). Target: 10 Dec 2026. All public copy is Malay.
+Client: The Cave Academy (thecaveacademy.com). Target: 10 Dec 2026. Public copy is Malay and English (English under `/en`; see Languages).
+
+## Languages
+
+- Malay is the master and lives at the plain paths. English is the same route table under `/en` (`/en`, `/en/tentang-kami`, ...). `/static/`, `/healthz`, `/robots.txt`, `/sitemap.xml`, `/favicon.ico`, the BCL webhook and `/admin` (the back office stays Malay) exist only unprefixed and answer 404 under `/en`. There is no redirect by browser language: the address decides.
+- `ServeHTTP` (`lang.go`, `withLang`) strips `/en` and puts the language in the request context, so every handler is shared; POSTs work under both prefixes. `r.URL.Path` in a handler is always the Malay route path.
+- Templates: `Page.Lang` (`"ms"`/`"en"`) and `Page.EN` are filled in by `render`. `{{L .Lang "Hubungi Kami" "Contact Us"}}` for short strings, `{{if .EN}}...{{else}}...{{end}}` for prose, `{{P .Lang "/tentang-kami"}}` for every internal link and form action (it adds the `/en`). In Go: `tr(r, ms, en)` for messages and `lp(r, path)` for redirects and `next=` values. A page not yet translated shows its Malay copy under `/en` with the English header and footer.
+- SEO: `<html lang>`, `og:locale`, a canonical per language, `hreflang` ms / en / x-default (Malay) on every page and both versions in `sitemap.xml`. The header has a BM | EN switch to the same page (query kept).
+- Malay and English change together: a copy change needs both languages in the same PR.
 
 ## Goal
 

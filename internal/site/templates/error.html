@@ -7,8 +7,8 @@
     <h1 id="err-title">{{.Data.Heading}}</h1>
     <p class="err__text">{{.Data.Text}}</p>
     <div class="err__acts">
-      <a class="btn btn--primary" href="/">Kembali ke Utama {{template "arrow"}}</a>
-      <a class="btn btn--line" href="https://wa.me/60123947200" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp Chat</a>
+      <a class="btn btn--primary" href="{{P .Lang "/"}}">{{L .Lang "Kembali ke Utama" "Back to Home"}} {{template "arrow"}}</a>
+      <a class="btn btn--line" href="{{WA .Lang}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp Chat</a>
     </div>
   </div>
 </section>

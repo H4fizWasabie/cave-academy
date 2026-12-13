@@ -49,8 +49,10 @@ type Page struct {
 	SEO                         seoMeta  // canonical URL and share image; render fills it in (seo.go)
 	IntroVideo                  string   // Config.IntroVideoURL; render fills it in, templates hide the video button when ""
 	Data                        any
-	TS                          int64 // render time in unix seconds; render fills it in, forms post it back as "ts" (isBot)
-	HasTrainers                 bool  // at least one live Cave Trainer; render fills it in, the nav hides /trainer when false
+	TS                          int64  // render time in unix seconds; render fills it in, forms post it back as "ts" (isBot)
+	HasTrainers                 bool   // at least one live Cave Trainer; render fills it in, the nav hides /trainer when false
+	Lang                        string // "ms" or "en", from the request (lang.go); render fills it in
+	EN                          bool   // Lang == "en", for {{if .EN}}...{{else}}...{{end}}
 }
 
 // New opens the database, loads the templates and registers every route.
@@ -185,7 +187,7 @@ func loadTemplates() (map[string]*template.Template, error) {
 		if name == "layout.html" || name == "partials.html" {
 			continue
 		}
-		t, err := template.ParseFS(assets, "templates/layout.html", "templates/partials.html", f)
+		t, err := template.New(name).Funcs(templateFuncs).ParseFS(assets, "templates/layout.html", "templates/partials.html", f)
 		if err != nil {
 			return nil, err
 		}
@@ -212,7 +214,10 @@ func (s *Server) renderStatus(w http.ResponseWriter, status int, name string, p 
 	if rw, ok := w.(*reqWriter); ok && p.User == nil {
 		p.User = s.currentUser(rw.r)
 	}
+	p.Lang = "ms"
 	if rw, ok := w.(*reqWriter); ok {
+		p.Lang = langOf(rw.r)
+		p.EN = p.Lang == "en"
 		s.fillSEO(&p, rw.r, status)
 	}
 	var buf bytes.Buffer // buffer so a template error cannot leave half a page

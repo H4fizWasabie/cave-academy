@@ -289,7 +289,7 @@ func (s *Server) trainerEdit(w http.ResponseWriter, r *http.Request) {
 			http.Error(w, "Ralat dalaman", http.StatusInternalServerError)
 			return
 		}
-		http.Redirect(w, r, "/trainer/profil?disimpan=1", http.StatusSeeOther)
+		http.Redirect(w, r, lp(r, "/trainer/profil?disimpan=1"), http.StatusSeeOther)
 		return
 	default:
 		http.Error(w, "Kaedah tidak dibenarkan", http.StatusMethodNotAllowed)

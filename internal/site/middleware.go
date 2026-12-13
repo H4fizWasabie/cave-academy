@@ -47,7 +47,7 @@ func (w *statusWriter) Write(b []byte) (int, error) {
 func (w *statusWriter) Unwrap() http.ResponseWriter { return w.ResponseWriter }
 
 // ServeHTTP is the middleware chain: security headers, body cap, panic
-// recovery and an access log line, around the mux.
+// recovery, an access log line and the /en language prefix, around the mux.
 func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	start := time.Now()
 	sw := &statusWriter{ResponseWriter: w, status: http.StatusOK}
@@ -75,7 +75,12 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		// knowledgePath takes uploads: its handler sets its own, larger cap once the admin is known.
 		r.Body = http.MaxBytesReader(sw, r.Body, maxBody)
 	}
-	s.mux.ServeHTTP(&reqWriter{sw, r}, r) // reqWriter lets render find the logged-in user
+	req, served := withLang(r) // /en/... runs the same routes with the language in the context (lang.go)
+	if !served {
+		s.notFound(&reqWriter{sw, req}, req)
+		return
+	}
+	s.mux.ServeHTTP(&reqWriter{sw, req}, req) // reqWriter lets render find the logged-in user
 }
 
 // logPath is the request path for the log: the BCL webhook's secret key is
@@ -93,13 +98,15 @@ func (s *Server) notFound(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
-	s.errorPage(w, r, http.StatusNotFound, "Halaman tidak dijumpai", "Maaf, halaman yang anda cari tiada atau telah dialihkan.")
+	s.errorPage(w, r, http.StatusNotFound, tr(r, "Halaman tidak dijumpai", "Page not found"),
+		tr(r, "Maaf, halaman yang anda cari tiada atau telah dialihkan.", "Sorry, the page you are looking for does not exist or has moved."))
 }
 
 // serverError renders the styled 500 page.
 func (s *Server) serverError(w http.ResponseWriter, r *http.Request) {
-	s.errorPage(w, r, http.StatusInternalServerError, "Sesuatu tidak kena",
-		"Maaf, berlaku ralat di pihak kami. Sila cuba lagi sebentar lagi, atau hubungi kami melalui WhatsApp.")
+	s.errorPage(w, r, http.StatusInternalServerError, tr(r, "Sesuatu tidak kena", "Something went wrong"),
+		tr(r, "Maaf, berlaku ralat di pihak kami. Sila cuba lagi sebentar lagi, atau hubungi kami melalui WhatsApp.",
+			"Sorry, something went wrong on our side. Please try again in a moment, or contact us on WhatsApp."))
 }
 
 type errorData struct {
@@ -156,8 +163,9 @@ func (a *abuseLimits) useClock(now func() time.Time) {
 func (s *Server) formAllowed(w http.ResponseWriter, r *http.Request) bool {
 	if s.abuse.formsIP.over(clientIP(r)) || s.abuse.formsDay.over("all") {
 		log.Printf("forms: limit hit, ip=%s", clientIP(r))
-		s.errorPage(w, r, http.StatusTooManyRequests, "Terlalu banyak penghantaran borang",
-			"Terlalu banyak penghantaran borang. Sila cuba lagi dalam sejam, atau hubungi kami di WhatsApp.")
+		s.errorPage(w, r, http.StatusTooManyRequests, tr(r, "Terlalu banyak penghantaran borang", "Too many form submissions"),
+			tr(r, "Terlalu banyak penghantaran borang. Sila cuba lagi dalam sejam, atau hubungi kami di WhatsApp.",
+				"Too many form submissions. Please try again in an hour, or contact us on WhatsApp."))
 		return false
 	}
 	return true

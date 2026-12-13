@@ -24,7 +24,7 @@
       for (var i = 0; i < pages(); i++) {
         var b = document.createElement('button');
         b.type = 'button';
-        b.setAttribute('aria-label', 'Slaid ' + (i + 1));
+        b.setAttribute('aria-label', (document.documentElement.lang === 'en' ? 'Slide ' : 'Slaid ') + (i + 1));
         b.addEventListener('click', go.bind(null, i));
         dots.appendChild(b);
       }

@@ -18,6 +18,11 @@ type seoMeta struct {
 	Canonical   string
 	Image       string
 	Description string
+	Locale      string // og:locale
+	AltMS       string // absolute URLs of this page in each language, for hreflang; "" when the page has no pair
+	AltEN       string
+	HrefMS      string // the same, as paths with the query string, for the header's language switch
+	HrefEN      string
 }
 
 // baseURL is the public origin without a trailing slash.
@@ -34,8 +39,24 @@ func (s *Server) fillSEO(p *Page, r *http.Request, status int) {
 		p.SEO.Description = defaultDescription
 	}
 	p.SEO.Image = s.baseURL() + "/static/img/og-image.jpg"
+	p.SEO.Locale = map[string]string{"ms": "ms_MY", "en": "en_MY"}[p.Lang]
+	path := r.URL.Path // the route path: /en is already stripped
 	if status == http.StatusOK {
-		p.SEO.Canonical = s.baseURL() + r.URL.Path
+		p.SEO.Canonical = s.baseURL() + langPath(p.Lang, path)
+	}
+	switch {
+	case isUnprefixed(path): // the back office is Malay only
+	case status == http.StatusNotFound: // no pair: the switch goes to the home page
+		p.SEO.HrefMS, p.SEO.HrefEN = "/", "/en"
+	default:
+		q := ""
+		if r.URL.RawQuery != "" {
+			q = "?" + r.URL.RawQuery
+		}
+		p.SEO.HrefMS, p.SEO.HrefEN = path+q, langPath("en", path)+q
+		if status == http.StatusOK {
+			p.SEO.AltMS, p.SEO.AltEN = s.baseURL()+path, s.baseURL()+langPath("en", path)
+		}
 	}
 }
 
@@ -54,7 +75,7 @@ func (s *Server) robots(w http.ResponseWriter, r *http.Request) {
 
 func (s *Server) sitemap(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/xml; charset=utf-8")
-	fmt.Fprint(w, `<?xml version="1.0" encoding="UTF-8"?>`+"\n"+`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`+"\n")
+	fmt.Fprint(w, `<?xml version="1.0" encoding="UTF-8"?>`+"\n"+`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">`+"\n")
 	paths := sitemapPaths
 	if rows, err := s.db.Query(`SELECT slug FROM trainer_profiles WHERE published = 1 AND status = ? ORDER BY slug`, statusCaveTrainer); err != nil {
 		log.Printf("sitemap: %v", err)
@@ -68,7 +89,12 @@ func (s *Server) sitemap(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	for _, p := range paths {
-		fmt.Fprintf(w, "  <url><loc>%s%s</loc></url>\n", s.baseURL(), p)
+		ms, en := s.baseURL()+p, s.baseURL()+langPath("en", p)
+		for _, loc := range []string{ms, en} {
+			fmt.Fprintf(w, "  <url><loc>%s</loc>"+
+				`<xhtml:link rel="alternate" hreflang="ms" href="%s"/><xhtml:link rel="alternate" hreflang="en" href="%s"/>`+
+				`<xhtml:link rel="alternate" hreflang="x-default" href="%s"/></url>`+"\n", loc, ms, en, ms)
+		}
 	}
 	fmt.Fprint(w, "</urlset>\n")
 }
