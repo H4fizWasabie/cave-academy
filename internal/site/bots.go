@@ -88,7 +88,7 @@ var bots = []Bot{
 		ExamplesEN: []string{
 			"I feel stressed by a workload that never ends. What can I do?",
 			"I lack confidence when speaking in front of a crowd. How can I build it?",
-			"I have a few goals but I don't know where to start. How do I identify my potential?",
+			"I have a few goals but I don't know where to start. How do I discover my potential?",
 		}},
 }
 

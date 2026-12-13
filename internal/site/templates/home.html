@@ -99,7 +99,7 @@
       <div>
         <h2>{{L .Lang "Mengapa Gabungan AI + NLP + Leadership + Psychology + Self-Development Penting?" "Why Does Combining AI + NLP + Leadership + Psychology + Self-Development Matter?"}}</h2>
         <span class="rule" aria-hidden="true"></span>
-        <p>{{if .EN}}In a world that is growing more complex and driven by AI, people need a balance between <strong>technological intelligence (AI)</strong> and <strong>human intelligence</strong>. Together they strengthen how we think, understand behaviour, lead, build relationships and develop our potential, thoroughly and effectively.{{else}}Di dunia yang semakin kompleks dan dipacu oleh AI, manusia memerlukan keseimbangan antara <strong>kecerdasan teknologi (AI)</strong> dan <strong>kecerdasan manusia (Human Intelligence)</strong>. Gabungan ini memperkukuh cara kita berfikir, memahami tingkah laku, memimpin, membina hubungan dan mengembangkan potensi diri secara menyeluruh dan berkesan.{{end}}</p>
+        <p>{{if .EN}}In a world that is growing more complex and driven by AI, people need a balance between <strong>technological intelligence (AI)</strong> and <strong>human intelligence</strong>. Together they strengthen how we think, understand behaviour, lead, build relationships and develop our potential.{{else}}Di dunia yang semakin kompleks dan dipacu oleh AI, manusia memerlukan keseimbangan antara <strong>kecerdasan teknologi (AI)</strong> dan <strong>kecerdasan manusia (Human Intelligence)</strong>. Gabungan ini memperkukuh cara kita berfikir, memahami tingkah laku, memimpin, membina hubungan dan mengembangkan potensi diri secara menyeluruh dan berkesan.{{end}}</p>
       </div>
     </div>
 
@@ -164,18 +164,18 @@
       </li>
       {{end}}
     </ul>
-    {{if not .User}}<p class="free">{{if .EN}}Free account: pick one bot, 5 questions a day. Subscribe to use all four bots. <a href="/en/daftar?next=/en/ai-nlp-bots">Sign up free</a>{{else}}Akaun percuma: pilih satu bot, 5 soalan sehari. Langgan untuk guna keempat-empat bot. <a href="/daftar?next=/ai-nlp-bots">Daftar percuma</a>{{end}}</p>{{end}}
+    {{if not .User}}<p class="free">{{if .EN}}Free account: pick one bot, 5 questions a day. Subscribe to use all four bots. <a href="/en/daftar?next=/en/ai-nlp-bots">Sign Up Free</a>{{else}}Akaun percuma: pilih satu bot, 5 soalan sehari. Langgan untuk guna keempat-empat bot. <a href="/daftar?next=/ai-nlp-bots">Daftar percuma</a>{{end}}</p>{{end}}
   </div>
 </section>
 
 <section class="sec" id="program" aria-labelledby="prog-h">
   <div class="wrap">
     <div class="head-bar">
-      <h2 class="h2" id="prog-h">Highlight Program &amp; Training</h2>
+      <h2 class="h2" id="prog-h">{{L .Lang "Highlight Program & Training" "Programme & Training Highlights"}}</h2>
       <span class="rule" aria-hidden="true"></span>
       <p>{{if .EN}}Among the programmes we have delivered with government agencies, schools, training institutions and private organisations.{{else}}Antara program yang telah dilaksanakan bersama agensi kerajaan, sekolah, institusi latihan dan organisasi swasta.{{end}}</p>
     </div>
-    <div class="car" role="region" aria-roledescription="carousel" aria-label="Highlight Program &amp; Training">
+    <div class="car" role="region" aria-roledescription="carousel" aria-label="{{L .Lang "Highlight Program & Training" "Programme & Training Highlights"}}">
       <div class="car__track" role="group" aria-label="{{L .Lang "Gambar program" "Programme photos"}}" tabindex="0">
         <figure class="car__slide"><img src="/static/img/home-pdrm-bukit-aman.jpg" alt="{{L .Lang "Latihan AI untuk pegawai PDRM di Bukit Aman" "AI training for PDRM officers at Bukit Aman"}}" width="1200" height="561" loading="lazy"><figcaption class="chipcap"><div><b>{{L .Lang "Latihan AI untuk Pegawai" "AI Training for Officers"}}</b><span>PDRM, Bukit Aman</span></div></figcaption></figure>
         <figure class="car__slide"><img src="/static/img/home-gmi-tvet.jpg" alt="{{L .Lang "Peserta bengkel AI for TVET Instructors di German-Malaysian Institute" "Participants of the AI for TVET Instructors workshop at the German-Malaysian Institute"}}" width="1200" height="900" loading="lazy"><figcaption class="chipcap"><div><b>AI for TVET Instructors</b><span>German-Malaysian Institute</span></div></figcaption></figure>
@@ -231,13 +231,13 @@
         <div>
           <label class="rfq__lbl" for="participants">{{L .Lang "Bilangan peserta" "Number of participants"}}</label>
           <div class="pax">
-            <button type="button" data-step="-5" aria-label="{{L .Lang "Kurangkan 5 peserta" "Decrease by 5 participants"}}" hidden>&minus;</button>
+            <button type="button" data-step="-5" aria-label="{{L .Lang "Kurangkan 5 peserta" "Remove 5 participants"}}" hidden>&minus;</button>
             <input id="participants" name="participants" type="number" inputmode="numeric" min="5" max="500" value="25">
             <button type="button" data-step="5" aria-label="{{L .Lang "Tambah 5 peserta" "Add 5 participants"}}" hidden>+</button>
           </div>
         </div>
         <button class="btn btn--sun btn--block" type="submit">{{L .Lang "Mohon Sebut Harga" "Request a Quote"}} {{template "arrow"}}</button>
-        <p class="rfq__note">{{L .Lang "Langkah seterusnya: butiran organisasi. Kami balas dengan cadangan program." "Next step: your organisation's details. We reply with a programme proposal."}}</p>
+        <p class="rfq__note">{{L .Lang "Langkah seterusnya: butiran organisasi. Kami balas dengan cadangan program." "Next step: your organisation's details. We will reply with a programme proposal."}}</p>
       </form>
     </div>
   </div>
