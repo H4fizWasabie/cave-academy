@@ -136,7 +136,7 @@ func TestBotPageLoggedOutShowsBotAndSignupCard(t *testing.T) {
 	}
 	for _, want := range []string{
 		"Ask!Jea Educators", "Membantu pendidik dan ibu bapa", "Bilik",
-		"Daftar percuma dan pilih satu bot", "Akaun percuma: 5 soalan sehari untuk satu bot pilihan anda",
+		"Daftar percuma dan pilih satu bot", "Akaun percuma: pilih satu bot dan tanya 5 soalan sehari",
 		`href="/daftar?next=%2fai-nlp-bots%2feducators"`, `href="/log-masuk?next=%2fai-nlp-bots%2feducators"`,
 	} {
 		if !strings.Contains(strings.ToLower(body), strings.ToLower(want)) {
@@ -401,7 +401,7 @@ func TestMissingKeyAnswersNotConfigured(t *testing.T) {
 	c := signUp(t, g.s, "siti@example.com")
 	code, out := g.sendJSON("hr", "Soalan", c)
 	msg, _ := out["error"].(string)
-	if code != http.StatusServiceUnavailable || !strings.Contains(msg, "belum dikonfigurasi") || out["remaining"] != float64(freeDaily) {
+	if code != http.StatusServiceUnavailable || !strings.Contains(msg, "belum disediakan") || out["remaining"] != float64(freeDaily) {
 		t.Errorf("no key: %d %v", code, out)
 	}
 	if g.or.count() != 0 || g.rows(t, `1=1`) != 0 {

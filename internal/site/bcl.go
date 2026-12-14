@@ -247,7 +247,7 @@ func (s *Server) takeBCLOrder(ctx context.Context, order string) (string, error)
 	var uid int64
 	switch err := s.db.QueryRow(`SELECT id FROM users WHERE email = ?`, email).Scan(&uid); {
 	case err == sql.ErrNoRows:
-		return hold("tiada akaun dengan emel pembayar")
+		return hold("tiada akaun dengan e-mel pembayar")
 	case err != nil:
 		return "", err
 	}

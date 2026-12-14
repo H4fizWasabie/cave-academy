@@ -28,9 +28,9 @@
             <button class="btn btn--primary auth__submit" type="submit">{{L $.Lang "Simpan Kata Laluan" "Save Password"}}</button>
           </form>
           {{else}}
-          <p class="auth__lead">{{L $.Lang "Masukkan emel akaun anda dan kami akan menghantar pautan untuk menetapkan semula kata laluan." "Enter your account email and we will send you a link to reset your password."}}</p>
+          <p class="auth__lead">{{L $.Lang "Masukkan e-mel akaun anda dan kami akan menghantar pautan untuk menetapkan semula kata laluan." "Enter your account email and we will send you a link to reset your password."}}</p>
           <form method="post" action="{{P $.Lang "/lupa-kata-laluan"}}" class="auth__form">
-            <label class="auth__field">{{L $.Lang "Emel" "Email"}}
+            <label class="auth__field">{{L $.Lang "E-mel" "Email"}}
               <input type="email" name="email" autocomplete="email" required>
             </label>
             <button class="btn btn--primary auth__submit" type="submit">{{L $.Lang "Hantar Pautan" "Send Link"}}</button>

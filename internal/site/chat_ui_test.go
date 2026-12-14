@@ -15,7 +15,7 @@ func TestSubscriptionPopupOnlyForRestrictedAccounts(t *testing.T) {
 	free := signUpWith(t, g.s, "siti@example.com", "hr")
 	body := request(g.s, "/ai-nlp-bots/hr", free).Body.String()
 	for _, want := range []string{
-		`<dialog class="up" id="jea-up"`, "Buka keempat-empat bot Ask!Jea", `href="/pelan">Lihat pelan dan harga`, "data-up-close", "data-upgrade", "Naik taraf untuk semua bot",
+		`<dialog class="up" id="jea-up"`, "Gunakan keempat-empat bot Ask!Jea", `href="/pelan">Lihat pelan dan harga`, "data-up-close", "data-upgrade", "Naik taraf untuk menggunakan semua bot",
 		"Bot anda", `<span class="sr-only">Perlu langganan</span>`,
 	} {
 		if !strings.Contains(body, want) {
@@ -80,7 +80,7 @@ func TestLimitReachedReplacesTheComposer(t *testing.T) {
 		}
 	}
 	body = request(g.s, "/ai-nlp-bots/hr", c).Body.String()
-	for _, want := range []string{"data-limit-box>", "data-composer hidden", fmt.Sprintf("Anda sudah guna %d soalan hari ini", freeDaily), `<progress class="meter" max="5" value="0"`} {
+	for _, want := range []string{"data-limit-box>", "data-composer hidden", fmt.Sprintf("Anda telah menggunakan kesemua %d soalan hari ini", freeDaily), `<progress class="meter" max="5" value="0"`} {
 		if !strings.Contains(body, want) {
 			t.Errorf("page at the limit lacks %q", want)
 		}

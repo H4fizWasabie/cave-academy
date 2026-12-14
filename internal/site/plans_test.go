@@ -106,7 +106,7 @@ func TestChatUsesTheTierLimitAndPointsToPelan(t *testing.T) {
 
 	// The page shows the real counter and the plan with its end date (KL), not x/3.
 	body := request(g.s, "/ai-nlp-bots/hr", c).Body.String()
-	for _, want := range []string{"Baki soalan bulan ini", `data-limit="5">0/5<`, "Anda sudah guna 5 soalan bulan ini", "Pelan Pro hingga 08/04/2026"} {
+	for _, want := range []string{"Baki soalan bulan ini", `data-limit="5">0/5<`, "Anda telah menggunakan kesemua 5 soalan bulan ini", "Pelan Pro hingga 08/04/2026"} {
 		if !strings.Contains(body, want) {
 			t.Errorf("bot page missing %q", want)
 		}
@@ -152,7 +152,7 @@ func TestPelanPageShowsActivePlans(t *testing.T) {
 
 	_, body := get(t, g.s, "/pelan")
 	for _, want := range []string{"Pro", "RM29.50", "20 soalan sebulan", "30 hari", "Tanpa Had", "RM99", "Soalan tanpa had setiap bulan", "90 hari",
-		`href="/daftar?next=/pelan"`, "emel yang sama"} {
+		`href="/daftar?next=/pelan"`, "e-mel yang sama"} {
 		if !strings.Contains(body, want) {
 			t.Errorf("pricing page missing %q", want)
 		}
@@ -301,7 +301,7 @@ func TestSubscriberLimitIsPerKLMonth(t *testing.T) {
 		t.Helper()
 		code, out := g.sendJSON("hr", "Soalan lebih", c)
 		msg, _ := out["error"].(string)
-		if code != http.StatusTooManyRequests || !strings.Contains(msg, "had soalan bulan ini (3 soalan sebulan)") || !strings.Contains(msg, "1 haribulan depan") || strings.Contains(msg, "hari ini") || !strings.Contains(msg, "https://thecaveacademy.com/pelan") {
+		if code != http.StatusTooManyRequests || !strings.Contains(msg, "had soalan bulan ini (3 soalan sebulan)") || !strings.Contains(msg, "1 hari bulan depan") || strings.Contains(msg, "hari ini") || !strings.Contains(msg, "https://thecaveacademy.com/pelan") {
 			t.Errorf("%s: %d %q", when, code, msg)
 		}
 	}
@@ -311,7 +311,7 @@ func TestSubscriberLimitIsPerKLMonth(t *testing.T) {
 	g.clock = time.Date(2026, 3, 31, 23, 59, 0, 0, testKL)
 	refused("last minute of the month")
 	body := request(g.s, "/ai-nlp-bots/hr", c).Body.String()
-	for _, want := range []string{"Baki soalan bulan ini", "Baki bulan ini: ", "Anda sudah guna 3 soalan bulan ini", "1 haribulan depan"} {
+	for _, want := range []string{"Baki soalan bulan ini", "Baki bulan ini: ", "Anda telah menggunakan kesemua 3 soalan bulan ini", "1 hari bulan depan"} {
 		if !strings.Contains(body, want) {
 			t.Errorf("bot page missing %q", want)
 		}

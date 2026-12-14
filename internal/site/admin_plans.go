@@ -262,7 +262,7 @@ func (s *Server) grantUnmatched(r *http.Request) (msg string, err error) {
 	var uid int64
 	switch err := s.db.QueryRow(`SELECT id FROM users WHERE email = ?`, normalizeEmail(r.PostFormValue("email"))).Scan(&uid); {
 	case err == sql.ErrNoRows:
-		return "Tiada akaun dengan emel itu. Minta pengguna mendaftar dahulu.", nil
+		return "Tiada akaun dengan e-mel itu. Minta pengguna mendaftar dahulu.", nil
 	case err != nil:
 		return "", err
 	}

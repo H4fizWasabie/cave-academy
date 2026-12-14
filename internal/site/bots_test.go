@@ -19,7 +19,7 @@ func TestBotsLandingHasKeyContent(t *testing.T) {
 		"Daftar Percuma", "Log Masuk", `href="/daftar?next=/ai-nlp-bots"`, `href="/log-masuk?next=/ai-nlp-bots"`,
 		"BILIK", "Ask!Jea Educators &amp; Parents", "Ask!Jea Sales &amp; Marketing", "Ask!Jea Management", "Ask!Jea Self-Development",
 		`href="/ai-nlp-bots/educators"`, `href="/ai-nlp-bots/sales-marketing"`, `href="/ai-nlp-bots/hr"`, `href="/ai-nlp-bots/stres"`,
-		"Akaun percuma: 5 soalan sehari untuk satu bot pilihan anda",
+		"Akaun percuma: pilih satu bot dan tanya 5 soalan sehari",
 	} {
 		if !strings.Contains(body, want) {
 			t.Errorf("bots landing missing %q", want)
