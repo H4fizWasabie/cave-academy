@@ -86,15 +86,16 @@ AWS_ACCESS_KEY_ID=...          # the cave LMS R2 backup keys
 AWS_SECRET_ACCESS_KEY=...
 RESTIC_REPOSITORY=s3:https://<account id>.r2.cloudflarestorage.com/<bucket>/cave-academy
 RESTIC_PASSWORD=...            # same as /etc/cave-lms/restic-password
+ALERT_EMAIL=...                # who gets the failure email
 ```
 
-**Keep the restic password in a password manager**: if the VPS is lost, so is this file, and the R2 snapshots cannot be opened without it. A failed run shows as a failed `cave-academy-backup.service` (no email alert yet).
+**Keep the restic password in a password manager**: if the VPS is lost, so is this file, and the R2 snapshots cannot be opened without it. When a run fails, `cave-academy-backup-failed.service` emails `ALERT_EMAIL` through Brevo (the key and `MAIL_FROM` from `/etc/cave-academy/env`) with the last log lines.
 
 ```bash
 ssh vps 'set -a; . /etc/cave-academy/backup.env; set +a; restic snapshots'
 ```
 
-To restore from R2 on any machine: export the four values above, then `restic restore latest --target /tmp/cave-restore` and use the `.db` file under it as in "Restore a backup" below.
+To restore from R2 on any machine: export the first four values above, then `restic restore latest --target /tmp/cave-restore` and use the `.db` file under it as in "Restore a backup" below.
 
 ### Restore a backup
 

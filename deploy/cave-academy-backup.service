@@ -3,6 +3,7 @@
 Description=The Cave Academy daily database backup (local and R2)
 After=network-online.target
 Wants=network-online.target
+OnFailure=cave-academy-backup-failed.service
 
 [Service]
 Type=oneshot
