@@ -171,7 +171,6 @@ type botView struct {
 	ReadOnly   bool      // Messages are a past session's: no form, no chips
 	ViewID     int64     // the past session being read
 	ViewWhen   string    // when it began
-	NewHidden  bool      // the current session is empty, so "Sesi baharu" waits for its first reply
 	OverMemory bool      // the session has more questions than the bot remembers
 
 	Locked     bool   // a free account's other bot: a subscription block instead of the chat
@@ -254,7 +253,6 @@ func (s *Server) renderBot(w http.ResponseWriter, r *http.Request, status int, b
 	} else if u != nil {
 		cur := s.currentSession(u, bot)
 		v.Messages = s.pageHistory(u, bot, cur)
-		v.NewHidden = len(v.Messages) == 0
 		if sid != 0 && sid != cur {
 			when, ok := s.sessionStart(langOf(r), u, bot, sid)
 			if !ok {
