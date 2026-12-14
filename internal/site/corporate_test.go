@@ -50,7 +50,7 @@ func TestCorporatePageHasKeyContent(t *testing.T) {
 	for _, want := range []string{
 		"Corporate Training &amp; ", "RFQ", "Program latihan berimpak tinggi untuk organisasi, jabatan dan agensi.",
 		"Bidang Latihan Popular", "Kepimpinan &amp; Pengurusan", "Keberkesanan Organisasi", "Pembangunan Pasukan", "AI, NLP &amp; Komunikasi Berimpak",
-		"Proses Pelaksanaan Latihan", "Langkah 1", "Perbincangan keperluan", "Langkah 4", "Penilaian &amp; impak",
+		"Proses Pelaksanaan Latihan", "Langkah 1", "Perbincangan keperluan", "Langkah 4", "Penilaian dan impak",
 		`class="desk__card"`, `class="reg-strip"`, `href="/corporate-training?training_area=Pembangunan%20Pasukan#rfq"`,
 		"Mohon Sebut Harga (RFQ)", `href="#rfq"`,
 		`id="rfq"`, `method="post"`, `action="/corporate-training#rfq"`,
