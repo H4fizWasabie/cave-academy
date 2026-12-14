@@ -28,7 +28,7 @@ const (
 	historyTurns = 12             // stored turns of the current session sent to the model (6 question-and-answer pairs)
 	sessionIdle  = 24 * time.Hour // silence after which the next question opens a new session
 	pageMessages = 50             // stored turns shown on the page
-	maxTokens    = 800
+	maxTokens    = 2000
 	orTimeout    = 30 * time.Second
 	orEndpoint   = "https://openrouter.ai/api/v1/chat/completions"
 	dbTime       = "2006-01-02 15:04:05"
