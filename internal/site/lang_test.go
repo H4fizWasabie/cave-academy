@@ -103,6 +103,7 @@ func TestEnglishHomeLinksStayUnderEN(t *testing.T) {
 		`href="/en/log-masuk"`, `href="/en/daftar"`, `href="/en/daftar?next=/en/ai-nlp-bots"`, `href="/en/dasar-privasi"`,
 		`action="/en/corporate-training#rfq"`, `href="#mula"`, `href="#bilik"`,
 		`Request a Quote`, `Start Chatting`, `Home`, `Contact Us`,
+		`Request a Quotation`, `Try Ask!Jea for Free`, `Scroll down`, `Empower Minds. Shape Leaders.`, `Together with <strong>The Cave Consult (TCC)</strong> team`,
 		`Helps educators and parents understand behaviour`,
 		`Befrienders KL on 03-7627 2929`, `call 999`,
 		`<title>Home | The Cave Academy</title>`,
