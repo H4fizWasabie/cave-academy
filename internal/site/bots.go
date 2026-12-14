@@ -166,7 +166,6 @@ type botView struct {
 	Limit     int
 	Error     template.HTML // message of a refused or failed send (no-JS path)
 	Draft     string        // the refused message, so the user does not lose it
-	PlanNote  string        // "Pelan Pro hingga 12/12/2026" while a subscription runs, else ""
 
 	Sessions   []sesiRow // "Sesi lepas": the latest past sessions with this bot
 	ReadOnly   bool      // Messages are a past session's: no form, no chips
@@ -245,7 +244,7 @@ func (s *Server) renderBot(w http.ResponseWriter, r *http.Request, status int, b
 			v.Bots = append(v.Bots, botRow{Bot: b, Current: b.Slug == bot.Slug, Own: v.Restricted && b.Slug == v.OwnSlug, Locked: v.Restricted && b.Slug != v.OwnSlug})
 		}
 		e := s.entitlementOf(u)
-		v.Free, v.Monthly, v.Limit, v.PlanNote = e.Limit >= 0, e.Monthly, e.Limit, e.note(langOf(r))
+		v.Free, v.Monthly, v.Limit = e.Limit >= 0, e.Monthly, e.Limit
 		v.Remaining = s.remaining(u)
 	}
 	if u != nil && !s.canUseBot(u, bot.Slug) {

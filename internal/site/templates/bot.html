@@ -56,7 +56,6 @@
         <div>
           <h1>{{.Bot.Title}}</h1>
           <small>{{L $.Lang "Bot AI, bukan manusia" "AI bot, not a human"}}</small>
-          {{with .PlanNote}}<small class="chat__plan">{{.}}</small>{{end}}
         </div>
       </div>
       <a class="bar__home" href="{{P $.Lang "/"}}"><svg class="ji" aria-hidden="true"><use href="#j-back"/></svg><span>{{L $.Lang "Laman utama" "Home"}}</span></a>
@@ -109,7 +108,7 @@
           <p class="count"><span>{{.Bot.Title}}</span>{{if .Free}}<span role="status" aria-live="polite" aria-atomic="true">{{if $.EN}}Left {{if .Monthly}}this month{{else}}today{{end}}{{else}}Baki {{if .Monthly}}bulan ini{{else}}hari ini{{end}}{{end}}: <b data-count data-limit="{{.Limit}}">{{.Remaining}}/{{.Limit}}</b></span>{{end}}</p>
           <form class="composer" method="post" action="{{P $.Lang "/ai-nlp-bots/"}}{{.Bot.Slug}}" data-chat-form>
             <label class="sr-only" for="chat-input">{{L $.Lang "Soalan anda" "Your question"}}</label>
-            <textarea id="chat-input" name="message" rows="1" maxlength="1000" placeholder="{{L $.Lang "Tanya Ask!Jea apa sahaja..." "Ask me anything..."}}" required>{{.Draft}}</textarea>
+            <textarea id="chat-input" name="message" rows="1" maxlength="1000" placeholder="{{L $.Lang "Tanya PICO apa sahaja..." "Ask PICO anything..."}}" required>{{.Draft}}</textarea>
             <button class="send" type="submit" aria-label="{{L $.Lang "Hantar soalan" "Send question"}}"><svg class="ji" aria-hidden="true"><use href="#j-send"/></svg></button>
           </form>
           <p class="fine">{{L $.Lang "Jawapan AI mungkin tidak tepat dan bukan nasihat perubatan, undang-undang atau kewangan." "AI answers may be inaccurate and are not medical, legal or financial advice."}}</p>
