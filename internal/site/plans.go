@@ -215,8 +215,8 @@ func (s *Server) unlockedAll(u *User) bool {
 // lockedMsg is the refusal for a bot outside the user's free choice.
 func lockedMsg(r *http.Request, u *User, baseURL string) string {
 	own, _ := findBot(u.FreeBot)
-	return tr(r, "Bot ini memerlukan langganan. Akaun percuma anda hanya boleh menggunakan Ask!Jea "+own.Name+". Lihat pelan langganan di ",
-		"This bot requires a subscription. Your free account can only use Ask!Jea "+own.Name+". See the subscription plans at ") + baseURL + lp(r, "/pelan")
+	return tr(r, "Bot ini memerlukan langganan. Akaun percuma anda hanya boleh menggunakan "+own.Title()+". Lihat pelan langganan di ",
+		"This bot requires a subscription. Your free account can only use "+own.Title()+". See the subscription plans at ") + baseURL + lp(r, "/pelan")
 }
 
 // questionLimit is the user's questions per period (see entitlement), -1 for unlimited.

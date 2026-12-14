@@ -9,7 +9,7 @@ import (
 
 // Bot is one of the NLP chatbots. Slug is the URL segment, Name the
 // short name ("Educators & Parents", English in both languages); the full title
-// is "Ask!Jea " + Name. Desc, Icon (symbol id in partials.html) and CTA are the
+// is Title() ("PICO for " + Name). Desc, Icon (symbol id in partials.html) and CTA are the
 // landing page copy (the Pentas pages draw rooms, so Icon and CTA are currently
 // unused by the templates). Examples are the three starter questions on the
 // bot's page. Notice, when set, is a short statement shown on the bot's page
@@ -30,6 +30,9 @@ type Bot struct {
 	Short      string // two letters on the bot's avatar
 	Hue        string // colour class (chat.css) of the avatar and the pills
 }
+
+// Title is the bot's full name, the same on the BM and EN sites.
+func (b Bot) Title() string { return "PICO for " + b.Name }
 
 var bots = []Bot{
 	{Slug: "educators", Name: "Educators & Parents",
@@ -271,5 +274,5 @@ func (s *Server) renderBot(w http.ResponseWriter, r *http.Request, status int, b
 			v.OverMemory = questions > historyTurns/2
 		}
 	}
-	s.renderStatus(w, status, "bot", Page{Title: "Ask!Jea " + bot.Name, Description: tr(r, bot.Desc, bot.DescEN), Nav: "bots", Crumb: bot.Name, CrumbParent: "Ask!Jea", CrumbParentURL: "/ai-nlp-bots", CSS: []string{"chat"}, User: u, Data: v})
+	s.renderStatus(w, status, "bot", Page{Title: bot.Title(), Description: tr(r, bot.Desc, bot.DescEN), Nav: "bots", Crumb: bot.Title(), CrumbParent: "Ask!Jea", CrumbParentURL: "/ai-nlp-bots", CSS: []string{"chat"}, User: u, Data: v})
 }

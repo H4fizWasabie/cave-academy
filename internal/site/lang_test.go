@@ -564,7 +564,7 @@ func TestPart3PagesHaveNoLeftoverMalay(t *testing.T) {
 		t.Error("English past-session view has Malay")
 	}
 	_, en = get2(s, "/en/ai-nlp-bots/stres", free)
-	for _, want := range []string{"requires a subscription", "Your free account includes Ask!Jea Management", "This bot is not a therapist, counsellor or medical service", "Befrienders KL on 03-7627 2929"} {
+	for _, want := range []string{"requires a subscription", "Your free account includes PICO for Management", "This bot is not a therapist, counsellor or medical service", "Befrienders KL on 03-7627 2929"} {
 		if !strings.Contains(en, want) {
 			t.Errorf("English locked stres page lacks %q", want)
 		}
@@ -714,7 +714,7 @@ func TestEnglishChatPostAndJSONMessages(t *testing.T) {
 	c3 := signUpWith(t, g.s, "nur@example.com", "hr")
 	code, out = g.postENJSON("educators", "Hai", c3)
 	msg, _ = out["error"].(string)
-	if code != http.StatusForbidden || !strings.HasPrefix(msg, "This bot requires a subscription. Your free account can only use Ask!Jea Management.") || !strings.HasSuffix(msg, "/en/pelan") {
+	if code != http.StatusForbidden || !strings.HasPrefix(msg, "This bot requires a subscription. Your free account can only use PICO for Management.") || !strings.HasSuffix(msg, "/en/pelan") {
 		t.Errorf("locked bot: %d %q", code, msg)
 	}
 	// Logged out: JSON says log in, and points to the English login.

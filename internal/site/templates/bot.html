@@ -27,7 +27,7 @@
     <div class="side__scroll">
       <h2>{{L $.Lang "Bot Ask!Jea" "Ask!Jea bots"}}</h2>
       <ul class="bots">
-        {{range .Bots}}<li><a class="bot {{.Bot.Hue}}{{if .Locked}} is-locked{{end}}" href="{{P $.Lang "/ai-nlp-bots/"}}{{.Bot.Slug}}"{{if .Current}} aria-current="page"{{end}}{{if .Locked}} data-lock-link{{end}}><span class="bot__dot" aria-hidden="true">{{.Bot.Short}}</span><span class="bot__name">{{.Bot.Name}}</span>{{if .Own}}<span class="bot__mine">{{L $.Lang "Bot anda" "Your bot"}}</span>{{end}}{{if .Locked}}<svg class="ji bot__lock" aria-hidden="true"><use href="#j-lock"/></svg><span class="sr-only">{{L $.Lang "Perlu langganan" "Subscription required"}}</span>{{end}}</a></li>
+        {{range .Bots}}<li><a class="bot {{.Bot.Hue}}{{if .Locked}} is-locked{{end}}" href="{{P $.Lang "/ai-nlp-bots/"}}{{.Bot.Slug}}"{{if .Current}} aria-current="page"{{end}}{{if .Locked}} data-lock-link{{end}}><span class="bot__dot" aria-hidden="true">{{.Bot.Short}}</span><span class="bot__name">{{.Bot.Title}}</span>{{if .Own}}<span class="bot__mine">{{L $.Lang "Bot anda" "Your bot"}}</span>{{end}}{{if .Locked}}<svg class="ji bot__lock" aria-hidden="true"><use href="#j-lock"/></svg><span class="sr-only">{{L $.Lang "Perlu langganan" "Subscription required"}}</span>{{end}}</a></li>
         {{end}}
       </ul>
       {{if .Sessions}}<h2>{{L $.Lang "Sesi lepas" "Past sessions"}}</h2>
@@ -54,7 +54,7 @@
       <div class="bar__bot {{.Bot.Hue}}">
         <span class="bot__dot" aria-hidden="true">{{.Bot.Short}}</span>
         <div>
-          <h1>Ask!Jea {{.Bot.Name}}</h1>
+          <h1>{{.Bot.Title}}</h1>
           <small>{{L $.Lang "Bot AI, bukan manusia" "AI bot, not a human"}}</small>
           {{with .PlanNote}}<small class="chat__plan">{{.}}</small>{{end}}
         </div>
@@ -65,9 +65,9 @@
     {{if .Locked}}
     <div class="scroll" data-scroll>
       <section class="col locked">
-        <h2><svg class="ji locked__icon" aria-hidden="true"><use href="#j-lock"/></svg> {{if $.EN}}Ask!Jea {{.Bot.Name}} requires a subscription{{else}}Ask!Jea {{.Bot.Name}} perlu langganan{{end}}</h2>
+        <h2><svg class="ji locked__icon" aria-hidden="true"><use href="#j-lock"/></svg> {{if $.EN}}{{.Bot.Title}} requires a subscription{{else}}{{.Bot.Title}} perlu langganan{{end}}</h2>
         {{with .Error}}<p class="jea-err" role="alert">{{.}}</p>{{end}}
-        <p>{{if $.EN}}Your free account includes Ask!Jea {{.OwnName}}. Subscribe to chat with all four bots.{{else}}Akaun percuma anda hanya untuk Ask!Jea {{.OwnName}}. Langgan untuk berbual dengan keempat-empat bot.{{end}}</p>
+        <p>{{if $.EN}}Your free account includes PICO for {{.OwnName}}. Subscribe to chat with all four bots.{{else}}Akaun percuma anda hanya untuk PICO for {{.OwnName}}. Langgan untuk berbual dengan keempat-empat bot.{{end}}</p>
         <div class="acts"><a class="jbtn jbtn--jea" href="{{P $.Lang "/pelan"}}">{{L $.Lang "Lihat pelan langganan" "View subscription plans"}}</a><a class="jbtn jbtn--ghost" href="{{P $.Lang "/ai-nlp-bots/"}}{{.OwnSlug}}">{{L $.Lang "Kembali ke bot anda" "Back to your bot"}}</a></div>
         {{with .Bot.NoticeIn $.Lang}}<p class="notice" role="note"><svg class="ji" aria-hidden="true"><use href="#j-shield"/></svg><span>{{.}}</span></p>{{end}}
       </section>
@@ -106,7 +106,7 @@
           <div class="acts"><a class="jbtn jbtn--jea" href="{{P $.Lang "/pelan"}}"{{if .Restricted}} data-upgrade{{end}}>{{L $.Lang "Lihat pelan langganan" "View subscription plans"}}</a></div>
         </div>{{end}}
         <div data-composer{{if $atLimit}} hidden{{end}}>
-          <p class="count"><span>Ask!Jea {{.Bot.Name}}</span>{{if .Free}}<span role="status" aria-live="polite" aria-atomic="true">{{if $.EN}}Left {{if .Monthly}}this month{{else}}today{{end}}{{else}}Baki {{if .Monthly}}bulan ini{{else}}hari ini{{end}}{{end}}: <b data-count data-limit="{{.Limit}}">{{.Remaining}}/{{.Limit}}</b></span>{{end}}</p>
+          <p class="count"><span>{{.Bot.Title}}</span>{{if .Free}}<span role="status" aria-live="polite" aria-atomic="true">{{if $.EN}}Left {{if .Monthly}}this month{{else}}today{{end}}{{else}}Baki {{if .Monthly}}bulan ini{{else}}hari ini{{end}}{{end}}: <b data-count data-limit="{{.Limit}}">{{.Remaining}}/{{.Limit}}</b></span>{{end}}</p>
           <form class="composer" method="post" action="{{P $.Lang "/ai-nlp-bots/"}}{{.Bot.Slug}}" data-chat-form>
             <label class="sr-only" for="chat-input">{{L $.Lang "Soalan anda" "Your question"}}</label>
             <textarea id="chat-input" name="message" rows="1" maxlength="1000" placeholder="{{L $.Lang "Tanya Ask!Jea apa sahaja..." "Ask me anything..."}}" required>{{.Draft}}</textarea>
@@ -143,7 +143,7 @@
     <div class="gate-wrap">
       <a class="gate-back" href="{{P $.Lang "/ai-nlp-bots"}}"><svg class="ji" aria-hidden="true"><use href="#j-back"/></svg>{{L $.Lang "Semua bilik" "All rooms"}}</a>
       <img class="gate-mark" src="/static/img/askjea-pico-logo.webp" alt="" width="150" height="47">
-      <h1>Ask!Jea {{.Bot.Name}}</h1>
+      <h1>{{.Bot.Title}}</h1>
       <p class="gate-sub">{{.Audience}}. {{L $.Lang "Bot AI, bukan manusia." "AI bot, not a human."}}</p>
     </div>
   </div>
@@ -155,7 +155,7 @@
 
     <div class="gate__signup">
       <h2>{{L $.Lang "Daftar percuma dan pilih satu bot" "Sign up free and choose one bot"}}</h2>
-      <p>{{if $.EN}}A free account gets 5 questions a day with one bot of your choice. Log in or sign up to chat with Ask!Jea {{.Bot.Name}}.{{else}}Akaun percuma: pilih satu bot dan tanya 5 soalan sehari. Log masuk atau daftar untuk berbual dengan Ask!Jea {{.Bot.Name}}.{{end}}</p>
+      <p>{{if $.EN}}A free account gets 5 questions a day with one bot of your choice. Log in or sign up to chat with {{.Bot.Title}}.{{else}}Akaun percuma: pilih satu bot dan tanya 5 soalan sehari. Log masuk atau daftar untuk berbual dengan {{.Bot.Title}}.{{end}}</p>
       <div class="acts">
         <a class="jbtn jbtn--jea" href="{{P $.Lang "/daftar"}}?next={{.Next}}">{{L $.Lang "Daftar Percuma" "Sign Up Free"}}</a>
         <a class="jbtn jbtn--ghost" href="{{P $.Lang "/log-masuk"}}?next={{.Next}}">{{L $.Lang "Log Masuk" "Log In"}}</a>

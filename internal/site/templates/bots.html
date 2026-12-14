@@ -26,7 +26,7 @@
         <span class="room__no" aria-hidden="true"><span><small>{{L $.Lang "BILIK" "ROOM"}}</small><br>{{.No}}</span></span>
         <div class="room__body">
           <div class="room__main">
-            <h3><a href="{{P $.Lang "/ai-nlp-bots/"}}{{.Slug}}">Ask!Jea {{.Name}}</a><span>{{.Audience}}</span></h3>
+            <h3><a href="{{P $.Lang "/ai-nlp-bots/"}}{{.Slug}}">{{.Title}}</a><span>{{.Audience}}</span></h3>
             {{if $.Data.Own}}{{if eq .Slug $.Data.Own}}<p class="room__tag room__tag--own">{{L $.Lang "Bot anda" "Your bot"}}</p>{{else}}<p class="room__tag"><a href="{{P $.Lang "/pelan"}}">{{L $.Lang "Perlu langganan" "Subscription required"}}</a></p>{{end}}{{end}}
             <p class="room__desc">{{.DescIn $.Lang}}</p>
             <span class="room__go" aria-hidden="true">{{L $.Lang "Masuk" "Enter"}} {{template "arrow"}}</span>

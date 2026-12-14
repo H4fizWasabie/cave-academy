@@ -150,11 +150,11 @@
     <ul class="botgrid">
       {{range .Data.Rooms}}<li class="bot {{.Color}}">
         <div class="bot__art" aria-hidden="true"><img src="/static/img/bot-{{.Slug}}.webp" alt="" width="168" height="96" loading="lazy"></div>
-        <h3>AI-NLP for <span>{{.Name}}</span></h3>
+        <h3>PICO for <span>{{.Name}}</span></h3>
         <span class="rule" aria-hidden="true"></span>
         <p>{{if $.EN}}{{.DescEN}}{{else}}{{.Desc}}{{end}}</p>
         {{if $.EN}}{{with .NoticeEN}}<p class="bot__notice">{{.}}</p>{{end}}{{else}}{{with .Notice}}<p class="bot__notice">{{.}}</p>{{end}}{{end}}
-        <a class="btn" href="{{P $.Lang (printf "/ai-nlp-bots/%s" .Slug)}}" aria-label="{{L $.Lang "Mula Berbual" "Start Chatting"}}: AI-NLP for {{.Name}}"><svg class="icon" aria-hidden="true"><use href="#h-chat"/></svg>{{L $.Lang "Mula Berbual" "Start Chatting"}} {{template "arrow"}}</a>
+        <a class="btn" href="{{P $.Lang (printf "/ai-nlp-bots/%s" .Slug)}}" aria-label="{{L $.Lang "Mula Berbual" "Start Chatting"}}: PICO for {{.Name}}"><svg class="icon" aria-hidden="true"><use href="#h-chat"/></svg>{{L $.Lang "Mula Berbual" "Start Chatting"}} {{template "arrow"}}</a>
       </li>
       {{end}}
     </ul>
