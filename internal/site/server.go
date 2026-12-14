@@ -34,6 +34,7 @@ type Server struct {
 	chat      chatOpts     // chat.go; the zero value is production
 	limits    *rateLimits  // ratelimit.go: login and signup throttling
 	abuse     *abuseLimits // middleware.go: chat and form spam guards
+	stats     visitorSets  // stats.go: today's visitor hashes
 }
 
 // Page is the data every template receives as ".". Handlers fill it in;
@@ -168,6 +169,9 @@ func (s *Server) routes() {
 	s.mux.HandleFunc("GET /trainer/{slug}", s.trainerShow)
 	s.mux.HandleFunc("GET /trainer/{slug}/pdf", s.trainerPDF)
 	s.mux.HandleFunc("/admin/trainer-profil", s.adminTrainerProfiles)
+
+	// Visit statistics (stats.go, admin_stats.go); more specific than /admin/{page}.
+	s.mux.HandleFunc("GET /admin/statistik", s.adminStats)
 
 	// RAG material for the bots (admin_knowledge.go); more specific than /admin/{page}.
 	s.mux.HandleFunc(knowledgePath, s.adminKnowledge)

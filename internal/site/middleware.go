@@ -81,6 +81,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	s.mux.ServeHTTP(&reqWriter{sw, req}, req) // reqWriter lets render find the logged-in user
+	s.countView(r, req, sw)
 }
 
 // logPath is the request path for the log: the BCL webhook's secret key is

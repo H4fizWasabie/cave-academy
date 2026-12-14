@@ -52,6 +52,7 @@
 {{define "adminnav"}}
     <nav class="adm-tabs" aria-label="Menu admin">
       <a href="/admin"{{if eq . ""}} aria-current="page"{{end}}>Ringkasan</a>
+      <a href="/admin/statistik"{{if eq . "statistik"}} aria-current="page"{{end}}>Statistik</a>
       <a href="/admin/rfq"{{if eq . "rfq"}} aria-current="page"{{end}}>RFQ</a>
       <a href="/admin/trainer"{{if eq . "trainer"}} aria-current="page"{{end}}>Trainer</a>
       <a href="/admin/mesej"{{if eq . "mesej"}} aria-current="page"{{end}}>Mesej</a>

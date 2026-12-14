@@ -1,0 +1,67 @@
+{{/* Admin: visit statistics and the Ask!Jea funnel. Page.Data is adminStatsView (admin_stats.go). */}}
+{{define "head"}}<meta name="robots" content="noindex">{{end}}
+{{define "content"}}
+{{with .Data}}
+<section class="adm">
+  <div class="container">
+    {{template "adminnav" "statistik"}}
+
+    <div class="adm-head">
+      <h1 class="adm-title">Statistik</h1>
+      <div class="st-period">
+        <a href="/admin/statistik?d=7"{{if eq .Days 7}} aria-current="true"{{end}}>7 hari</a>
+        <a href="/admin/statistik?d=30"{{if eq .Days 30}} aria-current="true"{{end}}>30 hari</a>
+        <a href="/admin/statistik?d=90"{{if eq .Days 90}} aria-current="true"{{end}}>90 hari</a>
+      </div>
+    </div>
+
+    <div class="adm-cards">
+      {{range .Cards}}
+      <div class="adm-card"><span class="adm-card__label">{{.Label}}</span><span class="adm-card__num">{{.Num}}</span><span class="adm-card__sub">{{if .Strong}}<strong>{{.Strong}}</strong> {{end}}{{.Sub}}</span></div>
+      {{end}}
+    </div>
+
+    <div class="st-grid">
+      <div class="st-box">
+        <h2>Corong Ask!Jea</h2>
+        <p>Berapa ramai sampai ke setiap langkah dalam {{.Days}} hari ini. Peratus ialah berbanding langkah sebelumnya; yang merah ialah tempat paling ramai berhenti.</p>
+        <ol class="st-funnel">
+          {{range .Funnel}}
+          <li{{if .Drop}} class="drop"{{end}}><span>{{.Label}}</span><progress class="track" max="100" value="{{.Width}}" aria-hidden="true"></progress><span class="num">{{.N}}{{if .Pct}} <small>{{.Pct}}</small>{{end}}</span></li>
+          {{end}}
+        </ol>
+      </div>
+
+      <div class="st-box">
+        <h2>Pelawat setiap hari</h2>
+        {{if .Max}}
+        <svg class="st-days" viewBox="0 0 {{.W}} 100" preserveAspectRatio="none" role="img" aria-label="Pelawat setiap hari">
+          {{range .Bars}}<rect x="{{.X}}" y="{{.Y}}" width="8" height="{{.H}}"><title>{{.Tip}}</title></rect>{{end}}
+        </svg>
+        <div class="st-days-x"><span>{{.First}}</span><span>{{.Max}}</span><span>{{.Last}}</span></div>
+        {{else}}<p class="adm-empty">Belum ada data.</p>{{end}}
+      </div>
+
+      <div class="st-grid st-grid--2">
+        <div class="st-box">
+          <h2>Dari mana pelawat datang</h2>
+          <p>Laman yang menghantar pelawat. "Terus" termasuk WhatsApp dan pautan yang ditaip.</p>
+          {{if .Refs}}<table class="st-list">
+            {{range .Refs}}<tr><td>{{.Name}}</td><td>{{.N}}</td></tr>{{end}}
+          </table>{{else}}<p class="adm-empty">Belum ada data.</p>{{end}}
+        </div>
+        <div class="st-box">
+          <h2>Halaman paling dibuka</h2>
+          <p>Paparan; BM dan English dikira berasingan.</p>
+          {{if .Paths}}<table class="st-list">
+            {{range .Paths}}<tr><td>{{.Name}}</td><td>{{.N}}</td></tr>{{end}}
+          </table>{{else}}<p class="adm-empty">Belum ada data.</p>{{end}}
+        </div>
+      </div>
+    </div>
+
+    <p class="st-note">{{if .Since}}Dikira sejak {{.Since}}; langkah pelawat, halaman Ask!Jea dan halaman Pelan hanya ada data dari tarikh itu. {{end}}Tiada kuki dan tiada servis luar. Setiap paparan dikira di pelayan kita sendiri. Pelawat dianggarkan dengan kod harian sekali guna yang tidak disimpan, jadi tiada alamat IP atau identiti direkod. Bot dan crawler tidak dikira.</p>
+  </div>
+</section>
+{{end}}
+{{end}}
