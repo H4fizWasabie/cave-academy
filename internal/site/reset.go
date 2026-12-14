@@ -83,10 +83,10 @@ func (s *Server) sendReset(r *http.Request, email string) {
 		return
 	}
 	link := s.config.BaseURL + lp(r, "/reset-kata-laluan") + "?token=" + url.QueryEscape(token)
-	text := tr(r, "Anda (atau seseorang) meminta untuk menetapkan semula kata laluan akaun The Cave Academy anda.\n\n"+
-		"Klik pautan ini untuk memilih kata laluan baharu. Pautan ini tamat tempoh dalam 1 jam:\n\n"+
+	text := tr(r, "Anda (atau orang lain) telah meminta untuk menetapkan semula kata laluan akaun The Cave Academy anda.\n\n"+
+		"Klik pautan ini untuk memilih kata laluan baharu. Pautan ini akan tamat tempoh dalam masa 1 jam:\n\n"+
 		link+"\n\n"+
-		"Jika anda tidak memintanya, abaikan e-mel ini. Kata laluan anda tidak berubah.\n",
+		"Jika anda tidak membuat permintaan ini, abaikan sahaja e-mel ini. Kata laluan anda tidak akan berubah.\n",
 		"You (or someone else) asked to reset the password for your The Cave Academy account.\n\n"+
 			"Click this link to choose a new password. The link expires in 1 hour:\n\n"+
 			link+"\n\n"+

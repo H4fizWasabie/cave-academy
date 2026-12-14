@@ -181,12 +181,12 @@ func parseProfileForm(r *http.Request, v map[string]string) (trainerProfile, map
 	if _, bad := errs["expertise"]; !bad {
 		tags := p.Tags()
 		if len(tags) > 12 {
-			errs["expertise"] = tr(r, "Maksimum 12 bidang kepakaran.",
+			errs["expertise"] = tr(r, "Tidak boleh lebih daripada 12 bidang kepakaran.",
 				"A maximum of 12 areas of expertise.")
 		}
 		for _, t := range tags {
 			if utf8.RuneCountInString(t) > 40 {
-				errs["expertise"] = tr(r, "Setiap bidang kepakaran maksimum 40 aksara.",
+				errs["expertise"] = tr(r, "Setiap bidang kepakaran tidak boleh melebihi 40 aksara.",
 					"Each area of expertise can be at most 40 characters.")
 			}
 		}
@@ -363,7 +363,7 @@ func (s *Server) trainerList(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, tr(r, "Ralat dalaman", "Internal error"), http.StatusInternalServerError)
 		return
 	}
-	s.render(w, "trainers", Page{Title: "Cave Trainer", Description: tr(r, "Kenali trainer The Cave Academy: kepakaran, pengalaman dan cara menghubungi mereka.",
+	s.render(w, "trainers", Page{Title: "Cave Trainer", Description: tr(r, "Kenali jurulatih The Cave Academy: kepakaran, pengalaman dan cara menghubungi mereka.",
 		"Meet The Cave Academy's trainers: their expertise, experience and how to contact them."),
 		Nav: "program", Crumb: "Cave Trainer", CSS: []string{"pages", "trainer"}, Data: list})
 }

@@ -108,7 +108,7 @@ func TestPanicIsRecoveredAndServes500Page(t *testing.T) {
 	logs := captureLog(t)
 	rec := request(s, "/boom")
 	body := rec.Body.String()
-	if rec.Code != http.StatusInternalServerError || !strings.Contains(body, "Sesuatu tidak kena") || !strings.Contains(body, "https://wa.me/60123947200") {
+	if rec.Code != http.StatusInternalServerError || !strings.Contains(body, "Berlaku ralat") || !strings.Contains(body, "https://wa.me/60123947200") {
 		t.Fatalf("panic response = %d\n%s", rec.Code, body)
 	}
 	if rec.Header().Get("X-Frame-Options") != "DENY" {

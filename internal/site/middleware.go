@@ -105,8 +105,8 @@ func (s *Server) notFound(w http.ResponseWriter, r *http.Request) {
 
 // serverError renders the styled 500 page.
 func (s *Server) serverError(w http.ResponseWriter, r *http.Request) {
-	s.errorPage(w, r, http.StatusInternalServerError, tr(r, "Sesuatu tidak kena", "Something went wrong"),
-		tr(r, "Maaf, berlaku ralat di pihak kami. Sila cuba lagi sebentar lagi, atau hubungi kami melalui WhatsApp.",
+	s.errorPage(w, r, http.StatusInternalServerError, tr(r, "Berlaku ralat", "Something went wrong"),
+		tr(r, "Maaf, berlaku ralat di pihak kami. Sila cuba semula sebentar lagi atau hubungi kami melalui WhatsApp.",
 			"Sorry, something went wrong on our side. Please try again in a moment, or contact us on WhatsApp."))
 }
 
@@ -165,7 +165,7 @@ func (s *Server) formAllowed(w http.ResponseWriter, r *http.Request) bool {
 	if s.abuse.formsIP.over(clientIP(r)) || s.abuse.formsDay.over("all") {
 		log.Printf("forms: limit hit, ip=%s", clientIP(r))
 		s.errorPage(w, r, http.StatusTooManyRequests, tr(r, "Terlalu banyak penghantaran borang", "Too many form submissions"),
-			tr(r, "Terlalu banyak penghantaran borang. Sila cuba lagi dalam sejam, atau hubungi kami di WhatsApp.",
+			tr(r, "Terlalu banyak penghantaran borang. Sila cuba semula selepas sejam atau hubungi kami di WhatsApp.",
 				"Too many form submissions. Please try again in an hour, or contact us on WhatsApp."))
 		return false
 	}
