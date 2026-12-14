@@ -126,3 +126,19 @@ func TestConversationMarkup(t *testing.T) {
 		t.Error("conversation still marked empty")
 	}
 }
+
+// The chat hides the site header, so it carries its own BM | EN switch (#220),
+// pointing at the same bot in the other language.
+func TestChatHasLanguageSwitch(t *testing.T) {
+	g := newChatRig(t)
+	c := signUp(t, g.s, "siti@example.com")
+	body := request(g.s, "/ai-nlp-bots/hr", c).Body.String()
+	for _, want := range []string{`<span class="bar__lang"><nav class="lang"`, `<span class="side__lang"><nav class="lang"`, `/en/ai-nlp-bots/hr"`, `aria-current="true">BM</a>`} {
+		if !strings.Contains(body, want) {
+			t.Errorf("chat page lacks %q", want)
+		}
+	}
+	if en := request(g.s, "/en/ai-nlp-bots/hr", c).Body.String(); !strings.Contains(en, `aria-current="true">EN</a>`) {
+		t.Error("English chat page does not mark EN as current")
+	}
+}

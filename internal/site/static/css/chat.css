@@ -110,6 +110,10 @@ main:has(.jea) + .site-footer { margin-top: 0; }
 .main { display: flex; flex-direction: column; min-width: 0; min-height: 0; height: 100%; }
 .bar { order: -1; display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; height: 56px; padding: 0 6px; }
 .jea .bar__home { display: none; }
+/* BM | EN (#220): in the phone menu beside the logo; in the top bar from 768px */
+.bar__lang { display: none; }
+.side__lang { margin-left: auto; margin-right: 4px; }
+.jea .lang a { text-decoration: none; }
 .switch { position: relative; justify-self: center; min-width: 0; max-width: 100%; }
 .switch summary { display: flex; align-items: center; gap: 8px; max-width: 100%; min-height: 44px; padding: 7px 10px; border-radius: 10px; color: var(--navy); font: 600 15px/1.3 var(--display); }
 .switch summary:hover { background: var(--hover); }
@@ -260,7 +264,8 @@ dialog.up::backdrop { background: rgba(13, 26, 74, .45); backdrop-filter: blur(2
   .jea .side__fold, .jea .bar__home, .jea-app.is-folded .bar__unfold { display: inline-grid; }
   .jea .iconbtn { width: 40px; height: 40px; }
   .bar { display: flex; gap: 6px; padding: 0 12px; }
-  .jea .bar__home { margin-left: auto; }
+  .bar__lang { display: inline-flex; margin-left: auto; }
+  .side__lang { display: none; }
   .switch summary { font-size: 16px; }
   .switch .menu { position: absolute; top: calc(100% + 6px); left: 0; right: auto; width: 300px; }
   .msg--user { max-width: 78%; }

@@ -28,6 +28,7 @@
     <div class="side__top">
       <img class="side__logo" src="/static/img/askjea-pico-logo.webp" alt="Ask!Jea PICO" width="160" height="50">
       <button class="iconbtn side__fold" type="button" data-fold aria-label="{{L $.Lang "Sembunyikan bar sisi" "Hide the sidebar"}}" aria-controls="jea-side"><svg class="ji" aria-hidden="true"><use href="#j-fold"/></svg></button>
+      <span class="side__lang">{{template "langswitch" $}}</span>
       <button class="iconbtn side__close" type="button" data-close aria-label="{{L $.Lang "Tutup menu" "Close menu"}}"><svg class="ji" aria-hidden="true"><use href="#j-x"/></svg></button>
     </div>
     {{if not .Locked}}<form class="side__newform" id="sesi-baharu" method="post" action="{{P $.Lang "/ai-nlp-bots/"}}{{.Bot.Slug}}/sesi-baharu" data-new-session><button class="sbar sbar--new" type="submit"><svg class="ji" aria-hidden="true"><use href="#j-new"/></svg>{{L $.Lang "Sesi Baharu" "New Chat"}}</button></form>{{end}}
@@ -64,6 +65,7 @@
           {{end}}
         </div>
       </details>
+      <span class="bar__lang">{{template "langswitch" $}}</span>
       <a class="iconbtn bar__home" href="{{P $.Lang "/"}}" aria-label="{{L $.Lang "Laman utama" "Home"}}" title="{{L $.Lang "Laman utama" "Home"}}"><svg class="ji" aria-hidden="true"><use href="#j-home"/></svg></a>
       {{if not .Locked}}<button class="iconbtn bar__new" type="submit" form="sesi-baharu" data-new-btn aria-label="{{L $.Lang "Sesi Baharu" "New Chat"}}"><svg class="ji" aria-hidden="true"><use href="#j-new"/></svg></button>{{end}}
     </header>
