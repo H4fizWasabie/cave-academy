@@ -244,4 +244,18 @@ CREATE TABLE IF NOT EXISTS knowledge_docs (
 );
 -- Searchable chunks of those documents; doc_id and bot are filters, not indexed text.
 CREATE VIRTUAL TABLE IF NOT EXISTS knowledge_chunks USING fts5(doc_id UNINDEXED, bot UNINDEXED, title, body, tokenize = 'unicode61 remove_diacritics 2');
+-- Cookieless visit counts (stats.go): page views per KL day, path and referrer host, and estimated visitors per day and key.
+CREATE TABLE IF NOT EXISTS stat_views (
+	day   TEXT NOT NULL,
+	path  TEXT NOT NULL,
+	ref   TEXT NOT NULL,
+	views INTEGER NOT NULL,
+	PRIMARY KEY (day, path, ref)
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS stat_visitors (
+	day TEXT NOT NULL,
+	key TEXT NOT NULL,
+	n   INTEGER NOT NULL,
+	PRIMARY KEY (day, key)
+) WITHOUT ROWID;
 `
