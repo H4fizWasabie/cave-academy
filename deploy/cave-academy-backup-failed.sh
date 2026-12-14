@@ -2,9 +2,12 @@
 # Emails ALERT_EMAIL through Brevo when cave-academy-backup fails. Installed to /usr/local/bin/cave-academy-backup-failed
 # by deploy/production.sh and run by cave-academy-backup-failed.service (OnFailure of the backup unit).
 set -euo pipefail
-set -a; . /etc/cave-academy/env; . /etc/cave-academy/backup.env; set +a
-
-from=${MAIL_FROM:-The Cave Academy <noreply@thecaveacademy.com>}
+set -a; . /etc/cave-academy/backup.env; set +a
+# /etc/cave-academy/env is a systemd EnvironmentFile (MAIL_FROM has unquoted <>), not bash: read the two values.
+envval() { sed -n "s/^$1=//p" /etc/cave-academy/env | tail -n 1 | sed 's/^"\(.*\)"$/\1/'; }
+BREVO_API_KEY=$(envval BREVO_API_KEY)
+from=$(envval MAIL_FROM)
+from=${from:-The Cave Academy <noreply@thecaveacademy.com>}
 re='^(.*[^ ]) *<(.+)>$'
 if [[ $from =~ $re ]]; then name=${BASH_REMATCH[1]} addr=${BASH_REMATCH[2]}; else name="" addr=$from; fi
 log=$(journalctl -u cave-academy-backup -n 40 --no-pager -o cat)
