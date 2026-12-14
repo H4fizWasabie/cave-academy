@@ -232,7 +232,7 @@ func TestRequestSentToOpenRouter(t *testing.T) {
 		t.Errorf("headers = %v", h)
 	}
 	req := g.or.last()
-	if req["model"] != "test/model" || req["max_tokens"] != float64(800) || req["stream"] == true {
+	if req["model"] != "test/model" || req["max_tokens"] != float64(maxTokens) || req["stream"] == true {
 		t.Errorf("model/max_tokens/stream = %v %v %v", req["model"], req["max_tokens"], req["stream"])
 	}
 	if r, _ := req["reasoning"].(map[string]any); r["enabled"] != false {
@@ -714,5 +714,40 @@ func TestNoDash(t *testing.T) {
 		if got := noDash(in); got != want {
 			t.Errorf("noDash(%q) = %q, want %q", in, got, want)
 		}
+	}
+}
+
+func TestSystemPromptLetterStyle(t *testing.T) {
+	for _, b := range bots {
+		p := systemPrompt(b, "Nur Aisyah")
+		for _, want := range []string{"BENTUK JAWAPAN", "450 hingga 700 patah perkataan", "---\nAsk!Jea | " + b.Title() + "\nPowered by The Cave Consult.", "120 hingga 250 patah perkataan"} {
+			if !strings.Contains(p, want) {
+				t.Errorf("%s prompt lacks %q", b.Slug, want)
+			}
+		}
+		if strings.Contains(p, "{NAMA}") {
+			t.Errorf("%s prompt has an unfilled {NAMA}", b.Slug)
+		}
+	}
+	if maxTokens < 1800 {
+		t.Errorf("maxTokens = %d, too small for a 700-word letter", maxTokens)
+	}
+}
+
+func TestSystemPromptPicoAbout(t *testing.T) {
+	for _, b := range bots {
+		p := systemPrompt(b, "")
+		for _, en := range []bool{false, true} {
+			about := picoAbout(b.Slug, en)
+			if !strings.Contains(about, picoLong) || strings.HasSuffix(about, " .") || strings.Contains(about, "bidang .") {
+				t.Errorf("%s picoAbout(en=%v) = %q", b.Slug, en, about)
+			}
+			if !strings.Contains(p, about) {
+				t.Errorf("%s prompt lacks %q", b.Slug, about)
+			}
+		}
+	}
+	if got := picoAbout("educators", false); got != "PICO ialah Professional Intelligence Companion yang menggunakan teknik Neuro-Linguistic Programming (NLP), psikologi dan tingkah laku manusia untuk membantu pengguna menyelesaikan masalah dalam bidang pendidikan dan keibubapaan." {
+		t.Errorf("educators description = %q", got)
 	}
 }
