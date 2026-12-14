@@ -122,7 +122,7 @@ func authForm(w http.ResponseWriter, r *http.Request) bool {
 
 // passwordShort and passwordLong are the password length errors (sign up and reset).
 func passwordShort(r *http.Request) string {
-	return tr(r, "Kata laluan mesti sekurang-kurangnya 8 aksara.", "Your password must be at least 8 characters.")
+	return tr(r, "Kata laluan mestilah sekurang-kurangnya 8 aksara.", "Your password must be at least 8 characters.")
 }
 
 func passwordLong(r *http.Request) string {

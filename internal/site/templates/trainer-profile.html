@@ -34,7 +34,7 @@
     <div class="tp-actions">
       <a class="btn btn--primary" href="{{P $.Lang (printf "/trainer/%s/pdf" .Slug)}}" download>{{L $.Lang "Muat turun PDF" "Download PDF"}}</a>
       <a class="btn btn--line" href="{{P $.Lang "/trainer"}}">{{L $.Lang "Semua Cave Trainer" "All Cave Trainers"}}</a>
-      {{if and $.User (eq $.User.ID .UserID)}}<a class="btn btn--line" href="{{P $.Lang "/trainer/profil"}}">{{L $.Lang "Edit profil" "Edit profile"}}</a>{{end}}
+      {{if and $.User (eq $.User.ID .UserID)}}<a class="btn btn--line" href="{{P $.Lang "/trainer/profil"}}">{{L $.Lang "Sunting profil" "Edit profile"}}</a>{{end}}
     </div>
     {{end}}
   </div>
