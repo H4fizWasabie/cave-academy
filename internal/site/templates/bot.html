@@ -30,7 +30,7 @@
       <button class="iconbtn side__fold" type="button" data-fold aria-label="{{L $.Lang "Sembunyikan bar sisi" "Hide the sidebar"}}" aria-controls="jea-side"><svg class="ji" aria-hidden="true"><use href="#j-fold"/></svg></button>
       <button class="iconbtn side__close" type="button" data-close aria-label="{{L $.Lang "Tutup menu" "Close menu"}}"><svg class="ji" aria-hidden="true"><use href="#j-x"/></svg></button>
     </div>
-    {{if not .Locked}}<form class="side__newform" id="sesi-baharu" method="post" action="{{P $.Lang "/ai-nlp-bots/"}}{{.Bot.Slug}}/sesi-baharu" data-new-session{{if .NewHidden}} hidden{{end}}><button class="sbar sbar--new" type="submit"><svg class="ji" aria-hidden="true"><use href="#j-new"/></svg>{{L $.Lang "Sesi Baharu" "New Chat"}}</button></form>{{end}}
+    {{if not .Locked}}<form class="side__newform" id="sesi-baharu" method="post" action="{{P $.Lang "/ai-nlp-bots/"}}{{.Bot.Slug}}/sesi-baharu" data-new-session><button class="sbar sbar--new" type="submit"><svg class="ji" aria-hidden="true"><use href="#j-new"/></svg>{{L $.Lang "Sesi Baharu" "New Chat"}}</button></form>{{end}}
     <div class="side__scroll">
       {{if .Sessions}}<details class="pastwrap" open><summary class="sbar"><svg class="ji" aria-hidden="true"><use href="#j-hist"/></svg>{{L $.Lang "Sesi Bual Yang Lepas" "Past Chats"}}<svg class="ji sbar__chev" aria-hidden="true"><use href="#j-chev"/></svg></summary>
       <ul class="past">
@@ -65,7 +65,7 @@
         </div>
       </details>
       <a class="iconbtn bar__home" href="{{P $.Lang "/"}}" aria-label="{{L $.Lang "Laman utama" "Home"}}" title="{{L $.Lang "Laman utama" "Home"}}"><svg class="ji" aria-hidden="true"><use href="#j-home"/></svg></a>
-      {{if not .Locked}}<button class="iconbtn bar__new" type="submit" form="sesi-baharu" data-new-btn{{if .NewHidden}} hidden{{end}} aria-label="{{L $.Lang "Sesi Baharu" "New Chat"}}"><svg class="ji" aria-hidden="true"><use href="#j-new"/></svg></button>{{end}}
+      {{if not .Locked}}<button class="iconbtn bar__new" type="submit" form="sesi-baharu" data-new-btn aria-label="{{L $.Lang "Sesi Baharu" "New Chat"}}"><svg class="ji" aria-hidden="true"><use href="#j-new"/></svg></button>{{end}}
     </header>
 
     {{if .Locked}}

@@ -123,7 +123,6 @@
   var count = document.querySelector('[data-count]');
   var quota = document.querySelector('[data-quota]');
   var meter = document.querySelector('[data-meter]');
-  var newSession = document.querySelectorAll('[data-new-session], [data-new-btn]'); // the sidebar form and the phone top bar's button
   var trim = document.querySelector('[data-trim]');
   var busy = false;
 
@@ -230,10 +229,8 @@
     if (n === 0) showLimit();
   }
 
-  // The first reply makes the session non-empty, so "Sesi baharu" is worth showing;
-  // the bot remembers 6 questions (historyTurns in chat.go), so warn past that.
+  // The bot remembers 6 questions (historyTurns in chat.go), so warn past that.
   function sessionChanged() {
-    Array.prototype.forEach.call(newSession, function (el) { el.hidden = false; });
     if (trim) trim.hidden = log.querySelectorAll('.msg--user:not(.msg--failed)').length <= 6;
   }
 

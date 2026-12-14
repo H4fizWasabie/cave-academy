@@ -669,11 +669,12 @@ func TestMemoryLineShowsAfterTheSeventhQuestion(t *testing.T) {
 	}
 }
 
-func TestNewSessionButtonIsHiddenWhileTheSessionIsEmpty(t *testing.T) {
+// Coach Adam wants "Sesi Baharu" always in view (#218), also on an empty chat.
+func TestNewSessionButtonIsAlwaysShown(t *testing.T) {
 	g := newChatRig(t)
 	c := signUp(t, g.s, "siti@example.com")
-	if body := request(g.s, "/ai-nlp-bots/hr", c).Body.String(); !strings.Contains(body, "data-new-session hidden") || !strings.Contains(body, "Sesi Baharu") {
-		t.Error("button missing or visible in an empty session")
+	if body := request(g.s, "/ai-nlp-bots/hr", c).Body.String(); !strings.Contains(body, "data-new-session>") || strings.Contains(body, "data-new-btn hidden") || !strings.Contains(body, "Sesi Baharu") {
+		t.Error("button missing or hidden in an empty session")
 	}
 	g.send("hr", "Soalan", c)
 	if body := request(g.s, "/ai-nlp-bots/hr", c).Body.String(); !strings.Contains(body, "data-new-session>") {
