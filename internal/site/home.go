@@ -6,14 +6,11 @@ import (
 )
 
 // homeRoom is one Ask!Jea bot: a numbered "room" (also used by bots.go) with
-// who it is for. Color is the home page card colour class; Big and Small are
-// the card's two icon ids in the home.html sprite (without the "h-" prefix).
+// who it is for. Color is the home page card colour class.
 type homeRoom struct {
 	Bot
 	No       int
 	Color    string
-	Big      string
-	Small    string
 	Audience string
 }
 
@@ -42,12 +39,12 @@ func audienceOf(r *http.Request, slug string) string {
 	return tr(r, botAudience[slug], botAudienceEN[slug])
 }
 
-// homeCard is a bot card's colour class (home.css) and icon pair, by slug.
-var homeCard = map[string]struct{ color, big, small string }{
-	"educators":       {"c-blue", "cap", "people"},
-	"sales-marketing": {"c-green", "target", "chart"},
-	"hr":              {"c-sun", "case", "people"},
-	"stres":           {"c-violet", "brain", "sprout"},
+// homeCard is a bot card's colour class (home.css), by slug.
+var homeCard = map[string]string{
+	"educators":       "c-blue",
+	"sales-marketing": "c-green",
+	"hr":              "c-sun",
+	"stres":           "c-violet",
 }
 
 // brandColors are the colours trainer faces on the home page cycle through (home.css).
@@ -59,8 +56,7 @@ const homeTrainerMax = 3
 func (s *Server) home(w http.ResponseWriter, r *http.Request) {
 	rooms := make([]homeRoom, len(bots))
 	for i, b := range bots {
-		c := homeCard[b.Slug]
-		rooms[i] = homeRoom{Bot: b, No: i + 1, Color: c.color, Big: c.big, Small: c.small}
+		rooms[i] = homeRoom{Bot: b, No: i + 1, Color: homeCard[b.Slug]}
 	}
 	live, err := s.liveTrainers(homeTrainerMax)
 	if err != nil {

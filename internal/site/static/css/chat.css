@@ -56,7 +56,7 @@ main:has(.jea) + .site-footer { margin-top: 0; }
 .jea-app.is-open .scrim { opacity: 1; pointer-events: auto; }
 
 .side__top { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1rem .5rem; }
-.side__logo { width: 118px; height: auto; }
+.side__logo { width: 160px; height: auto; }
 .side__close, .bar__menu { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 12px; background: none; cursor: pointer; color: var(--navy); }
 .side__close:hover, .bar__menu:hover { background: #eceff8; }
 .side__newform { margin: .4rem 1rem 1rem; }
