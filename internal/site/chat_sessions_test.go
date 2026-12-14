@@ -117,7 +117,7 @@ func TestSesiLepasListsOwnSessionsNewestFirstMax20(t *testing.T) {
 	if n := strings.Count(body, "?sesi="); n != 20 {
 		t.Errorf("%d sessions listed, want 20", n)
 	}
-	for _, bad := range []string{"Soalan bot lain", "Soalan orang lain", "Soalan lepas 1<", "Soalan lepas 2<", "Soalan semasa</span>"} {
+	for _, bad := range []string{"Soalan bot lain", "Soalan orang lain", "Soalan lepas 1<", "Soalan lepas 2<", "Soalan semasa</a>"} {
 		if strings.Contains(body, bad) {
 			t.Errorf("list contains %q", bad)
 		}
@@ -125,7 +125,7 @@ func TestSesiLepasListsOwnSessionsNewestFirstMax20(t *testing.T) {
 	if i, j := strings.Index(body, "Soalan lepas 22"), strings.Index(body, "Soalan lepas 21"); i < 0 || j < i {
 		t.Error("list is not newest first")
 	}
-	if !strings.Contains(body, "<time>22 Feb 2026, 8:40 mlm</time>") { // 12:40 UTC is 20:40 in KL
+	if !strings.Contains(body, `title="22 Feb 2026, 8:40 mlm"`) { // 12:40 UTC is 20:40 in KL
 		t.Error("list lacks the KL date and time")
 	}
 	if strings.Contains(request(g.s, "/ai-nlp-bots/educators", c).Body.String(), "Soalan lepas") {
@@ -138,7 +138,7 @@ func TestSesiLepasTitleIsCutTo60Characters(t *testing.T) {
 	c := signUp(t, g.s, "siti@example.com")
 	g.seed(t, g.userID(t, "siti@example.com"), "hr", "2026-02-01 12:40:00", strings.Repeat("é", 70), "jawapan")
 	body := request(g.s, "/ai-nlp-bots/hr", c).Body.String()
-	if !strings.Contains(body, "<span>"+strings.Repeat("é", 60)+"…</span>") {
+	if !strings.Contains(body, ">"+strings.Repeat("é", 60)+"…</a>") {
 		t.Error("title not cut to 60 characters with an ellipsis")
 	}
 }
