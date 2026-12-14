@@ -161,7 +161,11 @@ func (s *Server) chatHistory(u *User, bot Bot, sid int64, n int) []orMessage {
 func (s *Server) pageHistory(u *User, bot Bot, sid int64) []chatMsg {
 	var out []chatMsg
 	for _, m := range s.chatHistory(u, bot, sid, pageMessages) {
-		out = append(out, chatMsg{Role: m.Role, Body: formatBody(m.Content)})
+		body := m.Content
+		if m.Role == "assistant" { // replies stored before noDash existed
+			body = noDash(body)
+		}
+		out = append(out, chatMsg{Role: m.Role, Body: formatBody(body)})
 	}
 	return out
 }
@@ -346,7 +350,7 @@ func (s *Server) askModel(bot string, messages []orMessage) (string, error) {
 	if reply == "" {
 		return "", fmt.Errorf("%w: empty answer", errUpstream)
 	}
-	return reply, nil
+	return noDash(reply), nil
 }
 
 // chatPost handles POST /ai-nlp-bots/{slug}. A form post (no JS) is answered
@@ -409,6 +413,27 @@ var (
 	inlineRe = regexp.MustCompile(`\*\*(?:[^*\n]|\*[^*\s][^*\n]*\*)+\*\*|\*[^*\s](?:[^*\n]*[^*\s])?\*|https?://[^\s<>"'*]+`)
 	emRe     = regexp.MustCompile(`\*([^*\n]+)\*`)
 )
+
+// The client does not want em dashes in PICO's replies; the prompt asks for
+// none and noDash removes any that slip through: a dash between numbers
+// becomes a hyphen, a dash opening a line goes, any other em or en dash
+// becomes a comma.
+var (
+	dashRangeRe  = regexp.MustCompile(`(\d)[ \t]*[–—][ \t]*(\d)`)
+	dashLeadRe   = regexp.MustCompile(`(?m)^[ \t]*[–—][ \t]*`)
+	dashRe       = regexp.MustCompile(`[ \t]*[–—][ \t]*`)
+	commaPunctRe = regexp.MustCompile(`,\s*([.,!?:;])`)
+)
+
+func noDash(s string) string {
+	if !strings.ContainsAny(s, "–—") {
+		return s
+	}
+	s = dashRangeRe.ReplaceAllString(s, "$1-$2")
+	s = dashLeadRe.ReplaceAllString(s, "")
+	s = dashRe.ReplaceAllString(s, ", ")
+	return commaPunctRe.ReplaceAllString(s, "$1")
+}
 
 func formatBody(text string) template.HTML {
 	var b strings.Builder

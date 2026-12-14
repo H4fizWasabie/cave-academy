@@ -701,3 +701,18 @@ func TestSystemPromptCallName(t *testing.T) {
 		}
 	}
 }
+
+func TestNoDash(t *testing.T) {
+	for in, want := range map[string]string{
+		"Itu biasa — ramai guru rasa begitu.":    "Itu biasa, ramai guru rasa begitu.",
+		"apa yang anda mahu—tenang?":             "apa yang anda mahu, tenang?",
+		"Ambil 5–10 minit, atau 2 — 3 jam.":      "Ambil 5-10 minit, atau 2-3 jam.",
+		"— Langkah satu\n— Langkah dua":          "Langkah satu\nLangkah dua",
+		"Itu sahaja —.":                          "Itu sahaja.",
+		"Tiada sengkang di sini - biasa sahaja.": "Tiada sengkang di sini - biasa sahaja.",
+	} {
+		if got := noDash(in); got != want {
+			t.Errorf("noDash(%q) = %q, want %q", in, got, want)
+		}
+	}
+}
