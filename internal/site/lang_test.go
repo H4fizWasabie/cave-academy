@@ -946,7 +946,7 @@ func TestEnglishCopyReview(t *testing.T) {
 		}
 	}
 	_, ms := get(t, s, "/")
-	if !strings.Contains(ms, "Highlight Program &amp; Training") {
+	if !strings.Contains(ms, "Sorotan Program &amp; Latihan") {
 		t.Error("Malay home lost its programme heading")
 	}
 }

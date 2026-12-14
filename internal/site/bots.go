@@ -33,7 +33,7 @@ type Bot struct {
 
 var bots = []Bot{
 	{Slug: "educators", Name: "Educators & Parents",
-		Desc:   "Membantu pendidik dan ibu bapa memahami tingkah laku, meningkatkan komunikasi dan membimbing perkembangan anak.",
+		Desc:   "Membantu pendidik dan ibu bapa memahami tingkah laku anak, berkomunikasi dengan lebih baik dan membimbing perkembangan mereka.",
 		DescEN: "Helps educators and parents understand behaviour, communicate better and guide a child's development.",
 		Icon:   "i-mortarboard", CTA: "Terokai Educators & Parents Bot", CTAEN: "Explore the Educators & Parents Bot", Short: "EP", Hue: "c-blue",
 		Examples: []string{
@@ -47,7 +47,7 @@ var bots = []Bot{
 			"I feel tired and have lost my enthusiasm for teaching. What can I do?",
 		}},
 	{Slug: "sales-marketing", Name: "Sales & Marketing",
-		Desc:   "Memahami psikologi pelanggan, memperkukuh strategi pemasaran dan meningkatkan keberkesanan jualan.",
+		Desc:   "Membantu anda memahami psikologi pelanggan, memperkukuh strategi pemasaran dan menjual dengan lebih berkesan.",
 		DescEN: "Understand customer psychology, strengthen your marketing strategy and sell more effectively.",
 		Icon:   "i-target", CTA: "Terokai Sales & Marketing Bot", CTAEN: "Explore the Sales & Marketing Bot", Short: "SM", Hue: "c-green",
 		Examples: []string{

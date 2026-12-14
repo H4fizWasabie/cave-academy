@@ -23,8 +23,8 @@ func TestHomeContent(t *testing.T) {
 		"Mula Berbual", `href="/ai-nlp-bots/educators"`, `href="/ai-nlp-bots/sales-marketing"`, `href="/ai-nlp-bots/hr"`, `href="/ai-nlp-bots/stres"`,
 		"bot c-blue", "bot c-green", "bot c-sun", "bot c-violet",
 		"Bot ini bukan ahli terapi", "Befrienders KL 03-7627 2929",
-		"Akaun percuma: pilih satu bot, 5 soalan sehari. Langgan untuk guna keempat-empat bot.", `href="/daftar?next=/ai-nlp-bots"`,
-		"Highlight Program &amp; Training", `class="car__track"`, "Tonton Video",
+		"Akaun percuma: pilih satu bot dan tanya 5 soalan sehari. Langgan untuk menggunakan keempat-empat bot.", `href="/daftar?next=/ai-nlp-bots"`,
+		"Sorotan Program &amp; Latihan", `class="car__track"`, "Tonton Video",
 		`href="https://youtube.com/shorts/noOGvXARZPA"`, `href="https://youtube.com/shorts/WrWGMAlpk6s"`, `href="https://youtube.com/shorts/IbU1CeYByAQ"`,
 		`rel="noopener"`, `aria-label="Tonton video testimoni 1 di YouTube"`,
 		`action="/corporate-training#rfq"`, `method="get"`, `name="training_area"`, `name="participants"`,
@@ -52,7 +52,7 @@ func TestHomeContent(t *testing.T) {
 		}
 		last = i
 	}
-	if strings.Contains(body, "Lihat Pengenalan") {
+	if strings.Contains(body, "Tonton Video Pengenalan") {
 		t.Error("intro video link shown without INTRO_VIDEO_URL")
 	}
 }

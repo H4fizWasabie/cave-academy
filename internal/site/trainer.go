@@ -8,7 +8,7 @@ import (
 
 func (s *Server) trainerPanel(w http.ResponseWriter, r *http.Request) {
 	page := Page{Title: "Trainer Panel",
-		Description: tr(r, "Sertai rangkaian trainer profesional The Cave Academy. Daftar sebagai Trainer Panel dan kongsikan kepakaran anda.",
+		Description: tr(r, "Sertai rangkaian jurulatih profesional The Cave Academy. Daftar sebagai Trainer Panel dan kongsikan kepakaran anda.",
 			"Join The Cave Academy's network of professional trainers. Apply as a Trainer Panel member and share your expertise."),
 		Nav: "program", Crumb: "Trainer Panel", CSS: []string{"pages"}}
 	switch r.Method {
