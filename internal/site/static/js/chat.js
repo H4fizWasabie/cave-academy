@@ -1,5 +1,5 @@
 // Enhancement for /ai-nlp-bots/{slug}. Without this file the page still works:
-// the form is a plain POST + redirect and the sidebar is a list. Message text
+// the form is a plain POST + redirect, the menus are <details> and the sidebar is a list. Message text
 // only ever goes in through textContent / createTextNode, never innerHTML.
 // The words the script adds itself come from data-t-* attributes on [data-app]
 // (bot.html), so they follow the page's language.
@@ -8,11 +8,11 @@
   if (!app) return;
   var T = app.dataset; // tTyping, tCopy, tCopied, tRetry, tError, tOffline
 
-  // ---------- Drawer (phones; from 1000px the sidebar is a column) ----------
+  // ---------- Drawer (phones; from 768px the sidebar is a column that can fold away) ----------
   var side = document.getElementById('jea-side');
   var menu = app.querySelector('[data-open]');
   var main = app.querySelector('[data-main]');
-  var wide = window.matchMedia('(min-width: 1000px)');
+  var wide = window.matchMedia('(min-width: 768px)');
 
   function openDrawer() {
     app.classList.add('is-open');
@@ -36,6 +36,27 @@
   });
   wide.addEventListener('change', function () { closeDrawer(false); });
 
+  // ---------- Fold the sidebar (desktop) ----------
+  var fold = app.querySelector('[data-fold]');
+  var unfold = app.querySelector('[data-unfold]');
+  fold.addEventListener('click', function () { app.classList.add('is-folded'); unfold.focus(); });
+  unfold.addEventListener('click', function () { app.classList.remove('is-folded'); fold.focus(); });
+
+  // ---------- Account menu and bot switcher: close on a click outside or Escape ----------
+  var pops = Array.prototype.slice.call(app.querySelectorAll('details[data-pop]'));
+  function closePops(except) {
+    pops.forEach(function (d) { if (d !== except) d.open = false; });
+  }
+  document.addEventListener('click', function (e) {
+    closePops(e.target.closest('details[data-pop]'));
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    pops.forEach(function (d) {
+      if (d.open) { d.open = false; d.querySelector('summary').focus(); }
+    });
+  });
+
   // ---------- Subscription popup (only on a free account's page) ----------
   var popup = document.getElementById('jea-up');
   var canPopup = popup && typeof popup.showModal === 'function';
@@ -48,11 +69,11 @@
       b.addEventListener('click', function () { popup.close(); });
     });
     Array.prototype.forEach.call(app.querySelectorAll('[data-upgrade]'), function (b) {
-      b.addEventListener('click', function (e) { e.preventDefault(); openPopup(); }); // without JS the link goes to /pelan
+      b.addEventListener('click', function (e) { e.preventDefault(); closePops(); openPopup(); }); // without JS the link goes to /pelan
     });
     // A locked bot stays a real link (no JS: its page), but with JS the popup opens instead.
     Array.prototype.forEach.call(app.querySelectorAll('[data-lock-link]'), function (a) {
-      a.addEventListener('click', function (e) { e.preventDefault(); openPopup(); });
+      a.addEventListener('click', function (e) { e.preventDefault(); closePops(); openPopup(); });
     });
     if (app.hasAttribute('data-auto-popup')) openPopup();
   }
@@ -92,8 +113,8 @@
   var chips = document.querySelector('[data-chips]');
   var welcome = document.querySelector('[data-welcome]');
   // The starters need JS (they fill and send the composer), so they are hidden until now.
-  // The question limit may already be used up when the page loads: then no starters.
-  if (chips) chips.hidden = !!(limitBox && !limitBox.hidden);
+  // They belong to the empty session only, and not once the question limit is used up.
+  if (chips) chips.hidden = !!(limitBox && !limitBox.hidden) || !!(welcome && welcome.hidden);
   if (scroller && log && !log.classList.contains('log--empty')) scroller.scrollTop = scroller.scrollHeight; // a conversation opens at its latest message
   if (!form) return;
 
@@ -102,7 +123,7 @@
   var count = document.querySelector('[data-count]');
   var quota = document.querySelector('[data-quota]');
   var meter = document.querySelector('[data-meter]');
-  var newSession = document.querySelector('[data-new-session]');
+  var newSession = document.querySelectorAll('[data-new-session], [data-new-btn]'); // the sidebar form and the phone top bar's button
   var trim = document.querySelector('[data-trim]');
   var busy = false;
 
@@ -170,30 +191,18 @@
     } else {
       fill(body, text);
     }
-    if (kind === 'assistant') {
-      var av = document.createElement('span');
-      av.className = 'msg__av';
-      av.setAttribute('aria-hidden', 'true');
-      av.textContent = 'AJ';
-      var colMain = document.createElement('div');
-      colMain.className = 'msg__main';
-      colMain.appendChild(body);
-      if (text !== null) {
-        var acts = document.createElement('div');
-        acts.className = 'msg__acts';
-        acts.hidden = !canCopy;
-        var cp = document.createElement('button');
-        cp.type = 'button';
-        cp.className = 'msg__copy';
-        cp.setAttribute('aria-label', T.tCopy);
-        cp.appendChild(svgIcon('j-copy'));
-        acts.appendChild(cp);
-        colMain.appendChild(acts);
-      }
-      row.appendChild(av);
-      row.appendChild(colMain);
-    } else {
-      row.appendChild(body);
+    row.appendChild(body);
+    if (kind === 'assistant' && text !== null) {
+      var acts = document.createElement('div');
+      acts.className = 'msg__acts';
+      acts.hidden = !canCopy;
+      var cp = document.createElement('button');
+      cp.type = 'button';
+      cp.className = 'msg__copy';
+      cp.setAttribute('aria-label', T.tCopy);
+      cp.appendChild(svgIcon('j-copy'));
+      acts.appendChild(cp);
+      row.appendChild(acts);
     }
     log.classList.remove('log--empty');
     log.appendChild(row);
@@ -224,7 +233,7 @@
   // The first reply makes the session non-empty, so "Sesi baharu" is worth showing;
   // the bot remembers 6 questions (historyTurns in chat.go), so warn past that.
   function sessionChanged() {
-    if (newSession) newSession.hidden = false;
+    Array.prototype.forEach.call(newSession, function (el) { el.hidden = false; });
     if (trim) trim.hidden = log.querySelectorAll('.msg--user:not(.msg--failed)').length <= 6;
   }
 

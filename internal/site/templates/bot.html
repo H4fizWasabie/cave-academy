@@ -1,8 +1,7 @@
-{{/* One bot's page. Logged in: the chat app (sidebar, top bar, welcome or conversation, composer; a locked bot gets a subscription block instead; a restricted account also gets the subscription popup). Logged out: the sign-up gate. Page.Data is botView (bots.go). Styles in chat.css, behaviour in chat.js (the page works without it). */}}
+{{/* One bot's page. Logged in: the chat app (sidebar with sessions and the account menu, top bar with the bot switcher, hello or conversation, composer; a locked bot gets a subscription block instead; a restricted account also gets the subscription popup). Logged out: the sign-up gate. Page.Data is botView (bots.go). Styles in chat.css, behaviour in chat.js (the page works without it). */}}
 {{define "content"}}
 {{with .Data}}
 <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
-  <symbol id="j-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
   <symbol id="j-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
   <symbol id="j-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
   <symbol id="j-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
@@ -12,53 +11,60 @@
   <symbol id="j-tick" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="j-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
   <symbol id="j-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="j-fold" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 4.5v15" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="j-new" viewBox="0 0 24 24"><path d="M12 20h8M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="j-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="j-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="j-plan" viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="j-out" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="j-back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
 {{if .LoggedIn}}
 <div class="jea jea-app" data-app{{if .Locked}} data-auto-popup{{end}} data-t-typing="{{L $.Lang "Bot sedang menaip..." "The bot is typing..."}}" data-t-copy="{{L $.Lang "Salin jawapan" "Copy answer"}}" data-t-copied="{{L $.Lang "Disalin" "Copied"}}" data-t-retry="{{L $.Lang "Cuba lagi" "Try again"}}" data-t-error="{{L $.Lang "Maaf, berlaku ralat. Sila cuba lagi." "Sorry, something went wrong. Please try again."}}" data-t-offline="{{L $.Lang "Maaf, tidak dapat menghubungi pelayan. Semak sambungan internet anda dan cuba lagi." "Sorry, we could not reach the server. Check your internet connection and try again."}}">
   <div class="scrim" data-close></div>
-  <aside class="side" id="jea-side" aria-label="{{L $.Lang "Bot dan sesi" "Bots and sessions"}}">
+  <aside class="side" id="jea-side" aria-label="{{L $.Lang "Sesi dan akaun" "Sessions and account"}}">
     <div class="side__top">
       <img class="side__logo" src="/static/img/askjea-pico-logo.webp" alt="Ask!Jea PICO" width="160" height="50">
-      <button class="side__close" type="button" data-close aria-label="{{L $.Lang "Tutup menu" "Close menu"}}"><svg class="ji" aria-hidden="true"><use href="#j-x"/></svg></button>
+      <button class="iconbtn side__fold" type="button" data-fold aria-label="{{L $.Lang "Sembunyikan bar sisi" "Hide the sidebar"}}" aria-controls="jea-side"><svg class="ji" aria-hidden="true"><use href="#j-fold"/></svg></button>
+      <button class="iconbtn side__close" type="button" data-close aria-label="{{L $.Lang "Tutup menu" "Close menu"}}"><svg class="ji" aria-hidden="true"><use href="#j-x"/></svg></button>
     </div>
-    {{if not .Locked}}<form class="side__newform" method="post" action="{{P $.Lang "/ai-nlp-bots/"}}{{.Bot.Slug}}/sesi-baharu" data-new-session{{if .NewHidden}} hidden{{end}}><button class="side__new" type="submit"><svg class="ji" aria-hidden="true"><use href="#j-plus"/></svg>{{L $.Lang "Sesi baharu" "New session"}}</button></form>{{end}}
+    {{if not .Locked}}<form class="side__newform" id="sesi-baharu" method="post" action="{{P $.Lang "/ai-nlp-bots/"}}{{.Bot.Slug}}/sesi-baharu" data-new-session{{if .NewHidden}} hidden{{end}}><button class="navbtn" type="submit"><svg class="ji" aria-hidden="true"><use href="#j-new"/></svg>{{L $.Lang "Sesi baharu" "New session"}}</button></form>{{end}}
     <div class="side__scroll">
-      <h2>{{L $.Lang "Bot Ask!Jea" "Ask!Jea bots"}}</h2>
-      <ul class="bots">
-        {{range .Bots}}<li><a class="bot {{.Bot.Hue}}{{if .Locked}} is-locked{{end}}" href="{{P $.Lang "/ai-nlp-bots/"}}{{.Bot.Slug}}"{{if .Current}} aria-current="page"{{end}}{{if .Locked}} data-lock-link{{end}}><span class="bot__dot" aria-hidden="true">{{.Bot.Short}}</span><span class="bot__name">{{.Bot.Title}}</span>{{if .Own}}<span class="bot__mine">{{L $.Lang "Bot anda" "Your bot"}}</span>{{end}}{{if .Locked}}<svg class="ji bot__lock" aria-hidden="true"><use href="#j-lock"/></svg><span class="sr-only">{{L $.Lang "Perlu langganan" "Subscription required"}}</span>{{end}}</a></li>
-        {{end}}
-      </ul>
       {{if .Sessions}}<h2>{{L $.Lang "Sesi lepas" "Past sessions"}}</h2>
       <ul class="past">
-        {{range .Sessions}}<li><a href="?sesi={{.ID}}"{{if eq .ID $.Data.ViewID}} aria-current="page"{{end}}><time>{{.When}}</time><span>{{.Title}}</span></a></li>
+        {{range .Sessions}}<li><a href="?sesi={{.ID}}" title="{{.When}}"{{if eq .ID $.Data.ViewID}} aria-current="page"{{end}}>{{.Title}}</a></li>
         {{end}}
       </ul>{{end}}
     </div>
-    {{if .Free}}<div class="quota">
-      <p><span>{{if $.EN}}Questions left {{if .Monthly}}this month{{else}}today{{end}}{{else}}Baki soalan {{if .Monthly}}bulan ini{{else}}hari ini{{end}}{{end}}</span><b data-quota>{{.Remaining}}/{{.Limit}}</b></p>
-      <progress class="meter" max="{{.Limit}}" value="{{.Remaining}}" aria-hidden="true" data-meter></progress>
-      <a class="quota__up" href="{{P $.Lang "/pelan"}}"{{if .Restricted}} data-upgrade{{end}}>{{if .Restricted}}{{L $.Lang "Naik taraf untuk menggunakan semua bot" "Upgrade to unlock all bots"}}{{else}}{{L $.Lang "Lihat pelan langganan" "View subscription plans"}}{{end}}</a>
-    </div>{{end}}
-    <div class="who">
-      <span class="who__av" aria-hidden="true">{{.Initial}}</span>
-      <span class="who__name">{{$.User.FirstName}}</span>
-      <form method="post" action="{{P $.Lang "/log-keluar"}}"><button class="who__out" type="submit">{{L $.Lang "Log Keluar" "Log Out"}}</button></form>
-    </div>
+    <details class="acct" data-pop>
+      <summary><span class="av" aria-hidden="true">{{.Initial}}</span><span class="acct__who"><b>{{$.User.FirstName}}</b><small>{{if .PlanName}}{{.PlanName}}{{else if .Free}}{{L $.Lang "Akaun percuma" "Free account"}}{{else}}{{L $.Lang "Langganan aktif" "Active plan"}}{{end}}</small></span></summary>
+      <div class="menu">
+        {{if .Free}}<div class="quota">
+          <p><span>{{if $.EN}}Questions left {{if .Monthly}}this month{{else}}today{{end}}{{else}}Baki soalan {{if .Monthly}}bulan ini{{else}}hari ini{{end}}{{end}}</span><b data-quota>{{.Remaining}}/{{.Limit}}</b></p>
+          <progress class="meter" max="{{.Limit}}" value="{{.Remaining}}" aria-hidden="true" data-meter></progress>
+        </div>{{end}}
+        <a href="{{P $.Lang "/pelan"}}"{{if .Restricted}} data-upgrade{{end}}><svg class="ji" aria-hidden="true"><use href="#j-plan"/></svg>{{if .Restricted}}{{L $.Lang "Naik taraf untuk menggunakan semua bot" "Upgrade to unlock all bots"}}{{else}}{{L $.Lang "Lihat pelan langganan" "View subscription plans"}}{{end}}</a>
+        <a href="{{P $.Lang "/"}}"><svg class="ji" aria-hidden="true"><use href="#j-home"/></svg>{{L $.Lang "Laman utama" "Home"}}</a>
+        <form method="post" action="{{P $.Lang "/log-keluar"}}"><button type="submit"><svg class="ji" aria-hidden="true"><use href="#j-out"/></svg>{{L $.Lang "Log Keluar" "Log Out"}}</button></form>
+      </div>
+    </details>
   </aside>
 
   <div class="main" data-main>
     <header class="bar">
-      <button class="bar__menu" type="button" data-open aria-label="{{L $.Lang "Buka menu" "Open menu"}}" aria-controls="jea-side" aria-expanded="false"><svg class="ji" aria-hidden="true"><use href="#j-menu"/></svg></button>
-      <div class="bar__bot {{.Bot.Hue}}">
-        <span class="bot__dot" aria-hidden="true">{{.Bot.Short}}</span>
-        <div>
-          <h1>{{.Bot.Title}}</h1>
-          <small>{{L $.Lang "Bot AI, bukan manusia" "AI bot, not a human"}}</small>
+      <button class="iconbtn bar__menu" type="button" data-open aria-label="{{L $.Lang "Buka menu" "Open menu"}}" aria-controls="jea-side" aria-expanded="false"><svg class="ji" aria-hidden="true"><use href="#j-menu"/></svg></button>
+      <button class="iconbtn bar__unfold" type="button" data-unfold aria-label="{{L $.Lang "Buka bar sisi" "Open the sidebar"}}" aria-controls="jea-side"><svg class="ji" aria-hidden="true"><use href="#j-fold"/></svg></button>
+      <h1 class="sr-only">{{.Bot.Title}}</h1>
+      <details class="switch" data-pop>
+        <summary><i class="dot {{.Bot.Hue}}" aria-hidden="true"></i><span>{{.Bot.Title}}</span><svg class="ji" aria-hidden="true"><use href="#j-chev"/></svg></summary>
+        <div class="menu">
+          {{range .Bots}}<a class="bot {{.Bot.Hue}}{{if .Locked}} is-locked{{end}}" href="{{P $.Lang "/ai-nlp-bots/"}}{{.Bot.Slug}}"{{if .Current}} aria-current="page"{{end}}{{if .Locked}} data-lock-link{{end}}><i class="dot" aria-hidden="true"></i><span class="bot__t"><b>{{.Bot.Title}}</b><small>{{.Audience}}</small></span>{{if .Own}}<span class="bot__tag">{{L $.Lang "Bot anda" "Your bot"}}</span>{{end}}{{if .Locked}}<span class="bot__tag" aria-hidden="true">{{L $.Lang "Langgan" "Subscribe"}}</span><span class="sr-only">{{L $.Lang "Perlu langganan" "Subscription required"}}</span>{{end}}</a>
+          {{end}}
         </div>
-      </div>
-      <a class="bar__home" href="{{P $.Lang "/"}}"><svg class="ji" aria-hidden="true"><use href="#j-back"/></svg><span>{{L $.Lang "Laman utama" "Home"}}</span></a>
+      </details>
+      <a class="iconbtn bar__home" href="{{P $.Lang "/"}}" aria-label="{{L $.Lang "Laman utama" "Home"}}" title="{{L $.Lang "Laman utama" "Home"}}"><svg class="ji" aria-hidden="true"><use href="#j-home"/></svg></a>
+      {{if not .Locked}}<button class="iconbtn bar__new" type="submit" form="sesi-baharu" data-new-btn{{if .NewHidden}} hidden{{end}} aria-label="{{L $.Lang "Sesi baharu" "New session"}}"><svg class="ji" aria-hidden="true"><use href="#j-new"/></svg></button>{{end}}
     </header>
 
     {{if .Locked}}
@@ -72,24 +78,18 @@
       </section>
     </div>
     {{else}}
+    <section class="hello" data-welcome{{if .Messages}} hidden{{end}}>
+      <h2>{{if $.EN}}What can I help with{{with $.User.FirstName}}, {{.}}{{end}}?{{else}}Apa yang boleh saya bantu{{with $.User.FirstName}}, {{.}}{{end}}?{{end}}</h2>
+      <p>{{.Bot.DescIn $.Lang}}</p>
+    </section>
     <div class="scroll" data-scroll>
-      <section class="col hello" data-welcome{{if .Messages}} hidden{{end}}>
-        <img class="hello__mark" src="/static/img/askjea-pico-logo.webp" alt="" width="150" height="47">
-        <h2>{{if $.EN}}Hi {{$.User.FirstName}}, <span>how can I help you today?</span>{{else}}Hai {{$.User.FirstName}}, <span>apa yang boleh saya bantu hari ini?</span>{{end}}</h2>
-        <p>{{.Bot.DescIn $.Lang}}</p>
-        {{if not .ReadOnly}}<div class="starters" data-chips hidden>
-          {{range .Bot.ExamplesIn $.Lang}}<button class="starter" type="button" data-example><svg class="ji" aria-hidden="true"><use href="#j-spark"/></svg><span>{{.}}</span></button>
-          {{end}}
-        </div>{{end}}
-      </section>
-      {{with .Bot.NoticeIn $.Lang}}<div class="col"><p class="notice" role="note"><svg class="ji" aria-hidden="true"><use href="#j-shield"/></svg><span>{{.}}</span></p></div>{{end}}
       <div class="col log{{if not .Messages}} log--empty{{end}}" role="log" aria-live="polite" aria-label="{{L $.Lang "Perbualan" "Conversation"}}" data-log>
-        {{range .Messages}}{{if eq .Role "assistant"}}<div class="msg msg--assistant"><span class="msg__av" aria-hidden="true">AJ</span><div class="msg__main"><div class="msg__body">{{.Body}}</div><div class="msg__acts" hidden><button class="msg__copy" type="button" aria-label="{{L $.Lang "Salin jawapan" "Copy answer"}}"><svg class="ji" aria-hidden="true"><use href="#j-copy"/></svg></button></div></div></div>
+        {{range .Messages}}{{if eq .Role "assistant"}}<div class="msg msg--assistant"><div class="msg__body">{{.Body}}</div><div class="msg__acts" hidden><button class="msg__copy" type="button" aria-label="{{L $.Lang "Salin jawapan" "Copy answer"}}"><svg class="ji" aria-hidden="true"><use href="#j-copy"/></svg></button></div></div>
         {{else}}<div class="msg msg--user"><div class="msg__body">{{.Body}}</div></div>
         {{end}}{{end}}<div id="terkini"></div>
       </div>
-      <p class="sr-only" role="status" data-copy-status></p>
     </div>
+    <p class="sr-only" role="status" data-copy-status></p>
 
     <div class="dock">
       <div class="col">
@@ -105,16 +105,20 @@
           <div class="acts"><a class="jbtn jbtn--jea" href="{{P $.Lang "/pelan"}}"{{if .Restricted}} data-upgrade{{end}}>{{L $.Lang "Lihat pelan langganan" "View subscription plans"}}</a></div>
         </div>{{end}}
         <div data-composer{{if $atLimit}} hidden{{end}}>
-          <p class="count"><span>{{.Bot.Title}}</span>{{if .Free}}<span role="status" aria-live="polite" aria-atomic="true">{{if $.EN}}Left {{if .Monthly}}this month{{else}}today{{end}}{{else}}Baki {{if .Monthly}}bulan ini{{else}}hari ini{{end}}{{end}}: <b data-count data-limit="{{.Limit}}">{{.Remaining}}/{{.Limit}}</b></span>{{end}}</p>
           <form class="composer" method="post" action="{{P $.Lang "/ai-nlp-bots/"}}{{.Bot.Slug}}" data-chat-form>
             <label class="sr-only" for="chat-input">{{L $.Lang "Soalan anda" "Your question"}}</label>
             <textarea id="chat-input" name="message" rows="1" maxlength="1000" placeholder="{{L $.Lang "Tanya PICO apa sahaja..." "Ask PICO anything..."}}" required>{{.Draft}}</textarea>
             <button class="send" type="submit" aria-label="{{L $.Lang "Hantar soalan" "Send question"}}"><svg class="ji" aria-hidden="true"><use href="#j-send"/></svg></button>
           </form>
-          <p class="fine">{{L $.Lang "Jawapan AI mungkin tidak tepat dan bukan nasihat perubatan, undang-undang atau kewangan." "AI answers may be inaccurate and are not medical, legal or financial advice."}}</p>
+          {{if .Free}}<p class="count"><span role="status" aria-live="polite" aria-atomic="true">{{if $.EN}}Left {{if .Monthly}}this month{{else}}today{{end}}{{else}}Baki {{if .Monthly}}bulan ini{{else}}hari ini{{end}}{{end}}: <b data-count data-limit="{{.Limit}}">{{.Remaining}}/{{.Limit}}</b></span></p>{{end}}
         </div>{{end}}
+        <p class="note" role="note">{{with .Bot.NoticeIn $.Lang}}{{L $.Lang "PICO ialah AI dan boleh tersilap. " "PICO is an AI and can make mistakes. "}}{{.}}{{else}}{{L $.Lang "PICO ialah AI dan boleh tersilap; bukan nasihat perubatan, undang-undang atau kewangan. Dalam krisis, hubungi 999 atau Befrienders KL 03-7627 2929." "PICO is an AI and can make mistakes; it is not medical, legal or financial advice. In a crisis, call 999 or Befrienders KL 03-7627 2929."}}{{end}}</p>
       </div>
     </div>
+    {{if not .ReadOnly}}<div class="chips" data-chips hidden>
+      {{range .Bot.ExamplesIn $.Lang}}<button class="chip" type="button" data-example>{{.}}</button>
+      {{end}}
+    </div>{{end}}
     {{end}}
   </div>
 

@@ -175,20 +175,22 @@ type botView struct {
 	OverMemory bool      // the session has more questions than the bot remembers
 
 	Locked     bool   // a free account's other bot: a subscription block instead of the chat
-	Restricted bool   // a free account tied to one bot: locked bots in the sidebar and the subscription popup
+	Restricted bool   // a free account tied to one bot: locked bots in the switcher and the subscription popup
 	OwnName    string // the free account's own bot, for the Locked block
 	OwnSlug    string
 
-	Bots    []botRow // the sidebar's bot list (logged in)
-	Initial string   // first letter of the user's name, for the sidebar avatar
+	Bots     []botRow // the bot switcher's list (logged in)
+	Initial  string   // first letter of the user's name, for the account avatar
+	PlanName string   // the running subscription's plan, for the account menu
 }
 
-// botRow is one bot in the chat sidebar.
+// botRow is one bot in the chat's bot switcher.
 type botRow struct {
-	Bot     Bot
-	Current bool // the page's bot
-	Own     bool // a restricted account's chosen bot
-	Locked  bool // a restricted account's other bot
+	Bot      Bot
+	Audience string // "Untuk pendidik dan ibu bapa"
+	Current  bool   // the page's bot
+	Own      bool   // a restricted account's chosen bot
+	Locked   bool   // a restricted account's other bot
 }
 
 // botPage is /ai-nlp-bots/{slug}: GET shows the bot (and the chat when logged
@@ -241,10 +243,10 @@ func (s *Server) renderBot(w http.ResponseWriter, r *http.Request, status int, b
 			v.Restricted, v.OwnName, v.OwnSlug = true, own.Name, own.Slug
 		}
 		for _, b := range bots {
-			v.Bots = append(v.Bots, botRow{Bot: b, Current: b.Slug == bot.Slug, Own: v.Restricted && b.Slug == v.OwnSlug, Locked: v.Restricted && b.Slug != v.OwnSlug})
+			v.Bots = append(v.Bots, botRow{Bot: b, Audience: audienceOf(r, b.Slug), Current: b.Slug == bot.Slug, Own: v.Restricted && b.Slug == v.OwnSlug, Locked: v.Restricted && b.Slug != v.OwnSlug})
 		}
 		e := s.entitlementOf(u)
-		v.Free, v.Monthly, v.Limit = e.Limit >= 0, e.Monthly, e.Limit
+		v.Free, v.Monthly, v.Limit, v.PlanName = e.Limit >= 0, e.Monthly, e.Limit, e.Plan
 		v.Remaining = s.remaining(u)
 	}
 	if u != nil && !s.canUseBot(u, bot.Slug) {

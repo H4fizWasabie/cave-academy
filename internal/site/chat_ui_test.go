@@ -9,7 +9,7 @@ import (
 )
 
 // The subscription popup is only for a free account tied to one bot; an
-// unrestricted account gets neither the dialog nor locked bots in the sidebar.
+// unrestricted account gets neither the dialog nor locked bots in the bot switcher.
 func TestSubscriptionPopupOnlyForRestrictedAccounts(t *testing.T) {
 	g := newChatRig(t)
 	free := signUpWith(t, g.s, "siti@example.com", "hr")
@@ -37,7 +37,7 @@ func TestSubscriptionPopupOnlyForRestrictedAccounts(t *testing.T) {
 		}
 	}
 	if !strings.Contains(body, `href="/pelan">Lihat pelan langganan`) {
-		t.Error("unrestricted free account has no plain link to /pelan in the quota card")
+		t.Error("unrestricted free account has no plain link to /pelan in the account menu")
 	}
 }
 
@@ -60,9 +60,9 @@ func TestLockedPageOpensPopupAndKeepsTheStressNotice(t *testing.T) {
 			t.Errorf("locked stres page contains %q", bad)
 		}
 	}
-	// The sidebar marks the current (locked) bot and still lists all four.
+	// The bot switcher marks the current (locked) bot and still lists all four.
 	if !strings.Contains(body, `href="/ai-nlp-bots/stres" aria-current="page" data-lock-link`) || strings.Count(body, `class="bot `) != len(bots) {
-		t.Error("locked page's sidebar does not list the four bots with the current one marked")
+		t.Error("locked page's bot switcher does not list the four bots with the current one marked")
 	}
 }
 
@@ -110,7 +110,7 @@ func TestConversationMarkup(t *testing.T) {
 	g := newChatRig(t)
 	c := signUp(t, g.s, "siti@example.com")
 	body := request(g.s, "/ai-nlp-bots/educators", c).Body.String()
-	for _, want := range []string{"data-welcome>", "<h2>Hai ", "apa yang boleh saya bantu hari ini?", "data-example", "log--empty", `role="log" aria-live="polite"`} {
+	for _, want := range []string{"data-welcome>", "<h2>Apa yang boleh saya bantu, ", "data-example", "log--empty", `role="log" aria-live="polite"`} {
 		if !strings.Contains(body, want) {
 			t.Errorf("welcome state lacks %q", want)
 		}
