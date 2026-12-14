@@ -672,7 +672,7 @@ func TestMemoryLineShowsAfterTheSeventhQuestion(t *testing.T) {
 func TestNewSessionButtonIsHiddenWhileTheSessionIsEmpty(t *testing.T) {
 	g := newChatRig(t)
 	c := signUp(t, g.s, "siti@example.com")
-	if body := request(g.s, "/ai-nlp-bots/hr", c).Body.String(); !strings.Contains(body, "data-new-session hidden") || !strings.Contains(body, "Sesi baharu") {
+	if body := request(g.s, "/ai-nlp-bots/hr", c).Body.String(); !strings.Contains(body, "data-new-session hidden") || !strings.Contains(body, "Sesi Baharu") {
 		t.Error("button missing or visible in an empty session")
 	}
 	g.send("hr", "Soalan", c)
