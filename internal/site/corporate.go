@@ -97,7 +97,7 @@ func (s *Server) renderCorporate(w http.ResponseWriter, r *http.Request, status 
 	d.Areas, d.Other = trainingAreas, areaOther
 	d.Today = s.now().In(klZone).Format("2006-01-02")
 	s.renderStatus(w, status, "corporate", Page{
-		Title: "Corporate Training & RFQ", Description: tr(r, "Mohon program latihan korporat untuk organisasi, jabatan dan agensi. Hantar RFQ dan kami akan hubungi anda.",
+		Title: "Corporate Training & RFQ", Description: tr(r, "Mohon program latihan korporat untuk organisasi, jabatan dan agensi. Hantar RFQ dan kami akan menghubungi anda.",
 			"Request a corporate training programme for your organisation, department or agency. Send an RFQ and we will get back to you."), Nav: "program", Crumb: "Corporate Training",
 		CSS: []string{"corporate"}, Data: d,
 	})
@@ -188,7 +188,7 @@ func (f rfqForm) validate(r *http.Request, today string) (errs map[string]string
 	if f.Participants != "" {
 		n, err := strconv.Atoi(f.Participants)
 		if err != nil || n < 1 || n > 100000 {
-			errs["participants"] = tr(r, "Bilangan peserta mesti nombor 1 atau lebih.", "The number of participants must be 1 or more.")
+			errs["participants"] = tr(r, "Bilangan peserta mestilah sekurang-kurangnya 1.", "The number of participants must be 1 or more.")
 		}
 		participants = n
 	}
@@ -196,7 +196,7 @@ func (f rfqForm) validate(r *http.Request, today string) (errs map[string]string
 		if _, err := time.Parse("2006-01-02", f.PreferredDate); err != nil {
 			errs["preferred_date"] = tr(r, "Tarikh tidak sah.", "That date is not valid.")
 		} else if f.PreferredDate < today {
-			errs["preferred_date"] = tr(r, "Tarikh pilihan tidak boleh pada masa lalu.", "The preferred date cannot be in the past.")
+			errs["preferred_date"] = tr(r, "Tarikh pilihan tidak boleh tarikh yang telah berlalu.", "The preferred date cannot be in the past.")
 		}
 	}
 	if utf8.RuneCountInString(f.Notes) > 2000 {

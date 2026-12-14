@@ -18,7 +18,7 @@
 
 <section class="reg-strip" aria-labelledby="strip-title">
   <div class="wrap">
-    <p id="strip-title">{{L .Lang "Berdaftar & diiktiraf" "Registered & recognised"}}</p>
+    <p id="strip-title">{{L .Lang "Berdaftar dan diiktiraf" "Registered & recognised"}}</p>
     <ul>
       <li><img src="/static/img/hrd-corp-logo.png" alt="{{L .Lang "Logo HRD Corp" "HRD Corp logo"}}" width="153" height="44"><span>{{L .Lang "Penyedia Latihan Berdaftar HRD Corp" "HRD Corp Registered Training Provider"}}</span></li>
       <li><img src="/static/img/eperolehan-logo.png" alt="{{L .Lang "Logo ePerolehan Kementerian Kewangan" "ePerolehan Ministry of Finance logo"}}" width="65" height="44"><span>{{L .Lang "Berdaftar dengan Kementerian Kewangan" "Registered with the Ministry of Finance"}}</span></li>
@@ -30,7 +30,7 @@
 <section class="sec" id="bidang" aria-labelledby="areas-title">
   <div class="wrap">
     <h2 class="h2" id="areas-title">{{L .Lang "Bidang Latihan Popular" "Popular Training Areas"}}</h2>
-    <p class="intro">{{if .EN}}Choose an area to start your request, or tell us about other needs in the form. Every programme is tailored to your organisation.{{else}}Pilih bidang untuk memulakan permohonan, atau ceritakan keperluan lain dalam borang. Setiap program disesuaikan dengan organisasi anda.{{end}}</p>
+    <p class="intro">{{if .EN}}Choose an area to start your request, or tell us about other needs in the form. Every programme is tailored to your organisation.{{else}}Pilih bidang untuk memulakan permohonan atau ceritakan keperluan lain dalam borang. Setiap program disesuaikan dengan organisasi anda.{{end}}</p>
     <ol class="sessions">
       {{range .Data.Areas}}<li>
         <h3>{{.Label $.Lang}}</h3>
@@ -45,12 +45,12 @@
 <section class="sec on-stage" id="atur-cara" aria-labelledby="process-title">
   <div class="wrap">
     <h2 class="h2" id="process-title">{{L .Lang "Proses Pelaksanaan Latihan" "How a Programme Runs"}}</h2>
-    <p class="intro">{{L .Lang "Dari perbincangan pertama hingga penilaian, begini program berjalan." "From the first conversation to the final evaluation, this is how a programme unfolds."}}</p>
+    <p class="intro">{{L .Lang "Dari perbincangan pertama hingga penilaian, beginilah perjalanan program kami." "From the first conversation to the final evaluation, this is how a programme unfolds."}}</p>
     <ol class="agenda-rows">
-      <li><span class="agenda-rows__no">{{L .Lang "Langkah" "Step"}} 1</span><h3>{{L .Lang "Perbincangan keperluan" "Needs discussion"}}</h3><p>{{L .Lang "Kami fahamkan isu pasukan, sasaran dan peserta sebelum mencadangkan apa-apa." "We understand your team's challenges, goals and participants before recommending anything."}}</p></li>
+      <li><span class="agenda-rows__no">{{L .Lang "Langkah" "Step"}} 1</span><h3>{{L .Lang "Perbincangan keperluan" "Needs discussion"}}</h3><p>{{L .Lang "Kami memahami isu pasukan, sasaran dan peserta terlebih dahulu sebelum mencadangkan apa-apa." "We understand your team's challenges, goals and participants before recommending anything."}}</p></li>
       <li><span class="agenda-rows__no">{{L .Lang "Langkah" "Step"}} 2</span><h3>{{L .Lang "Cadangan program" "Programme proposal"}}</h3><p>{{L .Lang "Modul, tempoh dan sebut harga yang jelas, sesuai untuk tuntutan HRD Corp." "Clear modules, duration and quotation, suitable for HRD Corp claims."}}</p></li>
-      <li><span class="agenda-rows__no">{{L .Lang "Langkah" "Step"}} 3</span><h3>{{L .Lang "Pelaksanaan latihan" "Training delivery"}}</h3><p>{{L .Lang "Sesi bersemuka yang praktikal: latihan amali, perbincangan kes dan alat yang boleh terus diguna." "Practical face-to-face sessions: hands-on exercises, case discussions and tools you can use straight away."}}</p></li>
-      <li><span class="agenda-rows__no">{{L .Lang "Langkah" "Step"}} 4</span><h3>{{L .Lang "Penilaian & impak" "Evaluation & impact"}}</h3><p>{{L .Lang "Penilaian selepas program dan cadangan susulan untuk organisasi." "A post-programme evaluation and follow-up recommendations for your organisation."}}</p></li>
+      <li><span class="agenda-rows__no">{{L .Lang "Langkah" "Step"}} 3</span><h3>{{L .Lang "Pelaksanaan latihan" "Training delivery"}}</h3><p>{{L .Lang "Sesi bersemuka yang praktikal: latihan amali, perbincangan kes dan alat yang boleh terus digunakan." "Practical face-to-face sessions: hands-on exercises, case discussions and tools you can use straight away."}}</p></li>
+      <li><span class="agenda-rows__no">{{L .Lang "Langkah" "Step"}} 4</span><h3>{{L .Lang "Penilaian dan impak" "Evaluation & impact"}}</h3><p>{{L .Lang "Penilaian selepas program dan cadangan susulan untuk organisasi." "A post-programme evaluation and follow-up recommendations for your organisation."}}</p></li>
     </ol>
   </div>
 </section>
