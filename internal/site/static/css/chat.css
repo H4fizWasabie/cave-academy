@@ -4,7 +4,9 @@
    the same look. The palette is the Ask!Jea logo's warm gradient; everything is
    scoped under .jea so the site's own tokens stay untouched. White text only
    sits on the dark end of the gradient (#b30d22 to #c92a14).
-   The app fills the screen under the header: --header-h comes from base.css. */
+   The chat is the page's whole focus: the site header is hidden and the app
+   fills the screen (the logged-out gate keeps the header). */
+body:has(.jea-app) .site-header { display: none; }
 
 [hidden] { display: none !important; }
 .sprite { position: absolute; }
@@ -41,7 +43,7 @@ main:has(.jea) + .site-footer { margin-top: 0; }
 /* ---------- App shell ---------- */
 .jea-app {
   position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr);
-  height: max(calc(100vh - var(--header-h, 68px) - 1px), 34rem); height: max(calc(100dvh - var(--header-h, 68px) - 1px), 34rem);
+  height: max(100vh, 34rem); height: max(100dvh, 34rem);
   background: #fff;
 }
 
@@ -113,7 +115,6 @@ main:has(.jea) + .site-footer { margin-top: 0; }
 .bar__bot > div { min-width: 0; }
 .bar__bot h1 { margin: 0; font: 700 1rem/1.25 var(--display); color: var(--navy); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bar__bot small { display: block; font: 400 .78rem/1.3 var(--body); color: var(--muted); }
-.jea .bar__bot .chat__plan { font-weight: 600; color: var(--jea-1); }
 .jea .bar__home { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; margin-left: auto; padding: 0 .5rem; color: var(--muted); font: 600 .85rem var(--display); text-decoration: none; flex: none; }
 .bar__home:hover { color: var(--navy); }
 .bar__home span { display: none; }

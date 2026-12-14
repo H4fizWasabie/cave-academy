@@ -755,8 +755,9 @@ func TestEnglishSessionsAndPlanDates(t *testing.T) {
 	g.send("hr", "Soalan semasa", c)
 	rig.subscribe("siti@example.com", rig.plan("Ask!Jea Pro", 9900, 1000, 365, proLink), -1, 29, "A")
 	for path, wants := range map[string][]string{
-		"/en/ai-nlp-bots/hr": {"Past sessions", "2 Mar 2026, 8:40 pm", "Ask!Jea Pro plan until 8 Apr 2026", "Questions left this month"},
-		"/ai-nlp-bots/hr":    {"Sesi lepas", "2 Mac 2026, 8:40 mlm", "Pelan Ask!Jea Pro hingga 08/04/2026", "Baki soalan bulan ini"},
+		"/en/ai-nlp-bots/hr": {"Past sessions", "2 Mar 2026, 8:40 pm", "Questions left this month"},
+		"/ai-nlp-bots/hr":    {"Sesi lepas", "2 Mac 2026, 8:40 mlm", "Baki soalan bulan ini"},
+		"/ai-nlp-bots":       {"Pelan Ask!Jea Pro hingga 08/04/2026"},
 		"/en/ai-nlp-bots":    {"Ask!Jea Pro plan until 8 Apr 2026", "Questions left this month"},
 		"/en/pelan":          {"Active subscription: Ask!Jea Pro plan until 8 Apr 2026"},
 	} {

@@ -106,7 +106,7 @@ func TestChatUsesTheTierLimitAndPointsToPelan(t *testing.T) {
 
 	// The page shows the real counter and the plan with its end date (KL), not x/3.
 	body := request(g.s, "/ai-nlp-bots/hr", c).Body.String()
-	for _, want := range []string{"Baki soalan bulan ini", `data-limit="5">0/5<`, "Anda telah menggunakan kesemua 5 soalan bulan ini", "Pelan Pro hingga 08/04/2026"} {
+	for _, want := range []string{"Baki soalan bulan ini", `data-limit="5">0/5<`, "Anda telah menggunakan kesemua 5 soalan bulan ini"} {
 		if !strings.Contains(body, want) {
 			t.Errorf("bot page missing %q", want)
 		}
@@ -119,11 +119,12 @@ func TestBotPageForUnlimitedTierHasNoCounter(t *testing.T) {
 	pid := g.plan("Tanpa Had", 9900, 0, 30, proLink)
 	g.subscribe("siti@example.com", pid, -1, 29, "A")
 	body := request(g.s, "/ai-nlp-bots/hr", c).Body.String()
-	if strings.Contains(body, "data-count") || !strings.Contains(body, "Pelan Tanpa Had hingga") {
-		t.Errorf("unlimited tier page: counter or plan note wrong")
+	// The chat page is all chat (#206): no counter for an unlimited plan, no plan line.
+	if strings.Contains(body, "data-count") || strings.Contains(body, "Pelan Tanpa Had hingga") {
+		t.Errorf("unlimited tier page: counter or plan note shown")
 	}
-	if body := request(g.s, "/ai-nlp-bots/hr", signUp(t, g.s, "ali@example.com")).Body.String(); strings.Contains(body, "chat__plan") {
-		t.Error("a free user sees a plan note")
+	if !strings.Contains(body, `placeholder="Tanya PICO apa sahaja..."`) {
+		t.Error("chat placeholder not Tanya PICO")
 	}
 }
 
