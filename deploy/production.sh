@@ -69,7 +69,8 @@ trap 'rm -rf "$build"' EXIT
 GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o "$build/cave-academy" .
 stage=$(ssh vps mktemp -d)
 scp -q "$build/cave-academy" deploy/cave-academy.service deploy/cave-academy.caddy \
-	deploy/cave-academy-backup.sh deploy/cave-academy-backup.service deploy/cave-academy-backup.timer "vps:$stage/"
+	deploy/cave-academy-backup.sh deploy/cave-academy-backup.service deploy/cave-academy-backup.timer \
+	deploy/cave-academy-backup-failed.sh deploy/cave-academy-backup-failed.service "vps:$stage/"
 
 rc=0
 ssh vps bash -s -- "$stage" "$bin" <<'REMOTE' || rc=$?
@@ -80,7 +81,8 @@ site=/etc/caddy/sites/cave-academy.caddy
 [ ! -f "$bin" ] || cp -p "$bin" "$bin.prev"
 install -m 755 "$stage/cave-academy" "$bin"
 install -m 755 "$stage/cave-academy-backup.sh" /usr/local/bin/cave-academy-backup
-install -m 644 "$stage/cave-academy.service" "$stage/cave-academy-backup.service" "$stage/cave-academy-backup.timer" /etc/systemd/system/
+install -m 755 "$stage/cave-academy-backup-failed.sh" /usr/local/bin/cave-academy-backup-failed
+install -m 644 "$stage/cave-academy.service" "$stage/cave-academy-backup.service" "$stage/cave-academy-backup.timer" "$stage/cave-academy-backup-failed.service" /etc/systemd/system/
 systemctl daemon-reload
 systemctl enable -q cave-academy
 systemctl enable -q --now cave-academy-backup.timer

@@ -1,0 +1,8 @@
+# Installed to /etc/systemd/system/ by deploy/production.sh. Started by cave-academy-backup.service on failure.
+[Unit]
+Description=Email that the Cave Academy backup failed
+
+[Service]
+Type=oneshot
+# Root, to read /etc/cave-academy/env for the Brevo key.
+ExecStart=/usr/local/bin/cave-academy-backup-failed
