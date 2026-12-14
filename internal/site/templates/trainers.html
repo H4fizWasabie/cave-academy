@@ -5,7 +5,7 @@
   <div class="wrap">
     {{template "breadcrumb" .}}
     <h1 id="dir-title">Cave Trainer</h1>
-    <p class="page-stage__lead">{{if .EN}}Verified trainers of The Cave Academy. Want to join? <a class="tp-link" href="{{P .Lang "/trainer-panel"}}">Become a Trainer Panel member</a> or <a class="tp-link" href="{{P .Lang "/trainer/profil"}}">create your profile</a>.{{else}}Trainer The Cave Academy yang telah disahkan. Ingin menyertai? <a class="tp-link" href="{{P .Lang "/trainer-panel"}}">Jadi Trainer Panel</a> atau <a class="tp-link" href="{{P .Lang "/trainer/profil"}}">cipta profil anda</a>.{{end}}</p>
+    <p class="page-stage__lead">{{if .EN}}Verified trainers of The Cave Academy. Want to join? <a class="tp-link" href="{{P .Lang "/trainer-panel"}}">Become a Trainer Panel member</a> or <a class="tp-link" href="{{P .Lang "/trainer/profil"}}">create your profile</a>.{{else}}Trainer The Cave Academy yang telah disahkan. Ingin menyertai? <a class="tp-link" href="{{P .Lang "/trainer-panel"}}">Sertai Trainer Panel</a> atau <a class="tp-link" href="{{P .Lang "/trainer/profil"}}">cipta profil anda</a>.{{end}}</p>
   </div>
 </section>
 
@@ -29,7 +29,7 @@
     {{else}}
     <div class="tp-empty">
       <p>{{L .Lang "Belum ada Cave Trainer diterbitkan. Sila semak semula tidak lama lagi." "No Cave Trainers have been published yet. Please check back soon."}}</p>
-      <a class="more" href="{{P .Lang "/trainer-panel"}}">{{L .Lang "Jadi Trainer Panel" "Become a Trainer Panel Member"}} {{template "arrow"}}</a>
+      <a class="more" href="{{P .Lang "/trainer-panel"}}">{{L .Lang "Sertai Trainer Panel" "Become a Trainer Panel Member"}} {{template "arrow"}}</a>
     </div>
     {{end}}
   </div>
