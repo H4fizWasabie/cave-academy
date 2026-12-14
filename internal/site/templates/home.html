@@ -15,25 +15,26 @@
   <symbol id="h-play" viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5Z" fill="currentColor"/></symbol>
   <symbol id="h-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="h-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="h-down" viewBox="0 0 24 24"><path d="m6 6 6 6 6-6M6 12l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="h-spark" viewBox="0 0 60 50"><g stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M4 40 22 33"/><path d="M12 22 28 12"/><path d="M30 8 36 2"/></g></symbol>
 </svg>
 
 <section class="hero" aria-labelledby="hello">
   <div class="wrap hero__grid">
     <div class="hero__stage">
+      <p class="pill">HUMAN EXCELLENCE. AI EMPOWERED.</p>
       <div class="hero__copy">
-        <p class="pill">HUMAN EXCELLENCE. AI EMPOWERED.</p>
         <h1 id="hello">Transforming People. Empowering Organisations.</h1>
         <span class="rule" aria-hidden="true"></span>
-        <p class="lead">{{if .EN}}Together with <strong>Team The Cave Consult (TCC)</strong> and our AI companion, <strong>Ask!Jea</strong>, we combine human expertise, behavioural psychology and AI technology to raise the capability of individuals and organisations.{{else}}Bersama <strong>pasukan The Cave Consult (TCC)</strong> dan rakan AI kami, <strong>Ask!Jea</strong>, kami menggabungkan kepakaran manusia, psikologi tingkah laku dan teknologi AI untuk meningkatkan keupayaan individu dan organisasi.{{end}}</p>
+        <p class="lead">{{if .EN}}Together with <strong>The Cave Consult (TCC)</strong> team and our AI partner, <strong>Ask!Jea</strong>, we combine human expertise, behavioural psychology and AI technology to enhance individual and organisational performance.{{else}}Bersama <strong>pasukan The Cave Consult (TCC)</strong> dan rakan AI kami, <strong>Ask!Jea</strong>, kami menggabungkan kepakaran manusia, psikologi tingkah laku dan teknologi AI untuk meningkatkan prestasi individu dan organisasi.{{end}}</p>
       </div>
       <figure class="hero__photo">
-        <img src="/static/img/coach-adam-yusuf.jpg" alt="{{L .Lang "Coach Adam Yusuf, berpakaian hitam dengan tangan bersilang" "Coach Adam Yusuf, dressed in black with arms crossed"}}" width="600" height="900" fetchpriority="high">
-        <figcaption class="creds">
+        <img src="/static/img/coach-adam-yusuf.webp" alt="{{L .Lang "Coach Adam Yusuf, berpakaian hitam dengan tangan bersilang" "Coach Adam Yusuf, dressed in black with arms crossed"}}" width="720" height="1080" fetchpriority="high">
+        <figcaption class="sr-only">
           <b>Coach Adam Yusuf</b>
           <span class="role">Founder, The Cave Consult (TCC)</span>
-          <span><i>E.M.B.M (HONS) UMPSA |</i> <i>B.B.A (HONS) UKM</i></span>
-          <span><i>D.M MIM |</i> <i>C.NLP IDN |</i> <i>C.M.NLP IDN |</i> <i>CT.NLP</i></span>
+          <span><i>E.M.B.M (Hons) UMPSA |</i> <i>B.B.A (Hons) UKM</i></span>
+          <span><i>D.M.MIM |</i> <i>C.NLP IDN |</i> <i>C.M.NLP IDN |</i> <i>CT.NLP</i></span>
           <span><i>CH |</i> <i>CHt |</i> <i>CPHt IDN |</i> <i>HRDC Accredited Trainer</i></span>
         </figcaption>
       </figure>
@@ -42,12 +43,13 @@
     <div class="jea">
       <div class="jea__logo">
         <img src="/static/img/askjea-pico-logo.webp" alt="Ask!Jea PICO" width="240" height="75">
+        <small>24/7 JUST FOR U</small>
+        <small>Powered by The Cave Consult</small>
+      </div>
+      <div class="jea__txt">
+        <b>Malaysia's First Integrated NLP-Driven Conversational AI Platform for Human Development.</b>
       </div>
       <img class="jea__bot" src="/static/img/pico.webp" alt="" width="375" height="456">
-      <div class="jea__txt">
-        <b>Pioneering AI-Powered NLP in Malaysia</b>
-        <span>Artificial Intelligence × Neuro-Linguistic Programming</span>
-      </div>
     </div>
 
     <ul class="triad">
@@ -57,9 +59,10 @@
     </ul>
 
     <div class="acts">
-      <a class="btn btn--sun" href="#mula"><svg class="icon" aria-hidden="true"><use href="#h-cal"/></svg>{{L .Lang "Mohon Sebut Harga" "Request a Quote"}} {{template "arrow"}}</a>
-      <a class="btn btn--line" href="#bilik"><svg class="icon" aria-hidden="true"><use href="#h-chat"/></svg>{{L .Lang "Cuba Ask!Jea Percuma" "Try Ask!Jea Free"}}</a>
+      <a class="btn btn--sun" href="#mula"><svg class="icon" aria-hidden="true"><use href="#h-cal"/></svg>{{L .Lang "Mohon Sebut Harga" "Request a Quotation"}} {{template "arrow"}}</a>
+      <a class="btn btn--line" href="#bilik"><svg class="icon" aria-hidden="true"><use href="#h-chat"/></svg>{{L .Lang "Cuba Ask!Jea Percuma" "Try Ask!Jea for Free"}}</a>
       {{if .IntroVideo}}<a class="hero__video" href="{{.IntroVideo}}" target="_blank" rel="noopener">{{L .Lang "Tonton Video Pengenalan (2 Minit)" "Watch the Introduction (2 Minutes)"}}</a>{{end}}
+      <a class="hero__more" href="#reg-title" aria-label="{{L .Lang "Tatal ke bawah" "Scroll down"}}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#h-down"/></svg></a>
     </div>
   </div>
 </section>

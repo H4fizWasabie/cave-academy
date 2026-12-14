@@ -14,6 +14,9 @@ func TestHomeContent(t *testing.T) {
 	}
 	for _, want := range []string{
 		"Transforming People. Empowering Organisations.", "Coach Adam Yusuf", "Founder, The Cave Consult (TCC)",
+		"/static/img/coach-adam-yusuf.webp", `width="720" height="1080"`, "E.M.B.M (Hons) UMPSA", "D.M.MIM",
+		"Empower Minds. Shape Leaders.", "24/7 JUST FOR U", "Malaysia's First Integrated NLP-Driven Conversational AI Platform for Human Development.",
+		`href="#h-down"`, `class="hero__more"`, `href="#reg-title"`, "Mohon Sebut Harga", "Cuba Ask!Jea Percuma", "pasukan The Cave Consult (TCC)</strong> dan rakan AI kami",
 		`href="#mula"`, `href="#bilik"`, `id="bilik"`, `id="mula"`,
 		"Berdaftar dan diiktiraf", "Penyedia Latihan Berdaftar HRD Corp", "Jurulatih Bertauliah JPK",
 		"About <em>The Cave Consult (TCC)</em>", "home-pdrm-bukit-aman.jpg", "Kenali PICO", "Different Needs. Specialised AI.",
@@ -37,7 +40,7 @@ func TestHomeContent(t *testing.T) {
 	}
 	for _, bad := range []string{
 		"Digital Products", "Pratonton", "contoh", "style=", "<style", "onsubmit", "onclick", "<iframe", "Coach Adam Daniel",
-		"Selamat datang ke", `id="chat"`, "Begini kita bekerjasama", "HR &amp; People", "Pengurusan Stres", "https://i.ytimg.com", "youtube-nocookie",
+		"Selamat datang ke", "coach-adam-yusuf.jpg", "Pioneering AI-Powered NLP", "meningkatkan keupayaan", `id="chat"`, "Begini kita bekerjasama", "HR &amp; People", "Pengurusan Stres", "https://i.ytimg.com", "youtube-nocookie",
 	} {
 		if strings.Contains(body, bad) {
 			t.Errorf("home should not contain %q", bad)

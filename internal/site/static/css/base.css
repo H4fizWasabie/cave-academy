@@ -133,6 +133,9 @@ body.nav-locked { overflow: hidden; }
 .brand__logo.crest-plate { padding: 3px; border-radius: 8px; box-shadow: none; }
 .brand__name { font: 700 1.02rem/1.1 var(--font-head); color: var(--navy-brand); white-space: nowrap; }
 .brand--light .brand__logo { width: 64px; }
+/* Header only: stacked uppercase wordmark with the slogan under a sun rule. The footer keeps the one-line name. */
+.site-header .brand__name { display: grid; font: 800 1.05rem/.95 var(--font-head); text-transform: uppercase; letter-spacing: .01em; }
+.site-header .brand__name small { margin-top: .15rem; padding-top: .15rem; border-top: 2px solid var(--sun); font: 600 .5rem/1.4 var(--font-head); letter-spacing: .04em; color: var(--navy-brand); }
 .brand--light .brand__name { font-size: 18px; color: var(--white); letter-spacing: .02em; }
 
 .header__actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
@@ -493,7 +496,7 @@ main:has(.pentas) + .site-footer { margin-top: 4.5rem; }
   .header__bar, .header__actions { gap: 6px; }
   .wa-pill { padding: 0 .7rem; gap: .35rem; font-size: .85rem; }
   .site-header .brand { gap: .45rem; }
-  .site-header .brand__name { font-size: .85rem; }
+  .site-header .brand__name { font-size: .9rem; }
   .site-header .brand__logo { width: 32px; }
 }
 
@@ -503,7 +506,7 @@ main:has(.pentas) + .site-footer { margin-top: 4.5rem; }
   .header__bar, .header__actions { gap: 4px; }
   .site-header .brand { gap: 6px; }
   .site-header .brand__logo { width: 32px; }
-  .site-header .brand__name { font-size: 14px; }
+  .site-header .brand__name { font-size: .8rem; }
 }
 /* Below 360px the pill keeps only its icon. */
 @media (max-width: 359px) {
