@@ -41,7 +41,7 @@ main:has(.jea) + .site-footer { margin-top: 0; }
 .jea .acts { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; }
 
 /* ---------- App shell ---------- */
-/* Phones: the sidebar is a drawer. From 768px it is a 264px column that folds away. */
+/* Phones: the sidebar is a drawer. From 768px it is a 290px column that folds away. */
 .jea-app {
   position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr);
   height: max(100vh, 34rem); height: max(100dvh, 34rem);
@@ -59,19 +59,25 @@ main:has(.jea) + .site-footer { margin-top: 0; }
 .jea-app.is-open .scrim { opacity: 1; pointer-events: auto; }
 
 .side__top { display: flex; align-items: center; justify-content: space-between; padding: 4px 4px 10px; }
-.side__logo { height: 30px; width: auto; }
+.side__logo { height: 46px; width: auto; }
 .jea .iconbtn { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--muted); cursor: pointer; text-decoration: none; }
 .jea .iconbtn:hover { background: var(--hover); color: var(--navy); }
 .iconbtn .ji { width: 20px; height: 20px; }
 .jea .side__fold, .jea .bar__unfold { display: none; }
 
 .side__newform { margin: 0; }
-.navbtn { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 9px 10px; border: 0; border-radius: 10px; background: none; color: var(--navy); font: 600 14.5px var(--body); text-align: left; cursor: pointer; }
-.navbtn:hover { background: var(--hover); }
+.sbar { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 50px; padding: 0 16px; border: 1.5px solid #e2e5ee; border-radius: 14px; background: #fff; color: var(--navy); font: 600 16px var(--display); text-align: left; cursor: pointer; list-style: none; box-shadow: 0 6px 16px -14px rgba(13, 26, 74, .5); }
+.sbar::-webkit-details-marker { display: none; }
+.sbar:hover { border-color: #c9cfdf; }
+.jea .sbar--new { border: 0; background: var(--jea-dark); color: #fff; box-shadow: 0 10px 20px -12px rgba(179, 13, 34, .8); }
+.jea .sbar--new:hover { filter: brightness(1.06); }
+.sbar__chev { margin-left: auto; transition: transform .2s; }
+.pastwrap { margin-top: 10px; }
+.pastwrap[open] .sbar__chev { transform: rotate(180deg); }
+.pastwrap .past { margin-top: 6px; }
 .side__scroll { flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; }
-.side h2 { margin: 18px 10px 4px; font: 600 12px var(--body); color: var(--muted); }
 .past { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; margin: 0; padding: 0; list-style: none; }
-.jea .past a { display: block; padding: 9px 10px; border-radius: 10px; color: var(--ink); font-size: 14px; line-height: 1.4; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jea .past a { display: block; padding: 10px 12px; border-radius: 10px; color: var(--ink); font-size: 15px; line-height: 1.4; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .past a:hover { background: var(--hover); }
 .past a[aria-current="page"] { background: var(--hover); color: var(--navy); font-weight: 600; }
 
@@ -86,10 +92,10 @@ main:has(.jea) + .site-footer { margin-top: 0; }
 .acct { position: relative; padding-top: 8px; border-top: 1px solid var(--line); }
 .acct summary { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; }
 .acct summary:hover { background: var(--hover); }
-.av { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--navy); color: #fff; font: 600 13px var(--display); }
+.av { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--navy); color: #fff; font: 600 13px var(--display); }
 .acct__who { min-width: 0; }
 .acct b, .acct small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.acct b { font: 600 14px/1.35 var(--body); color: var(--navy); }
+.acct b { font: 600 15.5px/1.35 var(--body); color: var(--navy); }
 .acct small { font-size: 12px; line-height: 1.35; color: var(--muted); }
 .acct .menu { bottom: calc(100% + 6px); left: 0; right: 0; }
 .quota { margin-bottom: 4px; padding: 8px 10px 12px; border-bottom: 1px solid var(--line); }
@@ -246,7 +252,7 @@ dialog.up::backdrop { background: rgba(13, 26, 74, .45); backdrop-filter: blur(2
 
 /* ---------- Widths ---------- */
 @media (min-width: 768px) {
-  .jea-app { grid-template-columns: 264px minmax(0, 1fr); transition: grid-template-columns .2s; }
+  .jea-app { grid-template-columns: 290px minmax(0, 1fr); transition: grid-template-columns .2s; }
   .jea-app.is-folded { grid-template-columns: 0 minmax(0, 1fr); }
   .jea-app.is-folded .side { visibility: hidden; }
   .side { position: static; width: auto; min-width: 0; transform: none; visibility: visible; transition: none; border-right: 0; overflow: hidden; }
