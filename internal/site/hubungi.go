@@ -86,7 +86,7 @@ func (s *Server) notifyAdmin(subject string, v map[string]string, fields [][2]st
 
 func (s *Server) hubungi(w http.ResponseWriter, r *http.Request) {
 	page := Page{Title: tr(r, "Hubungi Kami", "Contact Us"),
-		Description: tr(r, "Hubungi The Cave Academy melalui WhatsApp, emel atau borang untuk soalan tentang latihan, Ask!Jea dan produk digital.",
+		Description: tr(r, "Hubungi The Cave Academy melalui WhatsApp, e-mel atau borang untuk soalan tentang latihan, Ask!Jea dan produk digital.",
 			"Contact The Cave Academy by WhatsApp, email or the form with questions about training, Ask!Jea and digital products."),
 		Nav: "hubungi", Crumb: tr(r, "Hubungi Kami", "Contact Us"), CSS: []string{"pages"}}
 	switch r.Method {

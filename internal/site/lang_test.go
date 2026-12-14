@@ -507,7 +507,7 @@ func TestEnglishTitlesAndDescriptions(t *testing.T) {
 
 var (
 	part3Malay = []string{"Hubungi Kami", "Daftar", "Sila", " anda ", "Log Masuk", "Utama", "Bot anda", "Perlu langganan", "Sesi baharu", "Sesi lepas",
-		"Soalan", " soalan ", "Tanya", "Lihat", "Langgan", "Kata laluan", "Emel", "Baki", "hari ini", "bulan ini", "Contoh", "Pilih", "Masuk", "Bilik", "BILIK",
+		"Soalan", " soalan ", "Tanya", "Lihat", "Langgan", "Kata laluan", "E-mel", "Baki", "hari ini", "bulan ini", "Contoh", "Pilih", "Masuk", "Bilik", "BILIK",
 		"Kembali", "Hantar", "Salin", "Maaf", "Bacaan", "Nanti dahulu", "Perbualan", "Jawapan"}
 	part3English = []string{"Sign Up", "Sign up", "Log In", "Log in", "New session", "Past sessions", "Example questions", "Unlock all", "Forgot your",
 		"Subscribe", "Your bot", "Copy answer", "Subscription", "Password", "Ask on WhatsApp", "Enter Room", "Maybe later"}

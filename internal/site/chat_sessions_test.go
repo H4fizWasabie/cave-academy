@@ -154,7 +154,7 @@ func TestPastSessionIsReadOnlyAndNotShareable(t *testing.T) {
 	g.send("stres", "Soalan semasa", c)
 
 	body := request(g.s, fmt.Sprintf("/ai-nlp-bots/stres?sesi=%d", mine), c).Body.String()
-	for _, want := range []string{"Soalan lama saya", "Jawapan lama saya", "Sesi lepas, 2 Feb 2026, 9:14 pg.", "Bacaan sahaja", "Kembali ke sesi semasa", "bukan ahli terapi", `aria-current="page"`} {
+	for _, want := range []string{"Soalan lama saya", "Jawapan lama saya", "Sesi lepas, 2 Feb 2026, 9:14 pg.", "Untuk dibaca sahaja", "Kembali ke sesi semasa", "bukan ahli terapi", `aria-current="page"`} {
 		if !strings.Contains(body, want) {
 			t.Errorf("past session page lacks %q", want)
 		}

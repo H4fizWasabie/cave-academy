@@ -199,7 +199,7 @@ func (s *Server) chatSend(r *http.Request, u *User, bot Bot, msg string) chatRes
 		return res(http.StatusForbidden, lockedMsg(r, u, s.baseURL()))
 	}
 	if s.config.OpenRouterKey == "" {
-		return res(http.StatusServiceUnavailable, tr(r, "Maaf, chatbot belum dikonfigurasi. Sila cuba lagi kemudian atau hubungi kami di WhatsApp: ",
+		return res(http.StatusServiceUnavailable, tr(r, "Maaf, chatbot belum disediakan. Sila cuba lagi kemudian atau hubungi kami di WhatsApp: ",
 			"Sorry, the chatbot has not been set up yet. Please try again later or contact us on WhatsApp: ")+waURL)
 	}
 	// One question at a time per user, so parallel requests cannot slip past the limit.
@@ -211,7 +211,7 @@ func (s *Server) chatSend(r *http.Request, u *User, bot Bot, msg string) chatRes
 		e := s.entitlementOf(u)
 		if e.Monthly {
 			return res(http.StatusTooManyRequests, fmt.Sprintf(tr(r,
-				"Anda sudah menggunakan had soalan bulan ini (%d soalan sebulan). Soalan baharu dibuka pada 1 haribulan depan, atau lihat pelan langganan di %s atau hubungi kami di WhatsApp: %s",
+				"Anda sudah menggunakan had soalan bulan ini (%d soalan sebulan). Anda boleh bertanya lagi pada 1 hari bulan depan, atau lihat pelan langganan di %s atau hubungi kami di WhatsApp: %s",
 				"You have used this month's question limit (%d questions a month). New questions open on the 1st of next month, or see the subscription plans at %s or contact us on WhatsApp: %s"),
 				e.Limit, s.baseURL()+lp(r, "/pelan"), waURL))
 		}
@@ -223,7 +223,7 @@ func (s *Server) chatSend(r *http.Request, u *User, bot Bot, msg string) chatRes
 
 	if s.chatCapReached() {
 		log.Printf("chat: daily cap of %d reached, not calling OpenRouter", s.chatCap())
-		return res(http.StatusServiceUnavailable, tr(r, "Chatbot sedang sibuk. Sila cuba lagi kemudian. Soalan anda tidak dikira dalam baki soalan anda.",
+		return res(http.StatusServiceUnavailable, tr(r, "Chatbot sedang sibuk. Sila cuba lagi kemudian. Soalan ini tidak ditolak daripada baki soalan anda.",
 			"The chatbot is busy right now. Please try again later. Your question has not been counted against your remaining questions."))
 	}
 
@@ -239,7 +239,7 @@ func (s *Server) chatSend(r *http.Request, u *User, bot Bot, msg string) chatRes
 	reply, err := s.askModel(bot.Slug, turns)
 	if err != nil {
 		log.Printf("chat: %v", err) // never includes the key
-		return res(http.StatusBadGateway, tr(r, "Maaf, bot tidak dapat menjawab sekarang. Soalan anda tidak dikira dalam baki soalan anda. Sila cuba lagi sebentar lagi.",
+		return res(http.StatusBadGateway, tr(r, "Maaf, bot tidak dapat menjawab sekarang. Soalan ini tidak ditolak daripada baki soalan anda. Sila cuba semula sebentar lagi.",
 			"Sorry, the bot cannot answer right now. Your question has not been counted against your remaining questions. Please try again shortly."))
 	}
 	if err := s.storeExchange(u, bot, sid, msg, reply); err != nil {

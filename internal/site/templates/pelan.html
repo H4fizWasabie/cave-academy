@@ -6,15 +6,15 @@
   <div class="wrap">
     {{template "breadcrumb" $}}
     <h1 id="pelan-title">{{L $.Lang "Pelan Langganan" "Subscription Plans"}}</h1>
-    <p class="page-stage__lead">{{L $.Lang "Tanya lebih banyak soalan kepada Ask!Jea The Cave Academy. Akaun percuma: 5 soalan sehari untuk satu bot pilihan anda." "Ask more questions with Ask!Jea from The Cave Academy. A free account gets 5 questions a day with one bot of your choice."}}</p>
+    <p class="page-stage__lead">{{L $.Lang "Tanya lebih banyak soalan kepada Ask!Jea The Cave Academy. Akaun percuma: pilih satu bot dan tanya 5 soalan sehari." "Ask more questions with Ask!Jea from The Cave Academy. A free account gets 5 questions a day with one bot of your choice."}}</p>
   </div>
 </section>
 
 <section class="sec pelan">
   <div class="wrap">
     {{if .Plans}}
-    {{if .Sub}}<p class="pelan__sub"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>{{if $.EN}}Active subscription: {{.Sub}}. A new payment for the same plan extends your period.{{else}}Langganan aktif: {{.Sub}}. Bayaran baharu untuk pelan yang sama menyambung tempoh anda.{{end}}</p>{{end}}
-    <p class="pelan__note">{{if $.EN}}Pay with <strong>the same email as your account</strong>{{if .LoggedIn}} ({{.Email}}){{end}}, so that your subscription is activated automatically once the payment goes through.{{else}}Bayar menggunakan <strong>emel yang sama dengan akaun anda</strong>{{if .LoggedIn}} ({{.Email}}){{end}}, supaya langganan diaktifkan secara automatik selepas bayaran berjaya.{{end}}</p>
+    {{if .Sub}}<p class="pelan__sub"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>{{if $.EN}}Active subscription: {{.Sub}}. A new payment for the same plan extends your period.{{else}}Langganan aktif: {{.Sub}}. Bayaran baharu untuk pelan yang sama akan melanjutkan tempoh langganan anda.{{end}}</p>{{end}}
+    <p class="pelan__note">{{if $.EN}}Pay with <strong>the same email as your account</strong>{{if .LoggedIn}} ({{.Email}}){{end}}, so that your subscription is activated automatically once the payment goes through.{{else}}Bayar menggunakan <strong>e-mel yang sama dengan akaun anda</strong>{{if .LoggedIn}} ({{.Email}}){{end}} supaya langganan diaktifkan secara automatik selepas bayaran berjaya.{{end}}</p>
     <div class="plans">
       {{$in := .LoggedIn}}
       {{range .Plans}}<article class="plan">
@@ -35,7 +35,7 @@
       </article>
       {{end}}
     </div>
-    {{if not .LoggedIn}}<p class="pelan__note">{{if $.EN}}You need an account first. <a href="/en/daftar?next=/en/pelan">Sign up for free</a> or <a href="/en/log-masuk?next=/en/pelan">log in</a>, then choose a plan.{{else}}Anda perlu akaun dahulu. <a href="/daftar?next=/pelan">Daftar percuma</a> atau <a href="/log-masuk?next=/pelan">log masuk</a>, kemudian pilih pelan.{{end}}</p>{{end}}
+    {{if not .LoggedIn}}<p class="pelan__note">{{if $.EN}}You need an account first. <a href="/en/daftar?next=/en/pelan">Sign up for free</a> or <a href="/en/log-masuk?next=/en/pelan">log in</a>, then choose a plan.{{else}}Anda perlu mendaftar akaun dahulu. <a href="/daftar?next=/pelan">Daftar percuma</a> atau <a href="/log-masuk?next=/pelan">log masuk</a>, kemudian pilih pelan.{{end}}</p>{{end}}
     {{else}}
     <div class="plans">
       <article class="plan plan--soon">

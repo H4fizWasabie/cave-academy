@@ -5,14 +5,14 @@
   <div class="wrap bots-stage">
     <div>
       <h1 id="bots-title">{{if .EN}}Ask!Jea: four rooms <em>open 24 hours.</em>{{else}}Ask!Jea: empat bilik <em>buka 24 jam.</em>{{end}}</h1>
-      <p class="page-stage__lead">{{L .Lang "Rakan AI pintar berteraskan NLP untuk komunikasi, kepimpinan, pengurusan dan pembuatan keputusan." "Smart NLP-based AI companions for communication, leadership, management and decision-making."}}</p>
+      <p class="page-stage__lead">{{L .Lang "Rakan AI pintar berteraskan NLP yang membantu anda berkomunikasi, memimpin, mengurus dan membuat keputusan." "Smart NLP-based AI companions for communication, leadership, management and decision-making."}}</p>
       <div class="page-stage__actions">
         {{if .User}}<a class="btn btn--primary" href="{{P .Lang "/ai-nlp-bots/"}}{{(index .Data.Rooms 0).Slug}}">{{L .Lang "Masuk Bilik 1" "Enter Room 1"}} {{template "arrow"}}</a>
         {{else}}<a class="btn btn--primary" href="{{if .EN}}/en/daftar?next=/en/ai-nlp-bots{{else}}/daftar?next=/ai-nlp-bots{{end}}">{{L .Lang "Daftar Percuma" "Sign Up Free"}} {{template "arrow"}}</a>
         <a class="btn btn--line" href="{{if .EN}}/en/log-masuk?next=/en/ai-nlp-bots{{else}}/log-masuk?next=/ai-nlp-bots{{end}}">{{L .Lang "Log Masuk" "Log In"}}</a>{{end}}
       </div>
       {{if .User}}<p class="bots-stage__note" role="status">{{if .Data.Free}}{{if .EN}}Questions left {{if .Data.Monthly}}this month{{else}}today{{end}}{{else}}Baki soalan {{if .Data.Monthly}}bulan ini{{else}}hari ini{{end}}{{end}}: {{.Data.Remaining}}/{{.Data.Limit}}.{{end}}{{with .Data.PlanNote}} {{.}}.{{end}}</p>
-      {{else}}<p class="bots-stage__note">{{L .Lang "Akaun percuma: 5 soalan sehari untuk satu bot pilihan anda." "Free account: 5 questions a day with one bot of your choice."}}</p>{{end}}
+      {{else}}<p class="bots-stage__note">{{L .Lang "Akaun percuma: pilih satu bot dan tanya 5 soalan sehari." "Free account: 5 questions a day with one bot of your choice."}}</p>{{end}}
     </div>
     <img class="bots-stage__mark" src="/static/img/askjea-pico-logo.webp" alt="" width="240" height="75">
   </div>
@@ -49,7 +49,7 @@
 <section class="finale on-stage" aria-labelledby="pelan-title">
   <div class="wrap">
     <h2 id="pelan-title">{{L .Lang "Mahu bertanya lebih banyak soalan?" "Want to ask more questions?"}}</h2>
-    <p>{{L .Lang "Akaun percuma: 5 soalan sehari untuk satu bot pilihan anda. Langgan untuk membuka keempat-empat bot dan bertanya lebih banyak." "A free account gets 5 questions a day with one bot of your choice. Subscribe to unlock all four bots and ask more."}}</p>
+    <p>{{L .Lang "Akaun percuma: pilih satu bot dan tanya 5 soalan sehari. Langgan untuk menggunakan keempat-empat bot dan bertanya lebih banyak soalan." "A free account gets 5 questions a day with one bot of your choice. Subscribe to unlock all four bots and ask more."}}</p>
     <div class="finale__acts">
       {{if not .User}}<a class="btn btn--primary" href="{{if .EN}}/en/daftar?next=/en/ai-nlp-bots{{else}}/daftar?next=/ai-nlp-bots{{end}}">{{L .Lang "Daftar Percuma" "Sign Up Free"}} {{template "arrow"}}</a>{{end}}
       <a class="btn btn--line" href="{{P .Lang "/pelan"}}">{{L .Lang "Lihat Pelan Langganan" "View Subscription Plans"}}</a>

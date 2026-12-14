@@ -23,7 +23,7 @@
     {{template "adminnav" "pelan"}}
 
     <h1 class="adm-title">Pelan langganan</h1>
-    <p class="adm-note">Pelan dipaparkan di <a href="/pelan">/pelan</a>. Pelan tidak dipadam, hanya dinyahaktifkan. Pembayar mesti guna emel yang sama dengan akaun mereka.</p>
+    <p class="adm-note">Pelan dipaparkan di <a href="/pelan">/pelan</a>. Pelan tidak dipadam, hanya dinyahaktifkan. Pembayar mesti guna e-mel yang sama dengan akaun mereka.</p>
     {{if .Error}}<p class="pl-error" role="alert">{{.Error}}</p>{{end}}
 
     <h2 class="pl-h">Pelan baharu</h2>
@@ -44,7 +44,7 @@
     {{else}}<p class="adm-empty">Belum ada pelan.</p>{{end}}
 
     <h2 class="pl-h">Bayaran BCL belum dipadankan <span class="adm-count">{{len .Unmatched}}</span></h2>
-    <p class="adm-note">Bayaran sah yang tidak memberi langganan: tiada akaun dengan emel pembayar, borang BCL bukan pelan, atau jumlah kurang. Semak di BCL, kemudian beri langganan.</p>
+    <p class="adm-note">Bayaran sah yang tidak memberi langganan: tiada akaun dengan e-mel pembayar, borang BCL bukan pelan, atau jumlah kurang. Semak di BCL, kemudian beri langganan.</p>
     {{$plans := .Plans}}
     {{range .Unmatched}}
     <div class="pl-card">
@@ -55,7 +55,7 @@
         <input type="hidden" name="action" value="grant">
         <input type="hidden" name="id" value="{{.ID}}">
         <div class="pl-grid">
-          <div class="pl-field pl-field--wide"><label for="g{{.ID}}-email">Emel akaun</label><input id="g{{.ID}}-email" name="email" type="email" value="{{.Email}}" required></div>
+          <div class="pl-field pl-field--wide"><label for="g{{.ID}}-email">E-mel akaun</label><input id="g{{.ID}}-email" name="email" type="email" value="{{.Email}}" required></div>
           <div class="pl-field pl-field--wide"><label for="g{{.ID}}-plan">Pelan</label>
             <select id="g{{.ID}}-plan" name="plan_id" required>
               {{if not $pid}}<option value="">Pilih pelan</option>{{end}}

@@ -123,12 +123,12 @@ func TestSignupErrorsKeepValuesNeverPassword(t *testing.T) {
 	s := newTestServer(t)
 	signUp(t, s, "siti@example.com")
 	cases := map[string]url.Values{
-		"Emel ini sudah berdaftar":    signupForm("SITI@example.com"),
-		"sekurang-kurangnya 8 aksara": {"name": {"Ali"}, "email": {"ali@example.com"}, "password": {"pendek1"}},
-		"Sila masukkan nama":          {"name": {" "}, "email": {"ali@example.com"}, "password": {"rahsia123"}},
-		"Sila masukkan emel yang sah": {"name": {"Ali"}, "email": {"bukan-emel"}, "password": {"rahsia123"}},
-		"Sila pilih satu bot":         {"name": {"Ali"}, "email": {"ali@example.com"}, "password": {"rahsia123"}},
-		"Sila pilih satu bot Ask!Jea": {"name": {"Ali"}, "email": {"ali@example.com"}, "password": {"rahsia123"}, "bot": {"bukan-bot"}},
+		"E-mel ini sudah berdaftar":    signupForm("SITI@example.com"),
+		"sekurang-kurangnya 8 aksara":  {"name": {"Ali"}, "email": {"ali@example.com"}, "password": {"pendek1"}},
+		"Sila masukkan nama":           {"name": {" "}, "email": {"ali@example.com"}, "password": {"rahsia123"}},
+		"Sila masukkan e-mel yang sah": {"name": {"Ali"}, "email": {"bukan-emel"}, "password": {"rahsia123"}},
+		"Sila pilih satu bot":          {"name": {"Ali"}, "email": {"ali@example.com"}, "password": {"rahsia123"}},
+		"Sila pilih satu bot Ask!Jea":  {"name": {"Ali"}, "email": {"ali@example.com"}, "password": {"rahsia123"}, "bot": {"bukan-bot"}},
 	}
 	for want, form := range cases {
 		rec := authPost(t, s, "/daftar", form, nil)
@@ -168,7 +168,7 @@ func TestLogin(t *testing.T) {
 	} {
 		rec := authPost(t, s, "/log-masuk", form, nil)
 		body := rec.Body.String()
-		if rec.Code != http.StatusUnauthorized || !strings.Contains(body, "Emel atau kata laluan tidak betul") ||
+		if rec.Code != http.StatusUnauthorized || !strings.Contains(body, "E-mel atau kata laluan tidak betul") ||
 			!strings.Contains(body, form.Get("email")) || strings.Contains(body, form.Get("password")) || sessionOf(rec) != nil {
 			t.Errorf("bad login %v: code %d, cookie %v", form, rec.Code, sessionOf(rec))
 		}

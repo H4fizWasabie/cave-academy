@@ -39,7 +39,7 @@
     {{if .Free}}<div class="quota">
       <p><span>{{if $.EN}}Questions left {{if .Monthly}}this month{{else}}today{{end}}{{else}}Baki soalan {{if .Monthly}}bulan ini{{else}}hari ini{{end}}{{end}}</span><b data-quota>{{.Remaining}}/{{.Limit}}</b></p>
       <progress class="meter" max="{{.Limit}}" value="{{.Remaining}}" aria-hidden="true" data-meter></progress>
-      <a class="quota__up" href="{{P $.Lang "/pelan"}}"{{if .Restricted}} data-upgrade{{end}}>{{if .Restricted}}{{L $.Lang "Naik taraf untuk semua bot" "Upgrade to unlock all bots"}}{{else}}{{L $.Lang "Lihat pelan langganan" "View subscription plans"}}{{end}}</a>
+      <a class="quota__up" href="{{P $.Lang "/pelan"}}"{{if .Restricted}} data-upgrade{{end}}>{{if .Restricted}}{{L $.Lang "Naik taraf untuk menggunakan semua bot" "Upgrade to unlock all bots"}}{{else}}{{L $.Lang "Lihat pelan langganan" "View subscription plans"}}{{end}}</a>
     </div>{{end}}
     <div class="who">
       <span class="who__av" aria-hidden="true">{{.Initial}}</span>
@@ -67,7 +67,7 @@
       <section class="col locked">
         <h2><svg class="ji locked__icon" aria-hidden="true"><use href="#j-lock"/></svg> {{if $.EN}}Ask!Jea {{.Bot.Name}} requires a subscription{{else}}Ask!Jea {{.Bot.Name}} perlu langganan{{end}}</h2>
         {{with .Error}}<p class="jea-err" role="alert">{{.}}</p>{{end}}
-        <p>{{if $.EN}}Your free account includes Ask!Jea {{.OwnName}}. Subscribe to chat with all four bots.{{else}}Akaun percuma anda termasuk Ask!Jea {{.OwnName}}. Langgan untuk berbual dengan keempat-empat bot.{{end}}</p>
+        <p>{{if $.EN}}Your free account includes Ask!Jea {{.OwnName}}. Subscribe to chat with all four bots.{{else}}Akaun percuma anda hanya untuk Ask!Jea {{.OwnName}}. Langgan untuk berbual dengan keempat-empat bot.{{end}}</p>
         <div class="acts"><a class="jbtn jbtn--jea" href="{{P $.Lang "/pelan"}}">{{L $.Lang "Lihat pelan langganan" "View subscription plans"}}</a><a class="jbtn jbtn--ghost" href="{{P $.Lang "/ai-nlp-bots/"}}{{.OwnSlug}}">{{L $.Lang "Kembali ke bot anda" "Back to your bot"}}</a></div>
         {{with .Bot.NoticeIn $.Lang}}<p class="notice" role="note"><svg class="ji" aria-hidden="true"><use href="#j-shield"/></svg><span>{{.}}</span></p>{{end}}
       </section>
@@ -95,14 +95,14 @@
     <div class="dock">
       <div class="col">
         {{if .ReadOnly}}<div class="pastbar">
-          <p>{{if $.EN}}<strong>Past session, {{.ViewWhen}}.</strong> Read only.{{else}}<strong>Sesi lepas, {{.ViewWhen}}.</strong> Bacaan sahaja.{{end}}</p>
+          <p>{{if $.EN}}<strong>Past session, {{.ViewWhen}}.</strong> Read only.{{else}}<strong>Sesi lepas, {{.ViewWhen}}.</strong> Untuk dibaca sahaja.{{end}}</p>
           <a class="jbtn jbtn--ghost" href="{{P $.Lang "/ai-nlp-bots/"}}{{.Bot.Slug}}">{{L $.Lang "Kembali ke sesi semasa" "Back to the current session"}}</a>
         </div>
         {{else}}{{$atLimit := and .Free (eq .Remaining 0)}}
-        <p class="memo" data-trim{{if not .OverMemory}} hidden{{end}}>{{L $.Lang "Bot hanya ingat 6 soalan terakhir dalam sesi ini. Mulakan sesi baharu untuk topik lain." "The bot only remembers the last 6 questions in this session. Start a new session for a different topic."}}</p>
+        <p class="memo" data-trim{{if not .OverMemory}} hidden{{end}}>{{L $.Lang "Bot hanya mengingati 6 soalan terakhir dalam sesi ini. Mulakan sesi baharu untuk topik lain." "The bot only remembers the last 6 questions in this session. Start a new session for a different topic."}}</p>
         {{with .Error}}<p class="jea-err" role="alert">{{.}}</p>{{end}}
         {{if .Free}}<div class="limit" data-limit-box{{if not $atLimit}} hidden{{end}}>
-          <p>{{if $.EN}}{{if .Monthly}}You have used all {{.Limit}} of your questions this month. New questions open on the 1st of next month, or subscribe to ask more.{{else}}You have used all {{.Limit}} of your questions today. New questions open tomorrow, or subscribe to ask more.{{end}}{{else}}{{if .Monthly}}Anda sudah guna {{.Limit}} soalan bulan ini. Soalan baharu dibuka pada 1 haribulan depan, atau langgan untuk bertanya lebih banyak.{{else}}Anda sudah guna {{.Limit}} soalan hari ini. Soalan baharu dibuka esok, atau langgan untuk bertanya lebih banyak.{{end}}{{end}}</p>
+          <p>{{if $.EN}}{{if .Monthly}}You have used all {{.Limit}} of your questions this month. New questions open on the 1st of next month, or subscribe to ask more.{{else}}You have used all {{.Limit}} of your questions today. New questions open tomorrow, or subscribe to ask more.{{end}}{{else}}{{if .Monthly}}Anda telah menggunakan kesemua {{.Limit}} soalan bulan ini. Anda boleh bertanya lagi pada 1 hari bulan depan, atau langgan untuk bertanya lebih banyak soalan.{{else}}Anda telah menggunakan kesemua {{.Limit}} soalan hari ini. Anda boleh bertanya lagi esok, atau langgan untuk bertanya lebih banyak soalan.{{end}}{{end}}</p>
           <div class="acts"><a class="jbtn jbtn--jea" href="{{P $.Lang "/pelan"}}"{{if .Restricted}} data-upgrade{{end}}>{{L $.Lang "Lihat pelan langganan" "View subscription plans"}}</a></div>
         </div>{{end}}
         <div data-composer{{if $atLimit}} hidden{{end}}>
@@ -123,13 +123,13 @@
     <div class="up__head">
       <button class="up__x" type="button" data-up-close aria-label="{{L $.Lang "Tutup" "Close"}}"><svg class="ji" aria-hidden="true"><use href="#j-x"/></svg></button>
       <img class="up__logo" src="/static/img/askjea-pico-logo.webp" alt="Ask!Jea PICO" width="150" height="47">
-      <h2 id="jea-up-title">{{L $.Lang "Buka keempat-empat bot Ask!Jea" "Unlock all four Ask!Jea bots"}}</h2>
+      <h2 id="jea-up-title">{{L $.Lang "Gunakan keempat-empat bot Ask!Jea" "Unlock all four Ask!Jea bots"}}</h2>
     </div>
     <div class="up__body">
       <ul>
         <li><svg class="ji" aria-hidden="true"><use href="#j-check"/></svg><span>{{L $.Lang "Semua bot dalam satu akaun" "All the bots in one account"}}<span class="up__bots">{{range .Bots}}<span class="{{.Bot.Hue}}">{{.Bot.Name}}</span>{{end}}</span></span></li>
-        <li><svg class="ji" aria-hidden="true"><use href="#j-check"/></svg>{{L $.Lang "Lebih banyak soalan setiap bulan, ikut pelan anda" "More questions every month, depending on your plan"}}</li>
-        <li><svg class="ji" aria-hidden="true"><use href="#j-check"/></svg>{{L $.Lang "Dilatih dengan pendekatan NLP Coach Adam Yusuf" "Trained with Coach Adam Yusuf's NLP approach"}}</li>
+        <li><svg class="ji" aria-hidden="true"><use href="#j-check"/></svg>{{L $.Lang "Lebih banyak soalan setiap bulan, mengikut pelan anda" "More questions every month, depending on your plan"}}</li>
+        <li><svg class="ji" aria-hidden="true"><use href="#j-check"/></svg>{{L $.Lang "Dilatih menggunakan pendekatan NLP Coach Adam Yusuf" "Trained with Coach Adam Yusuf's NLP approach"}}</li>
       </ul>
       <a class="jbtn jbtn--jea" href="{{P $.Lang "/pelan"}}">{{L $.Lang "Lihat pelan dan harga" "View plans and prices"}}</a>
       <button class="up__later" type="button" data-up-close>{{L $.Lang "Nanti dahulu" "Maybe later"}}</button>
@@ -155,7 +155,7 @@
 
     <div class="gate__signup">
       <h2>{{L $.Lang "Daftar percuma dan pilih satu bot" "Sign up free and choose one bot"}}</h2>
-      <p>{{if $.EN}}A free account gets 5 questions a day with one bot of your choice. Log in or sign up to chat with Ask!Jea {{.Bot.Name}}.{{else}}Akaun percuma: 5 soalan sehari untuk satu bot pilihan anda. Log masuk atau daftar untuk berbual dengan Ask!Jea {{.Bot.Name}}.{{end}}</p>
+      <p>{{if $.EN}}A free account gets 5 questions a day with one bot of your choice. Log in or sign up to chat with Ask!Jea {{.Bot.Name}}.{{else}}Akaun percuma: pilih satu bot dan tanya 5 soalan sehari. Log masuk atau daftar untuk berbual dengan Ask!Jea {{.Bot.Name}}.{{end}}</p>
       <div class="acts">
         <a class="jbtn jbtn--jea" href="{{P $.Lang "/daftar"}}?next={{.Next}}">{{L $.Lang "Daftar Percuma" "Sign Up Free"}}</a>
         <a class="jbtn jbtn--ghost" href="{{P $.Lang "/log-masuk"}}?next={{.Next}}">{{L $.Lang "Log Masuk" "Log In"}}</a>

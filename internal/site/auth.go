@@ -182,7 +182,7 @@ func (s *Server) daftar(w http.ResponseWriter, r *http.Request) {
 	case name == "":
 		d.Error = tr(r, "Sila masukkan nama anda.", "Please enter your name.")
 	case !validEmail(email):
-		d.Error = tr(r, "Sila masukkan emel yang sah.", "Please enter a valid email address.")
+		d.Error = tr(r, "Sila masukkan e-mel yang sah.", "Please enter a valid email address.")
 	case len(password) < minPassword:
 		d.Error = passwordShort(r)
 	case len(password) > maxPassword:
@@ -202,7 +202,7 @@ func (s *Server) daftar(w http.ResponseWriter, r *http.Request) {
 	res, err := s.db.Exec(`INSERT INTO users (name, email, password_hash, free_bot) VALUES (?, ?, ?, ?)`, name, email, string(hash), bot)
 	if err != nil {
 		if strings.Contains(err.Error(), "UNIQUE") {
-			d.Error = tr(r, "Emel ini sudah berdaftar. Sila log masuk.", "This email is already registered. Please log in.")
+			d.Error = tr(r, "E-mel ini sudah berdaftar. Sila log masuk.", "This email is already registered. Please log in.")
 			s.authPage(w, r, http.StatusUnprocessableEntity, tr(r, "Daftar", "Sign Up"), d)
 			return
 		}
@@ -249,7 +249,7 @@ func (s *Server) logMasuk(w http.ResponseWriter, r *http.Request) {
 		}
 		s.limits.loginIP.add(ip)
 		s.authPage(w, r, http.StatusUnauthorized, tr(r, "Log Masuk", "Log In"),
-			authData{Mode: "masuk", Email: email, Next: next, Error: tr(r, "Emel atau kata laluan tidak betul.", "Incorrect email or password.")})
+			authData{Mode: "masuk", Email: email, Next: next, Error: tr(r, "E-mel atau kata laluan tidak betul.", "Incorrect email or password.")})
 		return
 	}
 	s.limits.loginEmail.reset(email)
