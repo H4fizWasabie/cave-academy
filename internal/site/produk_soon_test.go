@@ -10,9 +10,9 @@ func TestEbooksComingSoon(t *testing.T) {
 	s := newTestServer(t)
 	_, body := get(t, s, "/produk-digital")
 	for _, want := range []string{
-		`<h3 id="kit-ebook">eBook <span class="soon-tag">Akan datang</span></h3>`,
-		"?text=Salam%2C%20tolong%20maklumkan%20saya%20bila%20eBook%20Leadership%20360%C2%B0%20tersedia.",
-		"Maklumkan saya bila tersedia",
+		`<h3 id="kit-ebook">E-Buku <span class="soon-tag">Akan datang</span></h3>`,
+		"?text=Salam%2C%20tolong%20maklumkan%20saya%20apabila%20e-buku%20Leadership%20360%C2%B0%20tersedia.",
+		"Maklumkan saya apabila tersedia",
 		"?text=Salam%2C%20saya%20berminat%20dengan%20produk%20digital%20DISC%20at%20Work.",
 	} {
 		if !strings.Contains(body, want) {
