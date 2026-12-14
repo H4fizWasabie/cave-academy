@@ -6,7 +6,7 @@
    sits on the dark end of the gradient (#b30d22 to #c92a14).
    The chat is the page's whole focus: the site header is hidden and the app
    fills the screen (the logged-out gate keeps the header). */
-body:has(.jea-app) .site-header { display: none; }
+body:has(.jea-app) :is(.site-header, .site-footer) { display: none; }
 
 [hidden] { display: none !important; }
 .sprite { position: absolute; }
