@@ -112,10 +112,10 @@ func TestRFQInvalidSubmitRerendersFormWithMalayErrors(t *testing.T) {
 		{"letters in phone", "phone", "abcdefghij", "Sila isi nombor telefon yang sah."},
 		{"unknown area", "training_area", "Lain-lain-lagi", "Sila pilih bidang latihan."},
 		{"no area", "training_area", "", "Sila pilih bidang latihan."},
-		{"zero participants", "participants", "0", "Bilangan peserta mesti nombor 1 atau lebih."},
-		{"text participants", "participants", "ramai", "Bilangan peserta mesti nombor 1 atau lebih."},
+		{"zero participants", "participants", "0", "Bilangan peserta mestilah sekurang-kurangnya 1."},
+		{"text participants", "participants", "ramai", "Bilangan peserta mestilah sekurang-kurangnya 1."},
 		{"bad date", "preferred_date", "15/12/2026", "Tarikh tidak sah."},
-		{"past date", "preferred_date", "2020-01-01", "Tarikh pilihan tidak boleh pada masa lalu."},
+		{"past date", "preferred_date", "2020-01-01", "Tarikh pilihan tidak boleh tarikh yang telah berlalu."},
 		{"long notes", "notes", strings.Repeat("a", 2001), "Catatan terlalu panjang"},
 	}
 	for _, c := range cases {
