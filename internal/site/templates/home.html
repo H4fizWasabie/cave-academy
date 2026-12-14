@@ -12,10 +12,6 @@
   <symbol id="h-clock" viewBox="0 0 24 24"><g class="ln"><path d="M20.5 12A8.5 8.5 0 1 1 17.9 5.9"/><path d="M12 7.2V12l3.2 2"/><path d="M21 3.2v4.2h-4.2"/></g></symbol>
   <symbol id="h-cal" viewBox="0 0 24 24"><g class="ln"><rect x="3" y="5" width="18" height="16" rx="2.4"/><path d="M3 10.5h18M8 2.8v4.4M16 2.8v4.4"/></g></symbol>
   <symbol id="h-chat" viewBox="0 0 24 24"><g class="ln"><path d="M12 3.5c5 0 9 3.2 9 7.3s-4 7.3-9 7.3c-.9 0-1.8-.1-2.6-.3L4.5 20l1.2-3.7C4 15 3 12.9 3 10.8c0-4.1 4-7.3 9-7.3Z"/></g><circle cx="8.2" cy="10.8" r="1.1" fill="currentColor"/><circle cx="12" cy="10.8" r="1.1" fill="currentColor"/><circle cx="15.8" cy="10.8" r="1.1" fill="currentColor"/></symbol>
-  <symbol id="h-cap" viewBox="0 0 24 24"><g class="ln"><path d="M1.8 9 12 4l10.2 5L12 14ZM6 11.4v4.6c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.6M22.2 9v6"/></g></symbol>
-  <symbol id="h-case" viewBox="0 0 24 24"><g class="ln"><rect x="3" y="7.2" width="18" height="12.8" rx="2.2"/><path d="M9 7.2V5.6A1.6 1.6 0 0 1 10.6 4h2.8A1.6 1.6 0 0 1 15 5.6v1.6M3 13h18M10.8 12h2.4v2.2h-2.4z"/></g></symbol>
-  <symbol id="h-chart" viewBox="0 0 24 24"><g class="ln"><path d="M4 20v-6M10 20V11M16 20v-8M22 20H2M3 8.5l5-3.5 4 2.6 7.5-4.8M15.6 2.8h4v4"/></g></symbol>
-  <symbol id="h-sprout" viewBox="0 0 24 24"><g class="ln"><path d="M12 21v-8.5M12 13c0-4-3-6.4-7.4-6.4 0 4 2.6 6.4 7.4 6.4ZM12 11c0-3.6 2.5-6 7-6 0 3.6-2.5 6-7 6Z"/></g></symbol>
   <symbol id="h-play" viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5Z" fill="currentColor"/></symbol>
   <symbol id="h-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="h-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -45,11 +41,9 @@
 
     <div class="jea">
       <div class="jea__logo">
-        <img src="/static/img/askjea-mark.webp" alt="Ask!Jea" width="240" height="113">
-        <span class="jea__tag">NLP BOT <i>24/7</i> JUST FOR U</span>
-        <small>Powered by <b>CAVE</b></small>
+        <img src="/static/img/askjea-pico-logo.webp" alt="Ask!Jea PICO" width="240" height="75">
       </div>
-      <img class="jea__bot" src="/static/img/pico.webp" alt="" width="375" height="451">
+      <img class="jea__bot" src="/static/img/pico.webp" alt="" width="375" height="456">
       <div class="jea__txt">
         <b>Pioneering AI-Powered NLP in Malaysia</b>
         <span>Artificial Intelligence × Neuro-Linguistic Programming</span>
@@ -95,7 +89,7 @@
     </div>
 
     <div class="why">
-      <img src="/static/img/pico.webp" alt="" width="375" height="451" loading="lazy">
+      <img src="/static/img/pico.webp" alt="" width="375" height="456" loading="lazy">
       <div>
         <h2>{{L .Lang "Mengapa Gabungan AI + NLP + Leadership + Psychology + Self-Development Penting?" "Why Does Combining AI + NLP + Leadership + Psychology + Self-Development Matter?"}}</h2>
         <span class="rule" aria-hidden="true"></span>
@@ -118,14 +112,14 @@
       <div class="meet__top">
         <div class="meet__copy">
           <p class="pill pill--sm">MEET YOUR AI COMPANION</p>
-          <img class="meet__logo" src="/static/img/askjea-mark.webp" alt="Ask!Jea" width="240" height="113" loading="lazy">
+          <img class="meet__logo" src="/static/img/askjea-pico-logo.webp" alt="Ask!Jea PICO" width="240" height="75" loading="lazy">
           <h2 id="meet-h">{{if .EN}}Not Just a Chatbot. An <span class="b">AI</span> Companion That Helps <span class="b">You Think.</span>{{else}}Bukan Sekadar Chatbot. Rakan <span class="b">AI</span> yang Membantu <span class="b">Anda Berfikir.</span>{{end}}</h2>
           <p>{{if .EN}}<strong>Ask!Jea</strong> is an AI chatbot built by <strong>The Cave Consult (TCC)</strong>, bringing together Artificial Intelligence, Neuro-Linguistic Programming (NLP), Emotional Intelligence and human behavioural psychology.{{else}}<strong>Ask!Jea</strong> ialah chatbot AI yang dibangunkan oleh <strong>The Cave Consult (TCC)</strong> dengan mengintegrasikan Artificial Intelligence, Neuro-Linguistic Programming (NLP), Emotional Intelligence dan psikologi tingkah laku manusia.{{end}}</p>
           <p>{{if .EN}}Designed to help you understand situations, see new perspectives, explore solutions and make decisions with more confidence.{{else}}Direka untuk membantu anda memahami situasi, melihat perspektif baharu, meneroka penyelesaian dan membuat keputusan dengan lebih yakin.{{end}}</p>
         </div>
         <div class="meet__art">
           <svg class="spark" viewBox="0 0 60 50" aria-hidden="true"><use href="#h-spark"/></svg>
-          <img src="/static/img/pico.webp" alt="{{L .Lang "PICO, robot rakan AI Ask!Jea, mengangkat ibu jari" "PICO, the Ask!Jea AI companion robot, giving a thumbs up"}}" width="375" height="451" loading="lazy">
+          <img src="/static/img/pico.webp" alt="{{L .Lang "PICO, robot rakan AI Ask!Jea, mengangkat ibu jari" "PICO, the Ask!Jea AI companion robot, giving a thumbs up"}}" width="375" height="456" loading="lazy">
           <span class="picolabel">{{L .Lang "Kenali PICO, rakan AI Ask!Jea" "Meet PICO, the Ask!Jea AI companion"}}</span>
         </div>
       </div>
@@ -146,16 +140,16 @@
 <section class="sec" id="bilik" aria-labelledby="bots-title">
   <div class="wrap">
     <div class="bots__head">
-      <img src="/static/img/askjea-mark.webp" alt="Ask!Jea" width="240" height="113" loading="lazy">
+      <img src="/static/img/askjea-pico-logo.webp" alt="Ask!Jea PICO" width="240" height="75" loading="lazy">
       <div>
         <h2 id="bots-title">Different Needs. Specialised AI.</h2>
         <p>{{L .Lang "Pilih rakan AI yang sesuai dengan keperluan anda." "Choose the AI companion that fits your needs."}}</p>
       </div>
-      <img class="pico" src="/static/img/pico.webp" alt="" width="375" height="451" loading="lazy">
+      <img class="pico" src="/static/img/pico.webp" alt="" width="375" height="456" loading="lazy">
     </div>
     <ul class="botgrid">
       {{range .Data.Rooms}}<li class="bot {{.Color}}">
-        <div class="bot__art" aria-hidden="true"><svg class="icon big"><use href="#h-{{.Big}}"/></svg><svg class="icon small"><use href="#h-{{.Small}}"/></svg></div>
+        <div class="bot__art" aria-hidden="true"><img src="/static/img/bot-{{.Slug}}.webp" alt="" width="168" height="96" loading="lazy"></div>
         <h3>AI-NLP for <span>{{.Name}}</span></h3>
         <span class="rule" aria-hidden="true"></span>
         <p>{{if $.EN}}{{.DescEN}}{{else}}{{.Desc}}{{end}}</p>

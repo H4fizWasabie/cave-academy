@@ -17,7 +17,7 @@
 .home .c-green { --c: var(--c-green); }
 .home .c-violet { --c: var(--c-violet); }
 .home .c-pink { --c: var(--c-pink); }
-.home .c-sun { --c: var(--sun); --c-ink: var(--sun-d); }
+.home .c-sun { --c: var(--sun); }
 
 .home img { height: auto; }
 .home a { color: var(--royal); text-decoration: underline; text-underline-offset: 3px; }
@@ -68,11 +68,7 @@
 /* Ask!Jea banner in the hero */
 .jea { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .6rem .8rem; background: linear-gradient(180deg, #fff, var(--sky)); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-s); padding: .8rem; position: relative; }
 .jea__logo { display: grid; justify-items: center; gap: .25rem; }
-.jea__logo img { width: 100%; max-width: 150px; }
-.jea__tag { background: var(--navy); color: #fff; font: 700 .6875rem/1.3 var(--font-head); padding: .15rem .55rem; border-radius: 999px; text-align: center; border: 1px solid var(--sun); }
-.jea__tag i { color: var(--sun); font-style: normal; }
-.jea__logo small { font: 600 .6875rem var(--font-head); color: var(--navy); letter-spacing: .02em; }
-.jea__logo small b { font-weight: 800; letter-spacing: .14em; }
+.jea__logo img { width: 100%; max-width: 210px; }
 .jea__txt { grid-column: 1 / -1; border-top: 2px solid #d73a3a; padding-top: .6rem; }
 .jea__txt b { display: block; font: 800 clamp(.95rem, 4.2vw, 1.35rem)/1.12 var(--font-head); color: var(--navy); letter-spacing: -.015em; }
 .jea__txt span { display: block; margin-top: .3rem; font: 400 clamp(.8125rem, 3vw, .92rem)/1.35 var(--font-body); color: var(--navy); }
@@ -158,9 +154,8 @@
 .botgrid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
 .bot { position: relative; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: var(--r-xl); padding: 1.3rem 1.3rem 1.4rem; box-shadow: var(--shadow); display: flex; flex-direction: column; }
 .bot::before { content: ""; position: absolute; top: 0; right: 0; width: 55%; height: 46%; background: linear-gradient(210deg, color-mix(in srgb, var(--c) 22%, #fff), rgba(255, 255, 255, 0) 70%); pointer-events: none; }
-.bot__art { position: relative; display: flex; align-items: flex-end; gap: .2rem; height: 88px; color: var(--c-ink, var(--c)); }
-.bot__art .big { width: 84px; height: 84px; padding: 14px; border-radius: 26px; background: color-mix(in srgb, var(--c) 13%, #fff); border: 2px solid color-mix(in srgb, var(--c) 38%, #fff); }
-.bot__art .small { width: 48px; height: 48px; margin-left: -14px; padding: 9px; border-radius: 50%; background: var(--c); color: #fff; border: 3px solid #fff; box-shadow: var(--shadow-s); }
+.bot__art { position: relative; height: 96px; }
+.bot__art img { height: 96px; width: auto; }
 .bot h3 { position: relative; font: 800 clamp(1.35rem, 5.6vw, 1.9rem)/1.1 var(--font-head); color: var(--navy); margin: .9rem 0 0; }
 .bot h3 span { display: block; }
 .bot .rule { width: 48px; height: 4px; margin: .7rem 0 .8rem; }
@@ -169,7 +164,6 @@
 .home .bot .btn { position: relative; margin-top: 1.2rem; align-self: center; min-width: min(250px, 100%); background: var(--c); color: #fff; box-shadow: 0 10px 18px -10px var(--c); }
 .home .bot .btn:hover { transform: translateY(-2px); }
 .home .bot.c-sun .btn { color: var(--navy); }
-.bot.c-sun .bot__art .small { color: var(--navy); }
 .free { margin: 1.4rem 0 0; font-weight: 600; background: var(--sky); border: 1px solid var(--line); color: var(--navy); padding: .6rem 1rem; border-radius: var(--r-sm); }
 .home .free a { color: var(--royal); font-weight: 700; display: inline-block; padding-block: 12px; margin-block: -12px; }
 
@@ -295,8 +289,6 @@ main:has(.home) + .site-footer { margin-top: 4rem; }
   .jea { grid-area: jea; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2rem; padding: 1.2rem 2rem; }
   .jea__logo { padding-right: 2rem; }
   .jea__logo img { max-width: 230px; }
-  .jea__tag { font-size: .8rem; }
-  .jea__logo small { font-size: .75rem; }
   .jea__bot { width: 130px; margin-bottom: -1.2rem; }
   .pill { font-size: .95rem; }
   .hero h1 { font-size: clamp(2.8rem, 4.6vw, 4rem); }
@@ -324,9 +316,6 @@ main:has(.home) + .site-footer { margin-top: 4rem; }
   .feats li { padding: 1.4rem 1rem 1.5rem; }
   .feats h4 { font-size: 1.2rem; }
   .bot { padding: 1.8rem 1.8rem 1.9rem; }
-  .bot__art { height: 104px; }
-  .bot__art .big { width: 100px; height: 100px; padding: 17px; border-radius: 30px; }
-  .bot__art .small { width: 56px; height: 56px; margin-left: -16px; }
   .bots__head { margin-bottom: 1.6rem; }
 }
 @media (min-width: 960px) {

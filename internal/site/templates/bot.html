@@ -20,7 +20,7 @@
   <div class="scrim" data-close></div>
   <aside class="side" id="jea-side" aria-label="{{L $.Lang "Bot dan sesi" "Bots and sessions"}}">
     <div class="side__top">
-      <img class="side__logo" src="/static/img/askjea-mark.webp" alt="Ask!Jea" width="118" height="56">
+      <img class="side__logo" src="/static/img/askjea-pico-logo.webp" alt="Ask!Jea PICO" width="160" height="50">
       <button class="side__close" type="button" data-close aria-label="{{L $.Lang "Tutup menu" "Close menu"}}"><svg class="ji" aria-hidden="true"><use href="#j-x"/></svg></button>
     </div>
     {{if not .Locked}}<form class="side__newform" method="post" action="{{P $.Lang "/ai-nlp-bots/"}}{{.Bot.Slug}}/sesi-baharu" data-new-session{{if .NewHidden}} hidden{{end}}><button class="side__new" type="submit"><svg class="ji" aria-hidden="true"><use href="#j-plus"/></svg>{{L $.Lang "Sesi baharu" "New session"}}</button></form>{{end}}
@@ -75,7 +75,7 @@
     {{else}}
     <div class="scroll" data-scroll>
       <section class="col hello" data-welcome{{if .Messages}} hidden{{end}}>
-        <img class="hello__mark" src="/static/img/askjea-mark.webp" alt="" width="150" height="71">
+        <img class="hello__mark" src="/static/img/askjea-pico-logo.webp" alt="" width="150" height="47">
         <h2>{{if $.EN}}Hi {{$.User.FirstName}}, <span>how can I help you today?</span>{{else}}Hai {{$.User.FirstName}}, <span>apa yang boleh saya bantu hari ini?</span>{{end}}</h2>
         <p>{{.Bot.DescIn $.Lang}}</p>
         {{if not .ReadOnly}}<div class="starters" data-chips hidden>
@@ -122,7 +122,7 @@
   {{if .Restricted}}<dialog class="up" id="jea-up" aria-labelledby="jea-up-title">
     <div class="up__head">
       <button class="up__x" type="button" data-up-close aria-label="{{L $.Lang "Tutup" "Close"}}"><svg class="ji" aria-hidden="true"><use href="#j-x"/></svg></button>
-      <img class="up__logo" src="/static/img/askjea-mark.webp" alt="Ask!Jea" width="150" height="71">
+      <img class="up__logo" src="/static/img/askjea-pico-logo.webp" alt="Ask!Jea PICO" width="150" height="47">
       <h2 id="jea-up-title">{{L $.Lang "Buka keempat-empat bot Ask!Jea" "Unlock all four Ask!Jea bots"}}</h2>
     </div>
     <div class="up__body">
@@ -142,7 +142,7 @@
   <div class="gate-top">
     <div class="gate-wrap">
       <a class="gate-back" href="{{P $.Lang "/ai-nlp-bots"}}"><svg class="ji" aria-hidden="true"><use href="#j-back"/></svg>{{L $.Lang "Semua bilik" "All rooms"}}</a>
-      <img class="gate-mark" src="/static/img/askjea-mark.webp" alt="" width="150" height="71">
+      <img class="gate-mark" src="/static/img/askjea-pico-logo.webp" alt="" width="150" height="47">
       <h1>Ask!Jea {{.Bot.Name}}</h1>
       <p class="gate-sub">{{.Audience}}. {{L $.Lang "Bot AI, bukan manusia." "AI bot, not a human."}}</p>
     </div>
