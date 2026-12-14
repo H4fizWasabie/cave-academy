@@ -4,7 +4,7 @@
   <div class="wrap">
     {{template "breadcrumb" .}}
     <h1 id="produk-title">{{L .Lang "Produk Digital" "Digital Products"}}</h1>
-    <p class="page-stage__lead">{{L .Lang "Management game, workbook, eBook dan bahan latihan digital untuk pembelajaran berterusan, praktikal dan berimpak." "Management games, workbooks, eBooks and digital training materials for continuous, practical and high-impact learning."}}</p>
+    <p class="page-stage__lead">{{L .Lang "Simulasi pengurusan, buku kerja, e-buku dan bahan latihan digital untuk pembelajaran berterusan, praktikal dan berimpak." "Management games, workbooks, eBooks and digital training materials for continuous, practical and high-impact learning."}}</p>
     <div class="page-stage__actions">
       <a class="btn btn--primary" href="#kategori">{{L .Lang "Terokai Produk Digital" "Explore Digital Products"}} {{template "arrow"}}</a>
       <a class="btn btn--line" href="{{.Data.WA}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>{{L .Lang "Tanya di WhatsApp" "Ask on WhatsApp"}}<span class="sr-only"> {{L .Lang "(tab baharu)" "(opens in a new tab)"}}</span></a>
@@ -21,7 +21,7 @@
     <div class="kits__group" role="group" aria-labelledby="kit-{{.Slug}}">
       <div class="kits__head">
         <h3 id="kit-{{.Slug}}">{{.Name}}{{if .Soon}} <span class="soon-tag">{{L $.Lang "Akan datang" "Coming soon"}}</span>{{end}}</h3>
-        <p>{{.Description}}{{if .Soon}} {{L $.Lang "Sedang disiapkan: tinggalkan pesanan di WhatsApp dan kami maklumkan sebaik sahaja ia tersedia." "In the works: leave us a message on WhatsApp and we will let you know as soon as it is ready."}}{{end}}</p>
+        <p>{{.Description}}{{if .Soon}} {{L $.Lang "Sedang disiapkan: tinggalkan pesanan di WhatsApp dan kami akan memaklumkan anda sebaik sahaja ia tersedia." "In the works: leave us a message on WhatsApp and we will let you know as soon as it is ready."}}{{end}}</p>
       </div>
       <ul class="covers">
         {{range .Items}}<li{{if $soon}} class="is-soon"{{end}}>
@@ -30,7 +30,7 @@
           <p class="kits__type">{{$type}}{{if $soon}} &middot; {{L $.Lang "akan datang" "coming soon"}}{{end}}</p>
           <h4>{{.Name}}</h4>
           <p>{{.Description}}</p>
-          <a class="kits__wa" href="{{.WA}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>{{if $soon}}{{L $.Lang "Maklumkan saya bila tersedia" "Notify me when it's ready"}}{{else}}{{L $.Lang "Tanya di WhatsApp" "Ask on WhatsApp"}}{{end}}<span class="sr-only">: {{.Name}} {{L $.Lang "(tab baharu)" "(opens in a new tab)"}}</span></a>
+          <a class="kits__wa" href="{{.WA}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>{{if $soon}}{{L $.Lang "Maklumkan saya apabila tersedia" "Notify me when it's ready"}}{{else}}{{L $.Lang "Tanya di WhatsApp" "Ask on WhatsApp"}}{{end}}<span class="sr-only">: {{.Name}} {{L $.Lang "(tab baharu)" "(opens in a new tab)"}}</span></a>
         </li>
         {{end}}
       </ul>
@@ -43,7 +43,7 @@
   <div class="wrap">
     <img class="crest-plate" src="/static/img/crest.png" alt="" width="150" height="173" loading="lazy">
     <h2 id="finale-title">{{L .Lang "Terokai Koleksi Produk Digital" "Explore the Digital Product Collection"}}</h2>
-    <p>{{L .Lang "Tanya kami di WhatsApp tentang management game, workbook dan eBook untuk anda dan organisasi." "Ask us on WhatsApp about management games, workbooks and eBooks for you and your organisation."}}</p>
+    <p>{{L .Lang "Tanya kami di WhatsApp tentang simulasi pengurusan, buku kerja dan e-buku untuk anda dan organisasi anda." "Ask us on WhatsApp about management games, workbooks and eBooks for you and your organisation."}}</p>
     <div class="finale__acts">
       <a class="btn btn--wa" href="{{.Data.WA}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>{{L .Lang "Tanya di WhatsApp" "Ask on WhatsApp"}}<span class="sr-only"> {{L .Lang "(tab baharu)" "(opens in a new tab)"}}</span></a>
       <a class="btn btn--line" href="{{P .Lang "/corporate-training"}}#rfq">{{L .Lang "Mohon program korporat" "Request a corporate programme"}} {{template "arrow"}}</a>

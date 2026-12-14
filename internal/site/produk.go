@@ -35,15 +35,15 @@ type Category struct {
 }
 
 var produkCategories = []Category{
-	{"Management Game / Simulasi Pengurusan", "management-game", "Management game",
+	{"Simulasi Pengurusan", "management-game", "Management game",
 		"Program simulasi interaktif untuk membangunkan kemahiran pengurusan, kepimpinan, penyelesaian masalah dan membuat keputusan.",
 		"Management Game / Management Simulation",
 		"Interactive simulation programmes that build management, leadership, problem-solving and decision-making skills.", false},
-	{"Workbook & Modul", "workbook", "Workbook",
+	{"Buku Kerja & Modul", "workbook", "Workbook",
 		"Bahan latihan lengkap, terstruktur dan mudah digunakan untuk program latihan, bengkel dan pembangunan pasukan.",
 		"Workbooks & Modules",
 		"Complete, well-structured and easy-to-use training materials for training programmes, workshops and team development.", false},
-	{"eBook", "ebook", "eBook",
+	{"E-Buku", "ebook", "eBook",
 		"Bahan rujukan digital yang padat, praktikal dan relevan dengan keperluan kepimpinan, NLP, AI dan pengurusan organisasi.",
 		"eBooks",
 		"Concise, practical digital references for leadership, NLP, AI and organisational management.", true},
@@ -87,7 +87,7 @@ func (s *Server) produk(w http.ResponseWriter, r *http.Request) {
 				it := produkItem{p, waLink(tr(r, "Salam, saya berminat dengan produk digital "+p.Name+". Boleh saya dapatkan maklumat lanjut?",
 					"Hello, I am interested in the digital product "+p.Name+". Could I get more information?"))}
 				if c.Soon {
-					it.WA = waLink(tr(r, "Salam, tolong maklumkan saya bila eBook "+p.Name+" tersedia.",
+					it.WA = waLink(tr(r, "Salam, tolong maklumkan saya apabila e-buku "+p.Name+" tersedia.",
 						"Hello, please let me know when the eBook "+p.Name+" is available."))
 				}
 				if en {
@@ -100,7 +100,7 @@ func (s *Server) produk(w http.ResponseWriter, r *http.Request) {
 	}
 	s.render(w, "produk", Page{
 		Title: tr(r, "Produk Digital", "Digital Products"),
-		Description: tr(r, "Management game, workbook, eBook dan bahan latihan digital daripada The Cave Academy untuk pembelajaran berterusan.",
+		Description: tr(r, "Simulasi pengurusan, buku kerja, e-buku dan bahan latihan digital daripada The Cave Academy untuk pembelajaran berterusan.",
 			"Management games, workbooks, eBooks and digital training materials from The Cave Academy for continuous learning."),
 		Nav: "produk", Crumb: tr(r, "Produk Digital", "Digital Products"), CSS: []string{"produk"},
 		Data: map[string]any{"Groups": groups, "WA": waLink(tr(r, "Salam, saya ingin tahu tentang produk digital The Cave Academy.", "Hello, I would like to know about The Cave Academy digital products."))},
