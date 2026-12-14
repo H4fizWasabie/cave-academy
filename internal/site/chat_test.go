@@ -733,3 +733,21 @@ func TestSystemPromptLetterStyle(t *testing.T) {
 		t.Errorf("maxTokens = %d, too small for a 700-word letter", maxTokens)
 	}
 }
+
+func TestSystemPromptPicoAbout(t *testing.T) {
+	for _, b := range bots {
+		p := systemPrompt(b, "")
+		for _, en := range []bool{false, true} {
+			about := picoAbout(b.Slug, en)
+			if !strings.Contains(about, picoLong) || strings.HasSuffix(about, " .") || strings.Contains(about, "bidang .") {
+				t.Errorf("%s picoAbout(en=%v) = %q", b.Slug, en, about)
+			}
+			if !strings.Contains(p, about) {
+				t.Errorf("%s prompt lacks %q", b.Slug, about)
+			}
+		}
+	}
+	if got := picoAbout("educators", false); got != "PICO ialah Professional Intelligence Companion yang menggunakan teknik Neuro-Linguistic Programming (NLP), psikologi dan tingkah laku manusia untuk membantu pengguna menyelesaikan masalah dalam bidang pendidikan dan keibubapaan." {
+		t.Errorf("educators description = %q", got)
+	}
+}
