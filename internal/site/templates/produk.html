@@ -17,19 +17,20 @@
   <div class="wrap">
     <h2 class="h2" id="kategori-title">{{L .Lang "Kategori Produk Digital" "Digital Product Categories"}}</h2>
     <p class="intro">{{L .Lang "Tiada pembayaran dalam talian: tanya kami di WhatsApp tentang bahan yang anda perlukan." "There is no online payment: ask us on WhatsApp about the materials you need."}}</p>
-    {{range .Data.Groups}}{{$type := .Type}}
+    {{range .Data.Groups}}{{$type := .Type}}{{$soon := .Soon}}
     <div class="kits__group" role="group" aria-labelledby="kit-{{.Slug}}">
       <div class="kits__head">
-        <h3 id="kit-{{.Slug}}">{{.Name}}</h3>
-        <p>{{.Description}}</p>
+        <h3 id="kit-{{.Slug}}">{{.Name}}{{if .Soon}} <span class="soon-tag">{{L $.Lang "Akan datang" "Coming soon"}}</span>{{end}}</h3>
+        <p>{{.Description}}{{if .Soon}} {{L $.Lang "Sedang disiapkan: tinggalkan pesanan di WhatsApp dan kami maklumkan sebaik sahaja ia tersedia." "In the works: leave us a message on WhatsApp and we will let you know as soon as it is ready."}}{{end}}</p>
       </div>
       <ul class="covers">
-        {{range .Items}}<li>
+        {{range .Items}}<li{{if $soon}} class="is-soon"{{end}}>
+          {{if $soon}}<span class="soon-tag">{{L $.Lang "Akan datang" "Coming soon"}}</span>{{end}}
           <img src="/static/img/{{.Image}}" alt="" width="122" height="146" loading="lazy">
-          <p class="kits__type">{{$type}}</p>
+          <p class="kits__type">{{$type}}{{if $soon}} &middot; {{L $.Lang "akan datang" "coming soon"}}{{end}}</p>
           <h4>{{.Name}}</h4>
           <p>{{.Description}}</p>
-          <a class="kits__wa" href="{{.WA}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>{{L $.Lang "Tanya di WhatsApp" "Ask on WhatsApp"}}<span class="sr-only">: {{.Name}} {{L $.Lang "(tab baharu)" "(opens in a new tab)"}}</span></a>
+          <a class="kits__wa" href="{{.WA}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>{{if $soon}}{{L $.Lang "Maklumkan saya bila tersedia" "Notify me when it's ready"}}{{else}}{{L $.Lang "Tanya di WhatsApp" "Ask on WhatsApp"}}{{end}}<span class="sr-only">: {{.Name}} {{L $.Lang "(tab baharu)" "(opens in a new tab)"}}</span></a>
         </li>
         {{end}}
       </ul>

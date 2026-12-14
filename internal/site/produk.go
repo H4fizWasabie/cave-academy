@@ -27,23 +27,26 @@ type Product struct {
 }
 
 // Category is one of the three product groups; Type is the short label on each cover.
+// Soon marks a shelf whose products are not ready yet: shown as coming soon,
+// with a notify-me WhatsApp message instead of an enquiry.
 type Category struct {
 	Name, Slug, Type, Description, NameEN, DescriptionEN string
+	Soon                                                 bool
 }
 
 var produkCategories = []Category{
 	{"Management Game / Simulasi Pengurusan", "management-game", "Management game",
 		"Program simulasi interaktif untuk membangunkan kemahiran pengurusan, kepimpinan, penyelesaian masalah dan membuat keputusan.",
 		"Management Game / Management Simulation",
-		"Interactive simulation programmes that build management, leadership, problem-solving and decision-making skills."},
+		"Interactive simulation programmes that build management, leadership, problem-solving and decision-making skills.", false},
 	{"Workbook & Modul", "workbook", "Workbook",
 		"Bahan latihan lengkap, terstruktur dan mudah digunakan untuk program latihan, bengkel dan pembangunan pasukan.",
 		"Workbooks & Modules",
-		"Complete, well-structured and easy-to-use training materials for training programmes, workshops and team development."},
+		"Complete, well-structured and easy-to-use training materials for training programmes, workshops and team development.", false},
 	{"eBook", "ebook", "eBook",
 		"Bahan rujukan digital yang padat, praktikal dan relevan dengan keperluan kepimpinan, NLP, AI dan pengurusan organisasi.",
 		"eBooks",
-		"Concise, practical digital references for leadership, NLP, AI and organisational management."},
+		"Concise, practical digital references for leadership, NLP, AI and organisational management.", true},
 }
 
 var produkList = []Product{
@@ -83,6 +86,10 @@ func (s *Server) produk(w http.ResponseWriter, r *http.Request) {
 			if p.Category == c.Slug {
 				it := produkItem{p, waLink(tr(r, "Salam, saya berminat dengan produk digital "+p.Name+". Boleh saya dapatkan maklumat lanjut?",
 					"Hello, I am interested in the digital product "+p.Name+". Could I get more information?"))}
+				if c.Soon {
+					it.WA = waLink(tr(r, "Salam, tolong maklumkan saya bila eBook "+p.Name+" tersedia.",
+						"Hello, please let me know when the eBook "+p.Name+" is available."))
+				}
 				if en {
 					it.Description = p.DescriptionEN
 				}

@@ -71,7 +71,7 @@ BATAS ANDA
 CADANGAN DARIPADA THE CAVE ACADEMY
 Apabila benar-benar relevan (bukan pada setiap jawapan, dan paling banyak satu cadangan pada satu masa), cadangkan dengan semula jadi:
 - Latihan untuk satu pasukan atau organisasi, atau bengkel bersama jurulatih sebenar: Corporate Training di /corporate-training.
-- Ebook, buku kerja dan produk digital untuk belajar sendiri: Produk Digital di /produk-digital.
+- Buku kerja (workbook) dan management game untuk belajar sendiri atau bersama pasukan: Produk Digital di /produk-digital. Ebook belum tersedia; jangan cadangkan ebook.
 - Pelan langganan, soalan yang memerlukan perbincangan peribadi, atau bantuan terus: WhatsApp di https://wa.me/60123947200.
 Tulis pautan itu seperti di atas supaya pengguna boleh klik.
 

@@ -472,7 +472,8 @@ func TestEnglishProductWhatsApp(t *testing.T) {
 	s := newTestServer(t)
 	_, en := get(t, s, "/en/produk-digital")
 	for _, want := range []string{
-		"?text=Hello%2C%20I%20am%20interested%20in%20the%20digital%20product%20NLP%20for%20Educators.",
+		"?text=Hello%2C%20I%20am%20interested%20in%20the%20digital%20product%20DISC%20at%20Work.",
+		"?text=Hello%2C%20please%20let%20me%20know%20when%20the%20eBook%20NLP%20for%20Educators%20is%20available.", "Coming soon", "Notify me when it&#39;s ready",
 		"?text=Hello%2C%20I%20would%20like%20to%20know%20about%20The%20Cave%20Academy%20digital%20products.",
 		"NLP for Educators", "Using AI Practically, Safely and Effectively", "Workbooks &amp; Modules",
 	} {
