@@ -79,7 +79,22 @@ ssh vps systemctl start cave-academy-backup.service   # run one now
 ssh vps ls -l /var/backups/cave-academy
 ```
 
-These copies sit on the same disk as the database, so they do not survive losing the VPS. cave LMS already ships its backups off the VPS with restic (`/usr/local/bin/cave-lms-backup`, a local repository and one in R2, installed by the cave LMS repo's `deploy/deploy.sh`). To include this site, add `/var/backups/cave-academy` to the two `restic ... backup` lines of that script **in the cave LMS repo** (editing the installed copy is overwritten by its next deploy). Then check with `restic -r /var/backups/cave-lms/restic snapshots --path /var/backups/cave-academy` (load `/etc/cave-lms/backup.env` and set `RESTIC_PASSWORD_FILE=/etc/cave-lms/restic-password` first). That is not set up yet.
+The same run then ships that copy off the VPS: a restic snapshot in Cloudflare R2, in its own repository at `cave-academy/` inside the cave LMS backup bucket (beside the cave LMS repository, so neither project's prune touches the other). It keeps 7 daily, 4 weekly and 6 monthly snapshots. The settings are in `/etc/cave-academy/backup.env` on the VPS (`root:cave_academy`, mode 0640, never in git):
+
+```bash
+AWS_ACCESS_KEY_ID=...          # the cave LMS R2 backup keys
+AWS_SECRET_ACCESS_KEY=...
+RESTIC_REPOSITORY=s3:https://<account id>.r2.cloudflarestorage.com/<bucket>/cave-academy
+RESTIC_PASSWORD=...            # same as /etc/cave-lms/restic-password
+```
+
+**Keep the restic password in a password manager**: if the VPS is lost, so is this file, and the R2 snapshots cannot be opened without it. A failed run shows as a failed `cave-academy-backup.service` (no email alert yet).
+
+```bash
+ssh vps 'set -a; . /etc/cave-academy/backup.env; set +a; restic snapshots'
+```
+
+To restore from R2 on any machine: export the four values above, then `restic restore latest --target /tmp/cave-restore` and use the `.db` file under it as in "Restore a backup" below.
 
 ### Restore a backup
 

@@ -1,6 +1,8 @@
 # Installed to /etc/systemd/system/ by deploy/production.sh.
 [Unit]
-Description=The Cave Academy daily database backup
+Description=The Cave Academy daily database backup (local and R2)
+After=network-online.target
+Wants=network-online.target
 
 [Service]
 Type=oneshot
@@ -8,6 +10,9 @@ Type=oneshot
 User=cave_academy
 Group=cave_academy
 UMask=0077
+# restic keeps its cache here; the app user has no home directory.
+CacheDirectory=cave-academy-backup
+Environment=RESTIC_CACHE_DIR=/var/cache/cave-academy-backup
 ExecStart=/usr/local/bin/cave-academy-backup
 Nice=10
 IOSchedulingClass=idle
