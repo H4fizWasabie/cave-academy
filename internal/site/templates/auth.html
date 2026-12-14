@@ -41,7 +41,7 @@
               <legend>{{L $.Lang "Pilih satu bot Ask!Jea" "Choose one Ask!Jea bot"}} <span class="req" aria-hidden="true">*</span></legend>
               {{range .Bots}}<label class="auth__bot">
                 <input type="radio" name="bot" value="{{.Slug}}"{{if eq $.Data.Bot .Slug}} checked{{end}} required>
-                <span><strong>Ask!Jea {{.Name}}</strong><small>{{.Audience}}</small></span>
+                <span><strong>{{.Title}}</strong><small>{{.Audience}}</small></span>
               </label>
               {{end}}
               <p class="auth__bots-note">{{L $.Lang "Pilihan ini kekal. Bot lain boleh digunakan dengan langganan." "This choice is permanent. You can use the other bots with a subscription."}}</p>
