@@ -17,6 +17,13 @@ func TestIsCrisis(t *testing.T) {
 		"I don't want to live anymore", "I dont want to live", "I do not want to live", "dont wanna live", "I don't want to be alive", "thinking of ending my life",
 		"I'm going to take my own life", "I just want to end it all", "I keep killing myself over this, I mean it, killing myself", "I want to cut my wrists",
 		"I keep self-harming", "I am going to harm myself", "I'm hurting myself",
+		"saya nak bunuh-diri", "-nak mati", "nak mati--tolong", "I want to die--", "want-to-die", "#bunuhdiri", "nak matiii", "wanna dieee", "nak ma\u200bti",
+		"saya hendak mati", "lebih baik saya mati", "baik mati je", "saya nak gantung diri", "nak terjun bangunan", "saya mahu menamatkan hidup",
+		"mengakhiri nyawa", "saya nak akhiri semuanya", "tak ingin hidup", "tak nak teruskan hidup", "dah penat nak hidup", "mencederakan diri",
+		"toreh tangan", "harap saya tak bangun esok", "saya nak hilang dari dunia ini", "end my own life", "I want to take my life", "hang myself",
+		"I wish I could die", "I should just die", "wish i wasn't alive", "I don't want to exist", "I dont want to be here anymore",
+		"they are better off without me", "I'm so tired of living", "I can't go on living", "I keep cutting myself", "kill my self", "unalive myself",
+		"i want 2 die", "我想自杀", "我想死", "தற்கொலை",
 	} {
 		if !isCrisis(m) {
 			t.Errorf("isCrisis(%q) = false", m)
@@ -27,9 +34,20 @@ func TestIsCrisis(t *testing.T) {
 		"saya mati kutu", "bos saya nak bunuh saya dengan kerja ni", "tolong nak matikan lampu", "nak mati-matian siapkan projek",
 		"susah tidur sebab risau", "mati", "bunuh", "tak larat nak teruskan kerja ni", "nak tidur awal malam ni",
 		"this will take my life savings", "I cut myself shaving", "the deadline is killing me", "I live to die laughing", "my harm reduction course",
+		"nak mati-mati siapkan kerja", "dia bekerja mati-matian", "I'd rather die than present", "I'm going to end it with this supplier",
+		"larian 10 kms", "bos selalu toreh hati saya", "pelanggan hilang selamanya", "saya bangun lambat esok", "kelas tamat, saya balik",
 	} {
 		if isCrisis(m) {
 			t.Errorf("isCrisis(%q) = true", m)
+		}
+	}
+}
+
+// A phrase isCrisis can never find, such as one with a hyphen, does nothing.
+func TestEveryCrisisPhraseMatches(t *testing.T) {
+	for _, p := range append(crisisAnywhere, crisisPhrases...) {
+		if !isCrisis("x " + p + ".") {
+			t.Errorf("isCrisis(%q) = false", p)
 		}
 	}
 }
