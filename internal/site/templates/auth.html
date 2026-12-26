@@ -21,7 +21,7 @@
           <h1 id="auth-title" class="auth__said">{{if eq .Mode "daftar"}}{{L $.Lang "Daftar akaun trainer." "Create a trainer account."}}{{else}}{{L $.Lang "Log masuk trainer." "Trainer log in."}}{{end}}</h1>
         </div>
         <div class="auth__body">
-          <p class="auth__moved">{{if $.EN}}Looking for PICO? Ask!Jea has moved to <a href="https://askjea.com/en/log-masuk">askjea.com</a>. Log in there with the same email and password.{{else}}Mencari PICO? Ask!Jea sudah berpindah ke <a href="https://askjea.com/log-masuk">askjea.com</a>. Log masuk di sana dengan e-mel dan kata laluan yang sama.{{end}}</p>
+          <p class="auth__moved">{{if $.EN}}Looking for PICO? Ask!Jea has moved to <a href="https://askjea.com/en/log-masuk">askjea.com</a>.{{if eq .Mode "masuk"}} Log in there with the same email and password.{{end}}{{else}}Mencari PICO? Ask!Jea sudah berpindah ke <a href="https://askjea.com/log-masuk">askjea.com</a>.{{if eq .Mode "masuk"}} Log masuk di sana dengan e-mel dan kata laluan yang sama.{{end}}{{end}}</p>
           {{if .Error}}<p class="auth__error" id="auth-error" role="alert">{{.Error}}</p>{{end}}
           <form method="post" action="{{if eq .Mode "daftar"}}{{P $.Lang "/daftar"}}{{else}}{{P $.Lang "/log-masuk"}}{{end}}" class="auth__form">
             {{if .Next}}<input type="hidden" name="next" value="{{.Next}}">{{end}}
