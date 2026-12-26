@@ -74,13 +74,13 @@ func TestSitemapUsesBaseURL(t *testing.T) {
 	body := rec.Body.String()
 	for _, want := range []string{
 		"<loc>https://example.test/</loc>", "<loc>https://example.test/corporate-training</loc>",
-		"<loc>https://example.test/ai-nlp-bots/hr</loc>", "<loc>https://example.test/dasar-privasi</loc>", "<loc>https://example.test/terma</loc>",
+		"<loc>https://example.test/trainer-panel</loc>", "<loc>https://example.test/dasar-privasi</loc>", "<loc>https://example.test/terma</loc>",
 	} {
 		if !strings.Contains(body, want) {
 			t.Errorf("sitemap missing %q", want)
 		}
 	}
-	for _, bad := range []string{"/log-masuk", "/daftar", "/admin", "example.test//"} {
+	for _, bad := range []string{"/log-masuk", "/daftar", "/admin", "example.test//", "/ai-nlp-bots", "/pelan"} {
 		if strings.Contains(body, bad) {
 			t.Errorf("sitemap must not contain %q", bad)
 		}

@@ -4,21 +4,13 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"strconv"
 	"time"
 )
 
-// /admin/statistik: visitor counts (stats.go) next to the Ask!Jea funnel from
-// the accounts, chat and subscription tables.
+// /admin/statistik: visitor counts (stats.go), new accounts and payments.
 
 type statCard struct{ Label, Num, Strong, Sub string }
-
-type funnelStep struct {
-	Label string
-	N     int
-	Width string // bar width as a percent of step 1, as text for <progress value>
-	Pct   string // percent of the previous step, "" for step 1
-	Drop  bool   // the step that loses the most
-}
 
 type dayBar struct {
 	X, Y, H int
@@ -34,7 +26,6 @@ type statRow struct {
 type adminStatsView struct {
 	Days             int
 	Cards            []statCard
-	Funnel           []funnelStep
 	Bars             []dayBar
 	W                int // SVG width in bar slots
 	First, Max, Last string
@@ -42,8 +33,19 @@ type adminStatsView struct {
 	Since            string // first day with visitor data, "" when none
 }
 
+var malayMonths = [...]string{"Jan", "Feb", "Mac", "Apr", "Mei", "Jun", "Jul", "Ogo", "Sep", "Okt", "Nov", "Dis"}
+
 // statDay is "8 Dis" for the KL day "2026-12-08".
 func statDay(t time.Time) string { return fmt.Sprintf("%d %s", t.Day(), malayMonths[t.Month()-1]) }
+
+// thousands writes n with comma separators ("1,000").
+func thousands(n int) string {
+	s := strconv.Itoa(n)
+	for i := len(s) - 3; i > 0 && s[i-1] != '-'; i -= 3 {
+		s = s[:i] + "," + s[i:]
+	}
+	return s
+}
 
 func (s *Server) statInt(q string, args ...any) int {
 	n := 0
@@ -90,10 +92,10 @@ func (s *Server) adminStats(w http.ResponseWriter, r *http.Request) {
 	// users.created_at and subscriptions.starts_at are UTC text: bound them by the KL day starts.
 	from, to := dayStart(first), dayStart(today.AddDate(0, 0, 1))
 
-	visitors := func(key, a, b string) int {
-		return s.statInt(`SELECT COALESCE(SUM(n), 0) FROM stat_visitors WHERE key = ? AND day BETWEEN ? AND ?`, key, a, b)
+	visitors := func(a, b string) int {
+		return s.statInt(`SELECT COALESCE(SUM(n), 0) FROM stat_visitors WHERE key = 'all' AND day BETWEEN ? AND ?`, a, b)
 	}
-	vAll, vPrev := visitors("all", f, l), visitors("all", pf, pl)
+	vAll, vPrev := visitors(f, l), visitors(pf, pl)
 	views := s.statInt(`SELECT COALESCE(SUM(views), 0) FROM stat_views WHERE day BETWEEN ? AND ?`, f, l)
 	signups := s.statInt(`SELECT COUNT(*) FROM users WHERE is_admin = 0 AND created_at >= ? AND created_at < ?`, from, to)
 	var paid, sen int
@@ -101,13 +103,6 @@ func (s *Server) adminStats(w http.ResponseWriter, r *http.Request) {
 		WHERE x.starts_at >= ? AND x.starts_at < ?`, from, to).Scan(&paid, &sen); err != nil {
 		log.Printf("admin statistik: %v", err)
 	}
-	asked := s.statInt(`SELECT COUNT(*) FROM (SELECT c.user_id, MIN(c.created_at) AS f FROM chat_messages c JOIN users u ON u.id = c.user_id
-		WHERE c.role = 'user' AND u.is_admin = 0 GROUP BY c.user_id) WHERE f >= ? AND f < ?`, from, to)
-	limit := s.statInt(`SELECT COUNT(DISTINCT user_id) FROM (SELECT c.user_id, date(c.created_at, '+8 hours') AS d FROM chat_messages c
-		JOIN users u ON u.id = c.user_id WHERE c.role = 'user' AND u.is_admin = 0 AND u.plan = 'free' AND c.created_at >= ? AND c.created_at < ?
-		AND NOT EXISTS (SELECT 1 FROM subscriptions x WHERE x.user_id = c.user_id AND c.created_at >= x.starts_at AND c.created_at < x.ends_at)
-		GROUP BY c.user_id, d HAVING COUNT(*) >= ?)`, from, to, freeDaily)
-
 	v := adminStatsView{Days: d}
 	sub := "Tiada data tempoh sebelumnya"
 	strong := ""
@@ -127,37 +122,6 @@ func (s *Server) adminStats(w http.ResponseWriter, r *http.Request) {
 		{"Akaun baharu", thousands(signups), "", per(signups*100, vAll, "% daripada pelawat")},
 		{"Bayaran Ask!Jea Pro", thousands(paid), "", formatRM(sen)},
 	}
-
-	steps := []funnelStep{
-		{Label: "Pelawat laman", N: vAll},
-		{Label: "Buka halaman Ask!Jea", N: visitors("askjea", f, l)},
-		{Label: "Daftar akaun", N: signups},
-		{Label: "Tanya soalan pertama", N: asked},
-		{Label: "Guna semua soalan percuma", N: limit},
-		{Label: "Buka halaman Pelan", N: visitors("pelan", f, l)},
-		{Label: "Bayar", N: paid},
-	}
-	worst := -1.0
-	drop := -1
-	for i := range steps {
-		st := &steps[i]
-		st.Width = "0"
-		if vAll > 0 {
-			st.Width = fmt.Sprintf("%.1f", float64(st.N)*100/float64(vAll))
-		}
-		if i == 0 || steps[i-1].N == 0 {
-			continue
-		}
-		p := float64(st.N) * 100 / float64(steps[i-1].N)
-		st.Pct = fmt.Sprintf("%.0f%%", p)
-		if worst < 0 || p < worst {
-			worst, drop = p, i
-		}
-	}
-	if drop > 0 {
-		steps[drop].Drop = true
-	}
-	v.Funnel = steps
 
 	// Visitors per day, one bar per KL day; zero days have no row.
 	perDay := map[string]int{}

@@ -18,6 +18,8 @@ import (
 
 const adminLimit = 200 // rows per list on screen; CSV has every row
 
+const planPaid = "paid" // users.plan value of the manual upgrade on /admin/pengguna
+
 // SetAdmin sets or clears the admin flag of an existing account. It is what
 // `make-admin` / `revoke-admin` call.
 func SetAdmin(db *sql.DB, email string, on bool) error {
@@ -47,7 +49,7 @@ func (s *Server) requireAdmin(w http.ResponseWriter, r *http.Request) (*User, bo
 }
 
 // adminList describes one list page. Query returns Heads' columns in order
-// followed by the row id; it may take one "?" = the start of today (UTC text).
+// followed by the row id.
 type adminList struct {
 	Title string
 	Heads []string
@@ -76,12 +78,11 @@ var adminLists = map[string]adminList{
 	},
 	"pengguna": {
 		Title: "Pengguna",
-		Heads: []string{"Nama", "E-mel", "Pelan", "Daftar", "Soalan hari ini", "Admin", "Langganan"},
-		Kinds: []string{"", "email", "plan", "date", "", "bool", ""},
-		// Langganan: the best running plan, ranked as entitlementOf does
-		// (unlimited first, then more questions a month, then the later end).
+		Heads: []string{"Nama", "E-mel", "Pelan", "Daftar", "Admin", "Langganan"},
+		Kinds: []string{"", "email", "plan", "date", "bool", ""},
+		// Langganan: the best running plan (unlimited first, then more questions
+		// a month, then the later end), with the furthest end of its renewals.
 		Query: `SELECT name, email, plan, created_at,
-			(SELECT COUNT(*) FROM chat_messages c WHERE c.user_id = users.id AND c.role = 'user' AND c.created_at >= ?),
 			is_admin,
 			(SELECT p.name || ' hingga ' || substr((SELECT MAX(x.ends_at) FROM subscriptions x WHERE x.user_id = sub.user_id AND x.plan_id = sub.plan_id AND x.ends_at > datetime('now')), 1, 10) FROM subscriptions sub JOIN plans p ON p.id = sub.plan_id
 				WHERE sub.user_id = users.id AND sub.starts_at <= datetime('now') AND sub.ends_at > datetime('now')
@@ -147,7 +148,6 @@ func (s *Server) adminOverview(w http.ResponseWriter, r *http.Request) {
 		card("Permohonan Trainer", "trainer", "trainer_applications", ""),
 		card("Mesej", "mesej", "contact_messages", ""),
 		card("Profil Trainer", "trainer-profil", "trainer_profiles", fmt.Sprintf("%d Cave Trainer", s.count(`SELECT COUNT(*) FROM trainer_profiles WHERE status = 'cave_trainer'`))),
-		card("Pengetahuan", "pengetahuan", "knowledge_docs", fmt.Sprintf("%d bahagian", s.count(`SELECT COUNT(*) FROM knowledge_chunks`))),
 	}})
 }
 
@@ -198,12 +198,7 @@ func (s *Server) adminRows(l adminList, all bool) ([]adminRow, error) {
 	if !all {
 		q += fmt.Sprintf(" LIMIT %d", adminLimit)
 	}
-	var args []any
-	if strings.Contains(q, "?") {
-		n := s.now().In(klZone)
-		args = append(args, time.Date(n.Year(), n.Month(), n.Day(), 0, 0, 0, 0, klZone).UTC().Format(dbTime))
-	}
-	rs, err := s.db.Query(q, args...)
+	rs, err := s.db.Query(q)
 	if err != nil {
 		return nil, err
 	}

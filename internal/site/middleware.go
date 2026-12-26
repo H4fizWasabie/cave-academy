@@ -9,15 +9,17 @@ import (
 	"time"
 )
 
-// maxBody caps every non-GET request body. Handlers that need less (chat,
-// admin) set a smaller cap of their own on top.
+// maxBody caps every non-GET request body. Handlers that need less
+// (admin) set a smaller cap of their own on top.
 const maxBody = 64 << 10
 
 // securityHeaders are set on every response. HSTS is Caddy's job. The CSP has
 // no 'unsafe-inline': scripts are files and SVG icons are styled by icons.css.
+// form-action lists askJeaOrigin because Chrome applies it to redirects after a
+// form POST too: signing in with next= on an old bot address ends up there.
 var securityHeaders = map[string]string{
 	"Content-Security-Policy": "default-src 'self'; img-src 'self' data:; style-src 'self'; " +
-		"font-src 'self'; script-src 'self'; connect-src 'self'; form-action 'self' https://wa.me; " +
+		"font-src 'self'; script-src 'self'; connect-src 'self'; form-action 'self' https://wa.me " + askJeaOrigin + "; " +
 		"frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
 	"X-Content-Type-Options": "nosniff",
 	"Referrer-Policy":        "strict-origin-when-cross-origin",
@@ -71,8 +73,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	if strings.HasPrefix(r.URL.Path, "/admin") {
 		h.Set("Cache-Control", "no-store") // PII pages and CSV exports
 	}
-	if r.Method != http.MethodGet && r.Method != http.MethodHead && r.URL.Path != knowledgePath {
-		// knowledgePath takes uploads: its handler sets its own, larger cap once the admin is known.
+	if r.Method != http.MethodGet && r.Method != http.MethodHead {
 		r.Body = http.MaxBytesReader(sw, r.Body, maxBody)
 	}
 	req, served := withLang(r) // /en/... runs the same routes with the language in the context (lang.go)
@@ -135,17 +136,15 @@ func (s *Server) healthz(w http.ResponseWriter, r *http.Request) {
 	w.Write([]byte("ok"))
 }
 
-// abuseLimits are the cost and spam guards held by Server (see chat.go and
+// abuseLimits are the cost and spam guards held by Server (see
 // formAllowed). In memory, like the auth limiters.
 type abuseLimits struct {
-	chatIP   *limiter // chat POSTs per client IP
 	formsIP  *limiter // saved contact/RFQ/trainer forms per client IP
 	formsDay *limiter // saved forms overall, so spam cannot drain the shared Brevo quota
 }
 
 func newAbuseLimits() *abuseLimits {
 	return &abuseLimits{
-		chatIP:   newLimiter(30, 10*time.Minute),
 		formsIP:  newLimiter(5, time.Hour),
 		formsDay: newLimiter(100, 24*time.Hour),
 	}
@@ -153,7 +152,7 @@ func newAbuseLimits() *abuseLimits {
 
 // useClock points every limiter at now (tests inject a fake clock).
 func (a *abuseLimits) useClock(now func() time.Time) {
-	for _, l := range []*limiter{a.chatIP, a.formsIP, a.formsDay} {
+	for _, l := range []*limiter{a.formsIP, a.formsDay} {
 		l.now = now
 	}
 }

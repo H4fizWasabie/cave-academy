@@ -15,7 +15,7 @@ import (
 const (
 	sessionCookie = "session"
 	sessionTTL    = 30 * 24 * time.Hour
-	defaultNext   = "/ai-nlp-bots"
+	defaultNext   = "/trainer/profil" // where a login without next= lands
 	minPassword   = 8
 	maxPassword   = 72 // bcrypt ignores (or rejects) anything longer
 )
@@ -26,8 +26,7 @@ type User struct {
 	Name    string
 	Email   string
 	Plan    string
-	IsAdmin bool   // set only by the make-admin CLI; see admin.go
-	FreeBot string // slug of the bot a free account may use; "" = unrestricted (see canUseBot)
+	IsAdmin bool // set only by the make-admin CLI; see admin.go
 }
 
 // FirstName is the first word of the name, for the header.
@@ -44,13 +43,11 @@ func (s *Server) currentUser(r *http.Request) *User {
 		return nil
 	}
 	u := &User{}
-	var free sql.NullString
-	err = s.db.QueryRow(`SELECT u.id, u.name, u.email, u.plan, u.is_admin, u.free_bot FROM sessions s JOIN users u ON u.id = s.user_id
-		WHERE s.token = ? AND s.expires_at > datetime('now')`, c.Value).Scan(&u.ID, &u.Name, &u.Email, &u.Plan, &u.IsAdmin, &free)
+	err = s.db.QueryRow(`SELECT u.id, u.name, u.email, u.plan, u.is_admin FROM sessions s JOIN users u ON u.id = s.user_id
+		WHERE s.token = ? AND s.expires_at > datetime('now')`, c.Value).Scan(&u.ID, &u.Name, &u.Email, &u.Plan, &u.IsAdmin)
 	if err != nil {
 		return nil
 	}
-	u.FreeBot = free.String
 	return u
 }
 
@@ -133,8 +130,8 @@ func isGet(r *http.Request) bool { return r.Method == http.MethodGet || r.Method
 
 func (s *Server) authPage(w http.ResponseWriter, r *http.Request, status int, title string, d authData) {
 	if d.Mode == "daftar" {
-		for i, b := range bots {
-			d.Bots = append(d.Bots, homeRoom{Bot: b, No: i + 1, Audience: audienceOf(r, b.Slug)})
+		for _, b := range bots {
+			d.Bots = append(d.Bots, homeRoom{Bot: b, Audience: audienceOf(r, b.Slug)})
 		}
 	}
 	s.renderStatus(w, status, "auth", Page{Title: title, Crumb: title, Data: d})

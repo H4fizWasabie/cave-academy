@@ -5,11 +5,10 @@ import (
 	"net/http"
 )
 
-// homeRoom is one Ask!Jea bot: a numbered "room" (also used by bots.go) with
-// who it is for. Color is the home page card colour class.
+// homeRoom is one PICO bot as the home page and the signup form (auth.go) draw
+// it. Color is the home page card colour class, Audience who it is for.
 type homeRoom struct {
 	Bot
-	No       int
 	Color    string
 	Audience string
 }
@@ -56,7 +55,7 @@ const homeTrainerMax = 3
 func (s *Server) home(w http.ResponseWriter, r *http.Request) {
 	rooms := make([]homeRoom, len(bots))
 	for i, b := range bots {
-		rooms[i] = homeRoom{Bot: b, No: i + 1, Color: homeCard[b.Slug]}
+		rooms[i] = homeRoom{Bot: b, Color: homeCard[b.Slug]}
 	}
 	live, err := s.liveTrainers(homeTrainerMax)
 	if err != nil {

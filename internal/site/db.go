@@ -70,7 +70,7 @@ func migrate(db *sql.DB) error {
 			return err
 		}
 	}
-	// Sessions (chat_sessions.go): each existing (user, bot) thread becomes one
+	// Sessions: each existing (user, bot) thread becomes one
 	// session created at its first message. Runs once, with the column.
 	var n int
 	if err := db.QueryRow(`SELECT COUNT(*) FROM pragma_table_info('chat_messages') WHERE name = 'session_id'`).Scan(&n); err != nil || n > 0 {
@@ -93,6 +93,10 @@ func migrate(db *sql.DB) error {
 	return tx.Commit()
 }
 
+// Since Ask!Jea moved to askjea.com nothing here reads or writes chat_sessions,
+// chat_messages, knowledge_docs or knowledge_chunks, or reads users.free_bot.
+// They stay, as do migrate's steps for them: the new site's importer reads this
+// database, and a rollback puts the old binary back on this file. Drop nothing.
 const schema = `
 CREATE TABLE IF NOT EXISTS users (
 	id            INTEGER PRIMARY KEY AUTOINCREMENT,

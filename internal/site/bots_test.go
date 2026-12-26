@@ -1,57 +1,50 @@
 package site
 
 import (
-	"html"
 	"net/http"
-	"regexp"
-	"strings"
 	"testing"
 )
 
-func TestBotsLandingHasKeyContent(t *testing.T) {
+// The old Ask!Jea addresses send every method to askjea.com in the same
+// language with a 302, drop the query string and are not counted as views.
+func TestAskJeaAddressesRedirect(t *testing.T) {
 	s := newTestServer(t)
-	code, body := get(t, s, "/ai-nlp-bots")
-	if code != http.StatusOK {
-		t.Fatalf("GET /ai-nlp-bots = %d, want 200", code)
-	}
-	for _, want := range []string{
-		`class="page-stage on-stage"`, "berteraskan NLP", "buka 24 jam",
-		"Daftar Percuma", "Log Masuk", `href="/daftar?next=/ai-nlp-bots"`, `href="/log-masuk?next=/ai-nlp-bots"`,
-		"BILIK", "PICO for Educators &amp; Parents", "PICO for Sales &amp; Marketing", "PICO for Management", "PICO for Self-Development",
-		`href="/ai-nlp-bots/educators"`, `href="/ai-nlp-bots/sales-marketing"`, `href="/ai-nlp-bots/hr"`, `href="/ai-nlp-bots/stres"`,
-		"Akaun percuma: pilih satu bot dan tanya 5 soalan sehari",
+	for path, want := range map[string]string{
+		"/ai-nlp-bots":                        "https://askjea.com/",
+		"/ai-nlp-bots/":                       "https://askjea.com/",
+		"/ai-nlp-bots/hr":                     "https://askjea.com/",
+		"/ai-nlp-bots/hr/sesi-baharu":         "https://askjea.com/",
+		"/en/ai-nlp-bots":                     "https://askjea.com/en",
+		"/en/ai-nlp-bots/stres":               "https://askjea.com/en",
+		"/en/ai-nlp-bots/hr/sesi-baharu":      "https://askjea.com/en",
+		"/pelan":                              "https://askjea.com/pelan",
+		"/en/pelan":                           "https://askjea.com/en/pelan",
+		"/ai-nlp-bots/hr?sesi=1":              "https://askjea.com/",
+		"/ai-nlp-bots//evil.example?x=%2F%2F": "",
+		"/en/pelan?next=https://evil.example": "https://askjea.com/en/pelan",
 	} {
-		if !strings.Contains(body, want) {
-			t.Errorf("bots landing missing %q", want)
-		}
-	}
-}
-
-// Every example question and the stress room's notice are on the landing page.
-func TestBotsLandingShowsAllQuestionsAndNotice(t *testing.T) {
-	s := newTestServer(t)
-	_, body := get(t, s, "/ai-nlp-bots")
-	for _, b := range bots {
-		for _, q := range b.Examples {
-			if !strings.Contains(body, html.EscapeString(q)) {
-				t.Errorf("%s: example %q missing", b.Slug, q)
+		for _, method := range []string{http.MethodGet, http.MethodPost} {
+			rec := visit(s, method, path, person, "")
+			if want == "" { // the mux first cleans a doubled slash, staying on this site
+				if loc := rec.Header().Get("Location"); len(loc) < 2 || loc[0] != '/' || loc[1] == '/' {
+					t.Errorf("%s %s -> %d %q, want a local redirect", method, path, rec.Code, loc)
+				}
+				continue
+			}
+			if rec.Code != http.StatusFound || rec.Header().Get("Location") != want {
+				t.Errorf("%s %s = %d -> %q, want 302 -> %q", method, path, rec.Code, rec.Header().Get("Location"), want)
 			}
 		}
-		if b.Notice != "" && !strings.Contains(body, html.EscapeString(b.Notice)) {
-			t.Errorf("%s: notice missing", b.Slug)
-		}
+	}
+	if n := count(t, s, "stat_views") + count(t, s, "stat_visitors"); n != 0 {
+		t.Errorf("redirects were counted: %d stat rows", n)
 	}
 }
 
-func TestBotsLandingAssetsExist(t *testing.T) {
+// The admin plans page is not caught by the /pelan redirect.
+func TestAdminPelanIsNotRedirected(t *testing.T) {
 	s := newTestServer(t)
-	_, body := get(t, s, "/ai-nlp-bots")
-	for _, m := range regexp.MustCompile(`(?:src|href)="(/static/[^"]+)"`).FindAllStringSubmatch(body, -1) {
-		if code, _ := get(t, s, m[1]); code != http.StatusOK {
-			t.Errorf("GET %s = %d, want 200", m[1], code)
-		}
-	}
-	if !strings.Contains(body, "/static/css/bots.css") {
-		t.Error("bots.css not linked")
+	if rec := request(s, "/admin/pelan", adminCookie(t, s, "admin@example.com")); rec.Code != http.StatusOK {
+		t.Errorf("/admin/pelan = %d, want 200", rec.Code)
 	}
 }

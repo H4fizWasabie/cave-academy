@@ -1,7 +1,6 @@
 package site
 
 import (
-	"encoding/json"
 	"html"
 	"net/http"
 	"net/http/httptest"
@@ -177,8 +176,8 @@ func TestEnglishRedirectsKeepPrefix(t *testing.T) {
 	if rec := authPost(t, s, "/en/daftar", form, nil); rec.Code != http.StatusSeeOther || rec.Header().Get("Location") != "/en/ai-nlp-bots/hr" {
 		t.Errorf("signup next = %d -> %q, want /en/ai-nlp-bots/hr", rec.Code, rec.Header().Get("Location"))
 	}
-	if rec := authPost(t, s, "/en/daftar", signupForm("b@example.com"), nil); rec.Header().Get("Location") != "/en/ai-nlp-bots" {
-		t.Errorf("signup default = %q, want /en/ai-nlp-bots", rec.Header().Get("Location"))
+	if rec := authPost(t, s, "/en/daftar", signupForm("b@example.com"), nil); rec.Header().Get("Location") != "/en/trainer/profil" {
+		t.Errorf("signup default = %q, want /en/trainer/profil", rec.Header().Get("Location"))
 	}
 	// Log in.
 	login := map[string][]string{"email": {"a@example.com"}, "password": {"rahsia123"}, "next": {"/en/ai-nlp-bots/hr"}}
@@ -188,15 +187,9 @@ func TestEnglishRedirectsKeepPrefix(t *testing.T) {
 	// Off-site and protocol-relative next are still refused, prefix or not.
 	for _, bad := range []string{"https://evil.example/en/x", "//evil.example", "/\\evil.example"} {
 		login["next"] = []string{bad}
-		if rec := authPost(t, s, "/en/log-masuk", login, nil); rec.Header().Get("Location") != "/en/ai-nlp-bots" {
+		if rec := authPost(t, s, "/en/log-masuk", login, nil); rec.Header().Get("Location") != "/en/trainer/profil" {
 			t.Errorf("login next=%q went to %q", bad, rec.Header().Get("Location"))
 		}
-	}
-	// A logged-out chat POST from an English bot page is sent to the English login with an English next.
-	var rec *httptest.ResponseRecorder
-	rec = authPost(t, s, "/en/ai-nlp-bots/hr", map[string][]string{"message": {"hai"}}, nil)
-	if loc := rec.Header().Get("Location"); rec.Code != http.StatusSeeOther || loc != "/en/log-masuk?next=%2Fen%2Fai-nlp-bots%2Fhr" {
-		t.Errorf("logged-out chat POST = %d -> %q", rec.Code, loc)
 	}
 	// Log out stays English.
 	if rec := authPost(t, s, "/en/log-keluar", map[string][]string{}, nil); rec.Header().Get("Location") != "/en" {
@@ -504,7 +497,7 @@ func TestEnglishTitlesAndDescriptions(t *testing.T) {
 	}
 }
 
-// ---- Part 3: accounts, Pelan, Ask!Jea chat and the crisis reply ----
+// ---- Part 3: accounts ----
 
 var (
 	part3Malay = []string{"Hubungi Kami", "Daftar", "Sila", " anda ", "Log Masuk", "Utama", "Bot anda", "Perlu langganan", "Sesi Baharu", "Sesi Bual Yang Lepas",
@@ -515,25 +508,14 @@ var (
 )
 
 func TestPart3PagesHaveNoLeftoverMalay(t *testing.T) {
-	g := newBCLRig(t)
-	s := g.s
-	free := signUpWith(t, s, "free@example.com", "hr") // one bot: the others are locked, the popup is there
-	open := signUp(t, s, "open@example.com")           // every bot
-	paid := signUp(t, s, "paid@example.com")
-	pid := g.plan("Pro", 2900, 20, 30, proLink)
-	g.subscribe("paid@example.com", pid, -1, 29, "A")
-	u := s.currentUserFromCookie(t, open)
-	g.s.db.Exec(`INSERT INTO chat_sessions (user_id, bot, created_at) VALUES (?, 'hr', '2026-03-01 04:00:00')`, u.ID)
+	s := newTestServer(t)
+	open := signUp(t, s, "open@example.com")
 
 	type page struct {
 		path   string
 		cookie *http.Cookie
 	}
-	pages := []page{{"/daftar", nil}, {"/log-masuk", nil}, {"/lupa-kata-laluan", nil}, {"/log-keluar", open}, {"/pelan", nil}, {"/pelan", open}, {"/pelan", paid},
-		{"/ai-nlp-bots", nil}, {"/ai-nlp-bots", free}, {"/ai-nlp-bots", open}, {"/ai-nlp-bots", paid}, {"/daftar?next=/ai-nlp-bots/stres", nil}}
-	for _, b := range bots {
-		pages = append(pages, page{"/ai-nlp-bots/" + b.Slug, nil}, page{"/ai-nlp-bots/" + b.Slug, free}, page{"/ai-nlp-bots/" + b.Slug, open}, page{"/ai-nlp-bots/" + b.Slug, paid})
-	}
+	pages := []page{{"/daftar", nil}, {"/log-masuk", nil}, {"/lupa-kata-laluan", nil}, {"/log-keluar", open}, {"/daftar?next=/ai-nlp-bots/stres", nil}}
 	for _, p := range pages {
 		code, ms := get2(s, p.path, p.cookie)
 		_, en := get2(s, enPath(p.path), p.cookie)
@@ -557,17 +539,6 @@ func TestPart3PagesHaveNoLeftoverMalay(t *testing.T) {
 				h != stripEN(strings.SplitN(p.path, "?", 2)[0]) && !strings.HasPrefix(h, stripEN(strings.SplitN(p.path, "?", 2)[0])+"?") { // the BM link of the switch
 				t.Errorf("%s has a link outside /en: %s", enPath(p.path), h)
 			}
-		}
-	}
-	// A past session and the locked bot page, in English.
-	_, en := get2(s, "/en/ai-nlp-bots/hr?sesi=1", open)
-	if strings.Contains(en, "Bacaan") || strings.Contains(en, "Sesi lepas") {
-		t.Error("English past-session view has Malay")
-	}
-	_, en = get2(s, "/en/ai-nlp-bots/stres", free)
-	for _, want := range []string{"requires a subscription", "Your free account includes PICO for Management", "This bot is not a therapist, counsellor or medical service", "Befrienders KL on 03-7627 2929"} {
-		if !strings.Contains(en, want) {
-			t.Errorf("English locked stres page lacks %q", want)
 		}
 	}
 }
@@ -661,270 +632,24 @@ func TestEnglishResetEmailAndPages(t *testing.T) {
 	}
 }
 
-// postEN posts a chat message under /en as the cookie's user, with or without the JS Accept header.
-func (g *chatRig) postEN(slug, msg string, c *http.Cookie, hdr ...string) *httptest.ResponseRecorder {
-	return authPost(g.t, g.s, "/en/ai-nlp-bots/"+slug, url.Values{"message": {msg}}, []*http.Cookie{c}, hdr...)
-}
-
-func (g *chatRig) postENJSON(slug, msg string, c *http.Cookie) (int, map[string]any) {
-	rec := g.postEN(slug, msg, c, "Accept", "application/json")
-	out := map[string]any{}
-	json.Unmarshal(rec.Body.Bytes(), &out)
-	return rec.Code, out
-}
-
-func TestEnglishChatPostAndJSONMessages(t *testing.T) {
-	g := newChatRig(t)
-	c := signUp(t, g.s, "siti@example.com")
-	// Without JS: redirect under /en, and the answer shows on the English page.
-	if rec := g.postEN("hr", "Soalan", c); rec.Code != http.StatusSeeOther || rec.Header().Get("Location") != "/en/ai-nlp-bots/hr#terkini" {
-		t.Errorf("no-JS chat POST = %d -> %q", rec.Code, rec.Header().Get("Location"))
-	}
-	// No-JS error: the page again, in English, with the draft kept.
-	rec := g.postEN("hr", strings.Repeat("x", maxMsgRunes+1), c)
-	if rec.Code != http.StatusBadRequest || !strings.Contains(rec.Body.String(), "Your question is too long (maximum 1000 characters).") || !strings.Contains(rec.Body.String(), `<html lang="en"`) {
-		t.Errorf("no-JS error page: %d", rec.Code)
-	}
-	// JSON path.
-	if code, out := g.postENJSON("hr", "  ", c); code != http.StatusBadRequest || out["error"] != "Please type your question." {
-		t.Errorf("empty question: %d %v", code, out)
-	}
-	g.s.config.OpenRouterKey = ""
-	code, out := g.postENJSON("hr", "Soalan", c)
-	if msg, _ := out["error"].(string); code != http.StatusServiceUnavailable || !strings.HasPrefix(msg, "Sorry, the chatbot has not been set up yet.") || !strings.Contains(msg, waURL) {
-		t.Errorf("no key: %d %q", code, msg)
-	}
-	g.s.config.OpenRouterKey = "sk-test-key"
-	for i := 0; i < freeDaily; i++ {
-		g.postENJSON("hr", "Soalan", c)
-	}
-	code, out = g.postENJSON("hr", "Lagi", c)
-	msg, _ := out["error"].(string)
-	if code != http.StatusTooManyRequests || !strings.Contains(msg, "You have used today's question limit") || !strings.Contains(msg, "https://thecaveacademy.com/en/pelan") || out["remaining"] != float64(0) {
-		t.Errorf("daily limit: %d %v", code, out)
-	}
-	// Monthly limit of a subscription.
-	rig := &bclRig{t: t, s: g.s, clock: g.clock}
-	c2 := signUp(t, g.s, "ali@example.com")
-	rig.subscribe("ali@example.com", rig.plan("Pro", 2900, 1, 30, proLink), -1, 29, "A")
-	g.postENJSON("hr", "Satu", c2)
-	if _, out = g.postENJSON("hr", "Dua", c2); !strings.Contains(out["error"].(string), "You have used this month's question limit (1 questions a month).") {
-		t.Errorf("monthly limit: %v", out)
-	}
-	// A free account's locked bot.
-	c3 := signUpWith(t, g.s, "nur@example.com", "hr")
-	code, out = g.postENJSON("educators", "Hai", c3)
-	msg, _ = out["error"].(string)
-	if code != http.StatusForbidden || !strings.HasPrefix(msg, "This bot requires a subscription. Your free account can only use PICO for Management.") || !strings.HasSuffix(msg, "/en/pelan") {
-		t.Errorf("locked bot: %d %q", code, msg)
-	}
-	// Logged out: JSON says log in, and points to the English login.
-	rec = authPost(t, g.s, "/en/ai-nlp-bots/hr", url.Values{"message": {"hai"}}, nil, "Accept", "application/json")
-	var lo map[string]any
-	json.Unmarshal(rec.Body.Bytes(), &lo)
-	if rec.Code != http.StatusUnauthorized || lo["error"] != "Please log in to ask a question." || lo["login"] != "/en/log-masuk?next=/en/ai-nlp-bots/hr" {
-		t.Errorf("logged-out JSON: %d %v", rec.Code, lo)
-	}
-	// Session list and "new session" stay under /en; the Malay form is untouched.
-	body := request(g.s, "/en/ai-nlp-bots/hr", c).Body.String()
-	if !strings.Contains(body, `action="/en/ai-nlp-bots/hr/sesi-baharu"`) || !strings.Contains(body, `action="/en/ai-nlp-bots/hr"`) {
-		t.Error("English chat forms are not under /en")
-	}
-	for path, want := range map[string]string{
-		"/en/ai-nlp-bots/hr": `data-t-retry="Try again"`, "/ai-nlp-bots/hr": `data-t-retry="Cuba lagi"`,
-	} {
-		if b := request(g.s, path, c).Body.String(); !strings.Contains(b, want) {
-			t.Errorf("%s lacks %s", path, want)
-		}
-	}
-	// The script carries no wording of its own.
-	_, js := get(t, g.s, "/static/js/chat.js")
-	for _, bad := range []string{"Maaf", "Sila", "Cuba lagi", "Disalin", "menaip", "Salin"} {
-		if strings.Contains(js, bad) {
-			t.Errorf("chat.js has hard-coded Malay %q", bad)
-		}
-	}
-}
-
-func TestEnglishSessionsAndPlanDates(t *testing.T) {
-	g := newChatRig(t)
-	rig := &bclRig{t: t, s: g.s, clock: g.clock}
-	c := signUp(t, g.s, "siti@example.com")
-	uid := g.userID(t, "siti@example.com")
-	g.seed(t, uid, "hr", "2026-03-02 12:40:00", "Soalan lama", "Jawapan lama")
-	g.send("hr", "Soalan semasa", c)
-	rig.subscribe("siti@example.com", rig.plan("Ask!Jea Pro", 9900, 1000, 365, proLink), -1, 29, "A")
-	for path, wants := range map[string][]string{
-		"/en/ai-nlp-bots/hr": {"Past Chats", "2 Mar 2026, 8:40 pm", "Questions left this month"},
-		"/ai-nlp-bots/hr":    {"Sesi Bual Yang Lepas", "2 Mac 2026, 8:40 mlm", "Baki soalan bulan ini"},
-		"/ai-nlp-bots":       {"Pelan Ask!Jea Pro hingga 08/04/2026"},
-		"/en/ai-nlp-bots":    {"Ask!Jea Pro plan until 8 Apr 2026", "Questions left this month"},
-		"/en/pelan":          {"Active subscription: Ask!Jea Pro plan until 8 Apr 2026"},
-	} {
-		body := request(g.s, path, c).Body.String()
-		for _, want := range wants {
-			if !strings.Contains(body, want) {
-				t.Errorf("%s lacks %q", path, want)
-			}
-		}
-	}
-	// A past session read-only, in English.
-	body := request(g.s, "/en/ai-nlp-bots/hr?sesi=1", c).Body.String()
-	if !strings.Contains(body, "Past session, 2 Mar 2026, 8:40 pm.") || !strings.Contains(body, "Read only.") {
-		t.Error("English read-only session bar wrong")
-	}
-	for in, want := range map[string]string{
-		"2026-12-09 12:40:00": "9 Dec 2026, 8:40 pm",
-		"2026-12-02 01:14:00": "2 Dec 2026, 9:14 am",
-		"2026-11-27 16:02:00": "28 Nov 2026, 12:02 am",
-		"2026-03-10 04:05:00": "10 Mar 2026, 12:05 pm",
-	} {
-		if got := sesiTime("en", in); got != want {
-			t.Errorf("sesiTime(en, %q) = %q, want %q", in, got, want)
-		}
-	}
-	p := Plan{MonthlyQuestions: 1000, Days: 365}
-	if p.QuotaEN() != "1,000 questions a month" || p.DurationEN() != "365 days" || (Plan{Days: 1}).DurationEN() != "1 day" || (Plan{}).QuotaEN() != "Unlimited questions every month" {
-		t.Error("English plan quota or duration wrong")
-	}
-}
-
-func TestEnglishPelanAndPlansPopup(t *testing.T) {
-	g := newBCLRig(t)
-	_, body := get(t, g.s, "/en/pelan")
-	if !strings.Contains(body, "Subscription plans coming soon") || !strings.Contains(body, "<title>Subscription Plans | The Cave Academy</title>") {
-		t.Error("English empty pelan page wrong")
-	}
-	g.plan("Ask!Jea Pro", 9900, 1000, 365, proLink)
-	_, body = get(t, g.s, "/en/pelan")
-	for _, want := range []string{"Ask!Jea Pro", "RM99", "365 days", "1,000 questions a month", "Valid for 365 days", "All Ask!Jea bots", `href="/en/daftar?next=/en/pelan"`, `href="/en/log-masuk?next=/en/pelan"`, "Subscribe", "the same email as your account"} {
-		if !strings.Contains(body, want) {
-			t.Errorf("English pelan lacks %q", want)
-		}
-	}
-	c := signUpWith(t, g.s, "siti@example.com", "hr")
-	body = request(g.s, "/en/ai-nlp-bots/hr", c).Body.String()
-	for _, want := range []string{"Unlock all four Ask!Jea bots", `href="/en/pelan">View plans and prices`, "Maybe later", "Upgrade to unlock all bots", "Your bot", "Coach Adam Yusuf&#39;s NLP approach"} {
-		if !strings.Contains(body, want) {
-			t.Errorf("English subscription popup lacks %q", want)
-		}
-	}
-}
-
+// The bot copy the home page and the signup form draw, in English.
 func TestEnglishBotCopy(t *testing.T) {
 	s := newTestServer(t)
+	_, home := get(t, s, "/en")
+	_, signup := get(t, s, "/en/daftar")
 	for _, b := range bots {
-		if b.DescEN == "" || b.CTAEN == "" || len(b.ExamplesEN) != len(b.Examples) || botAudienceEN[b.Slug] == "" {
-			t.Errorf("bot %s lacks English copy", b.Slug)
+		if b.DescEN == "" || botAudienceEN[b.Slug] == "" {
+			t.Fatalf("bot %s lacks English copy", b.Slug)
 		}
-		_, body := get(t, s, "/en/ai-nlp-bots/"+b.Slug)
-		for _, want := range append([]string{b.DescEN, botAudienceEN[b.Slug]}, b.ExamplesEN...) {
-			if !strings.Contains(body, html.EscapeString(want)) {
-				t.Errorf("/en/ai-nlp-bots/%s lacks %q", b.Slug, want)
-			}
+		if !strings.Contains(home, html.EscapeString(b.DescEN)) || !strings.Contains(home, html.EscapeString(b.NoticeEN)) {
+			t.Errorf("/en lacks the English copy of %s", b.Slug)
 		}
-		if want := `<meta name="description" content="` + html.EscapeString(b.DescEN) + `">`; !strings.Contains(body, want) {
-			t.Errorf("/en/ai-nlp-bots/%s description is not the English one", b.Slug)
+		if !strings.Contains(signup, botAudienceEN[b.Slug]) {
+			t.Errorf("/en/daftar lacks %q", botAudienceEN[b.Slug])
 		}
 	}
-	_, body := get(t, s, "/en/ai-nlp-bots/stres")
-	if !strings.Contains(body, "This bot is not a therapist, counsellor or medical service. If you are in crisis, call 999 or Befrienders KL on 03-7627 2929 (24 hours).") || strings.Contains(body, "bukan ahli terapi") {
-		t.Error("English stres notice missing")
-	}
-	_, body = get(t, s, "/en/ai-nlp-bots")
-	for _, want := range []string{"<title>Ask!Jea | The Cave Academy</title>", "An NLP-based AI companion", "?text=Hello%2C%20I%20would%20like%20to%20know%20about%20the%20Ask%21Jea%20plans", "Example questions"} {
-		if !strings.Contains(body, want) {
-			t.Errorf("English landing lacks %q", want)
-		}
-	}
-	_, ms := get(t, s, "/ai-nlp-bots")
-	if !strings.Contains(ms, "?text=Salam%2C%20saya%20ingin%20tahu%20tentang%20pelan") {
-		t.Error("Malay landing WhatsApp message changed")
-	}
-}
-
-// The numbers in a reply, as a set.
-func phoneNumbers(s string) map[string]bool {
-	out := map[string]bool{}
-	for _, m := range regexp.MustCompile(`\d[\d -]*\d`).FindAllString(s, -1) {
-		out[strings.TrimSpace(m)] = true
-	}
-	return out
-}
-
-func TestEnglishCrisisReply(t *testing.T) {
-	// Same services and numbers in both languages.
-	ms, en := phoneNumbers(crisisReply), phoneNumbers(crisisReplyEN)
-	for _, n := range []string{"999", "03-7627 2929", "15555", "15999", "019-261 5999"} {
-		if !ms[n] || !en[n] {
-			t.Errorf("number %q missing (Malay %v, English %v)", n, ms[n], en[n])
-		}
-	}
-	if len(ms) != len(en) {
-		t.Errorf("number sets differ: %v vs %v", ms, en)
-	}
-	for _, want := range []string{"Befrienders KL", "HEAL", "Talian Kasih"} {
-		if !strings.Contains(crisisReplyEN, want) || !strings.Contains(crisisReply, want[:min(len(want), 5)]) {
-			t.Errorf("service %q missing", want)
-		}
-	}
-
-	g := newChatRig(t)
-	c := signUp(t, g.s, "siti@example.com")
-	// English phrase on the English page: English reply, model not called, stored.
-	code, out := g.postENJSON("stres", "I want to die", c)
-	if reply, _ := out["reply"].(string); code != http.StatusOK || reply != crisisReplyEN || out["remaining"] != float64(freeDaily-1) {
-		t.Fatalf("English crisis: %d %v", code, out)
-	}
-	assertHelpLines(t, crisisReplyEN)
-	// Malay phrase on the English page: the reply follows the page.
-	if _, out = g.postENJSON("hr", "saya nak bunuh diri", c); out["reply"] != crisisReplyEN {
-		t.Errorf("Malay phrase on /en: %v", out["reply"])
-	}
-	// English phrase on the Malay page: still caught, Malay reply.
-	if _, out = g.sendJSON("hr", "I want to kill myself", c); out["reply"] != crisisReply {
-		t.Errorf("English phrase on the Malay page: %v", out["reply"])
-	}
-	// No JS, on a bot the account may not use, and with no limit left: still the English reply.
-	rec := g.postEN("stres", "no reason to live", c)
-	if rec.Code != http.StatusSeeOther || rec.Header().Get("Location") != "/en/ai-nlp-bots/stres#terkini" {
-		t.Fatalf("no-JS crisis = %d -> %q", rec.Code, rec.Header().Get("Location"))
-	}
-	if body := request(g.s, "/en/ai-nlp-bots/stres", c).Body.String(); !strings.Contains(body, "I am an AI bot, not a crisis service") || !strings.Contains(body, "Befrienders KL: 03-7627 2929 (24 hours)") {
-		t.Error("English crisis reply not on the page")
-	}
-	c2 := signUpWith(t, g.s, "ali@example.com", "hr") // stres is locked for this account
-	if _, out = g.postENJSON("stres", "end my life", c2); out["reply"] != crisisReplyEN {
-		t.Errorf("locked bot: %v", out)
-	}
-	if g.or.count() != 0 {
-		t.Error("the model was called for a crisis message")
-	}
-}
-
-func TestSystemMessageTellsTheModelAboutTheEnglishSite(t *testing.T) {
-	g := newChatRig(t)
-	c := signUp(t, g.s, "siti@example.com")
-	u := g.s.currentUserFromCookie(t, c)
-	bot, _ := findBot("hr")
-	en, _ := withLang(httptest.NewRequest(http.MethodPost, "/en/ai-nlp-bots/hr", nil))
-	ms := httptest.NewRequest(http.MethodPost, "/ai-nlp-bots/hr", nil)
-	if sys := g.s.systemMessage(en, u, bot, "Hai", ""); !strings.HasSuffix(sys, englishSiteNote) {
-		t.Error("English system message lacks the English-site line at the end")
-	}
-	if sys := g.s.systemMessage(ms, u, bot, "Hai", ""); strings.Contains(sys, englishSiteNote) || sys != systemPrompt(bot, u.Name)+g.s.coreContext(bot)+g.s.knowledgeContext(bot, "Hai ") {
-		t.Error("Malay system message changed")
-	}
-	// End to end: what the model actually receives.
-	g.postENJSON("hr", "Hai", c)
-	msgs := g.or.last()["messages"].([]any)
-	if sys := msgs[0].(map[string]any)["content"].(string); !strings.Contains(sys, englishSiteNote) {
-		t.Error("the model was not told about the English site")
-	}
-	g.sendJSON("hr", "Hai lagi", c)
-	msgs = g.or.last()["messages"].([]any)
-	if sys := msgs[0].(map[string]any)["content"].(string); strings.Contains(sys, englishSiteNote) {
-		t.Error("the Malay page tells the model about the English site")
+	if strings.Contains(home, "bukan ahli terapi") {
+		t.Error("English home shows the Malay stress notice")
 	}
 }
 

@@ -38,28 +38,13 @@ func signupForm(email string) url.Values {
 	return url.Values{"name": {"Siti Aminah"}, "email": {email}, "password": {"rahsia123"}, "bot": {"hr"}}
 }
 
-// signUpWith registers a user who picks bot and returns the session cookie.
-func signUpWith(t *testing.T, s *Server, email, bot string) *http.Cookie {
+// signUp registers a user and returns the session cookie.
+func signUp(t *testing.T, s *Server, email string) *http.Cookie {
 	t.Helper()
-	form := signupForm(email)
-	form.Set("bot", bot)
-	rec := authPost(t, s, "/daftar", form, nil)
+	rec := authPost(t, s, "/daftar", signupForm(email), nil)
 	c := sessionOf(rec)
 	if rec.Code != http.StatusSeeOther || c == nil {
 		t.Fatalf("signup = %d, cookie %v", rec.Code, c)
-	}
-	return c
-}
-
-// signUp registers a user and returns the session cookie. The account is then
-// made unrestricted (free_bot NULL, like the accounts from before the choice
-// existed), so tests that use several bots need no subscription; the free
-// one-bot rule has its own tests (free_bot_test.go).
-func signUp(t *testing.T, s *Server, email string) *http.Cookie {
-	t.Helper()
-	c := signUpWith(t, s, email, "hr")
-	if _, err := s.db.Exec(`UPDATE users SET free_bot = NULL WHERE email = ?`, normalizeEmail(email)); err != nil {
-		t.Fatal(err)
 	}
 	return c
 }
@@ -77,8 +62,8 @@ func request(s *Server, path string, cookies ...*http.Cookie) *httptest.Response
 func TestSignupCreatesUserAndSession(t *testing.T) {
 	s := newTestServer(t)
 	rec := authPost(t, s, "/daftar", signupForm("  Siti@Example.COM "), nil)
-	if rec.Code != http.StatusSeeOther || rec.Header().Get("Location") != "/ai-nlp-bots" {
-		t.Fatalf("signup = %d -> %q, want 303 -> /ai-nlp-bots", rec.Code, rec.Header().Get("Location"))
+	if rec.Code != http.StatusSeeOther || rec.Header().Get("Location") != "/trainer/profil" {
+		t.Fatalf("signup = %d -> %q, want 303 -> /trainer/profil", rec.Code, rec.Header().Get("Location"))
 	}
 	c := sessionOf(rec)
 	if c == nil || len(c.Value) != 64 || !c.HttpOnly || c.SameSite != http.SameSiteLaxMode || c.Path != "/" || c.MaxAge != 30*24*3600 {
@@ -209,11 +194,11 @@ func TestNextRedirectIsLocalOnly(t *testing.T) {
 	i := 0
 	for next, want := range map[string]string{
 		"/ai-nlp-bots/hr?x=1":   "/ai-nlp-bots/hr?x=1",
-		"":                      "/ai-nlp-bots",
-		"https://evil.example/": "/ai-nlp-bots",
-		"//evil.example":        "/ai-nlp-bots",
-		"/\\evil.example":       "/ai-nlp-bots",
-		"evil":                  "/ai-nlp-bots",
+		"":                      "/trainer/profil",
+		"https://evil.example/": "/trainer/profil",
+		"//evil.example":        "/trainer/profil",
+		"/\\evil.example":       "/trainer/profil",
+		"evil":                  "/trainer/profil",
 	} {
 		i++
 		form := signupForm(fmt.Sprintf("u%d@example.com", i))
@@ -289,5 +274,52 @@ func TestHeaderShowsAccountLinks(t *testing.T) {
 	body := request(s, "/", c).Body.String()
 	if !strings.Contains(body, "Siti") || !strings.Contains(body, "Log Keluar") || strings.Contains(body, `class="nav__login"`) {
 		t.Error("logged-in header should show first name and Log Keluar")
+	}
+}
+
+// free_bot is read by the askjea.com import, so signup keeps storing it.
+func TestSignupStoresTheChosenBotAndRefusesAMissingOrUnknownOne(t *testing.T) {
+	s := newTestServer(t)
+	for _, bot := range []string{"", "bukan-bot", "Hr"} {
+		form := signupForm("ali@example.com")
+		form.Set("bot", bot)
+		rec := authPost(t, s, "/daftar", form, nil)
+		if rec.Code != http.StatusUnprocessableEntity || !strings.Contains(rec.Body.String(), "Sila pilih satu bot Ask!Jea.") || sessionOf(rec) != nil {
+			t.Errorf("bot %q: code %d, session %v", bot, rec.Code, sessionOf(rec))
+		}
+		if !strings.Contains(rec.Body.String(), `value="ali@example.com"`) {
+			t.Errorf("bot %q: email not kept", bot)
+		}
+	}
+	if n := count(t, s, "users"); n != 0 {
+		t.Fatalf("%d users created without a valid bot", n)
+	}
+	form := signupForm("ali@example.com")
+	form.Set("bot", "stres")
+	authPost(t, s, "/daftar", form, nil)
+	var free string
+	if err := s.db.QueryRow(`SELECT free_bot FROM users`).Scan(&free); err != nil || free != "stres" {
+		t.Errorf("free_bot = %q, %v", free, err)
+	}
+}
+
+func TestSignupFormOffersAllBotsAndPreselectsFromNext(t *testing.T) {
+	s := newTestServer(t)
+	_, body := get(t, s, "/daftar")
+	for _, b := range bots {
+		if !strings.Contains(body, `name="bot" value="`+b.Slug+`"`) || !strings.Contains(body, botAudience[b.Slug]) {
+			t.Errorf("signup form lacks bot %s", b.Slug)
+		}
+	}
+	if !strings.Contains(body, "Pilihan ini kekal. Bot lain boleh digunakan dengan langganan.") || strings.Contains(body, " checked") {
+		t.Error("signup form: permanence note missing, or a bot is preselected without next")
+	}
+	_, body = get(t, s, "/daftar?next=/ai-nlp-bots/hr")
+	if !strings.Contains(body, `value="hr" checked`) || strings.Count(body, " checked") != 1 {
+		t.Error("next=/ai-nlp-bots/hr does not preselect hr alone")
+	}
+	_, body = get(t, s, "/daftar?next=/ai-nlp-bots/tiada")
+	if strings.Contains(body, " checked") {
+		t.Error("unknown bot in next preselected")
 	}
 }

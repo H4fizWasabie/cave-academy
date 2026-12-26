@@ -24,37 +24,29 @@ const maxStatRows = 2000
 var notPeople = []string{"bot", "crawl", "spider", "slurp", "preview", "fetch", "curl", "wget", "python",
 	"go-http", "headless", "monitor", "lighthouse", "facebookexternalhit", "whatsapp"}
 
-// visitorSets holds today's seen hashes per key ("all", "askjea", "pelan").
-// The zero value is ready: the empty day triggers the first reset.
-// ponytail: a restart mid-day forgets the sets, so that day's visitors count a little high.
+// visitorSets holds today's seen visitor hashes. The zero value is ready: the empty day triggers the first reset.
+// ponytail: a restart mid-day forgets the set, so that day's visitors count a little high.
 type visitorSets struct {
 	mu   sync.Mutex
 	day  string
 	salt [32]byte
-	seen map[string]map[[32]byte]struct{}
+	seen map[[32]byte]struct{}
 }
 
-// firstSeen reports, for each key, whether this visitor is new today.
-func (v *visitorSets) firstSeen(day, ip, ua string, keys []string) (fresh []string) {
+// firstSeen reports whether this visitor is new today.
+func (v *visitorSets) firstSeen(day, ip, ua string) bool {
 	v.mu.Lock()
 	defer v.mu.Unlock()
 	if v.day != day {
-		v.day, v.seen = day, map[string]map[[32]byte]struct{}{}
+		v.day, v.seen = day, map[[32]byte]struct{}{}
 		if _, err := rand.Read(v.salt[:]); err != nil {
 			log.Printf("stats: salt: %v", err) // the salt stays as it was; still never stored
 		}
 	}
 	h := sha256.Sum256([]byte(string(v.salt[:]) + "|" + day + "|" + ip + "|" + ua))
-	for _, k := range keys {
-		if v.seen[k] == nil {
-			v.seen[k] = map[[32]byte]struct{}{}
-		}
-		if _, ok := v.seen[k][h]; !ok {
-			v.seen[k][h] = struct{}{}
-			fresh = append(fresh, k)
-		}
-	}
-	return fresh
+	_, seen := v.seen[h]
+	v.seen[h] = struct{}{}
+	return !seen
 }
 
 // countView records one finished request when it was a person reading a public
@@ -79,13 +71,6 @@ func (s *Server) countView(r, req *http.Request, sw *statusWriter) {
 	}
 	day := s.now().In(klZone).Format("2006-01-02")
 	page := langPath(langOf(req), req.URL.Path)
-	keys := []string{"all"}
-	if strings.HasPrefix(req.URL.Path, "/ai-nlp-bots") {
-		keys = append(keys, "askjea")
-	}
-	if req.URL.Path == "/pelan" {
-		keys = append(keys, "pelan")
-	}
 	// New rows stop at maxStatRows a day: the Referer is the client's to invent, so junk hosts cannot grow the table without end.
 	ref := refHost(r)
 	if res, err := s.db.Exec(`UPDATE stat_views SET views = views + 1 WHERE day = ? AND path = ? AND ref = ?`, day, page, ref); err != nil {
@@ -96,9 +81,10 @@ func (s *Server) countView(r, req *http.Request, sw *statusWriter) {
 			log.Printf("stats: view: %v", err)
 		}
 	}
-	for _, k := range s.stats.firstSeen(day, clientIP(r), ua, keys) {
-		if _, err := s.db.Exec(`INSERT INTO stat_visitors (day, key, n) VALUES (?, ?, 1)
-			ON CONFLICT (day, key) DO UPDATE SET n = n + 1`, day, k); err != nil {
+	if s.stats.firstSeen(day, clientIP(r), ua) {
+		// Older rows also have keys "askjea" and "pelan", from when those pages were here.
+		if _, err := s.db.Exec(`INSERT INTO stat_visitors (day, key, n) VALUES (?, 'all', 1)
+			ON CONFLICT (day, key) DO UPDATE SET n = n + 1`, day); err != nil {
 			log.Printf("stats: visitor: %v", err)
 		}
 	}
