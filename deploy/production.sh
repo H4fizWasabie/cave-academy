@@ -42,9 +42,6 @@ install -d -m 700 -o cave_academy -g cave_academy /var/backups/cave-academy
 if [ ! -f /etc/cave-academy/env ]; then
 	install -m 600 /dev/null /etc/cave-academy/env
 	cat > /etc/cave-academy/env <<'ENV'
-OPENROUTER_API_KEY=
-OPENROUTER_MODEL=openai/gpt-6-luna
-OPENROUTER_PROVIDERS=
 BREVO_API_KEY=
 MAIL_FROM=The Cave Academy <noreply@thecaveacademy.com>
 ADMIN_EMAIL=adam.caveconsult@gmail.com
@@ -52,12 +49,12 @@ BASE_URL=https://thecaveacademy.com
 ENV
 	exit 3
 fi
-for k in OPENROUTER_API_KEY BREVO_API_KEY BASE_URL; do
+for k in BREVO_API_KEY BASE_URL; do
 	grep -q "^$k=." /etc/cave-academy/env || { echo "$k is empty in /etc/cave-academy/env" >&2; exit 4; }
 done
 REMOTE
 if [ "$rc" = 3 ]; then
-	echo "Created /etc/cave-academy/env on the VPS (mode 600). Fill in OPENROUTER_API_KEY, OPENROUTER_MODEL, BREVO_API_KEY," >&2
+	echo "Created /etc/cave-academy/env on the VPS (mode 600). Fill in BREVO_API_KEY," >&2
 	echo "MAIL_FROM, ADMIN_EMAIL and BASE_URL (ssh vps, edit it), then run this again." >&2
 	exit 1
 fi

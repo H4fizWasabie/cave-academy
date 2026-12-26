@@ -7,7 +7,6 @@ import (
 	"strconv"
 	"strings"
 	"testing"
-	"time"
 )
 
 // adminCookie signs up an account and makes it admin through the same
@@ -68,7 +67,7 @@ func TestAdminNonAdminGets404(t *testing.T) {
 
 func TestSignupNeverMakesAdmin(t *testing.T) {
 	s := newTestServer(t)
-	rec := authPost(t, s, "/daftar", url.Values{"name": {"X"}, "email": {"admin@example.com"}, "password": {"rahsia123"}, "bot": {"hr"}, "is_admin": {"1"}}, nil)
+	rec := authPost(t, s, "/daftar", url.Values{"name": {"X"}, "email": {"admin@example.com"}, "password": {"rahsia123"}, "is_admin": {"1"}}, nil)
 	if rec.Code != http.StatusSeeOther {
 		t.Fatal(rec.Code)
 	}
@@ -91,6 +90,9 @@ func TestAdminOverviewCounts(t *testing.T) {
 		if !strings.Contains(body, want) {
 			t.Errorf("overview missing %q", want)
 		}
+	}
+	if strings.Contains(body, "pengetahuan") {
+		t.Error("overview still links the removed knowledge page")
 	}
 	// The trainer application and the user are recent, the old message is not.
 	if !strings.Contains(body, `data-week="1"`) || !strings.Contains(body, `data-week="0"`) {
@@ -187,15 +189,13 @@ func TestAdminUsersListAndPlanToggle(t *testing.T) {
 	}
 }
 
-func TestAdminUsersShowsQuestionsToday(t *testing.T) {
+func TestAdminUsersCSVColumns(t *testing.T) {
 	s := newTestServer(t)
 	c := adminCookie(t, s, "boss@example.com")
-	s.chat.Now = func() time.Time { return time.Date(2026, 11, 22, 10, 0, 0, 0, klZone) }
-	s.db.Exec(`INSERT INTO chat_messages (user_id, bot, role, content, created_at) VALUES (1, 'hr', 'user', 'q', '2026-11-22 03:00:00'), (1, 'hr', 'user', 'q', '2026-11-22 04:00:00'), (1, 'hr', 'assistant', 'a', '2026-11-22 04:00:00'), (1, 'hr', 'user', 'old', '2026-11-20 04:00:00')`)
 	_, csv := get2(s, "/admin/pengguna?format=csv", c)
 	lines := strings.Split(strings.TrimSpace(csv), "\n")
-	if len(lines) != 2 || !strings.Contains(lines[1], ",2,Ya") {
-		t.Errorf("users csv = %q, want 2 questions today and admin Ya", csv)
+	if len(lines) != 2 || !strings.HasSuffix(lines[0], "Nama,E-mel,Pelan,Daftar,Admin,Langganan") || !strings.Contains(lines[1], "boss@example.com,free,") || !strings.HasSuffix(lines[1], ",Ya,") {
+		t.Errorf("users csv = %q", csv)
 	}
 }
 

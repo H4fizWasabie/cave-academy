@@ -15,7 +15,7 @@ import (
 const (
 	sessionCookie = "session"
 	sessionTTL    = 30 * 24 * time.Hour
-	defaultNext   = "/ai-nlp-bots"
+	defaultNext   = "/trainer/profil" // where a login without next= lands
 	minPassword   = 8
 	maxPassword   = 72 // bcrypt ignores (or rejects) anything longer
 )
@@ -26,8 +26,7 @@ type User struct {
 	Name    string
 	Email   string
 	Plan    string
-	IsAdmin bool   // set only by the make-admin CLI; see admin.go
-	FreeBot string // slug of the bot a free account may use; "" = unrestricted (see canUseBot)
+	IsAdmin bool // set only by the make-admin CLI; see admin.go
 }
 
 // FirstName is the first word of the name, for the header.
@@ -44,13 +43,11 @@ func (s *Server) currentUser(r *http.Request) *User {
 		return nil
 	}
 	u := &User{}
-	var free sql.NullString
-	err = s.db.QueryRow(`SELECT u.id, u.name, u.email, u.plan, u.is_admin, u.free_bot FROM sessions s JOIN users u ON u.id = s.user_id
-		WHERE s.token = ? AND s.expires_at > datetime('now')`, c.Value).Scan(&u.ID, &u.Name, &u.Email, &u.Plan, &u.IsAdmin, &free)
+	err = s.db.QueryRow(`SELECT u.id, u.name, u.email, u.plan, u.is_admin FROM sessions s JOIN users u ON u.id = s.user_id
+		WHERE s.token = ? AND s.expires_at > datetime('now')`, c.Value).Scan(&u.ID, &u.Name, &u.Email, &u.Plan, &u.IsAdmin)
 	if err != nil {
 		return nil
 	}
-	u.FreeBot = free.String
 	return u
 }
 
@@ -80,8 +77,6 @@ type authData struct {
 	Email string
 	Next  string // only a safe, explicit next; "" when none was given
 	Error string
-	Bot   string     // the chosen (or, from next, preselected) bot slug on /daftar
-	Bots  []homeRoom // the bot picker on /daftar, filled by authPage
 }
 
 // safeNext returns next when it is a local path ("/x", not "//x" or "/\x"),
@@ -132,25 +127,7 @@ func passwordLong(r *http.Request) string {
 func isGet(r *http.Request) bool { return r.Method == http.MethodGet || r.Method == http.MethodHead }
 
 func (s *Server) authPage(w http.ResponseWriter, r *http.Request, status int, title string, d authData) {
-	if d.Mode == "daftar" {
-		for i, b := range bots {
-			d.Bots = append(d.Bots, homeRoom{Bot: b, No: i + 1, Audience: audienceOf(r, b.Slug)})
-		}
-	}
 	s.renderStatus(w, status, "auth", Page{Title: title, Crumb: title, Data: d})
-}
-
-// botFromNext is the bot slug when next is a bot page ("/ai-nlp-bots/hr", or the same under /en), else "".
-func botFromNext(next string) string {
-	u, err := url.Parse(next)
-	if err != nil {
-		return ""
-	}
-	slug, _ := strings.CutPrefix(stripEN(u.Path), "/ai-nlp-bots/")
-	if _, ok := findBot(slug); ok {
-		return slug
-	}
-	return ""
 }
 
 func (s *Server) daftar(w http.ResponseWriter, r *http.Request) {
@@ -160,7 +137,7 @@ func (s *Server) daftar(w http.ResponseWriter, r *http.Request) {
 			http.Redirect(w, r, orDefault(r, next), http.StatusSeeOther)
 			return
 		}
-		s.authPage(w, r, http.StatusOK, tr(r, "Daftar", "Sign Up"), authData{Mode: "daftar", Next: next, Bot: botFromNext(next)})
+		s.authPage(w, r, http.StatusOK, tr(r, "Daftar", "Sign Up"), authData{Mode: "daftar", Next: next})
 		return
 	}
 	if !authForm(w, r) {
@@ -169,15 +146,13 @@ func (s *Server) daftar(w http.ResponseWriter, r *http.Request) {
 	ip := clientIP(r)
 	if s.limits.signupIP.over(ip) {
 		s.authPage(w, r, http.StatusTooManyRequests, tr(r, "Daftar", "Sign Up"), authData{Mode: "daftar", Name: strings.TrimSpace(r.PostFormValue("name")),
-			Email: normalizeEmail(r.PostFormValue("email")), Next: next, Bot: r.PostFormValue("bot"), Error: tooMany(r)})
+			Email: normalizeEmail(r.PostFormValue("email")), Next: next, Error: tooMany(r)})
 		return
 	}
 	name := strings.TrimSpace(r.PostFormValue("name"))
 	email := normalizeEmail(r.PostFormValue("email"))
 	password := r.PostFormValue("password")
-	bot := r.PostFormValue("bot")
-	d := authData{Mode: "daftar", Name: name, Email: email, Next: next, Bot: bot}
-	_, botOK := findBot(bot)
+	d := authData{Mode: "daftar", Name: name, Email: email, Next: next}
 	switch {
 	case name == "":
 		d.Error = tr(r, "Sila masukkan nama anda.", "Please enter your name.")
@@ -187,8 +162,6 @@ func (s *Server) daftar(w http.ResponseWriter, r *http.Request) {
 		d.Error = passwordShort(r)
 	case len(password) > maxPassword:
 		d.Error = passwordLong(r)
-	case !botOK:
-		d.Error = tr(r, "Sila pilih satu bot Ask!Jea.", "Please choose one Ask!Jea bot.")
 	}
 	if d.Error != "" {
 		s.authPage(w, r, http.StatusUnprocessableEntity, tr(r, "Daftar", "Sign Up"), d)
@@ -199,7 +172,7 @@ func (s *Server) daftar(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, tr(r, "Ralat dalaman", "Internal error"), http.StatusInternalServerError)
 		return
 	}
-	res, err := s.db.Exec(`INSERT INTO users (name, email, password_hash, free_bot) VALUES (?, ?, ?, ?)`, name, email, string(hash), bot)
+	res, err := s.db.Exec(`INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)`, name, email, string(hash))
 	if err != nil {
 		if strings.Contains(err.Error(), "UNIQUE") {
 			d.Error = tr(r, "E-mel ini sudah berdaftar. Sila log masuk.", "This email is already registered. Please log in.")

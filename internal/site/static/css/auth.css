@@ -1,5 +1,5 @@
 /* Account UI. Loaded on every page (layout.html) because the header shows
-   the Log Masuk / user + Log Keluar item; the rest is the registration counter (auth, lupa). */
+   the user + Log Keluar item; the rest is the registration counter (auth, lupa). */
 
 /* Header: account item in the nav list */
 .nav__user {
@@ -35,6 +35,9 @@
 .auth__body { display: grid; gap: 1rem; padding: 1.4rem 1.4rem 1.6rem; }
 .auth__body .badge__note, .auth__body form { margin: 0; padding: 0; }
 .auth__lead { color: var(--navy-soft); }
+/* Ask!Jea moved: points old PICO users to askjea.com */
+.auth__moved { margin-bottom: 1rem; }
+.auth__moved a { color: var(--royal); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .auth__error {
   padding: 10px 14px; border-radius: 14px; background: #fdecec; border: 1px solid #c4524f; color: #8a1c1c; font-size: .9rem; font-weight: 600;
 }
@@ -48,17 +51,6 @@
 .auth__field input:focus-visible { border-color: var(--royal); }
 .auth__field .req { color: #b42318; margin-left: 2px; }
 .auth__field small { font: 400 .875rem var(--font-body); color: var(--navy-soft); }
-/* Bot picker on /daftar: one radio card per bot, the whole card is the tap target */
-.auth__bots { display: grid; gap: .5rem; margin: 0; padding: 0; border: 0; min-width: 0; }
-.auth__bots legend { padding: 0; margin-bottom: .5rem; font: 600 .95rem/1.3 var(--font-head); color: var(--navy); }
-.auth__bot { display: flex; align-items: center; gap: .75rem; min-height: 48px; padding: .6rem .9rem; border: 1.5px solid #6b7490; border-radius: 10px; background: var(--white); color: var(--navy); cursor: pointer; }
-.auth__bot input { flex: none; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--royal); }
-.auth__bot span { display: grid; gap: .1rem; }
-.auth__bot strong { font: 600 .95rem/1.3 var(--font-head); }
-.auth__bot small { font: 400 .875rem/1.3 var(--font-body); color: var(--navy-soft); }
-.auth__bot:has(input:checked) { border-color: var(--royal); background: var(--sky); box-shadow: inset 0 0 0 1px var(--royal); }
-.auth__bot:has(input:focus-visible) { outline: 3px solid var(--royal-2); outline-offset: 2px; }
-.auth__bots-note { margin: .25rem 0 0; font: 400 .875rem/1.4 var(--font-body); color: var(--navy-soft); }
 .auth__submit { width: 100%; }
 .auth__forgot { margin: -.3rem 0 0; }
 .auth__forgot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--royal); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }

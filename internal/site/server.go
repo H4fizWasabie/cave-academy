@@ -2,7 +2,7 @@
 //
 // Layout of the package: shared plumbing lives here (server.go, config.go,
 // db.go, mail.go); each page owns one handler file (home.go, corporate.go,
-// bots.go, produk.go, tentang.go, hubungi.go, trainer.go, auth.go), one
+// produk.go, tentang.go, hubungi.go, trainer.go, auth.go), one
 // template in templates/<name>.html and one stylesheet static/css/<page>.css.
 package site
 
@@ -19,7 +19,33 @@ import (
 	"net/http"
 	"path"
 	"strings"
+	"time"
+
+	_ "time/tzdata" // Asia/Kuala_Lumpur must load on minimal servers too
 )
+
+// dbTime is the layout of the UTC timestamps in the database.
+const dbTime = "2006-01-02 15:04:05"
+
+var klZone = func() *time.Location {
+	if l, err := time.LoadLocation("Asia/Kuala_Lumpur"); err == nil {
+		return l
+	}
+	return time.FixedZone("MYT", 8*3600) // no DST in Malaysia
+}()
+
+// dayStart is 00:00 KL on the day t falls in (KL time), as a UTC dbTime string.
+func dayStart(t time.Time) string {
+	k := t.In(klZone)
+	return time.Date(k.Year(), k.Month(), k.Day(), 0, 0, 0, 0, klZone).UTC().Format(dbTime)
+}
+
+func (s *Server) now() time.Time {
+	if s.clock != nil {
+		return s.clock()
+	}
+	return time.Now()
+}
 
 //go:embed templates static
 var assets embed.FS
@@ -31,17 +57,17 @@ type Server struct {
 	mailer    *Mailer
 	templates map[string]*template.Template
 	mux       *http.ServeMux
-	chat      chatOpts     // chat.go; the zero value is production
-	limits    *rateLimits  // ratelimit.go: login and signup throttling
-	abuse     *abuseLimits // middleware.go: chat and form spam guards
-	stats     visitorSets  // stats.go: today's visitor hashes
+	clock     func() time.Time // tests replace it; nil = time.Now
+	limits    *rateLimits      // ratelimit.go: login and signup throttling
+	abuse     *abuseLimits     // middleware.go: form spam guards
+	stats     visitorSets      // stats.go: today's visitor hashes
 }
 
 // Page is the data every template receives as ".". Handlers fill it in;
 // page-specific values go in Data.
 type Page struct {
 	Title                       string   // <title> and page heading; "" gives the plain site title
-	Nav                         string   // active nav item: home, program, bots, produk, tentang ("" for none)
+	Nav                         string   // active nav item: home, program, produk, tentang ("" for none)
 	CSS                         []string // extra stylesheets, e.g. "home" loads /static/css/home.css
 	Description                 string   // <meta name="description">; "" gives the site default (seo.go)
 	Crumb                       string   // breadcrumb label for {{template "breadcrumb" .}}; "" on the home page
@@ -70,7 +96,7 @@ func New(cfg Config) (*Server, error) {
 		limits: newRateLimits(),
 		abuse:  newAbuseLimits(),
 	}
-	s.abuse.useClock(s.now) // s.now follows chat.Now, so tests control it
+	s.abuse.useClock(s.now) // s.now follows s.clock, so tests control it
 	if s.templates, err = loadTemplates(); err != nil {
 		db.Close()
 		return nil, fmt.Errorf("templates: %w", err)
@@ -115,10 +141,11 @@ func (s *Server) routes() {
 	// Corporate Training & RFQ.
 	s.mux.HandleFunc("/corporate-training", s.corporate)
 
-	// Ask!Jea: landing and one chat page per bot (slug in bots.go).
-	s.mux.HandleFunc("/ai-nlp-bots", s.botsLanding)
-	s.mux.HandleFunc("/ai-nlp-bots/{slug}", s.botPage)
-	s.mux.HandleFunc("POST /ai-nlp-bots/{slug}/sesi-baharu", s.sesiBaharu)
+	// Ask!Jea moved to askjea.com (askjea.go).
+	askJea := movedToAskJea("/")
+	s.mux.Handle("/ai-nlp-bots", askJea)
+	s.mux.Handle("/ai-nlp-bots/{anything...}", askJea)
+	s.mux.Handle("/pelan", movedToAskJea("/pelan"))
 
 	// Produk Digital.
 	s.mux.HandleFunc("/produk-digital", s.produk)
@@ -158,7 +185,6 @@ func (s *Server) routes() {
 	s.mux.HandleFunc("/reset-kata-laluan", s.resetKataLaluan)
 
 	// Paid tiers (plans.go, admin_plans.go, bcl.go).
-	s.mux.HandleFunc("GET /pelan", s.pelan)
 	s.mux.HandleFunc("/admin/pelan", s.adminPelan)
 	s.mux.HandleFunc("POST /bcl/webhook/{key}", s.bclWebhook)
 
@@ -172,9 +198,6 @@ func (s *Server) routes() {
 
 	// Visit statistics (stats.go, admin_stats.go); more specific than /admin/{page}.
 	s.mux.HandleFunc("GET /admin/statistik", s.adminStats)
-
-	// RAG material for the bots (admin_knowledge.go); more specific than /admin/{page}.
-	s.mux.HandleFunc(knowledgePath, s.adminKnowledge)
 }
 
 // loadTemplates parses layout.html + partials.html together with each page

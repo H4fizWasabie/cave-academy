@@ -35,31 +35,16 @@ func sessionOf(rec *httptest.ResponseRecorder) *http.Cookie {
 }
 
 func signupForm(email string) url.Values {
-	return url.Values{"name": {"Siti Aminah"}, "email": {email}, "password": {"rahsia123"}, "bot": {"hr"}}
+	return url.Values{"name": {"Siti Aminah"}, "email": {email}, "password": {"rahsia123"}}
 }
 
-// signUpWith registers a user who picks bot and returns the session cookie.
-func signUpWith(t *testing.T, s *Server, email, bot string) *http.Cookie {
+// signUp registers a user and returns the session cookie.
+func signUp(t *testing.T, s *Server, email string) *http.Cookie {
 	t.Helper()
-	form := signupForm(email)
-	form.Set("bot", bot)
-	rec := authPost(t, s, "/daftar", form, nil)
+	rec := authPost(t, s, "/daftar", signupForm(email), nil)
 	c := sessionOf(rec)
 	if rec.Code != http.StatusSeeOther || c == nil {
 		t.Fatalf("signup = %d, cookie %v", rec.Code, c)
-	}
-	return c
-}
-
-// signUp registers a user and returns the session cookie. The account is then
-// made unrestricted (free_bot NULL, like the accounts from before the choice
-// existed), so tests that use several bots need no subscription; the free
-// one-bot rule has its own tests (free_bot_test.go).
-func signUp(t *testing.T, s *Server, email string) *http.Cookie {
-	t.Helper()
-	c := signUpWith(t, s, email, "hr")
-	if _, err := s.db.Exec(`UPDATE users SET free_bot = NULL WHERE email = ?`, normalizeEmail(email)); err != nil {
-		t.Fatal(err)
 	}
 	return c
 }
@@ -77,8 +62,8 @@ func request(s *Server, path string, cookies ...*http.Cookie) *httptest.Response
 func TestSignupCreatesUserAndSession(t *testing.T) {
 	s := newTestServer(t)
 	rec := authPost(t, s, "/daftar", signupForm("  Siti@Example.COM "), nil)
-	if rec.Code != http.StatusSeeOther || rec.Header().Get("Location") != "/ai-nlp-bots" {
-		t.Fatalf("signup = %d -> %q, want 303 -> /ai-nlp-bots", rec.Code, rec.Header().Get("Location"))
+	if rec.Code != http.StatusSeeOther || rec.Header().Get("Location") != "/trainer/profil" {
+		t.Fatalf("signup = %d -> %q, want 303 -> /trainer/profil", rec.Code, rec.Header().Get("Location"))
 	}
 	c := sessionOf(rec)
 	if c == nil || len(c.Value) != 64 || !c.HttpOnly || c.SameSite != http.SameSiteLaxMode || c.Path != "/" || c.MaxAge != 30*24*3600 {
@@ -127,8 +112,6 @@ func TestSignupErrorsKeepValuesNeverPassword(t *testing.T) {
 		"sekurang-kurangnya 8 aksara":  {"name": {"Ali"}, "email": {"ali@example.com"}, "password": {"pendek1"}},
 		"Sila masukkan nama":           {"name": {" "}, "email": {"ali@example.com"}, "password": {"rahsia123"}},
 		"Sila masukkan e-mel yang sah": {"name": {"Ali"}, "email": {"bukan-emel"}, "password": {"rahsia123"}},
-		"Sila pilih satu bot":          {"name": {"Ali"}, "email": {"ali@example.com"}, "password": {"rahsia123"}},
-		"Sila pilih satu bot Ask!Jea":  {"name": {"Ali"}, "email": {"ali@example.com"}, "password": {"rahsia123"}, "bot": {"bukan-bot"}},
 	}
 	for want, form := range cases {
 		rec := authPost(t, s, "/daftar", form, nil)
@@ -208,12 +191,12 @@ func TestNextRedirectIsLocalOnly(t *testing.T) {
 	s := newTestServer(t)
 	i := 0
 	for next, want := range map[string]string{
-		"/ai-nlp-bots/hr?x=1":   "/ai-nlp-bots/hr?x=1",
-		"":                      "/ai-nlp-bots",
-		"https://evil.example/": "/ai-nlp-bots",
-		"//evil.example":        "/ai-nlp-bots",
-		"/\\evil.example":       "/ai-nlp-bots",
-		"evil":                  "/ai-nlp-bots",
+		"/corporate-training?x=1": "/corporate-training?x=1",
+		"":                        "/trainer/profil",
+		"https://evil.example/":   "/trainer/profil",
+		"//evil.example":          "/trainer/profil",
+		"/\\evil.example":         "/trainer/profil",
+		"evil":                    "/trainer/profil",
 	} {
 		i++
 		form := signupForm(fmt.Sprintf("u%d@example.com", i))
@@ -251,12 +234,12 @@ func TestExpiredSessionIsLoggedOut(t *testing.T) {
 
 func TestRequireUserRedirectsToLogin(t *testing.T) {
 	s := newTestServer(t)
-	req := httptest.NewRequest(http.MethodGet, "/ai-nlp-bots/hr?a=1", nil)
+	req := httptest.NewRequest(http.MethodGet, "/trainer/profil?a=1", nil)
 	rec := httptest.NewRecorder()
 	if u, ok := s.requireUser(rec, req); ok || u != nil {
 		t.Fatal("requireUser ok while logged out")
 	}
-	if loc := rec.Header().Get("Location"); rec.Code != http.StatusSeeOther || loc != "/log-masuk?next=%2Fai-nlp-bots%2Fhr%3Fa%3D1" {
+	if loc := rec.Header().Get("Location"); rec.Code != http.StatusSeeOther || loc != "/log-masuk?next=%2Ftrainer%2Fprofil%3Fa%3D1" {
 		t.Errorf("requireUser = %d -> %q", rec.Code, loc)
 	}
 
@@ -280,14 +263,76 @@ func TestPostFromOtherOriginIsRejected(t *testing.T) {
 	}
 }
 
+// The header offers no log in or sign up; trainers log in from the footer.
 func TestHeaderShowsAccountLinks(t *testing.T) {
 	s := newTestServer(t)
-	if _, body := get(t, s, "/"); !strings.Contains(body, `class="nav__login" href="/log-masuk"`) || strings.Contains(body, "Log Keluar") {
-		t.Error("logged-out header should show Log Masuk only")
+	parts := func(body string) (header, footer string) {
+		t.Helper()
+		_, rest, ok1 := strings.Cut(body, "<header")
+		header, _, ok2 := strings.Cut(rest, "</header>")
+		_, footer, ok3 := strings.Cut(body, "<footer")
+		if !ok1 || !ok2 || !ok3 {
+			t.Fatal("page has no header or footer")
+		}
+		return header, footer
+	}
+	for path, want := range map[string]string{
+		"/":   `<a href="/log-masuk">Log Masuk Trainer</a>`,
+		"/en": `<a href="/en/log-masuk">Trainer Log In</a>`,
+	} {
+		_, body := get(t, s, path)
+		header, footer := parts(body)
+		for _, bad := range []string{"/log-masuk", "/daftar", "Log Keluar", "Log Out"} {
+			if strings.Contains(header, bad) {
+				t.Errorf("logged-out header of %s has %q", path, bad)
+			}
+		}
+		if !strings.Contains(footer, want) {
+			t.Errorf("footer of %s lacks %s", path, want)
+		}
 	}
 	c := signUp(t, s, "siti@example.com")
-	body := request(s, "/", c).Body.String()
-	if !strings.Contains(body, "Siti") || !strings.Contains(body, "Log Keluar") || strings.Contains(body, `class="nav__login"`) {
+	header, footer := parts(request(s, "/", c).Body.String())
+	if !strings.Contains(header, "Siti") || !strings.Contains(header, "Log Keluar") {
 		t.Error("logged-in header should show first name and Log Keluar")
+	}
+	if strings.Contains(footer, "/log-masuk") {
+		t.Error("logged-in footer still offers log in")
+	}
+}
+
+// Signup asks for no bot. free_bot stays NULL (unrestricted) for the
+// askjea.com import, even when an old form still posts one.
+func TestSignupStoresNoBot(t *testing.T) {
+	s := newTestServer(t)
+	form := signupForm("ali@example.com")
+	form.Set("bot", "hr")
+	if rec := authPost(t, s, "/daftar", form, nil); rec.Code != http.StatusSeeOther {
+		t.Fatalf("signup = %d", rec.Code)
+	}
+	signUp(t, s, "siti@example.com")
+	var n int
+	if err := s.db.QueryRow(`SELECT COUNT(*) FROM users WHERE free_bot IS NULL`).Scan(&n); err != nil || n != 2 {
+		t.Errorf("%d users with free_bot NULL, want 2 (%v)", n, err)
+	}
+}
+
+func TestAuthPagesSayAskJeaMoved(t *testing.T) {
+	s := newTestServer(t)
+	for path, want := range map[string][]string{
+		"/daftar":       {"Ask!Jea sudah berpindah ke", `href="https://askjea.com/log-masuk"`},
+		"/log-masuk":    {"Ask!Jea sudah berpindah ke", `href="https://askjea.com/log-masuk"`},
+		"/en/daftar":    {"Ask!Jea has moved to", `href="https://askjea.com/en/log-masuk"`},
+		"/en/log-masuk": {"Ask!Jea has moved to", `href="https://askjea.com/en/log-masuk"`},
+	} {
+		_, body := get(t, s, path)
+		for _, w := range want {
+			if !strings.Contains(body, w) {
+				t.Errorf("%s lacks %q", path, w)
+			}
+		}
+		if strings.Contains(body, `name="bot"`) {
+			t.Errorf("%s still asks for a bot", path)
+		}
 	}
 }

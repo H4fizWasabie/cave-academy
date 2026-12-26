@@ -197,7 +197,7 @@ body.nav-locked { overflow: hidden; }
 
 /* Page scope: put class "pentas" on a page's wrapper div. It maps the stage tokens to the home page's
    ink (--navy is the heading navy, --navy-soft the body ink) and sets the 1.0625rem/1.6 body and 52px pill buttons.
-   The global tokens stay as they are for the admin pages and the chat. */
+   The global tokens stay as they are for the admin pages. */
 .pentas {
   --sky: #eef5ff; --sky-2: #dcebff; --sun-2: #ffe08a;
   --c-blue: #2563eb; --c-green: #0b7a3a; --c-violet: #7c3aed; --c-pink: #d12a6f;
@@ -323,33 +323,6 @@ body.nav-locked { overflow: hidden; }
 .agenda-rows p { color: var(--ink); margin: 0; font-size: .95rem; }
 @media (min-width: 640px) { .agenda-rows { grid-template-columns: repeat(2, 1fr); } }
 
-/* Rooms: one card per item, with a coloured placard. The whole card is the link (stretched link on the h3 link).
-   <ul class="rooms"><li class="room"><span class="room__no" aria-hidden="true"><span><small>BILIK</small><br>1</span></span>
-     <h3><a href="...">Name</a><span>Audience</span></h3><q>Example</q><span class="room__go" aria-hidden="true">Masuk</span>
-     <p class="room__notice">optional</p></li></ul> */
-.rooms { margin: 3rem 0 0; display: grid; gap: 1rem; }
-.room {
-  position: relative; display: grid; grid-template-columns: 4.5rem minmax(0, 15rem) minmax(0, 1fr) auto; gap: 1.75rem; align-items: center;
-  padding: 1.4rem 1.6rem; background: var(--white); border: 2px solid var(--header-line); border-radius: var(--r-md); transition: border-color .2s, box-shadow .2s;
-}
-.room:nth-child(4n+1) { --c: var(--c-blue); }
-.room:nth-child(4n+2) { --c: var(--c-green); }
-.room:nth-child(4n+3) { --c: var(--c-violet); }
-.room:nth-child(4n+4) { --c: var(--c-pink); }
-.room:hover { border-color: var(--c, var(--royal)); box-shadow: var(--shadow); }
-.room:has(a:focus-visible) { outline: 3px solid var(--royal-2); outline-offset: 3px; }
-.room h3 a { text-decoration: none; }
-.room h3 a:focus-visible { outline: none; }
-.room h3 a::after { content: ""; position: absolute; inset: 0; }
-.room__no { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; border-radius: 14px; background: var(--c, var(--royal)); color: var(--white); font: 800 1.6rem/1 var(--font-head); text-align: center; }
-.room__no small { font: 600 .7rem/1 var(--font-body); letter-spacing: .14em; color: var(--white); }
-.room h3 { font-size: 1.15rem; }
-.room h3 span { display: block; font: 600 .8rem/1.4 var(--font-body); color: var(--navy-soft); letter-spacing: 0; }
-.room q { font-style: normal; color: var(--navy-soft); quotes: "\201C" "\201D"; }
-.room__go { font-weight: 600; white-space: nowrap; display: inline-flex; gap: .4rem; align-items: center; color: var(--c, var(--royal)); }
-.room__go .icon { width: 18px; height: 18px; }
-.room__notice { position: relative; z-index: 1; grid-column: 2 / -1; margin: -.4rem 0 0; font-size: .88rem; color: #7a2a12; }
-
 /* Covers shelf: product covers on a sky ground, five across (a scroll-snap row on phones).
    <section class="sec shelf">...<ul class="covers"><li><img ...><h3>Name</h3><p>Text</p></li></ul> */
 .shelf { background: var(--sky); }
@@ -388,11 +361,6 @@ main:has(.pentas) + .site-footer { margin-top: 4.5rem; }
 @keyframes bump { 40% { transform: translateY(-4px); } }
 
 @media (max-width: 960px) {
-  .room { grid-template-columns: 3.5rem minmax(0, 1fr); gap: .4rem 1rem; padding: 1.1rem; }
-  .room__no { width: 3.5rem; height: 3.5rem; font-size: 1.3rem; grid-row: span 2; }
-  .room q { grid-column: 1 / -1; margin-top: .5rem; }
-  .room__go { grid-column: 1 / -1; }
-  .room__notice { grid-column: 1 / -1; margin: 0; }
   .covers { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 0 1rem; margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px; }
   .covers li { scroll-snap-align: start; }
   .reg-strip ul { width: 100%; flex-wrap: nowrap; gap: 1rem; align-items: flex-start; }
@@ -456,7 +424,7 @@ main:has(.pentas) + .site-footer { margin-top: 4.5rem; }
   .site-header .nav__logout { text-decoration-color: var(--royal); }
   .site-header .nav__logout:hover { background: none; }
   .nav__lang { display: none; }
-  .burger, .nav__signup { display: none; } /* desktop header has room for Log Masuk only; Daftar is a mobile-menu shortcut */
+  .burger { display: none; }
   .header__actions { margin-left: 0; gap: 10px; }
   .header__bar { gap: 10px; }
   .nav {

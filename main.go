@@ -25,7 +25,7 @@ func main() {
 }
 
 // newHTTPServer is the production http.Server. WriteTimeout leaves room for
-// the chat waiting up to 30s on OpenRouter.
+// the BCL webhook, which can wait on two BCL API calls of up to 10s each.
 func newHTTPServer(addr string, h http.Handler) *http.Server {
 	return &http.Server{
 		Addr:              addr,

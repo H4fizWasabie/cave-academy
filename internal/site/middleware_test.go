@@ -10,7 +10,6 @@ import (
 	"regexp"
 	"strings"
 	"testing"
-	"time"
 )
 
 // captureLog redirects the standard logger into the returned buffer.
@@ -39,7 +38,7 @@ func TestSecurityHeadersOnEveryResponse(t *testing.T) {
 		}
 		csp := rec.Header().Get("Content-Security-Policy")
 		for _, d := range []string{"default-src 'self'", "script-src 'self'", "style-src 'self'", "font-src 'self'",
-			"img-src 'self' data:", "connect-src 'self'", "form-action 'self' https://wa.me", "frame-ancestors 'none'", "base-uri 'self'", "object-src 'none'"} {
+			"img-src 'self' data:", "connect-src 'self'", "form-action 'self' https://wa.me https://askjea.com;", "frame-ancestors 'none'", "base-uri 'self'", "object-src 'none'"} {
 			if !strings.Contains(csp, d) {
 				t.Errorf("GET %s: CSP lacks %q: %s", path, d, csp)
 			}
@@ -58,7 +57,7 @@ func TestPagesHaveNoInlineStyleOrScript(t *testing.T) {
 	s := newTestServer(t)
 	inline := regexp.MustCompile(`(?i)\sstyle=|<style|\son[a-z]+=`)
 	script := regexp.MustCompile(`(?i)<script[^>]*>`)
-	for _, path := range []string{"/", "/corporate-training", "/ai-nlp-bots", "/ai-nlp-bots/educators", "/produk-digital", "/tentang-kami",
+	for _, path := range []string{"/", "/corporate-training", "/produk-digital", "/tentang-kami",
 		"/hubungi-kami", "/trainer-panel", "/daftar", "/log-masuk", "/log-keluar", "/dasar-privasi", "/terma", "/tiada-halaman"} {
 		_, body := get(t, s, path)
 		if m := inline.FindString(body); m != "" {
@@ -81,7 +80,7 @@ func TestAdminResponsesAreNotCached(t *testing.T) {
 
 func TestNotFoundPageIsStyledMalay(t *testing.T) {
 	s := newTestServer(t)
-	for _, path := range []string{"/tiada-halaman", "/ai-nlp-bots/unknown", "/a/b/c"} {
+	for _, path := range []string{"/tiada-halaman", "/trainer/unknown", "/a/b/c"} {
 		rec := request(s, path)
 		body := rec.Body.String()
 		if rec.Code != http.StatusNotFound || !strings.HasPrefix(rec.Header().Get("Content-Type"), "text/html") {
@@ -282,96 +281,25 @@ func TestInvalidFormsDoNotUseTheFormBudget(t *testing.T) {
 	}
 }
 
-func TestChatPerIPLimit(t *testing.T) {
-	g := newChatRig(t)
-	a := signUp(t, g.s, "a@example.com")
-	g.setPlan(t, "a@example.com", planPaid) // the daily free limit is not what is under test
-	for i := 0; i < 30; i++ {
-		if code, out := g.sendJSON("educators", "Soalan", a); code != http.StatusOK {
-			t.Fatalf("post %d = %d %v", i+1, code, out)
-		}
-	}
-	logs := captureLog(t)
-	code, out := g.sendJSON("educators", "Soalan", a)
-	if msg, _ := out["error"].(string); code != http.StatusTooManyRequests || msg != tooManyAttempts {
-		t.Fatalf("31st post = %d %v, want 429", code, out)
-	}
-	if g.or.count() != 30 || !strings.Contains(logs.String(), "per-IP limit") {
-		t.Errorf("limited post reached OpenRouter (%d calls) or was not logged:\n%s", g.or.count(), logs.String())
-	}
-	if body := g.send("educators", "Soalan", a).Body.String(); !strings.Contains(body, "Terlalu banyak cubaan") {
-		t.Error("no-JS page does not show the limit message")
-	}
-
-	b := signUp(t, g.s, "b@example.com") // same default test IP as a, so the budget is shared
-	if code, _ := g.sendJSON("educators", "Soalan", b); code != http.StatusTooManyRequests {
-		t.Errorf("same IP, other user = %d, want 429", code)
-	}
-	g.clock = g.clock.Add(10*time.Minute + time.Second)
-	if code, _ := g.sendJSON("educators", "Soalan", a); code != http.StatusOK {
-		t.Errorf("after the window = %d, want 200", code)
-	}
-}
-
-func TestChatGlobalDailyCap(t *testing.T) {
-	g := newChatRig(t)
-	g.s.config.ChatDailyCap = 3
-	free1, free2, paid := signUp(t, g.s, "f1@example.com"), signUp(t, g.s, "f2@example.com"), signUp(t, g.s, "p@example.com")
-	g.setPlan(t, "p@example.com", planPaid)
-
-	for _, c := range []*http.Cookie{free1, free2, paid} { // paid users count toward the cap too
-		if code, out := g.sendJSON("hr", "Soalan", c); code != http.StatusOK {
-			t.Fatalf("under the cap: %d %v", code, out)
-		}
-	}
-	logs := captureLog(t)
-	for _, c := range []*http.Cookie{paid, free1} {
-		code, out := g.sendJSON("hr", "Soalan", c)
-		if msg, _ := out["error"].(string); code != http.StatusServiceUnavailable || !strings.Contains(msg, "sedang sibuk") || !strings.Contains(msg, "cuba lagi kemudian") {
-			t.Errorf("over the cap = %d %v", code, out)
-		}
-	}
-	if g.or.count() != 3 || g.rows(t, `1=1`) != 6 {
-		t.Errorf("capped question reached OpenRouter or was stored: %d calls, %d rows", g.or.count(), g.rows(t, `1=1`))
-	}
-	if !strings.Contains(logs.String(), "daily cap of 3 reached") {
-		t.Errorf("cap hit not logged:\n%s", logs.String())
-	}
-	if body := g.send("hr", "Soalan", paid).Body.String(); !strings.Contains(body, "sedang sibuk") {
-		t.Error("no-JS page does not show the busy message")
-	}
-
-	g.clock = g.clock.Add(24 * time.Hour) // next KL day
-	if code, _ := g.sendJSON("hr", "Soalan", paid); code != http.StatusOK {
-		t.Errorf("next day = %d, want 200", code)
-	}
-}
-
-func TestChatCapDefaultsTo2000(t *testing.T) {
-	if got := newTestServer(t).chatCap(); got != 2000 {
-		t.Errorf("default cap = %d", got)
-	}
-	t.Setenv("CHAT_DAILY_CAP", "50")
-	if c := ConfigFromEnv(); c.ChatDailyCap != 50 {
-		t.Errorf("CHAT_DAILY_CAP=50 gave %d", c.ChatDailyCap)
-	}
-	t.Setenv("CHAT_DAILY_CAP", "junk")
-	if c := ConfigFromEnv(); c.ChatDailyCap != 2000 {
-		t.Errorf("CHAT_DAILY_CAP=junk gave %d", c.ChatDailyCap)
+func TestBodyCapAppliesToAdminPosts(t *testing.T) {
+	s := newTestServer(t)
+	admin := adminCookie(t, s, "admin@example.com")
+	rec := authPost(t, s, "/admin/pengguna", url.Values{"id": {"1"}, "plan": {"paid"}, "pad": {strings.Repeat("a", 70<<10)}}, []*http.Cookie{admin})
+	if rec.Code == http.StatusSeeOther {
+		t.Error("a 70 KB body got through the global cap")
 	}
 }
 
 func TestProductionConfigValidation(t *testing.T) {
-	ok := Config{Env: "production", OpenRouterKey: "k", BrevoKey: "b", BaseURL: "https://thecaveacademy.com", MailFrom: "The Cave Academy <noreply@thecaveacademy.com>"}
+	ok := Config{Env: "production", BrevoKey: "b", BaseURL: "https://thecaveacademy.com", MailFrom: "The Cave Academy <noreply@thecaveacademy.com>"}
 	if err := ok.Validate(); err != nil {
 		t.Fatalf("valid production config refused: %v", err)
 	}
 	for name, mut := range map[string]func(*Config){
-		"OPENROUTER_API_KEY": func(c *Config) { c.OpenRouterKey = "" },
-		"BREVO_API_KEY":      func(c *Config) { c.BrevoKey = "" },
-		"BASE_URL":           func(c *Config) { c.BaseURL = "" },
-		"MAIL_FROM":          func(c *Config) { c.MailFrom = "not an address" },
-		"APP_ENV":            func(c *Config) { c.Env = "prod" },
+		"BREVO_API_KEY": func(c *Config) { c.BrevoKey = "" },
+		"BASE_URL":      func(c *Config) { c.BaseURL = "" },
+		"MAIL_FROM":     func(c *Config) { c.MailFrom = "not an address" },
+		"APP_ENV":       func(c *Config) { c.Env = "prod" },
 	} {
 		c := ok
 		mut(&c)
@@ -388,7 +316,7 @@ func TestProductionConfigValidation(t *testing.T) {
 }
 
 func TestConfigEnvFromEnvironment(t *testing.T) {
-	for _, k := range []string{"APP_ENV", "BASE_URL", "OPENROUTER_API_KEY", "BREVO_API_KEY", "MAIL_FROM"} {
+	for _, k := range []string{"APP_ENV", "BASE_URL", "BREVO_API_KEY", "MAIL_FROM"} {
 		t.Setenv(k, "")
 	}
 	if c := ConfigFromEnv(); c.Env != "development" || c.BaseURL != "https://thecaveacademy.com" || c.Validate() != nil {
@@ -396,7 +324,7 @@ func TestConfigEnvFromEnvironment(t *testing.T) {
 	}
 	t.Setenv("APP_ENV", "production")
 	err := ConfigFromEnv().Validate()
-	if err == nil || !strings.Contains(fmt.Sprint(err), "OPENROUTER_API_KEY, BREVO_API_KEY, BASE_URL") {
+	if err == nil || !strings.Contains(fmt.Sprint(err), "BREVO_API_KEY, BASE_URL") {
 		t.Errorf("empty production env: err = %v", err)
 	}
 }

@@ -1,10 +1,13 @@
 package site
 
 import (
+	"io/fs"
 	"net/http"
 	"net/http/httptest"
+	"path"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -31,8 +34,7 @@ func get(t *testing.T, s *Server, path string) (int, string) {
 func TestEveryRouteResponds200(t *testing.T) {
 	s := newTestServer(t)
 	for _, path := range []string{
-		"/", "/corporate-training", "/ai-nlp-bots",
-		"/ai-nlp-bots/educators", "/ai-nlp-bots/sales-marketing", "/ai-nlp-bots/hr",
+		"/", "/corporate-training",
 		"/produk-digital", "/tentang-kami", "/hubungi-kami", "/trainer-panel",
 		"/daftar", "/log-masuk", "/log-keluar", "/static/css/base.css",
 	} {
@@ -44,7 +46,7 @@ func TestEveryRouteResponds200(t *testing.T) {
 
 func TestUnknownPathsAre404(t *testing.T) {
 	s := newTestServer(t)
-	for _, path := range []string{"/ai-nlp-bots/unknown", "/tiada-halaman"} {
+	for _, path := range []string{"/pelan/unknown", "/tiada-halaman"} {
 		if code, _ := get(t, s, path); code != http.StatusNotFound {
 			t.Errorf("GET %s = %d, want 404", path, code)
 		}
@@ -57,7 +59,7 @@ func TestHomeHasKeyContent(t *testing.T) {
 	for _, want := range []string{
 		"Transforming People. Empowering Organisations.", "Mohon Sebut Harga",
 		"Corporate Training &amp; RFQ", "Ask!Jea", "Produk Digital", `href="/trainer-panel"`,
-		`href="/corporate-training"`, `href="/ai-nlp-bots"`, `href="/produk-digital"`,
+		`href="/corporate-training"`, `href="https://askjea.com"`, `href="/produk-digital"`,
 		"https://wa.me/60123947200", "012-394 7200", "adam.caveconsult@gmail.com",
 	} {
 		if !strings.Contains(body, want) {
@@ -68,7 +70,7 @@ func TestHomeHasKeyContent(t *testing.T) {
 
 func TestActiveNavItemIsMarked(t *testing.T) {
 	s := newTestServer(t)
-	for path, label := range map[string]string{"/": "Utama", "/ai-nlp-bots/hr": "Ask!Jea", "/produk-digital": "Produk Digital"} {
+	for path, label := range map[string]string{"/": "Utama", "/produk-digital": "Produk Digital"} {
 		_, body := get(t, s, path)
 		re := regexp.MustCompile(`aria-current="page"[^>]*>\s*` + regexp.QuoteMeta(label))
 		if !re.MatchString(body) {
@@ -110,10 +112,6 @@ func TestIntroVideoButtonsFollowConfig(t *testing.T) {
 			t.Errorf("GET %s shows a video button with no INTRO_VIDEO_URL", path)
 		}
 	}
-	if _, body := get(t, s, "/ai-nlp-bots"); strings.Contains(body, "(2 Minit)") || !strings.Contains(body, "Daftar Percuma") {
-		t.Error("/ai-nlp-bots: want the Daftar percuma button and no (2 Minit)")
-	}
-
 	s.config.IntroVideoURL = "https://video.example/intro"
 	for _, path := range pages {
 		_, body := get(t, s, path)
@@ -153,5 +151,54 @@ func TestStaticFilesHaveETagAndShortCache(t *testing.T) {
 	s.ServeHTTP(rec, httptest.NewRequest("GET", "/static/fonts/poppins-latin-800-normal.woff2", nil))
 	if rec.Header().Get("Cache-Control") != "public, max-age=2592000" {
 		t.Errorf("fonts keep their long cache, got %q", rec.Header().Get("Cache-Control"))
+	}
+}
+
+// Every static file a template, stylesheet, script or rendered page names is in the binary.
+func TestStaticReferencesExist(t *testing.T) {
+	s := newTestServer(t)
+	admin := adminCookie(t, s, "admin@example.com")
+	exists := func(from, file string) {
+		t.Helper()
+		if _, err := fs.Stat(assets, file); err != nil {
+			t.Errorf("%s refers to %s, which is not there", from, file)
+		}
+	}
+	// Refs built by a template ({{...}}) do not match here; the rendered pages below cover them.
+	static := regexp.MustCompile(`/static/[A-Za-z0-9_./-]+\.[a-z0-9]+`)
+	relative := regexp.MustCompile(`url\("?(\.\./[^")]+)`)
+	err := fs.WalkDir(assets, ".", func(p string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() || !slices.Contains([]string{".html", ".css", ".js"}, path.Ext(p)) {
+			return err
+		}
+		b, err := fs.ReadFile(assets, p)
+		if err != nil {
+			return err
+		}
+		for _, ref := range static.FindAllString(string(b), -1) {
+			exists(p, ref[1:])
+		}
+		for _, m := range relative.FindAllStringSubmatch(string(b), -1) {
+			exists(p, path.Join(path.Dir(p), m[1]))
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, page := range []string{"/", "/corporate-training", "/produk-digital", "/tentang-kami", "/hubungi-kami", "/trainer-panel", "/trainer",
+		"/daftar", "/log-masuk", "/log-keluar", "/lupa-kata-laluan", "/dasar-privasi", "/terma", "/trainer/profil",
+		"/admin", "/admin/statistik", "/admin/pengguna", "/admin/pelan", "/admin/trainer-profil"} {
+		var cookies []*http.Cookie
+		if strings.HasPrefix(page, "/admin") || page == "/trainer/profil" {
+			cookies = []*http.Cookie{admin}
+		}
+		rec := request(s, page, cookies...)
+		if rec.Code != http.StatusOK {
+			t.Errorf("GET %s = %d, want 200", page, rec.Code)
+		}
+		for _, ref := range static.FindAllString(rec.Body.String(), -1) {
+			exists(page, ref[1:])
+		}
 	}
 }
