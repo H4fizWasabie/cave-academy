@@ -60,7 +60,7 @@
 
     <div class="acts">
       <a class="btn btn--sun" href="#mula"><svg class="icon" aria-hidden="true"><use href="#h-cal"/></svg>{{L .Lang "Mohon Sebut Harga" "Request a Quotation"}} {{template "arrow"}}</a>
-      <a class="btn btn--line" href="#bilik"><svg class="icon" aria-hidden="true"><use href="#h-chat"/></svg>{{L .Lang "Cuba Ask!Jea Percuma" "Try Ask!Jea for Free"}}</a>
+      <a class="btn btn--line" href="{{L .Lang "https://askjea.com" "https://askjea.com/en"}}"><svg class="icon" aria-hidden="true"><use href="#h-chat"/></svg>{{L .Lang "Kenali Ask!Jea" "Meet Ask!Jea"}}</a>
       {{if .IntroVideo}}<a class="hero__video" href="{{.IntroVideo}}" target="_blank" rel="noopener">{{L .Lang "Tonton Video Pengenalan (2 Minit)" "Watch the Introduction (2 Minutes)"}}</a>{{end}}
       <a class="hero__more" href="#reg-title" aria-label="{{L .Lang "Tatal ke bawah" "Scroll down"}}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#h-down"/></svg></a>
     </div>
@@ -119,6 +119,8 @@
           <h2 id="meet-h">{{if .EN}}Not Just a Chatbot. An <span class="b">AI</span> Companion That Helps <span class="b">You Think.</span>{{else}}Bukan Sekadar Chatbot. Rakan <span class="b">AI</span> yang Membantu <span class="b">Anda Berfikir.</span>{{end}}</h2>
           <p>{{if .EN}}<strong>Ask!Jea</strong> is an AI chatbot built by <strong>The Cave Consult (TCC)</strong>, bringing together Artificial Intelligence, Neuro-Linguistic Programming (NLP), Emotional Intelligence and human behavioural psychology.{{else}}<strong>Ask!Jea</strong> ialah chatbot AI yang dibangunkan oleh <strong>The Cave Consult (TCC)</strong>. Ia menggabungkan kecerdasan buatan, Neuro-Linguistic Programming (NLP), kecerdasan emosi dan psikologi tingkah laku manusia.{{end}}</p>
           <p>{{if .EN}}Designed to help you understand situations, see new perspectives, explore solutions and make decisions with more confidence.{{else}}Ask!Jea direka untuk membantu anda memahami situasi, melihat dari sudut pandangan baharu, mencari jalan penyelesaian dan membuat keputusan dengan lebih yakin.{{end}}</p>
+          <p>{{if .EN}}Ask!Jea now has its own home at <strong>askjea.com</strong>, with a PICO for each need: education, sales, management, self-development and NLP.{{else}}Ask!Jea kini ada laman sendiri di <strong>askjea.com</strong>, dengan PICO bagi setiap keperluan: pendidikan, jualan, pengurusan, pembangunan diri dan NLP.{{end}}</p>
+          <a class="btn btn--sun" href="{{L .Lang "https://askjea.com" "https://askjea.com/en"}}">{{L .Lang "Buka askjea.com" "Open askjea.com"}} {{template "arrow"}}</a>
         </div>
         <div class="meet__art">
           <svg class="spark" viewBox="0 0 60 50" aria-hidden="true"><use href="#h-spark"/></svg>
@@ -137,31 +139,6 @@
         </ul>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="sec" id="bilik" aria-labelledby="bots-title">
-  <div class="wrap">
-    <div class="bots__head">
-      <img src="/static/img/askjea-pico-logo.webp" alt="Ask!Jea PICO" width="240" height="75" loading="lazy">
-      <div>
-        <h2 id="bots-title">Different Needs. Specialised AI.</h2>
-        <p>{{L .Lang "Pilih rakan AI yang sesuai dengan keperluan anda." "Choose the AI companion that fits your needs."}}</p>
-      </div>
-      <img class="pico" src="/static/img/pico.webp" alt="" width="375" height="456" loading="lazy">
-    </div>
-    <ul class="botgrid">
-      {{range .Data.Rooms}}<li class="bot {{.Color}}">
-        <div class="bot__art" aria-hidden="true"><img src="/static/img/bot-{{.Slug}}.webp" alt="" width="168" height="96" loading="lazy"></div>
-        <h3>PICO for <span>{{.Name}}</span></h3>
-        <span class="rule" aria-hidden="true"></span>
-        <p>{{if $.EN}}{{.DescEN}}{{else}}{{.Desc}}{{end}}</p>
-        {{if $.EN}}{{with .NoticeEN}}<p class="bot__notice">{{.}}</p>{{end}}{{else}}{{with .Notice}}<p class="bot__notice">{{.}}</p>{{end}}{{end}}
-        <a class="btn" href="{{P $.Lang (printf "/ai-nlp-bots/%s" .Slug)}}" aria-label="{{L $.Lang "Mula Berbual" "Start Chatting"}}: PICO for {{.Name}}"><svg class="icon" aria-hidden="true"><use href="#h-chat"/></svg>{{L $.Lang "Mula Berbual" "Start Chatting"}} {{template "arrow"}}</a>
-      </li>
-      {{end}}
-    </ul>
-    {{if not .User}}<p class="free">{{if .EN}}Free account: pick one bot, 5 questions a day. Subscribe to use all four bots. <a href="/en/daftar?next=/en/ai-nlp-bots">Sign Up Free</a>{{else}}Akaun percuma: pilih satu bot dan tanya 5 soalan sehari. Langgan untuk menggunakan keempat-empat bot. <a href="/daftar?next=/ai-nlp-bots">Daftar percuma</a>{{end}}</p>{{end}}
   </div>
 </section>
 

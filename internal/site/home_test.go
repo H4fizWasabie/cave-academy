@@ -16,17 +16,11 @@ func TestHomeContent(t *testing.T) {
 		"Transforming People. Empowering Organisations.", "Coach Adam Yusuf", "Founder, The Cave Consult (TCC)",
 		"/static/img/coach-adam-yusuf.webp", `width="720" height="1080"`, "E.M.B.M (Hons) UMPSA", "D.M.MIM",
 		"Empower Minds. Shape Leaders.", "24/7 JUST FOR U", "Malaysia's First Integrated NLP-Driven Conversational AI Platform for Human Development.",
-		`href="#h-down"`, `class="hero__more"`, `href="#reg-title"`, "Mohon Sebut Harga", "Cuba Ask!Jea Percuma", "pasukan The Cave Consult (TCC)</strong> dan rakan AI kami",
-		`href="#mula"`, `href="#bilik"`, `id="bilik"`, `id="mula"`,
+		`href="#h-down"`, `class="hero__more"`, `href="#reg-title"`, "Mohon Sebut Harga", "pasukan The Cave Consult (TCC)</strong> dan rakan AI kami",
+		`href="#mula"`, `id="mula"`,
 		"Berdaftar dan diiktiraf", "Penyedia Latihan Berdaftar HRD Corp", "Jurulatih Bertauliah JPK",
-		"About <em>The Cave Consult (TCC)</em>", "home-pdrm-bukit-aman.jpg", "Kenali PICO", "Different Needs. Specialised AI.",
-		"PICO for <span>Educators &amp; Parents</span>", "PICO for <span>Sales &amp; Marketing</span>",
-		"PICO for <span>Management</span>", "PICO for <span>Self-Development</span>",
-		"Membantu pendidik dan ibu bapa memahami tingkah laku", "Membantu pemimpin mengurus pasukan",
-		"Mula Berbual", `href="/ai-nlp-bots/educators"`, `href="/ai-nlp-bots/sales-marketing"`, `href="/ai-nlp-bots/hr"`, `href="/ai-nlp-bots/stres"`,
-		"bot c-blue", "bot c-green", "bot c-sun", "bot c-violet",
-		"Bot ini bukan ahli terapi", "Befrienders KL 03-7627 2929",
-		"Akaun percuma: pilih satu bot dan tanya 5 soalan sehari. Langgan untuk menggunakan keempat-empat bot.", `href="/daftar?next=/ai-nlp-bots"`,
+		"About <em>The Cave Consult (TCC)</em>", "home-pdrm-bukit-aman.jpg", "Kenali PICO",
+		"Kenali Ask!Jea", "Buka askjea.com", `href="https://askjea.com"`,
 		"Sorotan Program &amp; Latihan", `class="car__track"`, "Tonton Video",
 		`href="https://youtube.com/shorts/noOGvXARZPA"`, `href="https://youtube.com/shorts/WrWGMAlpk6s"`, `href="https://youtube.com/shorts/IbU1CeYByAQ"`,
 		`rel="noopener"`, `aria-label="Tonton video testimoni 1 di YouTube"`,
@@ -41,14 +35,15 @@ func TestHomeContent(t *testing.T) {
 	for _, bad := range []string{
 		"Digital Products", "Pratonton", "contoh", "style=", "<style", "onsubmit", "onclick", "<iframe", "Coach Adam Daniel",
 		"Selamat datang ke", "coach-adam-yusuf.jpg", "Pioneering AI-Powered NLP", "meningkatkan keupayaan", `id="chat"`, "Begini kita bekerjasama", "HR &amp; People", "Pengurusan Stres", "https://i.ytimg.com", "youtube-nocookie",
+		"/ai-nlp-bots", "/daftar", "Cuba Ask!Jea Percuma", "#bilik", `id="bilik"`, "botgrid", "PICO for <span>", "/static/img/bot-",
 	} {
 		if strings.Contains(body, bad) {
 			t.Errorf("home should not contain %q", bad)
 		}
 	}
-	// Section order: hero, registrations, about, meet, bot cards, carousel, videos, quote form, trainer band.
+	// Section order: hero, registrations, about, meet, carousel, videos, quote form, trainer band.
 	last := -1
-	for _, id := range []string{`id="hello"`, `id="reg-title"`, `id="about-h"`, `id="meet-h"`, `id="bilik"`, `id="prog-h"`, `id="vid-h"`, `id="mula"`, `id="tr-title"`} {
+	for _, id := range []string{`id="hello"`, `id="reg-title"`, `id="about-h"`, `id="meet-h"`, `id="prog-h"`, `id="vid-h"`, `id="mula"`, `id="tr-title"`} {
 		i := strings.Index(body, id)
 		if i < last {
 			t.Errorf("home section %s is out of order", id)
@@ -57,6 +52,20 @@ func TestHomeContent(t *testing.T) {
 	}
 	if strings.Contains(body, "Tonton Video Pengenalan") {
 		t.Error("intro video link shown without INTRO_VIDEO_URL")
+	}
+}
+
+func TestEnglishHomePointsToAskJea(t *testing.T) {
+	_, body := get(t, newTestServer(t), "/en")
+	for _, want := range []string{"Meet Ask!Jea", "Open askjea.com", `href="https://askjea.com/en"`} {
+		if !strings.Contains(body, want) {
+			t.Errorf("/en home missing %q", want)
+		}
+	}
+	for _, bad := range []string{"/ai-nlp-bots", "/en/daftar", "Try Ask!Jea for Free", "#bilik", "botgrid", "/static/img/bot-"} {
+		if strings.Contains(body, bad) {
+			t.Errorf("/en home should not contain %q", bad)
+		}
 	}
 }
 

@@ -61,7 +61,7 @@ Contact details on the site: WhatsApp / phone 012-394 7200 (`https://wa.me/60123
 | `/dasar-privasi`, `/terma` | privacy policy, terms | none |
 | `/admin`, `/admin/{statistik,rfq,trainer,mesej,pengguna,pelan,trainer-profil}` | back office for admins (`users.is_admin`), CSV downloads; logged-out visitors are redirected to the login page, other accounts get a 404 | none |
 
-Header nav: Utama / Program (dropdown: Corporate Training & RFQ, Trainer Panel) / Ask!Jea (dropdown: the bots; all redirect to askjea.com) / Produk Digital / Tentang Kami, "Hubungi Kami" (a normal nav item) and one green "WhatsApp" button. Mobile: logo, WhatsApp icon, hamburger menu (Hubungi Kami is in the menu).
+Header nav: Utama / Program (dropdown: Corporate Training & RFQ, Trainer Panel) / Ask!Jea (a plain link to askjea.com) / Produk Digital / Tentang Kami, "Hubungi Kami" (a normal nav item) and one green "WhatsApp" button. Mobile: logo, WhatsApp icon, hamburger menu (Hubungi Kami is in the menu). The header offers no log in or sign up; trainers log in from the footer.
 
 ## Design
 
@@ -76,7 +76,7 @@ Assets: no real logo or photos supplied yet. Crop the round CAVE badge and the h
 - Sign up with name, email, password (bcrypt). Log in with email + password. Session cookie (random token stored in DB, HttpOnly, SameSite=Lax, Secure when behind HTTPS).
 - No email verification in v1. Password reset by email lives in `internal/site/reset.go` (`/lupa-kata-laluan`, `/reset-kata-laluan`).
 - `users.plan` is `free` or `paid`. Only an admin (the users list in `/admin`) or a direct DB update sets `paid`; `paid` is a manual override beside the paid tiers below; the askjea.com import reads it.
-- Signup asks for one bot (`users.free_bot`). Nothing on this site reads it; the askjea.com import does.
+- Signup asks for no bot. `users.free_bot` holds the choice of older accounts (NULL = unrestricted); nothing on this site reads it, the askjea.com import does.
 - Signing in without a `next=` lands on `/trainer/profil`.
 
 ## Paid tiers and BCL checkout
@@ -87,7 +87,7 @@ Assets: no real logo or photos supplied yet. Crop the round CAVE badge and the h
 
 ## Ask!Jea (moved)
 
-The chat, its knowledge base and the crisis check live on https://askjea.com. This site keeps the short bot list for the home page and the signup form (`bots.go`) and the redirects. The `chat_sessions`, `chat_messages`, `knowledge_docs` and `knowledge_chunks` tables are no longer used but are never dropped: the new site imports from this database, and a rollback needs them.
+The chat, its knowledge base and the crisis check live on https://askjea.com. This site keeps links to it and the redirects (`askjea.go`). The `chat_sessions`, `chat_messages`, `knowledge_docs` and `knowledge_chunks` tables are no longer used but are never dropped: the new site imports from this database, and a rollback needs them.
 
 ## Forms and email
 

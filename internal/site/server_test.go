@@ -59,7 +59,7 @@ func TestHomeHasKeyContent(t *testing.T) {
 	for _, want := range []string{
 		"Transforming People. Empowering Organisations.", "Mohon Sebut Harga",
 		"Corporate Training &amp; RFQ", "Ask!Jea", "Produk Digital", `href="/trainer-panel"`,
-		`href="/corporate-training"`, `href="/ai-nlp-bots"`, `href="/produk-digital"`,
+		`href="/corporate-training"`, `href="https://askjea.com"`, `href="/produk-digital"`,
 		"https://wa.me/60123947200", "012-394 7200", "adam.caveconsult@gmail.com",
 	} {
 		if !strings.Contains(body, want) {

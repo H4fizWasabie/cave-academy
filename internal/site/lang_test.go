@@ -98,13 +98,11 @@ func TestEnglishHomeLinksStayUnderEN(t *testing.T) {
 	_, body := get(t, s, "/en")
 	for _, want := range []string{
 		`href="/en/tentang-kami"`, `href="/en/hubungi-kami"`, `href="/en/produk-digital"`, `href="/en/corporate-training"`,
-		`href="/en/ai-nlp-bots"`, `href="/en/ai-nlp-bots/educators"`, `href="/en/ai-nlp-bots/stres"`, `href="/en/trainer-panel"`,
-		`href="/en/log-masuk"`, `href="/en/daftar"`, `href="/en/daftar?next=/en/ai-nlp-bots"`, `href="/en/dasar-privasi"`,
-		`action="/en/corporate-training#rfq"`, `href="#mula"`, `href="#bilik"`,
-		`Request a Quote`, `Start Chatting`, `Home`, `Contact Us`,
-		`Request a Quotation`, `Try Ask!Jea for Free`, `Scroll down`, `Empower Minds. Shape Leaders.`, `Together with <strong>The Cave Consult (TCC)</strong> team`,
-		`Helps educators and parents understand behaviour`,
-		`Befrienders KL on 03-7627 2929`, `call 999`,
+		`href="https://askjea.com/en"`, `href="/en/trainer-panel"`,
+		`href="/en/log-masuk"`, `href="/en/dasar-privasi"`,
+		`action="/en/corporate-training#rfq"`, `href="#mula"`,
+		`Request a Quote`, `Home`, `Contact Us`,
+		`Request a Quotation`, `Meet Ask!Jea`, `Scroll down`, `Empower Minds. Shape Leaders.`, `Together with <strong>The Cave Consult (TCC)</strong> team`,
 		`<title>Home | The Cave Academy</title>`,
 	} {
 		if !strings.Contains(body, want) {
@@ -172,17 +170,17 @@ func TestEnglishRedirectsKeepPrefix(t *testing.T) {
 	s := newTestServer(t)
 	// Sign up with an explicit /en next, and with none.
 	form := signupForm("a@example.com")
-	form.Set("next", "/en/ai-nlp-bots/hr")
-	if rec := authPost(t, s, "/en/daftar", form, nil); rec.Code != http.StatusSeeOther || rec.Header().Get("Location") != "/en/ai-nlp-bots/hr" {
-		t.Errorf("signup next = %d -> %q, want /en/ai-nlp-bots/hr", rec.Code, rec.Header().Get("Location"))
+	form.Set("next", "/en/produk-digital")
+	if rec := authPost(t, s, "/en/daftar", form, nil); rec.Code != http.StatusSeeOther || rec.Header().Get("Location") != "/en/produk-digital" {
+		t.Errorf("signup next = %d -> %q, want /en/produk-digital", rec.Code, rec.Header().Get("Location"))
 	}
 	if rec := authPost(t, s, "/en/daftar", signupForm("b@example.com"), nil); rec.Header().Get("Location") != "/en/trainer/profil" {
 		t.Errorf("signup default = %q, want /en/trainer/profil", rec.Header().Get("Location"))
 	}
 	// Log in.
-	login := map[string][]string{"email": {"a@example.com"}, "password": {"rahsia123"}, "next": {"/en/ai-nlp-bots/hr"}}
-	if rec := authPost(t, s, "/en/log-masuk", login, nil); rec.Header().Get("Location") != "/en/ai-nlp-bots/hr" {
-		t.Errorf("login = %d -> %q, want /en/ai-nlp-bots/hr", rec.Code, rec.Header().Get("Location"))
+	login := map[string][]string{"email": {"a@example.com"}, "password": {"rahsia123"}, "next": {"/en/produk-digital"}}
+	if rec := authPost(t, s, "/en/log-masuk", login, nil); rec.Header().Get("Location") != "/en/produk-digital" {
+		t.Errorf("login = %d -> %q, want /en/produk-digital", rec.Code, rec.Header().Get("Location"))
 	}
 	// Off-site and protocol-relative next are still refused, prefix or not.
 	for _, bad := range []string{"https://evil.example/en/x", "//evil.example", "/\\evil.example"} {
@@ -194,13 +192,6 @@ func TestEnglishRedirectsKeepPrefix(t *testing.T) {
 	// Log out stays English.
 	if rec := authPost(t, s, "/en/log-keluar", map[string][]string{}, nil); rec.Header().Get("Location") != "/en" {
 		t.Errorf("logout = %q, want /en", rec.Header().Get("Location"))
-	}
-	// A bot in an /en next preselects on sign up.
-	if body := request(s, "/en/daftar?next=/en/ai-nlp-bots/stres").Body.String(); !strings.Contains(body, `value="stres" checked`) {
-		t.Error("/en next does not preselect the bot")
-	}
-	if botFromNext("/en/ai-nlp-bots/hr") != "hr" || botFromNext("/ai-nlp-bots/hr") != "hr" || botFromNext("/en/ai-nlp-bots/x") != "" {
-		t.Error("botFromNext does not handle /en")
 	}
 }
 
@@ -515,7 +506,7 @@ func TestPart3PagesHaveNoLeftoverMalay(t *testing.T) {
 		path   string
 		cookie *http.Cookie
 	}
-	pages := []page{{"/daftar", nil}, {"/log-masuk", nil}, {"/lupa-kata-laluan", nil}, {"/log-keluar", open}, {"/daftar?next=/ai-nlp-bots/stres", nil}}
+	pages := []page{{"/daftar", nil}, {"/log-masuk", nil}, {"/lupa-kata-laluan", nil}, {"/log-keluar", open}, {"/daftar?next=/produk-digital", nil}}
 	for _, p := range pages {
 		code, ms := get2(s, p.path, p.cookie)
 		_, en := get2(s, enPath(p.path), p.cookie)
@@ -553,7 +544,6 @@ func TestEnglishAuthMessagesAndFlow(t *testing.T) {
 		{func(v url.Values) { v.Set("email", "nope") }, "Please enter a valid email address."},
 		{func(v url.Values) { v.Set("password", "short") }, "Your password must be at least 8 characters."},
 		{func(v url.Values) { v.Set("password", strings.Repeat("x", 73)) }, "Your password is too long (maximum 72 characters)."},
-		{func(v url.Values) { v.Set("bot", "") }, "Please choose one Ask!Jea bot."},
 	} {
 		f := signupForm("a@example.com")
 		tc.mut(f)
@@ -572,8 +562,8 @@ func TestEnglishAuthMessagesAndFlow(t *testing.T) {
 		!strings.Contains(body, `action="/en/log-masuk"`) || !strings.Contains(body, `href="/en/lupa-kata-laluan"`) || !strings.Contains(body, `href="/en/daftar"`) {
 		t.Errorf("English login failure page wrong: %d", rec.Code)
 	}
-	_, body = get(t, s, "/en/daftar?next=/en/ai-nlp-bots/hr")
-	for _, want := range []string{"<title>Sign Up | The Cave Academy</title>", `href="/en/log-masuk?next=%2fen%2fai-nlp-bots%2fhr"`, `href="/en/terma"`, `href="/en/dasar-privasi"`, "Choose one Ask!Jea bot", "For educators and parents", `value="hr" checked`} {
+	_, body = get(t, s, "/en/daftar?next=/en/produk-digital")
+	for _, want := range []string{"<title>Sign Up | The Cave Academy</title>", `href="/en/log-masuk?next=%2fen%2fproduk-digital"`, `href="/en/terma"`, `href="/en/dasar-privasi"`} {
 		if !strings.Contains(body, want) {
 			t.Errorf("/en/daftar lacks %q", want)
 		}
@@ -629,27 +619,6 @@ func TestEnglishResetEmailAndPages(t *testing.T) {
 	mail = out.String()
 	if !strings.Contains(mail, "Subject: Tetapkan semula kata laluan anda") || !strings.Contains(mail, "http://site.test/reset-kata-laluan?token=") || strings.Contains(mail, "/en/") {
 		t.Errorf("Malay reset mail changed: %q", mail)
-	}
-}
-
-// The bot copy the home page and the signup form draw, in English.
-func TestEnglishBotCopy(t *testing.T) {
-	s := newTestServer(t)
-	_, home := get(t, s, "/en")
-	_, signup := get(t, s, "/en/daftar")
-	for _, b := range bots {
-		if b.DescEN == "" || botAudienceEN[b.Slug] == "" {
-			t.Fatalf("bot %s lacks English copy", b.Slug)
-		}
-		if !strings.Contains(home, html.EscapeString(b.DescEN)) || !strings.Contains(home, html.EscapeString(b.NoticeEN)) {
-			t.Errorf("/en lacks the English copy of %s", b.Slug)
-		}
-		if !strings.Contains(signup, botAudienceEN[b.Slug]) {
-			t.Errorf("/en/daftar lacks %q", botAudienceEN[b.Slug])
-		}
-	}
-	if strings.Contains(home, "bukan ahli terapi") {
-		t.Error("English home shows the Malay stress notice")
 	}
 }
 

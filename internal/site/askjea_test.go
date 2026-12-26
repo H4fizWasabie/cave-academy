@@ -2,6 +2,8 @@ package site
 
 import (
 	"net/http"
+	"regexp"
+	"strings"
 	"testing"
 )
 
@@ -46,5 +48,32 @@ func TestAdminPelanIsNotRedirected(t *testing.T) {
 	s := newTestServer(t)
 	if rec := request(s, "/admin/pelan", adminCookie(t, s, "admin@example.com")); rec.Code != http.StatusOK {
 		t.Errorf("/admin/pelan = %d, want 200", rec.Code)
+	}
+}
+
+// No public page, in either language, links to the pages that moved.
+func TestNoPublicPageLinksToMovedPages(t *testing.T) {
+	s := newTestServer(t)
+	c := signUp(t, s, "ana@example.com")
+	if code := tpSave(t, s, c, tpForm("display_name", "Ana Alias")); code != http.StatusSeeOther {
+		t.Fatalf("save profile = %d", code)
+	}
+	slug := tpSlug(t, s, "ana@example.com")
+	tpSet(t, s, slug, "cave_trainer", true)
+	pelan := regexp.MustCompile(`(?:href|action)="(?:/en)?/pelan`)
+	for _, path := range []string{
+		"/", "/corporate-training", "/produk-digital", "/tentang-kami", "/hubungi-kami",
+		"/trainer-panel", "/trainer", "/trainer/" + slug, "/daftar", "/log-masuk", "/log-keluar",
+		"/lupa-kata-laluan", "/reset-kata-laluan?token=x", "/dasar-privasi", "/terma", "/tiada-halaman",
+	} {
+		for _, p := range []string{path, strings.TrimSuffix("/en"+path, "/")} {
+			_, body := get(t, s, p)
+			if !strings.Contains(body, "</footer>") {
+				t.Errorf("%s: not a full page", p)
+			}
+			if strings.Contains(body, "ai-nlp-bots") || pelan.MatchString(body) {
+				t.Errorf("%s links to a moved page", p)
+			}
+		}
 	}
 }

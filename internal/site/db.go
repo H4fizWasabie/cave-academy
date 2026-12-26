@@ -106,7 +106,7 @@ CREATE TABLE IF NOT EXISTS users (
 	plan          TEXT NOT NULL DEFAULT 'free',
 	created_at    TEXT NOT NULL DEFAULT (datetime('now')),
 	is_admin      INTEGER NOT NULL DEFAULT 0, -- set only by the make-admin CLI (admin.go)
-	free_bot      TEXT -- the one bot a free account may use, chosen at signup (plans.go canUseBot); NULL = unrestricted
+	free_bot      TEXT -- the one bot a free account chose at signup, before Ask!Jea moved; NULL = unrestricted. The askjea.com import reads it
 );
 
 CREATE TABLE IF NOT EXISTS sessions (

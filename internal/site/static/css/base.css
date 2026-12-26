@@ -424,7 +424,7 @@ main:has(.pentas) + .site-footer { margin-top: 4.5rem; }
   .site-header .nav__logout { text-decoration-color: var(--royal); }
   .site-header .nav__logout:hover { background: none; }
   .nav__lang { display: none; }
-  .burger, .nav__signup { display: none; } /* desktop header has room for Log Masuk only; Daftar is a mobile-menu shortcut */
+  .burger { display: none; }
   .header__actions { margin-left: 0; gap: 10px; }
   .header__bar { gap: 10px; }
   .nav {

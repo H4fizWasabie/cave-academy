@@ -12,8 +12,10 @@ import (
 func TestLegalPagesRender(t *testing.T) {
 	s := newTestServer(t)
 	for path, wants := range map[string][]string{
-		"/dasar-privasi": {"Dasar Privasi", "Akta Perlindungan Data Peribadi 2010", "OpenRouter", "Brevo", "adam.caveconsult@gmail.com", "Kemas kini terakhir: 11 Disember 2026", "PG0512993-H"},
-		"/terma":         {"Terma Penggunaan", "5 soalan sehari kepada satu bot Ask!Jea pilihan anda", "bukan nasihat profesional", "undang-undang Malaysia", "Kemas kini terakhir: 11 Disember 2026", "Idea Niaga Ventures"},
+		"/dasar-privasi":    {"Dasar Privasi", "Akta Perlindungan Data Peribadi 2010", `href="https://askjea.com"`, `href="https://askjea.com/dasar-privasi"`, "Brevo", "adam.caveconsult@gmail.com", "Kemas kini terakhir: 11 Disember 2026", "PG0512993-H"},
+		"/terma":            {"Terma Penggunaan", "askjea.com", `href="https://askjea.com/terma"`, "undang-undang Malaysia", "Kemas kini terakhir: 11 Disember 2026", "Idea Niaga Ventures"},
+		"/en/dasar-privasi": {"Privacy Policy", `href="https://askjea.com/en"`, `href="https://askjea.com/en/dasar-privasi"`},
+		"/en/terma":         {"Terms of Use", "askjea.com", `href="https://askjea.com/en/terma"`},
 	} {
 		code, body := get(t, s, path)
 		if code != http.StatusOK {
@@ -22,6 +24,11 @@ func TestLegalPagesRender(t *testing.T) {
 		for _, want := range wants {
 			if !strings.Contains(body, want) {
 				t.Errorf("GET %s missing %q", path, want)
+			}
+		}
+		for _, bad := range []string{"OpenRouter", "5 soalan", "5 questions"} {
+			if strings.Contains(body, bad) {
+				t.Errorf("GET %s should not contain %q", path, bad)
 			}
 		}
 	}
@@ -136,16 +143,5 @@ func TestTentangShowsFounderAndFooterAddress(t *testing.T) {
 		if code, _ := get(t, s, img[1]); code != http.StatusOK {
 			t.Errorf("GET %s = %d, want 200", img[1], code)
 		}
-	}
-}
-
-func TestMenuOffersDaftarWhenLoggedOut(t *testing.T) {
-	s := newTestServer(t)
-	if body := request(s, "/").Body.String(); !strings.Contains(body, `<li class="nav__signup"><a href="/daftar">Daftar</a></li>`) {
-		t.Error("logged-out menu has no Daftar link")
-	}
-	c := signUp(t, s, "ali@example.com")
-	if body := request(s, "/", c).Body.String(); strings.Contains(body, "nav__signup") {
-		t.Error("logged-in menu still offers Daftar")
 	}
 }

@@ -18,9 +18,10 @@
         </div>
         {{else}}
         <div class="badge__head">
-          <h1 id="auth-title" class="auth__said">{{if eq .Mode "daftar"}}{{L $.Lang "Daftar percuma untuk berbual dengan Ask!Jea." "Sign up free to chat with Ask!Jea."}}{{else}}{{L $.Lang "Log masuk untuk berbual dengan Ask!Jea." "Log in to chat with Ask!Jea."}}{{end}}</h1>
+          <h1 id="auth-title" class="auth__said">{{if eq .Mode "daftar"}}{{L $.Lang "Daftar akaun trainer." "Create a trainer account."}}{{else}}{{L $.Lang "Log masuk trainer." "Trainer log in."}}{{end}}</h1>
         </div>
         <div class="auth__body">
+          <p class="auth__moved">{{if $.EN}}Looking for PICO? Ask!Jea has moved to <a href="https://askjea.com/en/log-masuk">askjea.com</a>. Log in there with the same email and password.{{else}}Mencari PICO? Ask!Jea sudah berpindah ke <a href="https://askjea.com/log-masuk">askjea.com</a>. Log masuk di sana dengan e-mel dan kata laluan yang sama.{{end}}</p>
           {{if .Error}}<p class="auth__error" id="auth-error" role="alert">{{.Error}}</p>{{end}}
           <form method="post" action="{{if eq .Mode "daftar"}}{{P $.Lang "/daftar"}}{{else}}{{P $.Lang "/log-masuk"}}{{end}}" class="auth__form">
             {{if .Next}}<input type="hidden" name="next" value="{{.Next}}">{{end}}
@@ -36,17 +37,6 @@
               <input type="password" name="password" autocomplete="{{if eq .Mode "daftar"}}new-password{{else}}current-password{{end}}" minlength="{{if eq .Mode "daftar"}}8{{else}}1{{end}}" required{{if .Error}} aria-describedby="auth-error"{{end}}>
               {{if eq .Mode "daftar"}}<small>{{L $.Lang "Sekurang-kurangnya 8 aksara." "At least 8 characters."}}</small>{{end}}
             </label>
-            {{if eq .Mode "daftar"}}
-            <fieldset class="auth__bots">
-              <legend>{{L $.Lang "Pilih satu bot Ask!Jea" "Choose one Ask!Jea bot"}} <span class="req" aria-hidden="true">*</span></legend>
-              {{range .Bots}}<label class="auth__bot">
-                <input type="radio" name="bot" value="{{.Slug}}"{{if eq $.Data.Bot .Slug}} checked{{end}} required>
-                <span><strong>{{.Title}}</strong><small>{{.Audience}}</small></span>
-              </label>
-              {{end}}
-              <p class="auth__bots-note">{{L $.Lang "Pilihan ini kekal. Bot lain boleh digunakan dengan langganan." "This choice is permanent. You can use the other bots with a subscription."}}</p>
-            </fieldset>
-            {{end}}
             {{if eq .Mode "masuk"}}<p class="auth__forgot"><a href="{{P $.Lang "/lupa-kata-laluan"}}">{{L $.Lang "Lupa kata laluan?" "Forgot your password?"}}</a></p>{{end}}
             <button class="btn btn--primary auth__submit" type="submit">{{if eq .Mode "daftar"}}{{L $.Lang "Daftar" "Sign Up"}}{{else}}{{L $.Lang "Log Masuk" "Log In"}}{{end}}</button>
             {{if eq .Mode "daftar"}}<p class="auth__consent">{{if $.EN}}By signing up, you agree to our <a href="{{P $.Lang "/terma"}}">Terms</a> and <a href="{{P $.Lang "/dasar-privasi"}}">Privacy Policy</a>.{{else}}Dengan mendaftar, anda bersetuju dengan <a href="/terma">Terma</a> dan <a href="/dasar-privasi">Dasar Privasi</a> kami.{{end}}</p>{{end}}

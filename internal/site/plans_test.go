@@ -61,14 +61,6 @@ func TestConfigValidateBCL(t *testing.T) {
 	}
 }
 
-func TestHomeDoesNotLinkPelanYet(t *testing.T) {
-	// home.html offers free sign-up and has no /pelan link.
-	_, body := get(t, newTestServer(t), "/")
-	if strings.Contains(body, `href="/pelan"`) || !strings.Contains(body, `href="/daftar?next=/ai-nlp-bots"`) {
-		t.Error("home should offer free sign-up, not /pelan")
-	}
-}
-
 func TestPlanQuotaLine(t *testing.T) {
 	if q := (Plan{MonthlyQuestions: 1000}).Quota(); q != "1000 soalan sebulan" {
 		t.Errorf("Quota() = %q", q)
