@@ -2,7 +2,7 @@
   Page shell. A page template (templates/<name>.html) only defines "content"
   and, optionally, "head" (extra <head> markup). Title, active nav item and
   extra CSS come from the Page struct filled in by the handler:
-    Page{Title: "...", Nav: "home|program|produk|tentang|hubungi", CSS: []string{"<page>"}, Crumb: "..."}
+    Page{Title: "...", Nav: "home|program|produk|tentang|hubungi|folder", CSS: []string{"<page>"}, Crumb: "..."}
 */}}
 {{define "layout"}}<!doctype html>
 <html lang="{{.Lang}}">
@@ -69,8 +69,10 @@
         <li><a href="{{P .Lang "/tentang-kami"}}"{{if eq .Nav "tentang"}} aria-current="page"{{end}}>{{L .Lang "Tentang Kami" "About Us"}}</a></li>
         <li><a href="{{P .Lang "/hubungi-kami"}}"{{if eq .Nav "hubungi"}} aria-current="page"{{end}}>{{L .Lang "Hubungi Kami" "Contact Us"}}</a></li>
         {{if and .User .User.IsAdmin}}<li><a href="/admin">Admin</a></li>{{end}}
+        {{if .User}}<li><a href="{{P .Lang "/folder-saya"}}"{{if eq .Nav "folder"}} aria-current="page"{{end}}>{{L .Lang "Folder Saya" "My Folder"}}</a></li>{{end}}
         {{if .User}}<li class="nav__user"><span>{{.User.FirstName}}</span><form method="post" action="{{P .Lang "/log-keluar"}}"><button class="nav__logout" type="submit">{{L .Lang "Log Keluar" "Log Out"}}</button></form></li>
-        {{end}}
+        {{else}}<li><a class="nav__login" href="{{P .Lang "/log-masuk"}}">{{L .Lang "Log Masuk" "Log In"}}</a></li>
+        <li class="nav__signup"><a href="{{P .Lang "/daftar"}}">{{L .Lang "Daftar" "Sign Up"}}</a></li>{{end}}
       </ul>
     </nav>
 
@@ -117,7 +119,7 @@
         <li><a href="{{P .Lang "/trainer-panel"}}">Trainer Panel</a></li>
         <li><a href="{{P .Lang "/tentang-kami"}}">{{L .Lang "Tentang Kami" "About Us"}}</a></li>
         <li><a href="{{P .Lang "/hubungi-kami"}}">{{L .Lang "Hubungi Kami" "Contact Us"}}</a></li>
-        {{if not .User}}<li><a href="{{P .Lang "/log-masuk"}}">{{L .Lang "Log Masuk Trainer" "Trainer Log In"}}</a></li>{{end}}
+        {{if not .User}}<li><a href="{{P .Lang "/log-masuk"}}">{{L .Lang "Log Masuk" "Log In"}}</a></li>{{end}}
       </ul>
     </div>
   </div>

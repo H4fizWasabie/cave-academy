@@ -62,8 +62,8 @@ func request(s *Server, path string, cookies ...*http.Cookie) *httptest.Response
 func TestSignupCreatesUserAndSession(t *testing.T) {
 	s := newTestServer(t)
 	rec := authPost(t, s, "/daftar", signupForm("  Siti@Example.COM "), nil)
-	if rec.Code != http.StatusSeeOther || rec.Header().Get("Location") != "/trainer/profil" {
-		t.Fatalf("signup = %d -> %q, want 303 -> /trainer/profil", rec.Code, rec.Header().Get("Location"))
+	if rec.Code != http.StatusSeeOther || rec.Header().Get("Location") != "/folder-saya?baharu=1" {
+		t.Fatalf("signup = %d -> %q, want 303 -> /folder-saya?baharu=1", rec.Code, rec.Header().Get("Location"))
 	}
 	c := sessionOf(rec)
 	if c == nil || len(c.Value) != 64 || !c.HttpOnly || c.SameSite != http.SameSiteLaxMode || c.Path != "/" || c.MaxAge != 30*24*3600 {
@@ -192,11 +192,11 @@ func TestNextRedirectIsLocalOnly(t *testing.T) {
 	i := 0
 	for next, want := range map[string]string{
 		"/corporate-training?x=1": "/corporate-training?x=1",
-		"":                        "/trainer/profil",
-		"https://evil.example/":   "/trainer/profil",
-		"//evil.example":          "/trainer/profil",
-		"/\\evil.example":         "/trainer/profil",
-		"evil":                    "/trainer/profil",
+		"":                        "/folder-saya?baharu=1",
+		"https://evil.example/":   "/folder-saya?baharu=1",
+		"//evil.example":          "/folder-saya?baharu=1",
+		"/\\evil.example":         "/folder-saya?baharu=1",
+		"evil":                    "/folder-saya?baharu=1",
 	} {
 		i++
 		form := signupForm(fmt.Sprintf("u%d@example.com", i))
@@ -263,7 +263,7 @@ func TestPostFromOtherOriginIsRejected(t *testing.T) {
 	}
 }
 
-// The header offers no log in or sign up; trainers log in from the footer.
+// The header offers log in and sign up, or the account of whoever is logged in.
 func TestHeaderShowsAccountLinks(t *testing.T) {
 	s := newTestServer(t)
 	parts := func(body string) (header, footer string) {
@@ -277,12 +277,17 @@ func TestHeaderShowsAccountLinks(t *testing.T) {
 		return header, footer
 	}
 	for path, want := range map[string]string{
-		"/":   `<a href="/log-masuk">Log Masuk Trainer</a>`,
-		"/en": `<a href="/en/log-masuk">Trainer Log In</a>`,
+		"/":   `<a href="/log-masuk">Log Masuk</a>`,
+		"/en": `<a href="/en/log-masuk">Log In</a>`,
 	} {
 		_, body := get(t, s, path)
 		header, footer := parts(body)
-		for _, bad := range []string{"/log-masuk", "/daftar", "Log Keluar", "Log Out"} {
+		for _, link := range []string{"/log-masuk\"", "/daftar\""} {
+			if !strings.Contains(header, link) {
+				t.Errorf("logged-out header of %s lacks %s", path, link)
+			}
+		}
+		for _, bad := range []string{"Log Keluar", "Log Out", "/folder-saya"} {
 			if strings.Contains(header, bad) {
 				t.Errorf("logged-out header of %s has %q", path, bad)
 			}

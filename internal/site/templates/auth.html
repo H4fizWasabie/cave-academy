@@ -18,7 +18,7 @@
         </div>
         {{else}}
         <div class="badge__head">
-          <h1 id="auth-title" class="auth__said">{{if eq .Mode "daftar"}}{{L $.Lang "Daftar akaun trainer." "Create a trainer account."}}{{else}}{{L $.Lang "Log masuk trainer." "Trainer log in."}}{{end}}</h1>
+          <h1 id="auth-title" class="auth__said">{{if eq .Mode "daftar"}}{{L $.Lang "Daftar akaun." "Create an account."}}{{else}}{{L $.Lang "Log masuk." "Log in."}}{{end}}</h1>
         </div>
         <div class="auth__body">
           <p class="auth__moved">{{if $.EN}}Looking for PICO? Ask!Jea has moved to <a href="https://askjea.com/en/log-masuk">askjea.com</a>.{{if eq .Mode "masuk"}} Log in there with the same email and password.{{end}}{{else}}Mencari PICO? Ask!Jea sudah berpindah ke <a href="https://askjea.com/log-masuk">askjea.com</a>.{{if eq .Mode "masuk"}} Log masuk di sana dengan e-mel dan kata laluan yang sama.{{end}}{{end}}</p>

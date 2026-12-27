@@ -35,7 +35,7 @@ func TestHomeContent(t *testing.T) {
 	for _, bad := range []string{
 		"Digital Products", "Pratonton", "contoh", "style=", "<style", "onsubmit", "onclick", "<iframe", "Coach Adam Daniel",
 		"Selamat datang ke", "coach-adam-yusuf.jpg", "Pioneering AI-Powered NLP", "meningkatkan keupayaan", `id="chat"`, "Begini kita bekerjasama", "HR &amp; People", "Pengurusan Stres", "https://i.ytimg.com", "youtube-nocookie",
-		"/ai-nlp-bots", "/daftar", "Cuba Ask!Jea Percuma", "#bilik", `id="bilik"`, "botgrid", "PICO for <span>", "/static/img/bot-",
+		"/ai-nlp-bots", "Cuba Ask!Jea Percuma", "#bilik", `id="bilik"`, "botgrid", "PICO for <span>", "/static/img/bot-",
 	} {
 		if strings.Contains(body, bad) {
 			t.Errorf("home should not contain %q", bad)
@@ -62,7 +62,7 @@ func TestEnglishHomePointsToAskJea(t *testing.T) {
 			t.Errorf("/en home missing %q", want)
 		}
 	}
-	for _, bad := range []string{"/ai-nlp-bots", "/en/daftar", "Try Ask!Jea for Free", "#bilik", "botgrid", "/static/img/bot-"} {
+	for _, bad := range []string{"/ai-nlp-bots", "Try Ask!Jea for Free", "#bilik", "botgrid", "/static/img/bot-"} {
 		if strings.Contains(body, bad) {
 			t.Errorf("/en home should not contain %q", bad)
 		}

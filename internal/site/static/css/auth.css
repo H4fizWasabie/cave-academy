@@ -1,5 +1,5 @@
 /* Account UI. Loaded on every page (layout.html) because the header shows
-   the user + Log Keluar item; the rest is the registration counter (auth, lupa). */
+   the Log Masuk / user + Log Keluar item; the rest is the registration counter (auth, lupa). */
 
 /* Header: account item in the nav list */
 .nav__user {

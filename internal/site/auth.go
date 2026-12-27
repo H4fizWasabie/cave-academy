@@ -15,7 +15,7 @@ import (
 const (
 	sessionCookie = "session"
 	sessionTTL    = 30 * 24 * time.Hour
-	defaultNext   = "/trainer/profil" // where a login without next= lands
+	defaultNext   = "/folder-saya" // where a login without next= lands
 	minPassword   = 8
 	maxPassword   = 72 // bcrypt ignores (or rejects) anything longer
 )
@@ -184,6 +184,9 @@ func (s *Server) daftar(w http.ResponseWriter, r *http.Request) {
 	}
 	s.limits.signupIP.add(ip)
 	id, _ := res.LastInsertId()
+	if next == "" {
+		next = lp(r, "/folder-saya?baharu=1") // a new account lands on its folder (folder.go)
+	}
 	s.startSession(w, r, id, next)
 }
 

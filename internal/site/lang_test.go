@@ -174,8 +174,8 @@ func TestEnglishRedirectsKeepPrefix(t *testing.T) {
 	if rec := authPost(t, s, "/en/daftar", form, nil); rec.Code != http.StatusSeeOther || rec.Header().Get("Location") != "/en/produk-digital" {
 		t.Errorf("signup next = %d -> %q, want /en/produk-digital", rec.Code, rec.Header().Get("Location"))
 	}
-	if rec := authPost(t, s, "/en/daftar", signupForm("b@example.com"), nil); rec.Header().Get("Location") != "/en/trainer/profil" {
-		t.Errorf("signup default = %q, want /en/trainer/profil", rec.Header().Get("Location"))
+	if rec := authPost(t, s, "/en/daftar", signupForm("b@example.com"), nil); rec.Header().Get("Location") != "/en/folder-saya?baharu=1" {
+		t.Errorf("signup default = %q, want /en/folder-saya?baharu=1", rec.Header().Get("Location"))
 	}
 	// Log in.
 	login := map[string][]string{"email": {"a@example.com"}, "password": {"rahsia123"}, "next": {"/en/produk-digital"}}
@@ -185,7 +185,7 @@ func TestEnglishRedirectsKeepPrefix(t *testing.T) {
 	// Off-site and protocol-relative next are still refused, prefix or not.
 	for _, bad := range []string{"https://evil.example/en/x", "//evil.example", "/\\evil.example"} {
 		login["next"] = []string{bad}
-		if rec := authPost(t, s, "/en/log-masuk", login, nil); rec.Header().Get("Location") != "/en/trainer/profil" {
+		if rec := authPost(t, s, "/en/log-masuk", login, nil); rec.Header().Get("Location") != "/en/folder-saya" {
 			t.Errorf("login next=%q went to %q", bad, rec.Header().Get("Location"))
 		}
 	}
