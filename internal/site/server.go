@@ -41,7 +41,7 @@ type Server struct {
 // page-specific values go in Data.
 type Page struct {
 	Title                       string   // <title> and page heading; "" gives the plain site title
-	Nav                         string   // active nav item: home, program, bots, produk, tentang ("" for none)
+	Nav                         string   // active nav item: home, program, bots, produk, tentang, hubungi, folder ("" for none)
 	CSS                         []string // extra stylesheets, e.g. "home" loads /static/css/home.css
 	Description                 string   // <meta name="description">; "" gives the site default (seo.go)
 	Crumb                       string   // breadcrumb label for {{template "breadcrumb" .}}; "" on the home page
@@ -161,6 +161,10 @@ func (s *Server) routes() {
 	s.mux.HandleFunc("GET /pelan", s.pelan)
 	s.mux.HandleFunc("/admin/pelan", s.adminPelan)
 	s.mux.HandleFunc("POST /bcl/webhook/{key}", s.bclWebhook)
+
+	// Digital My Folder (folder.go): the logged-in user's own folder.
+	s.mux.HandleFunc("GET /folder-saya", s.folder)
+	s.mux.HandleFunc("GET /folder-saya/{section}", s.folder)
 
 	// Trainer profiles (trainers.go, trainer_pdf.go, admin_trainers.go).
 	s.mux.HandleFunc("GET /trainer", s.trainerList)

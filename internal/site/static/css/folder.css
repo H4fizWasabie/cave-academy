@@ -1,0 +1,26 @@
+/* Digital My Folder (folder.go): only layout that base.css does not already give. */
+.folder { max-width: 760px; }
+.folder .h2 { font-size: 1.3rem; margin: 2.5rem 0 1rem; }
+.folder .h2:first-child { margin-top: 0; }
+
+.folder__new { padding: 1.1rem 1.3rem; border: 2px solid var(--sun); border-radius: var(--r-md); background: #fffaf0; color: var(--navy); margin-bottom: 2.5rem; }
+.folder__new strong { display: block; font-family: var(--font-head); }
+
+/* One white panel per group, one row per section */
+.folder-sec { padding-top: 2rem; }
+.folder__list { list-style: none; margin: 0; padding: 0; border: 2px solid var(--header-line); border-radius: var(--r-md); overflow: hidden; background: var(--white); }
+.folder__list li + li { border-top: 1px solid var(--header-line); }
+.folder__list a { display: flex; align-items: center; gap: .9rem; padding: .85rem 1rem; min-height: 64px; color: var(--navy); }
+.folder__list a:hover { background: var(--sky); }
+.folder__list a:focus-visible { outline-offset: -3px; }
+.folder__no { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; border-radius: 14px; background: var(--royal); color: var(--white); font: 800 1rem/1 var(--font-head); font-variant-numeric: tabular-nums; }
+.folder__name { flex: 1; min-width: 0; font: 700 1rem/1.3 var(--font-head); }
+.folder__name small { display: block; margin-top: .15rem; font: 400 .85rem/1.4 var(--font-body); color: var(--ink); }
+.folder__list .icon { width: 18px; height: 18px; color: var(--royal); }
+
+/* One opened section */
+.folder__part { padding-block: 1.4rem; border-top: 1px solid #c9d6f5; }
+.folder__part:first-of-type { border-top: 0; padding-top: 0; }
+.folder__part h2 { font-size: 1.2rem; }
+.folder__empty { margin-top: .75rem; padding: .9rem 1rem; border: 2px dashed #c9d6f5; border-radius: 14px; font-size: .95rem; }
+.folder__nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; margin-top: 2rem; }

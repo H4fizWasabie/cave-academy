@@ -60,13 +60,14 @@ Contact details on the site: WhatsApp / phone 012-394 7200 (`https://wa.me/60123
 | `/trainer/profil` | a logged-in user's own trainer profile editor (GET, POST); logged out goes to the login page | none |
 | `/trainer/{slug}`, `/trainer/{slug}/pdf` | public profile of a published Cave Trainer, and its PDF; anyone else's profile is a 404 | none |
 | `/pelan` | Pelan Langganan: one card per active plan with a "Langgan" button to its BCL form; "akan datang" and WhatsApp when there is no active plan | none: same visual language |
+| `/folder-saya`, `/folder-saya/{section}` | Folder Saya (Digital My Folder): the logged-in participant's own portfolio, an overview and sections `00` to `10`; logged out goes to the login page, any other section is a 404 (see Accounts) | none: same visual language |
 | `POST /bcl/webhook/{key}` | BCL payment webhook (see Paid tiers) | none |
 | `/daftar`, `/log-masuk`, `/log-keluar` | sign up, log in, log out | none |
 | `/lupa-kata-laluan`, `/reset-kata-laluan` | password reset by email | none |
 | `/dasar-privasi`, `/terma` | privacy policy, terms | none |
 | `/admin`, `/admin/{rfq,trainer,mesej,pengguna,pelan,pengetahuan,trainer-profil}` | back office for admins (`users.is_admin`), CSV downloads; logged-out visitors are redirected to the login page, other accounts get a 404 | none |
 
-Header nav: Utama / Program (dropdown: Corporate Training & RFQ, Trainer Panel) / Ask!Jea (dropdown: the bots) / Produk Digital / Tentang Kami, "Hubungi Kami" (a normal nav item) and one green "WhatsApp" button. Mobile: logo, WhatsApp icon, hamburger menu (Hubungi Kami is in the menu).
+Header nav: Utama / Program (dropdown: Corporate Training & RFQ, Trainer Panel) / Ask!Jea (dropdown: the bots) / Produk Digital / Tentang Kami, "Hubungi Kami" (a normal nav item), "Folder Saya" for logged-in users and one green "WhatsApp" button. Mobile: logo, WhatsApp icon, hamburger menu (Hubungi Kami is in the menu).
 
 ## Design
 
@@ -79,6 +80,7 @@ Assets: no real logo or photos supplied yet. Crop the round CAVE badge and the h
 ## Accounts
 
 - Sign up with name, email, password (bcrypt). Log in with email + password. Session cookie (random token stored in DB, HttpOnly, SameSite=Lax, Secure when behind HTTPS).
+- Every account has one Digital My Folder (table `folders`, made by a trigger when the user row is inserted; older accounts are backfilled at start). Sign-up without a `next` lands on it with a welcome notice (`/folder-saya?baharu=1`); log-in is unchanged. Its pages are private: owner from the session only, no user id in the address, `no-store`, `noindex`, not in the sitemap. The sections are fixed (Pre-Test & Baseline Profile, Core Intelligence 1 to 6, Day 30, 60 and 90 assessments, Certification & Performance Report) and empty for now; Core Intelligence sections show learning objectives, practical tasks, PICO guide, evidence of implementation and scoring rubric.
 - No email verification in v1. Password reset by email lives in `internal/site/reset.go` (`/lupa-kata-laluan`, `/reset-kata-laluan`).
 - `users.plan` is `free` or `paid`. Only an admin (the users list in `/admin`) or a direct DB update sets `paid`; `paid` means unlimited questions, a manual override beside the paid tiers below.
 
