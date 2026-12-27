@@ -77,8 +77,8 @@ func request(s *Server, path string, cookies ...*http.Cookie) *httptest.Response
 func TestSignupCreatesUserAndSession(t *testing.T) {
 	s := newTestServer(t)
 	rec := authPost(t, s, "/daftar", signupForm("  Siti@Example.COM "), nil)
-	if rec.Code != http.StatusSeeOther || rec.Header().Get("Location") != "/ai-nlp-bots" {
-		t.Fatalf("signup = %d -> %q, want 303 -> /ai-nlp-bots", rec.Code, rec.Header().Get("Location"))
+	if rec.Code != http.StatusSeeOther || rec.Header().Get("Location") != "/folder-saya?baharu=1" {
+		t.Fatalf("signup = %d -> %q, want 303 -> /folder-saya?baharu=1", rec.Code, rec.Header().Get("Location"))
 	}
 	c := sessionOf(rec)
 	if c == nil || len(c.Value) != 64 || !c.HttpOnly || c.SameSite != http.SameSiteLaxMode || c.Path != "/" || c.MaxAge != 30*24*3600 {
@@ -209,11 +209,11 @@ func TestNextRedirectIsLocalOnly(t *testing.T) {
 	i := 0
 	for next, want := range map[string]string{
 		"/ai-nlp-bots/hr?x=1":   "/ai-nlp-bots/hr?x=1",
-		"":                      "/ai-nlp-bots",
-		"https://evil.example/": "/ai-nlp-bots",
-		"//evil.example":        "/ai-nlp-bots",
-		"/\\evil.example":       "/ai-nlp-bots",
-		"evil":                  "/ai-nlp-bots",
+		"":                      "/folder-saya?baharu=1",
+		"https://evil.example/": "/folder-saya?baharu=1",
+		"//evil.example":        "/folder-saya?baharu=1",
+		"/\\evil.example":       "/folder-saya?baharu=1",
+		"evil":                  "/folder-saya?baharu=1",
 	} {
 		i++
 		form := signupForm(fmt.Sprintf("u%d@example.com", i))

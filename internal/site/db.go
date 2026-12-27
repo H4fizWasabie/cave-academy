@@ -105,6 +105,17 @@ CREATE TABLE IF NOT EXISTS users (
 	free_bot      TEXT -- the one bot a free account may use, chosen at signup (plans.go canUseBot); NULL = unrestricted
 );
 
+-- Digital My Folder (folder.go): one per account. The trigger makes it in the same statement that creates the
+-- user, so there is never one without the other; the insert after it covers accounts older than this table.
+CREATE TABLE IF NOT EXISTS folders (
+	user_id    INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+	created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE TRIGGER IF NOT EXISTS users_folder AFTER INSERT ON users BEGIN
+	INSERT INTO folders (user_id) VALUES (NEW.id);
+END;
+INSERT OR IGNORE INTO folders (user_id) SELECT id FROM users;
+
 CREATE TABLE IF NOT EXISTS sessions (
 	token      TEXT PRIMARY KEY,
 	user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,

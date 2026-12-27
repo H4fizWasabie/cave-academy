@@ -177,8 +177,8 @@ func TestEnglishRedirectsKeepPrefix(t *testing.T) {
 	if rec := authPost(t, s, "/en/daftar", form, nil); rec.Code != http.StatusSeeOther || rec.Header().Get("Location") != "/en/ai-nlp-bots/hr" {
 		t.Errorf("signup next = %d -> %q, want /en/ai-nlp-bots/hr", rec.Code, rec.Header().Get("Location"))
 	}
-	if rec := authPost(t, s, "/en/daftar", signupForm("b@example.com"), nil); rec.Header().Get("Location") != "/en/ai-nlp-bots" {
-		t.Errorf("signup default = %q, want /en/ai-nlp-bots", rec.Header().Get("Location"))
+	if rec := authPost(t, s, "/en/daftar", signupForm("b@example.com"), nil); rec.Header().Get("Location") != "/en/folder-saya?baharu=1" {
+		t.Errorf("signup default = %q, want /en/folder-saya?baharu=1", rec.Header().Get("Location"))
 	}
 	// Log in.
 	login := map[string][]string{"email": {"a@example.com"}, "password": {"rahsia123"}, "next": {"/en/ai-nlp-bots/hr"}}

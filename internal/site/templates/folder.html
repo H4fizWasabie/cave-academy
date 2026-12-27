@@ -1,0 +1,37 @@
+{{/* Digital My Folder: the overview and one section. Page.Data is folderView (folder.go). Private, so noindex. */}}
+{{define "head"}}<meta name="robots" content="noindex">{{end}}
+{{define "content"}}
+{{with .Data}}
+<div class="pentas">
+<section class="page-stage on-stage" aria-labelledby="folder-title">
+  <div class="wrap">
+    {{template "breadcrumb" $}}
+    <h1 id="folder-title">{{$.Title}}</h1>
+    <p class="page-stage__lead">{{if .Section}}{{if $.EN}}Section {{.Section.No}} of your folder.{{else}}Bahagian {{.Section.No}} dalam folder anda.{{end}}{{else}}{{if $.EN}}Participant digital portfolio for {{.Name}}.{{else}}Portfolio digital peserta untuk {{.Name}}.{{end}}{{end}}</p>
+  </div>
+</section>
+
+<section class="sec folder-sec">
+  <div class="wrap folder">
+    {{if .Section}}
+    {{range .Parts}}<section class="folder__part"><h2>{{L $.Lang (index . 0) (index . 1)}}</h2><p class="folder__empty">{{L $.Lang "Belum ada kandungan." "No content yet."}}</p></section>
+    {{else}}<p class="folder__empty">{{L $.Lang "Belum ada kandungan." "No content yet."}}</p>
+    {{end}}
+    <div class="folder__nav">
+      <a class="btn btn--line" href="{{P $.Lang "/folder-saya"}}">{{L $.Lang "Semua bahagian" "All sections"}}</a>
+      {{with .Next}}<a class="btn btn--line" href="{{P $.Lang (print "/folder-saya/" .No)}}">{{.Name}} {{template "arrow"}}</a>{{end}}
+    </div>
+    {{else}}
+    {{if .New}}<div class="folder__new" role="status"><strong>{{L $.Lang "Akaun anda sudah siap." "Your account is ready."}}</strong>{{L $.Lang "Folder peserta anda telah disediakan. Bahagiannya masih kosong buat masa ini." "Your participant folder is ready. Its sections are still empty for now."}}</div>{{end}}
+    {{range .Groups}}<h2 class="h2">{{L $.Lang .MS .EN}}</h2>
+    <ol class="folder__list">
+      {{range .Sections}}<li><a href="{{P $.Lang (print "/folder-saya/" .No)}}"><span class="folder__no" aria-hidden="true">{{.No}}</span><span class="folder__name">{{.Name}}<small>{{L $.Lang "Belum ada kandungan" "No content yet"}}</small></span>{{template "arrow"}}</a></li>
+      {{end}}
+    </ol>
+    {{end}}
+    {{end}}
+  </div>
+</section>
+</div>
+{{end}}
+{{end}}
