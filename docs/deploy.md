@@ -13,16 +13,13 @@ Production is https://thecaveacademy.com/, on the same VPS as cave LMS (ssh host
 
 ## One-time setup
 
-1. **DNS.** A records for `thecaveacademy.com` and `www.thecaveacademy.com` to `13.140.65.183`, at whoever hosts the DNS. In Cloudflare set them to DNS only (grey cloud): Caddy gets its certificates from Let's Encrypt and needs to reach the VPS directly. Do this before the first deploy; without it Caddy cannot get a certificate and the smoke test fails. The short domain `askjea.com` (and `www`) needs the same: A records to `13.140.65.183`, DNS only; Caddy redirects it to `/ai-nlp-bots` (issue #128).
+1. **DNS.** A records for `thecaveacademy.com` and `www.thecaveacademy.com` to `13.140.65.183`, at whoever hosts the DNS. In Cloudflare set them to DNS only (grey cloud): Caddy gets its certificates from Let's Encrypt and needs to reach the VPS directly. Do this before the first deploy; without it Caddy cannot get a certificate and the smoke test fails.
 2. **Brevo domain authentication** (so mail from `noreply@thecaveacademy.com` is not marked as spam). In Brevo, Senders, Domains & Dedicated IPs, add `thecaveacademy.com` and create the records it shows: the `brevo-code` TXT, the two DKIM CNAMEs (`brevo1._domainkey`, `brevo2._domainkey`) and the DMARC TXT, with the proxy off (DNS only). Click Authenticate until it is green. Create a transactional API key (Settings, SMTP & API) for `BREVO_API_KEY`.
 3. **`sqlite3` and `restic`** are already on the VPS (`which sqlite3 restic`); nothing to install.
 4. **Env file.** The first `deploy/production.sh` creates `/etc/cave-academy/env` (mode 600), prints a reminder and stops. Edit it on the VPS (`ssh vps`, `nano /etc/cave-academy/env`) and fill in:
 
    | Key | Value |
    | --- | --- |
-   | `OPENROUTER_API_KEY` | from openrouter.ai, required |
-   | `OPENROUTER_MODEL` | model id, e.g. `openai/gpt-6-luna` |
-   | `OPENROUTER_PROVIDERS` | empty (any host). Pins hosts when set; they must serve the model, so change or empty it with the model |
    | `BREVO_API_KEY` | the Brevo key from step 2, required (empty means email only goes to the log) |
    | `MAIL_FROM` | `The Cave Academy <noreply@thecaveacademy.com>` |
    | `ADMIN_EMAIL` | receives form submissions |
@@ -30,7 +27,7 @@ Production is https://thecaveacademy.com/, on the same VPS as cave LMS (ssh host
    | `BCL_WEBHOOK_KEY` | optional: a random key of at least 32 characters (`openssl rand -hex 24`) for paid tiers; see BCL checkout below |
    | `BCL_API_TOKEN` | optional: BCL API token; set together with `BCL_WEBHOOK_KEY` |
 
-   Later deploys refuse to run while `OPENROUTER_API_KEY`, `BREVO_API_KEY` or `BASE_URL` is empty, and the unit sets `APP_ENV=production`, so the app itself refuses to start without them (or with an unparseable `MAIL_FROM`). Optional: `CHAT_DAILY_CAP` (default 2000) caps OpenRouter answers per day across all users; `INTRO_VIDEO_URL` (default empty) is the intro video the "(2 Minit)" hero buttons open, and with it empty those buttons are hidden. `GET /healthz` returns `ok` when the database answers; the app shuts down gracefully on SIGTERM.
+   Later deploys refuse to run while `BREVO_API_KEY` or `BASE_URL` is empty, and the unit sets `APP_ENV=production`, so the app itself refuses to start without them (or with an unparseable `MAIL_FROM`). Optional: `INTRO_VIDEO_URL` (default empty) is the intro video the "(2 Minit)" hero buttons open, and with it empty those buttons are hidden. `GET /healthz` returns `ok` when the database answers; the app shuts down gracefully on SIGTERM.
 5. **First deploy**, then **first admin.** After `deploy/production.sh` has run:
 
    ```bash
@@ -113,7 +110,15 @@ systemctl start cave-academy
 
 From restic instead: `restic -r /var/backups/cave-lms/restic restore latest --path /var/backups/cave-academy --target /tmp/restore`, then copy the `.db` from `/tmp/restore/var/backups/cave-academy/` as above. Everything since the backup is lost.
 
+### Ask!Jea (moved to askjea.com)
+
+`/ai-nlp-bots...` and `/pelan` redirect (302) to https://askjea.com, `/en` included. The domain askjea.com is served by the new product's own Caddy file, not by this repo. The chat tables stay in the database for the new site's import and for rollback.
+
+Until rollback to a release with the chat is no longer wanted, leave `OPENROUTER_API_KEY` (and the other old variables) in `/etc/cave-academy/env`: this release ignores them, and the old binary refuses to start without the key. `deploy/production.sh rollback` puts back only the binary, not the Caddy site, so it does not take askjea.com back.
+
 ### BCL checkout (paid tiers)
+
+The webhook and `/admin/pelan` stay until the last cutover step, so that late payments are still recorded. A subscription bought here unlocks nothing on this site.
 
 Plans are created at `/admin/pelan`, each with the address of its BCL payment form (`https://<merchant>.bcl.my/form/<slug>`). Set it up once:
 
@@ -125,19 +130,18 @@ BCL signs no webhook, so the key in the address is the only thing keeping strang
 
 ### Rotating keys
 
-Edit `/etc/cave-academy/env` on the VPS, then `systemctl restart cave-academy`. Create the new OpenRouter, Brevo or BCL token first, switch, check the site (a chat reply, a contact-form email), then revoke the old one. If a key leaked, revoke first.
+Edit `/etc/cave-academy/env` on the VPS, then `systemctl restart cave-academy`. Create the new Brevo or BCL token first, switch, check the site (a contact-form email), then revoke the old one. If a key leaked, revoke first.
 
 ## Pre-launch checklist
 
 - [ ] DNS: `dig +short thecaveacademy.com www.thecaveacademy.com` both give `13.140.65.183`, not proxied.
 - [ ] Brevo: `thecaveacademy.com` shows Authenticated (DKIM, DMARC); `BREVO_API_KEY` is set in the env file.
-- [ ] Env file has the six required keys (the two BCL keys are optional); `BASE_URL=https://thecaveacademy.com`.
+- [ ] Env file has the four required keys (the two BCL keys are optional); `BASE_URL=https://thecaveacademy.com`.
 - [ ] `deploy/production.sh` ends with `production: https://thecaveacademy.com at <commit>`; `https://www.thecaveacademy.com/` redirects to the apex.
 - [ ] `ssh vps cat /var/lib/cave-academy/deployed` equals `git rev-parse origin/main`.
 - [ ] Sign up with a real address: the mail arrives (inbox, not spam), the link uses `https://thecaveacademy.com`.
 - [ ] First admin created with `make-admin`; admin pages load.
 - [ ] Submit the contact and RFQ forms: `ADMIN_EMAIL` receives both.
-- [ ] Chat with each bot once: replies come from the real model, not the "not configured" message.
 - [ ] Run the backup once by hand, check the file, and do a restore rehearsal on a copy (`sqlite3 <copy> 'select count(*) from users'`).
 - [ ] Restic: `/var/backups/cave-academy` added to the cave LMS backup, or a decision to skip it.
 - [ ] Production has no `noindex` header and no basic auth (those are staging only).

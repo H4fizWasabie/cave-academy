@@ -118,3 +118,29 @@ func TestMigrateRenamesDailyQuestionsToMonthlyAndKeepsValues(t *testing.T) {
 		db.Close()
 	}
 }
+
+func TestMigrateAddsFreeBotAndLeavesExistingUsersUnrestricted(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "old.db")
+	old, err := sql.Open("sqlite", "file:"+path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// users as it was before free_bot.
+	if _, err := old.Exec(`CREATE TABLE users (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, email TEXT NOT NULL UNIQUE, password_hash TEXT NOT NULL,
+		plan TEXT NOT NULL DEFAULT 'free', created_at TEXT NOT NULL DEFAULT (datetime('now')), is_admin INTEGER NOT NULL DEFAULT 0);
+		INSERT INTO users (name, email, password_hash) VALUES ('Lama', 'lama@example.com', 'x')`); err != nil {
+		t.Fatal(err)
+	}
+	old.Close()
+	for range 2 { // the second open must change nothing
+		db, err := OpenDB(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var free sql.NullString
+		if err := db.QueryRow(`SELECT free_bot FROM users WHERE email = 'lama@example.com'`).Scan(&free); err != nil || free.Valid {
+			t.Fatalf("free_bot = %v, err %v; want NULL", free, err)
+		}
+		db.Close()
+	}
+}

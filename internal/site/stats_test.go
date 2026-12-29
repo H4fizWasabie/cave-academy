@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
-	"regexp"
 	"strings"
 	"testing"
 	"time"
@@ -64,7 +63,7 @@ func TestStatsCountsViewsAndVisitors(t *testing.T) {
 func TestStatsNextDayCountsAgain(t *testing.T) {
 	s := newTestServer(t)
 	clock := time.Date(2026, 12, 14, 10, 0, 0, 0, klZone)
-	s.chat.Now = func() time.Time { return clock }
+	s.clock = func() time.Time { return clock }
 	visit(s, "GET", "/", person, "")
 	clock = clock.AddDate(0, 0, 1)
 	visit(s, "GET", "/", person, "")
@@ -108,19 +107,15 @@ func TestStatsSkipsAdmin(t *testing.T) {
 	}
 }
 
-func TestStatsEnglishAndKeys(t *testing.T) {
+func TestStatsEnglish(t *testing.T) {
 	s := newTestServer(t)
-	visit(s, "GET", "/en/pelan", person, "")
-	visit(s, "GET", "/pelan", person, "")
-	visit(s, "GET", "/ai-nlp-bots/hr", person, "")
-	if statViews(t, s, "/en/pelan") != 1 || statViews(t, s, "/pelan") != 1 {
-		t.Error("BM and EN pelan are not counted separately")
+	visit(s, "GET", "/en/tentang-kami", person, "")
+	visit(s, "GET", "/tentang-kami", person, "")
+	if statViews(t, s, "/en/tentang-kami") != 1 || statViews(t, s, "/tentang-kami") != 1 {
+		t.Error("BM and EN pages are not counted separately")
 	}
-	if statVisitors(t, s, "pelan") != 1 { // same person on both language versions: one visitor
-		t.Errorf("pelan visitors = %d, want 1", statVisitors(t, s, "pelan"))
-	}
-	if statVisitors(t, s, "askjea") != 1 || statVisitors(t, s, "all") != 1 {
-		t.Errorf("askjea %d all %d, want 1 and 1", statVisitors(t, s, "askjea"), statVisitors(t, s, "all"))
+	if u := statVisitors(t, s, "all"); u != 1 || count(t, s, "stat_visitors") != 1 { // one person, one key
+		t.Errorf("visitors %d in %d rows, want 1 in 1", u, count(t, s, "stat_visitors"))
 	}
 }
 
@@ -154,8 +149,6 @@ func TestAdminStatsPage(t *testing.T) {
 		`INSERT INTO stat_visitors (day, key, n) VALUES ('` + day + `', 'all', 100), ('` + day + `', 'askjea', 40), ('` + day + `', 'pelan', 5)`,
 		`INSERT INTO stat_views (day, path, ref, views) VALUES ('` + day + `', '/', '', 150), ('` + day + `', '/pelan', 'facebook.com', 20)`,
 		`INSERT INTO users (name, email, password_hash, created_at) VALUES ('A', 'a@x.my', 'x', datetime('now')), ('B', 'b@x.my', 'x', datetime('now'))`,
-		`INSERT INTO chat_messages (user_id, bot, role, content) SELECT id, 'hr', 'user', 'hi' FROM users WHERE email = 'a@x.my'`,
-		`INSERT INTO chat_messages (user_id, bot, role, content) SELECT id, 'hr', 'user', 'hi' FROM users, (SELECT 1 UNION SELECT 2 UNION SELECT 3 UNION SELECT 4 UNION SELECT 5) WHERE email = 'b@x.my'`,
 		`INSERT INTO subscriptions (user_id, plan_id, starts_at, ends_at, bcl_order) SELECT u.id, p.id, datetime('now'), datetime('now', '+365 days'), 'o1' FROM users u, plans p WHERE u.email = 'a@x.my' LIMIT 1`,
 	} {
 		if _, err := s.db.Exec(q); err != nil {
@@ -175,7 +168,7 @@ func TestAdminStatsPage(t *testing.T) {
 		} else if d == "?d=90" {
 			want = 90
 		}
-		if !strings.Contains(body, fmt.Sprintf("dalam %d hari ini", want)) {
+		if !strings.Contains(body, fmt.Sprintf(`?d=%d" aria-current="true"`, want)) {
 			t.Errorf("d=%q: not a %d day period", d, want)
 		}
 		if strings.Contains(body, " style=") {
@@ -183,16 +176,16 @@ func TestAdminStatsPage(t *testing.T) {
 		}
 	}
 	body := request(s, "/admin/statistik", c).Body.String()
-	for label, n := range map[string]int{
-		"Pelawat laman": 100, "Buka halaman Ask!Jea": 40, "Daftar akaun": 3, "Tanya soalan pertama": 2,
-		"Guna semua soalan percuma": 1, "Buka halaman Pelan": 5, "Bayar": 1,
-	} {
-		re := regexp.MustCompile(regexp.QuoteMeta(label) + `</span><progress[^>]*></progress><span class="num">` + fmt.Sprint(n) + `[ <]`)
-		if !re.MatchString(body) {
-			t.Errorf("funnel step %q = %d not found", label, n)
+	// The old "askjea" and "pelan" rows are not added to the visitors.
+	for label, n := range map[string]string{"Pelawat": "100", "Paparan halaman": "170", "Akaun baharu": "3", "Bayaran Ask!Jea Pro": "1"} {
+		if card := `<span class="adm-card__label">` + label + `</span><span class="adm-card__num">` + n + `</span>`; !strings.Contains(body, card) {
+			t.Errorf("card %q = %s not found", label, n)
 		}
 	}
-	for _, want := range []string{"Tiada data tempoh sebelumnya", "1.7 halaman setiap pelawat", "3.0% daripada pelawat", "facebook.com", "Terus / WhatsApp", "RM99", "/pelan", `class="drop"`, "<rect "} {
+	if strings.Contains(body, "Corong") || strings.Contains(body, "<progress") {
+		t.Error("the removed funnel is still shown")
+	}
+	for _, want := range []string{"Tiada data tempoh sebelumnya", "1.7 halaman setiap pelawat", "3.0% daripada pelawat", "facebook.com", "Terus / WhatsApp", "RM99", "/pelan", "<rect "} {
 		if !strings.Contains(body, want) {
 			t.Errorf("page lacks %q", want)
 		}

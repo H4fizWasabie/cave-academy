@@ -21,7 +21,7 @@ func (s *Server) privasi(w http.ResponseWriter, r *http.Request) {
 func (s *Server) terma(w http.ResponseWriter, r *http.Request) {
 	s.render(w, "terma", Page{
 		Title: tr(r, "Terma Penggunaan", "Terms of Use"), Crumb: tr(r, "Terma Penggunaan", "Terms of Use"), CSS: []string{"legal"}, Data: tr(r, legalUpdated, legalUpdatedEN),
-		Description: tr(r, "Terma Penggunaan The Cave Academy: had jawapan AI, penggunaan yang dibenarkan, had 5 soalan sehari untuk satu bot pilihan anda, akaun dan liabiliti.",
-			"The Cave Academy Terms of Use: the limits of AI answers, permitted use, the limit of 5 questions a day to one bot of your choice, accounts and liability."),
+		Description: tr(r, "Terma Penggunaan The Cave Academy: penggunaan yang dibenarkan, akaun, hak cipta dan liabiliti.",
+			"The Cave Academy Terms of Use: permitted use, accounts, copyright and liability."),
 	})
 }

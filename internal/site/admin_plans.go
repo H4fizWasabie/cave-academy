@@ -54,7 +54,7 @@ type adminPelanView struct {
 func (s *Server) renderAdminPelan(w http.ResponseWriter, u *User, status int, errMsg string, draft Plan, draftRM string) {
 	v := adminPelanView{Error: errMsg, New: planForm{Plan: draft, PriceText: draftRM, Pre: "baru"}}
 	var err error
-	if v.Plans, err = s.plans(false); err == nil {
+	if v.Plans, err = s.plans(); err == nil {
 		v.Unmatched, err = s.unmatched(v.Plans)
 	}
 	if err != nil {
@@ -203,7 +203,7 @@ func (s *Server) parsePlanForm(r *http.Request) (p Plan, priceText, msg string) 
 		msg = "Pautan BCL mesti alamat borang https di bcl.my, contohnya https://syarikat.bcl.my/form/nama-borang."
 	}
 	if msg == "" {
-		all, err := s.plans(false)
+		all, err := s.plans()
 		if err != nil {
 			return p, priceText, "Ralat dalaman. Cuba lagi."
 		}
@@ -246,7 +246,7 @@ func (s *Server) grantUnmatched(r *http.Request) (msg string, err error) {
 	} else if err != nil {
 		return "", err
 	}
-	all, err := s.plans(false)
+	all, err := s.plans()
 	if err != nil {
 		return "", err
 	}

@@ -140,7 +140,7 @@ func (s *Server) planBySlug(slug string) (*Plan, error) {
 	if slug == "" {
 		return nil, nil
 	}
-	all, err := s.plans(false)
+	all, err := s.plans()
 	if err != nil {
 		return nil, err
 	}

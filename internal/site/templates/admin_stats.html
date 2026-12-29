@@ -1,4 +1,4 @@
-{{/* Admin: visit statistics and the Ask!Jea funnel. Page.Data is adminStatsView (admin_stats.go). */}}
+{{/* Admin: visit statistics. Page.Data is adminStatsView (admin_stats.go). */}}
 {{define "head"}}<meta name="robots" content="noindex">{{end}}
 {{define "content"}}
 {{with .Data}}
@@ -22,16 +22,6 @@
     </div>
 
     <div class="st-grid">
-      <div class="st-box">
-        <h2>Corong Ask!Jea</h2>
-        <p>Berapa ramai sampai ke setiap langkah dalam {{.Days}} hari ini. Peratus ialah berbanding langkah sebelumnya; yang merah ialah tempat paling ramai berhenti.</p>
-        <ol class="st-funnel">
-          {{range .Funnel}}
-          <li{{if .Drop}} class="drop"{{end}}><span>{{.Label}}</span><progress class="track" max="100" value="{{.Width}}" aria-hidden="true"></progress><span class="num">{{.N}}{{if .Pct}} <small>{{.Pct}}</small>{{end}}</span></li>
-          {{end}}
-        </ol>
-      </div>
-
       <div class="st-box">
         <h2>Pelawat setiap hari</h2>
         {{if .Max}}
@@ -60,7 +50,7 @@
       </div>
     </div>
 
-    <p class="st-note">{{if .Since}}Dikira sejak {{.Since}}; langkah pelawat, halaman Ask!Jea dan halaman Pelan hanya ada data dari tarikh itu. {{end}}Tiada kuki dan tiada servis luar. Setiap paparan dikira di pelayan kita sendiri. Pelawat dianggarkan dengan kod harian sekali guna yang tidak disimpan, jadi tiada alamat IP atau identiti direkod. Bot dan crawler tidak dikira.</p>
+    <p class="st-note">{{if .Since}}Dikira sejak {{.Since}}. {{end}}Tiada kuki dan tiada servis luar. Setiap paparan dikira di pelayan kita sendiri. Pelawat dianggarkan dengan kod harian sekali guna yang tidak disimpan, jadi tiada alamat IP atau identiti direkod. Bot dan crawler tidak dikira.</p>
   </div>
 </section>
 {{end}}

@@ -67,9 +67,8 @@ func (s *Server) fillSEO(p *Page, r *http.Request, status int) {
 // sitemapPaths are the public, indexable pages. Account, admin and form
 // result pages are left out.
 var sitemapPaths = []string{
-	"/", "/corporate-training", "/ai-nlp-bots", "/ai-nlp-bots/educators", "/ai-nlp-bots/sales-marketing",
-	"/ai-nlp-bots/hr", "/ai-nlp-bots/stres", "/produk-digital", "/tentang-kami", "/hubungi-kami", "/trainer-panel",
-	"/dasar-privasi", "/terma", "/pelan", "/trainer",
+	"/", "/corporate-training", "/produk-digital", "/tentang-kami", "/hubungi-kami", "/trainer-panel",
+	"/dasar-privasi", "/terma", "/trainer",
 }
 
 func (s *Server) robots(w http.ResponseWriter, r *http.Request) {

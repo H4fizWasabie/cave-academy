@@ -19,6 +19,8 @@ const (
 	proLink      = "https://merchant.bcl.my/form/pro-bulanan"
 )
 
+var testKL = time.FixedZone("MYT", 8*3600)
+
 // bclRig is a Server wired to a fake BCL API. orders and forms are what the fake knows.
 type bclRig struct {
 	t      *testing.T
@@ -59,7 +61,7 @@ func newBCLRig(t *testing.T) *bclRig {
 	}))
 	t.Cleanup(g.srv.Close)
 	g.s.config.BCLWebhookKey, g.s.config.BCLAPIToken, g.s.config.BCLAPIURL = testBCLKey, testBCLToken, g.srv.URL
-	g.s.chat.Now = func() time.Time { return g.clock }
+	g.s.clock = func() time.Time { return g.clock }
 	return g
 }
 
@@ -382,7 +384,7 @@ func TestBCLTestModeOrdersGrantOnlyWhenAccepted(t *testing.T) {
 }
 
 func TestProductionRefusesBCLAcceptTest(t *testing.T) {
-	c := Config{Env: "production", OpenRouterKey: "k", BrevoKey: "k", BaseURL: "https://thecaveacademy.com",
+	c := Config{Env: "production", BrevoKey: "k", BaseURL: "https://thecaveacademy.com",
 		MailFrom: "The Cave Academy <noreply@thecaveacademy.com>", BCLAcceptTest: true}
 	if err := c.Validate(); err == nil || !strings.Contains(err.Error(), "BCL_ACCEPT_TEST") {
 		t.Errorf("Validate = %v, want a BCL_ACCEPT_TEST refusal", err)
