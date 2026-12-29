@@ -189,8 +189,8 @@ func (s *Server) chatSend(r *http.Request, u *User, bot Bot, msg string) chatRes
 	// as one question) so the no-JS redirect shows it; a failed store still returns
 	// it. On a locked bot nothing is stored: the user has no session there.
 	// The check ignores the page's language; only the reply follows it.
-	if isCrisis(msg) {
-		reply := crisisFor(r)
+	if kind, _ := classifyCrisis(msg, true); kind != crisisNone {
+		reply := crisisFor(r, kind)
 		if !allowed {
 			return chatResult{Reply: reply, Remaining: s.remaining(u)}
 		}
